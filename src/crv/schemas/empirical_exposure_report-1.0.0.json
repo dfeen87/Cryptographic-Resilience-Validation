@@ -234,7 +234,18 @@
       "type": "array",
       "items": {
         "type": "string",
-        "pattern": "^[a-z_]{1,64}$"
+        "enum": [
+          "partial_wallet_rpc",
+          "non_atomic_observation",
+          "disclosure_history_incomplete",
+          "authorization_and_execution_unestablished",
+          "wallet_availability_unestablished",
+          "historical_height_100_only",
+          "no_current_utxo_inference",
+          "no_wallet_or_transaction_inference",
+          "no_independent_live_chain_validation",
+          "no_sampling_intervals_for_census"
+        ]
       },
       "minItems": 1,
       "maxItems": 12,

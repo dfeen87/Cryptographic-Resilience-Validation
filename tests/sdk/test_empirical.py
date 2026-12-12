@@ -1,6 +1,5 @@
 """Consensus boundaries, restricted observation and aggregate-only accounting."""
 
-from copy import deepcopy
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -218,6 +217,55 @@ class AggregateTests(unittest.TestCase):
         self.assertEqual(report["conditional"]["upper_sats"],10)
         self.assertEqual(sum(bucket["sats"] for bucket in report["joint"]),10)
         self.assertNotIn(TXID,json.dumps(report))
+
+    def test_different_route_marginals_do_not_establish_same_route_intersection(self):
+        exposed_locked = {"predicate":"timelocked_single_signature","signature":"ecdsa",
+                          "threshold":1,"public_key_count":1,"locktime":201,"visibility":"output_script_public"}
+        undisclosed_final = {"predicate":"single_signature","signature":"ecdsa","threshold":1,
+                             "public_key_count":0,"visibility":"not_established"}
+        row, records = fixture(P2PK, value=7)
+        with patch("crv.empirical._measure._output", return_value={"value_sats":7,
+            "script_family":"p2pk","alternative_paths":"supported_template","routes":[exposed_locked, undisclosed_final]}):
+            classified = _classify(row, records, context(200), QUANTUM)
+        self.assertEqual(classified["exposure"],"conditional_exposed")
+        self.assertEqual(classified["eligibility"],"known_temporal_conditions_satisfied")
+        self.assertFalse(classified["eligible_exposed_route"])
+        totals = _Totals()
+        totals.add(classified)
+        metrics = totals.report(QUANTUM)["conditional"]
+        self.assertEqual((metrics["lower_sats"],metrics["same_route_known_temporal_sats"],
+                          metrics["established_exposure_unknown_eligibility_sats"]), (7,0,0))
+
+    def test_full_validator_report_with_synthetic_chain_and_changed_pin(self):
+        # This models the parser and report path only. PoW and anchor are relaxed
+        # solely inside this fixture; production verification uses the fixed mainnet pin.
+        previous = b"\x11"*32
+        genesis = previous[::-1].hex()
+        blocks = []
+        for height in range(1,101):
+            tx = b"\x01\x00\x00\x00\x01"+b"\x00"*32+b"\xff"*4+bytes([2,1,height])+b"\xff"*4+b"\x01"
+            tx += (5_000_000_000).to_bytes(8,"little")+bytes([len(P2PK)])+P2PK+b"\x00"*4
+            txid = sha256(sha256(tx).digest()).digest()
+            header = b"\x01\x00\x00\x00"+previous+txid+(1_231_006_505+height).to_bytes(4,"little")
+            header += bytes.fromhex("ffff001d")+b"\x00"*4
+            previous = sha256(sha256(header).digest()).digest()
+            blocks.append(header+b"\x01"+tx)
+        with patch("crv.empirical._archive._GENESIS",genesis), patch("crv.empirical._archive._POW_MAX",(1<<256)-1), \
+             patch("crv.empirical._archive.ARCHIVAL_TIP_HASH",previous[::-1].hex()):
+            first = analyze_archival_prefix(iter(blocks),acquired_on="2026-12-12")
+            second = analyze_archival_prefix(iter(blocks),acquired_on="2026-12-12")
+            with self.assertRaises(ValidationError):
+                analyze_archival_prefix(iter(blocks[:-1]),acquired_on="2026-12-12")
+            damaged = list(blocks)
+            damaged[0] = damaged[0][:-1]+b"\x01"
+            with self.assertRaises(ValidationError):
+                analyze_archival_prefix(iter(damaged),acquired_on="2026-12-12")
+        self.assertEqual(first,second)
+        self.assertNotIn("outputs",first)
+        self.assertEqual(first["provenance"]["sampling"],"registered_cohort_census")
+        self.assertEqual(first["analysis"]["denominators"],{"observed_outputs":100,"observed_sats":500_000_000_000})
+        self.assertEqual(first["analysis"]["conditional"]["same_route_known_temporal_sats"],5_000_000_000)
+        self.assertEqual(first["sensitivity"]["analysis"]["joint"][0]["exposure"],"exposure_not_established")
 
     def test_archival_selection_pinned_and_partial_failure(self):
         with self.assertRaises(ValidationError):

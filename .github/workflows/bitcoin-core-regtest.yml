@@ -59,7 +59,7 @@ jobs:
           script="$GITHUB_WORKSPACE/scripts/empirical/archival_mainnet.py"
           python -I "$script" --acquire-registered-prefix --local-blocks "$raw/blocks.hex" > crv-mainnet-aggregate.json
           acquired=$(python -c 'import json; print(json.load(open("crv-mainnet-aggregate.json"))["provenance"]["acquired_on_utc"])')
-          python -I "$script" --replay "$raw/blocks.hex" --acquired-on "$acquired" > "$raw/replay.json"
+          time python -I "$script" --replay "$raw/blocks.hex" --acquired-on "$acquired" > "$raw/replay.json"
           python -I - "$raw/replay.json" <<'PY'
           import json, sys
           original = json.load(open("crv-mainnet-aggregate.json"))
