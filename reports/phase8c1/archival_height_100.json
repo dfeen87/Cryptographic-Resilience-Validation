@@ -1,0 +1,192 @@
+{
+  "analysis": {
+    "conditional": {
+      "established_exposure_unknown_eligibility_sats": 0,
+      "lower_sats": 500000000000,
+      "output_weighted": {
+        "denominator": 100,
+        "numerator": 100
+      },
+      "same_route_known_temporal_sats": 5000000000,
+      "unresolved_additional_sats": 0,
+      "upper_sats": 500000000000,
+      "value_weighted": {
+        "denominator": 500000000000,
+        "numerator": 500000000000
+      }
+    },
+    "denominators": {
+      "observed_outputs": 100,
+      "observed_sats": 500000000000
+    },
+    "distributions": {
+      "coinbase_state": [
+        {
+          "category": "maturity_pending",
+          "outputs": 99,
+          "sats": 495000000000
+        },
+        {
+          "category": "maturity_satisfied",
+          "outputs": 1,
+          "sats": 5000000000
+        }
+      ],
+      "disclosure": [
+        {
+          "category": "confirmed_chain_material",
+          "outputs": 100,
+          "sats": 500000000000
+        }
+      ],
+      "eligibility": [
+        {
+          "category": "coinbase_maturity_pending",
+          "outputs": 99,
+          "sats": 495000000000
+        },
+        {
+          "category": "known_temporal_conditions_satisfied",
+          "outputs": 1,
+          "sats": 5000000000
+        }
+      ],
+      "exposure": [
+        {
+          "category": "conditional_exposed",
+          "outputs": 100,
+          "sats": 500000000000
+        }
+      ],
+      "script_family": [
+        {
+          "category": "p2pk",
+          "outputs": 100,
+          "sats": 500000000000
+        }
+      ]
+    },
+    "joint": [
+      {
+        "eligibility": "coinbase_maturity_pending",
+        "exposure": "conditional_exposed",
+        "outputs": 99,
+        "sats": 495000000000
+      },
+      {
+        "eligibility": "known_temporal_conditions_satisfied",
+        "exposure": "conditional_exposed",
+        "outputs": 1,
+        "sats": 5000000000
+      }
+    ]
+  },
+  "content_digest": "sha256:f1be716e6a4bdc4d43fcd641ac66a5d148553ba31ae51f99a8669c6f251238f2",
+  "context": {
+    "candidate_height": 101,
+    "contract": "utxo_temporal_eligibility",
+    "median_time_past": 1231656204,
+    "network": "main",
+    "ruleset": "archival_pre_cltv",
+    "schema_version": "1.0.0",
+    "tip_hash": "000000007bc154e0fa7ea32218a72fe2c1bb9f86cf8c9ebf9a715ed27fdb229a",
+    "tip_height": 100
+  },
+  "contract": "empirical_exposure_report",
+  "limitations": [
+    "historical_height_100_only",
+    "no_current_utxo_inference",
+    "no_wallet_or_transaction_inference",
+    "no_independent_live_chain_validation",
+    "disclosure_history_incomplete",
+    "authorization_and_execution_unestablished",
+    "no_sampling_intervals_for_census"
+  ],
+  "profile": "aggregate_archival_census",
+  "provenance": {
+    "acquired_on_utc": "2026-12-12",
+    "acquisition": "public_https_two_anchor_checks",
+    "blocks_verified": 100,
+    "bytes_verified": 21514,
+    "dataset_id": "bitcoin-mainnet-prefix-1-100-v1",
+    "dataset_sha256": "sha256:f004d97c88e3575937cf56fa2f3187774ddcb49007f017d2caa32f408e224763",
+    "first_height": 1,
+    "inclusion": "non_op_return_coinbase_outputs_confirmed_by_height_100",
+    "sampling": "registered_cohort_census",
+    "sampling_intervals": "not_applicable",
+    "validation": "pinned_anchor_pow_linkage_and_coinbase_merkle"
+  },
+  "schema_version": "1.0.0",
+  "sdk_version": "1.1.0",
+  "sensitivity": {
+    "analysis": {
+      "denominators": {
+        "observed_outputs": 100,
+        "observed_sats": 500000000000
+      },
+      "distributions": {
+        "coinbase_state": [
+          {
+            "category": "maturity_pending",
+            "outputs": 99,
+            "sats": 495000000000
+          },
+          {
+            "category": "maturity_satisfied",
+            "outputs": 1,
+            "sats": 5000000000
+          }
+        ],
+        "disclosure": [
+          {
+            "category": "confirmed_chain_material",
+            "outputs": 100,
+            "sats": 500000000000
+          }
+        ],
+        "eligibility": [
+          {
+            "category": "coinbase_maturity_pending",
+            "outputs": 99,
+            "sats": 495000000000
+          },
+          {
+            "category": "known_temporal_conditions_satisfied",
+            "outputs": 1,
+            "sats": 5000000000
+          }
+        ],
+        "exposure": [
+          {
+            "category": "exposure_not_established",
+            "outputs": 100,
+            "sats": 500000000000
+          }
+        ],
+        "script_family": [
+          {
+            "category": "p2pk",
+            "outputs": 100,
+            "sats": 500000000000
+          }
+        ]
+      },
+      "joint": [
+        {
+          "eligibility": "coinbase_maturity_pending",
+          "exposure": "exposure_not_established",
+          "outputs": 99,
+          "sats": 495000000000
+        },
+        {
+          "eligibility": "known_temporal_conditions_satisfied",
+          "exposure": "exposure_not_established",
+          "outputs": 1,
+          "sats": 5000000000
+        }
+      ]
+    },
+    "profile": "conventional"
+  },
+  "threat_model": "hypothetical_secp256k1_dlp_break"
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dfeen87.github.io/crv/schemas/utxo_temporal_eligibility-1.0.0.json",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "contract",
+    "network",
+    "tip_height",
+    "tip_hash",
+    "median_time_past",
+    "candidate_height",
+    "ruleset"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "contract": {
+      "type": "string",
+      "const": "utxo_temporal_eligibility"
+    },
+    "network": {
+      "type": "string",
+      "enum": [
+        "main",
+        "regtest"
+      ]
+    },
+    "tip_height": {
+      "type": "integer",
+      "maximum": 2147483646,
+      "minimum": 0
+    },
+    "tip_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "median_time_past": {
+      "type": "integer",
+      "maximum": 4294967295,
+      "minimum": 0
+    },
+    "candidate_height": {
+      "type": "integer",
+      "maximum": 2147483647,
+      "minimum": 1
+    },
+    "ruleset": {
+      "type": "string",
+      "enum": [
+        "modern",
+        "archival_pre_cltv"
+      ]
+    }
+  },
+  "$defs": {}
+}

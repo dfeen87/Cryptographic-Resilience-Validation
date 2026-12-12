@@ -53,6 +53,12 @@ public disclosure evidence, and reconciles observed satoshis under a declared
 threat model. See the [exposure guide](docs/PHASE8C_UTXO_EXPOSURE_INVENTORY.md)
 and [implementation record](docs/PHASE8C_IMPLEMENTATION.md).
 
+Phase 8C.1 adds an explicit authorized watch-only mainnet profile and a separate
+archival mainnet census. Conditional cryptographic exposure and observable
+next-block eligibility are measured independently. See the
+[empirical protocol](docs/PHASE8C1_EMPIRICAL_PROTOCOL.md) and
+[eligibility specification](docs/PHASE8C1_CONSENSUS_ELIGIBILITY.md).
+
 ## Principal scientific contribution
 
 The principal contribution of this research is an integrated and reproducible computational methodology for evaluating structural, temporal, and asset-weighted resilience within cryptographic authorization and migration systems. By connecting dependency-based residual trust-domain cuts, adaptive adversarial trajectories, and confirmed asset-settlement states within a common mathematical framework, this work demonstrates conditional disagreements between security assessments that would otherwise be evaluated independently.

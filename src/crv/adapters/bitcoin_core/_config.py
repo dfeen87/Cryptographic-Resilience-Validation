@@ -25,12 +25,15 @@ class BitcoinCoreConfig:
     collection_timeout: float = 30.0
 
     def __post_init__(self):
+        self._validate_endpoint("regtest")
+
+    def _validate_endpoint(self, expected_network: str) -> None:
         if type(self.host) is not str or self.host not in ("127.0.0.1", "::1"):
             raise ValidationError("Bitcoin Core requires a literal loopback host")
         if type(self.port) is not int or not 1 <= self.port <= 65535:
             raise ValidationError("Invalid Bitcoin Core RPC port")
-        if type(self.network) is not str or self.network != "regtest":
-            raise ValidationError("Only Bitcoin Core Regtest is supported")
+        if type(self.network) is not str or self.network != expected_network:
+            raise ValidationError("Bitcoin Core network does not match the selected adapter profile")
         if type(self.wallet_name) is not str or not _WALLET_NAME.fullmatch(self.wallet_name):
             raise ValidationError("Use a simple Bitcoin Core wallet name without path segments")
         if type(self.wallet_alias) is not str or not _ALIAS.fullmatch(self.wallet_alias):

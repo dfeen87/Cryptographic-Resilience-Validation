@@ -16,7 +16,7 @@ dependencies = []
 Repository = "https://github.com/dfeen87/Cryptographic-Resilience-Validation"
 
 [tool.setuptools]
-packages = ["crv", "crv.adapters", "crv.adapters.bitcoin_core", "crv.exposure"]
+packages = ["crv", "crv.adapters", "crv.adapters.bitcoin_core", "crv.exposure", "crv.empirical"]
 package-dir = {crv = "src/crv"}
 py-modules = ["appendix_bcd_validation_engine"]
 include-package-data = false

@@ -85,13 +85,19 @@ class _Tip:
     height: int
     headers: int
     block_hash: str
+    median_time_past: int | None
 
 
-def _chain(rpc: _RpcClient) -> _Tip:
+def _chain(rpc: _RpcClient, expected_network: str) -> _Tip:
     row = _object(rpc.call("getblockchaininfo"))
-    if row.get("chain") != "regtest":
-        raise UnsupportedNodeError("Bitcoin Core did not report the required Regtest network")
-    tip = _Tip(_uint(row.get("blocks")), _uint(row.get("headers")), _hash(row.get("bestblockhash")))
+    if row.get("chain") != expected_network:
+        raise UnsupportedNodeError("Bitcoin Core did not report the network required by the observation profile")
+    median = row.get("mediantime")
+    if expected_network == "main" or median is not None:
+        median = _uint(median, MAX_VOUT)
+    tip = _Tip(_uint(row.get("blocks")), _uint(row.get("headers")), _hash(row.get("bestblockhash")), median)
+    if expected_network == "main" and tip.height < 709_632:
+        raise UnsupportedNodeError("The authorized mainnet profile requires a modern chain tip")
     if _boolean(row.get("initialblockdownload")) or tip.height != tip.headers:
         raise SnapshotConsistencyError("chain_sync_incomplete")
     return tip
@@ -191,57 +197,66 @@ class BitcoinCoreAdapter:
         from ...exposure import CryptographicEvidence
 
         observation, listed = self._collect()
-        records = [
-            {"id": f"observed-script-{index}", "txid": txid, "vout": vout,
-             "kind": "output_script", "data": row.script}
-            for index, ((txid, vout), row) in enumerate(sorted(listed.items()), 1)
-        ]
         evidence = CryptographicEvidence({
             "schema_version": "1.0.0", "contract": "cryptographic_evidence", "network": "regtest",
-            "observation_digest": observation.content_digest, "records": records,
+            "observation_digest": observation.content_digest, "records": _script_records(listed),
         })
         return observation, evidence
 
     def _collect(self) -> tuple[WalletObservation, dict[tuple[str, int], _Listed]]:
-        rpc = _RpcClient(self._config, self._credentials)
-        for attempt in range(2):
-            try:
-                return self._observe(rpc)
-            except SnapshotConsistencyError:
-                if attempt:
-                    raise
-        raise AssertionError("Snapshot retry loop exited unexpectedly")
+        content, listed, _ = _collect_wallet(self._config, self._credentials)
+        return WalletObservation._collect(content), listed
 
-    def _observe(self, rpc: _RpcClient) -> tuple[WalletObservation, dict[tuple[str, int], _Listed]]:
-        before = _chain(rpc)
-        info = _object(rpc.call("getnetworkinfo"))
-        if _uint(info.get("version")) != CORE_VERSION:
-            raise UnsupportedNodeError("Only Bitcoin Core 30.2.0 is supported by this RPC profile")
-        p2p_network_active = _boolean(info.get("networkactive"))
-        wallet_before = _wallet(rpc, self._config.wallet_name)
-        if wallet_before != (before.height, before.block_hash):
-            raise SnapshotConsistencyError("wallet_sync_incomplete")
-        first = _list(rpc, before)
-        outputs = [_cross_check(rpc, before, outpoint, row) for outpoint, row in sorted(first.items())]
-        if _list(rpc, before) != first:
-            raise SnapshotConsistencyError("wallet_output_view_changed")
-        wallet_after = _wallet(rpc, self._config.wallet_name)
-        after = _chain(rpc)
-        if before != after:
-            raise SnapshotConsistencyError("chain_tip_changed")
-        if wallet_before != wallet_after:
-            raise SnapshotConsistencyError("wallet_sync_incomplete")
-        observation = WalletObservation._collect({
-            "adapter_version": SDK_VERSION, "rpc_profile": RPC_PROFILE, "endpoint_scope": "loopback",
-            "consistency": "repeated_agreement_non_atomic", "inventory_coverage": "partial_wallet_rpc",
-            "node": {"core_version": CORE_VERSION, "height": after.height, "headers": after.headers,
-                     "best_block_hash": after.block_hash, "initial_block_download": False,
-                     "p2p_network_active": p2p_network_active},
-            "wallet": {"alias": self._config.wallet_alias, "type": "watch_only_descriptor",
-                       "private_keys_enabled": False, "descriptors": True, "external_signer": False,
-                       "scanning": False, "last_processed_height": wallet_after[0],
-                       "last_processed_hash": wallet_after[1]},
-            "outputs": outputs, "observed_total_sats": sum(output["value_sats"] for output in outputs),
-            "limitations": list(LIMITATIONS),
-        })
-        return observation, first
+
+def _script_records(listed: dict[tuple[str, int], _Listed]) -> list[dict]:
+    return [
+        {"id": f"observed-script-{index}", "txid": txid, "vout": vout,
+         "kind": "output_script", "data": row.script}
+        for index, ((txid, vout), row) in enumerate(sorted(listed.items()), 1)
+    ]
+
+
+def _collect_wallet(config: BitcoinCoreConfig, credentials: CredentialProvider) -> tuple[dict, dict, _Tip]:
+    rpc = _RpcClient(config, credentials)
+    for attempt in range(2):
+        try:
+            return _observe(rpc, config)
+        except SnapshotConsistencyError:
+            if attempt:
+                raise
+    raise AssertionError("Snapshot retry loop exited unexpectedly")
+
+
+def _observe(rpc: _RpcClient, config: BitcoinCoreConfig) -> tuple[dict, dict, _Tip]:
+    before = _chain(rpc, config.network)
+    info = _object(rpc.call("getnetworkinfo"))
+    if _uint(info.get("version")) != CORE_VERSION:
+        raise UnsupportedNodeError("Only Bitcoin Core 30.2.0 is supported by this RPC profile")
+    p2p_network_active = _boolean(info.get("networkactive"))
+    wallet_before = _wallet(rpc, config.wallet_name)
+    if wallet_before != (before.height, before.block_hash):
+        raise SnapshotConsistencyError("wallet_sync_incomplete")
+    first = _list(rpc, before)
+    outputs = [_cross_check(rpc, before, outpoint, row) for outpoint, row in sorted(first.items())]
+    if _list(rpc, before) != first:
+        raise SnapshotConsistencyError("wallet_output_view_changed")
+    wallet_after = _wallet(rpc, config.wallet_name)
+    after = _chain(rpc, config.network)
+    if before != after:
+        raise SnapshotConsistencyError("chain_tip_changed")
+    if wallet_before != wallet_after:
+        raise SnapshotConsistencyError("wallet_sync_incomplete")
+    content = {
+        "adapter_version": SDK_VERSION, "rpc_profile": RPC_PROFILE, "endpoint_scope": "loopback",
+        "consistency": "repeated_agreement_non_atomic", "inventory_coverage": "partial_wallet_rpc",
+        "node": {"core_version": CORE_VERSION, "height": after.height, "headers": after.headers,
+                 "best_block_hash": after.block_hash, "initial_block_download": False,
+                 "p2p_network_active": p2p_network_active},
+        "wallet": {"alias": config.wallet_alias, "type": "watch_only_descriptor",
+                   "private_keys_enabled": False, "descriptors": True, "external_signer": False,
+                   "scanning": False, "last_processed_height": wallet_after[0],
+                   "last_processed_hash": wallet_after[1]},
+        "outputs": outputs, "observed_total_sats": sum(output["value_sats"] for output in outputs),
+        "limitations": list(LIMITATIONS),
+    }
+    return content, first, after

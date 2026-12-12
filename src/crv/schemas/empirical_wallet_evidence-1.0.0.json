@@ -1,0 +1,315 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dfeen87.github.io/crv/schemas/empirical_wallet_evidence-1.0.0.json",
+  "title": "Cryptographic evidence 1.0.0",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "contract": {
+      "type": "string",
+      "const": "empirical_wallet_evidence"
+    },
+    "network": {
+      "type": "string",
+      "const": "main"
+    },
+    "observation_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      },
+      "minItems": 0,
+      "maxItems": 256,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "contract",
+    "network",
+    "observation_digest",
+    "records"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "record": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,39}$"
+        },
+        "txid": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "vout": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "output_script",
+            "redeem_script",
+            "witness_script",
+            "taproot_leaf",
+            "local_key",
+            "historical_transaction"
+          ]
+        },
+        "data": {
+          "type": "string",
+          "pattern": "^(?:[0-9a-f]{2}){0,16384}$"
+        },
+        "control": {
+          "type": "string",
+          "pattern": "^(?:[0-9a-f]{2}){33,545}$"
+        },
+        "input_index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 127
+        },
+        "tip_proof": {
+          "type": "object",
+          "properties": {
+            "header": {
+              "type": "string",
+              "pattern": "^(?:[0-9a-f]{2}){80,80}$"
+            },
+            "tx_count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000
+            },
+            "tx_index": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 999999
+            },
+            "branch": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "minItems": 0,
+              "maxItems": 20,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "header",
+            "tx_count",
+            "tx_index",
+            "branch"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "txid",
+        "vout",
+        "kind"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "output_script"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "data"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "control"
+                  ]
+                },
+                {
+                  "required": [
+                    "input_index"
+                  ]
+                },
+                {
+                  "required": [
+                    "tip_proof"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "redeem_script"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "data"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "control"
+                  ]
+                },
+                {
+                  "required": [
+                    "input_index"
+                  ]
+                },
+                {
+                  "required": [
+                    "tip_proof"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "witness_script"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "data"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "control"
+                  ]
+                },
+                {
+                  "required": [
+                    "input_index"
+                  ]
+                },
+                {
+                  "required": [
+                    "tip_proof"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "taproot_leaf"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "data",
+              "control"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "input_index"
+                  ]
+                },
+                {
+                  "required": [
+                    "tip_proof"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "local_key"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "data"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "control"
+                  ]
+                },
+                {
+                  "required": [
+                    "input_index"
+                  ]
+                },
+                {
+                  "required": [
+                    "tip_proof"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "historical_transaction"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "data",
+              "input_index"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "control"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

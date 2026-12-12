@@ -34,3 +34,44 @@ jobs:
       - name: Verify live Phase 8C exposure inventory
         working-directory: ${{ runner.temp }}
         run: python -I "$GITHUB_WORKSPACE/tests/regtest/bitcoin_exposure_30_2.py" "$RUNNER_TEMP/bitcoin-30.2/bin/bitcoind"
+      - name: Verify live Phase 8C.1 maturity, locktime and joint accounting
+        working-directory: ${{ runner.temp }}
+        run: python -I "$GITHUB_WORKSPACE/tests/regtest/bitcoin_eligibility_30_2.py" "$RUNNER_TEMP/bitcoin-30.2/bin/bitcoind"
+
+  archival-mainnet:
+    name: Registered archival mainnet census
+    needs: bitcoin-core
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install empirical SDK
+        run: python -m pip install .
+      - name: Verify bounded mainnet census and replay its aggregate
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          raw=$(mktemp -d "$RUNNER_TEMP/crv-mainnet.XXXXXX")
+          trap 'rm -rf "$raw"' EXIT
+          script="$GITHUB_WORKSPACE/scripts/empirical/archival_mainnet.py"
+          python -I "$script" --acquire-registered-prefix --local-blocks "$raw/blocks.hex" > crv-mainnet-aggregate.json
+          acquired=$(python -c 'import json; print(json.load(open("crv-mainnet-aggregate.json"))["provenance"]["acquired_on_utc"])')
+          time python -I "$script" --replay "$raw/blocks.hex" --acquired-on "$acquired" > "$raw/replay.json"
+          python -I - "$raw/replay.json" <<'PY'
+          import json, sys
+          original = json.load(open("crv-mainnet-aggregate.json"))
+          replay = json.load(open(sys.argv[1]))
+          assert original["provenance"]["dataset_sha256"] == replay["provenance"]["dataset_sha256"]
+          for key in ("context", "analysis", "sensitivity"):
+              assert original[key] == replay[key]
+          assert "outputs" not in original
+          print(json.dumps(original, sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crv-height-100-aggregate-only
+          path: ${{ runner.temp }}/crv-mainnet-aggregate.json
+          if-no-files-found: error

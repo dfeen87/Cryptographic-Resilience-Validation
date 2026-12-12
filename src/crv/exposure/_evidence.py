@@ -47,7 +47,10 @@ class CryptographicEvidence:
     _local_json: str = field(repr=False)
 
     def __init__(self, source: Input):
-        data = read_document(source, "cryptographic_evidence")
+        self._initialize(source, "cryptographic_evidence")
+
+    def _initialize(self, source: Input, contract: str) -> None:
+        data = read_document(source, contract)
         rows = sorted(data["records"], key=lambda row: row["id"])
         identifiers = set()
         subjects = set()
