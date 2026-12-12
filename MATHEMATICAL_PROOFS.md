@@ -2,7 +2,7 @@
 
 **Author:** Don Michael Feeney Jr.  
 **Affiliation:** Member of Information Physics Institute  
-**Status:** Phase 9B — foundational and structural deductive proofs complete (CRV-LEM-001–002, CRV-THM-001–005); migration and optimization obligations remain registered.  
+**Status:** Phase 9C — foundational, structural and temporal deductive proofs complete (CRV-LEM-001–004, CRV-THM-001–007); optimization and unified-theorem obligations remain registered.  
 **Computational baseline:** SDK v1.2.0 development source, Phase 8F closure commit d294012ce12edea48a73002c1ad43a965d4c0af3. The published v1.2.0 tag predates Phase 8F.
 
 ## Research purpose and proof discipline
@@ -25,10 +25,10 @@ A result may have several labels. CI success cannot promote a registered theorem
 |---|---|---|
 | 9A | Definitions, axioms, theorem specification and foundational proofs | Defined / three results deductively proved |
 | 9B | Structural resilience laws and proofs | Four additional theorems deductively proved |
-| 9C | Migration conservation and recurrence correctness | Registered |
+| 9C | Temporal dynamics and conservation | Four additional results deductively proved |
 | 9D | Adversarial monotonicity, invariance and Pareto correctness | Registered |
 | 9E | Machine-checked formalization | Planned |
-| 9F | Unified theorem, mathematical laws and proof boundary | Registered; four proved laws, seven candidates |
+| 9F | Unified theorem, mathematical laws and proof boundary | Registered; six proved laws, five candidates |
 
 ## 9A — Definitions and hypotheses
 
@@ -109,7 +109,7 @@ P_t=\sum_{\text{successors }w:\ a(w)\le t<\ell(w)}v(w),
 \qquad Q_t=\sum_{\text{confirmed successors }w:\ \ell(w)=t}v(w).
 $$
 
-Here $\ell(w)=N$ denotes a pending successor. $Q_t$ is a flow, not additional stock; successive transitions can count the same lineage's value repeatedly. Conservation, acyclicity and $P_t\le V_t$ are proof obligations in 9C, not stipulated consequences.
+Here $\ell(w)=N$ denotes a pending successor. $Q_t$ is a flow, not additional stock; successive transitions can count the same lineage's value repeatedly. Conservation, acyclicity and $P_t\le V_t$ are proved in 9C, not stipulated consequences.
 
 Every stage has a governance target family $\mathcal G_t$. Every live asset u has a governance family $\mathcal G(u)\subseteq\mathcal G_t$ and settlement family $\mathcal S(u)$. Define:
 
@@ -171,7 +171,7 @@ $$
 
 Units: additional initiating roots, hours, satoshi-hours. J1 may equal positive infinity; J2 and J3 are finite. Separate extrema need not be simultaneously attained by one trajectory. J3 quantifies time-weighted modeled vulnerability, not expected theft, actual spendability or financial loss. Stage-wide governance exposure and output-specific exposure are different predicates; the latter alone contributes to J3.
 
-### CRV-DEF-008 — Recurrence to be proved correct
+### CRV-DEF-008 — Structural-temporal recurrence
 
 For each reachable state f at stage zero set $L_0(f)=+\infty$, $H_0(f)=d_0(f)$ and $W_0(f)=w_0(f)$. Let $\operatorname{Pred}_t(f)$ be reachable previous states g satisfying $(g,f)\in E_t$. If this set is empty, omit f from the next reachable layer. Otherwise
 
@@ -185,7 +185,7 @@ H_t(f)=d_t(f)+\max_{g\in\operatorname{Pred}_t(f)}H_{t-1}(g),
 W_t(f)=w_t(f)+\max_{g\in\operatorname{Pred}_t(f)}W_{t-1}(g).
 $$
 
-The abstract algorithm returns the minimum of the final L layer and maxima of final H and W layers, with an independently attaining predecessor chain for each objective. Phase 9C must prove this by induction on prefixes and show why one extremal value per reachable state suffices. The argument requires stage-local rewards and a sufficient transition state; hidden path-dependent resources invalidate the recurrence unless included in the state.
+The abstract algorithm returns the minimum of the final L layer and maxima of final H and W layers, with an independently attaining predecessor chain for each objective. Phase 9C proves this by induction on prefixes and shows why one extremal value per reachable state suffices. The argument requires stage-local rewards and a sufficient transition state; hidden path-dependent resources invalidate the recurrence unless included in the state.
 
 ### CRV-DEF-009 — Goal-aware and robust strategy sets
 
@@ -450,18 +450,197 @@ Consequently $[\min_m l_m,\max_m u_m]$ encloses all modeled cuts. If both respec
 | CRV-THM-004 | Proved above | Disjunctive event; fixed settlement projection for invariance |
 | CRV-THM-005 | Proved above | Certified search interval; finite nonempty declared model family |
 
-The four new proofs complete the written structural obligations. None has yet been externally reviewed or machine-checked. No new algorithm or runtime behavior is introduced by this documentation increment. The two associated mathematical laws (LAW-003 and LAW-004) are promoted in the cumulative register. CSTRAT still depends on the migration and optimization proofs, machine-checking scope review and final synthesis.
+The four new proofs complete the written structural obligations. None has yet been externally reviewed or machine-checked. No new algorithm or runtime behavior is introduced by this documentation increment. The two associated mathematical laws (LAW-003 and LAW-004) are promoted in the cumulative register. The structural results support the migration proofs in 9C; CSTRAT still depends on the optimization proofs, machine-checking scope review and final synthesis.
 
-## 9C — Registered migration proof obligations
+## 9C — Temporal dynamics and conservation
 
-| Permanent ID | Statement to prove | Hypotheses / dependencies |
+**Status:** CRV-LEM-003–004 and CRV-THM-006–007 are deductively proved below. These proofs establish the lineage invariants and the correctness of the abstract finite-state recurrence. They rely on the exact structural cuts proved in 9A.1–9B. They do not establish a full refinement proof of the Python implementation or verified operational settlement.
+
+### CRV-LEM-003 — Acyclic lineage and unique live representation
+
+**Hypotheses.** DEF-005 and H3. Initial assets have no predecessor. Every noninitial asset has one distinct predecessor, every predecessor has at most one successor, and all authorization indices satisfy $0\le a<N$. For an edge $u\to w$, the predecessor is initial or confirmed and live at authorization, with $\ell(u)\le a(w)$; if w confirms, $a(w)<\ell(w)<N$, otherwise $\ell(w)=N$. A pending asset cannot be a predecessor.
+
+**Statement.** The lineage relation is a disjoint union of finite directed paths rooted in initial assets. Along every edge $u\to w$, $\ell(u)<\ell(w)$. For every initial identity x and every stage $0\le t<N$, its path contains exactly one live asset. The mapping from initial assets to live representatives is a bijection onto $U_t$.
+
+**Proof.** For every edge $u\to w$, the stated authorization constraint gives $\ell(u)\le a(w)$. For confirmed w, $a(w)<\ell(w)$; for pending w, $a(w)<N=\ell(w)$. Thus $\ell(u)<\ell(w)$ in either case. A directed cycle would imply a strict chain of inequalities returning to its starting entry index, which is impossible.
+
+Every noninitial vertex has exactly one incoming edge and each vertex has at most one outgoing edge. Following predecessors in the finite acyclic graph must terminate at a vertex with no predecessor, which is an initial asset. Following successors from that initial vertex yields a single path. Unique predecessors and successors rule out merges and splits, so distinct initial paths cannot intersect. This also covers an empty inventory, which has no paths.
+
+For a given path $x=u_0\to u_1\to\cdots\to u_j$, let the entry indices be $0=\ell(u_0)<\ell(u_1)<\cdots<\ell(u_j)\le N$. For every nonterminal member, its exit index equals its successor's entry index: this is the declared confirmation index if confirmed, and N if pending. The terminal member has exit index N. A pending terminal member has interval $[N,N)$, which contains no modeled stage.
+
+The intervals $[\ell(u_i),e(u_i))$ therefore partition $[0,N)$, ignoring an empty terminal interval. They are consecutive, nonoverlapping and cover the horizon. Each stage has exactly one live representative of the path, including its confirmation boundary (the predecessor exits precisely when the confirmed successor enters). Taking this unique representative on each of the disjoint paths gives an injective and surjective map from the initial cohort onto $U_t$. $\square$
+
+**Boundary.** Counting a predecessor and its confirmed successor as simultaneously live at the confirmation index would violate the half-open interval definition. Allowing a pending successor to become a predecessor, permitting noncausal confirmation, or allowing multiple successors without additional accounting invalidates this proof.
+
+### CRV-THM-006 — Conservation of modeled lineage value and pending-stock accounting
+
+**Hypotheses.** DEF-005, H3 and LEM-003. Values are nonnegative integers and every edge preserves value. Define the initial tracked value $V_*=\sum_{x\in U_0^{\rm init}}v(x)$.
+
+**Statement.** For every modeled stage $0\le t<N$,
+
+$$
+\boxed{V_t=V_*,\qquad 0\le P_t\le V_t.}
+$$
+
+The live output count is constant and equals the initial cohort size. Pending stock is counted within tracked value, not in addition to it. Confirmed flow $Q_t$ is the value of distinct predecessors replaced at stage t, and $0\le Q_t\le V_*$ for each t. Its cumulative sum counts value per confirmed transition and may exceed $V_*$.
+
+**Proof.** Let $\rho_t(x)$ be the unique live representative of the initial identity x supplied by LEM-003. Edge-by-edge preservation gives $v(\rho_t(x))=v(x)$ by induction along each path, including paths containing no transitions. The bijection then yields
+
+$$
+V_t=\sum_{u\in U_t}v(u)=\sum_{x\in U_0^{\rm init}}v(\rho_t(x))
+=\sum_{x\in U_0^{\rm init}}v(x)=V_*.
+$$
+
+The same bijection proves the live-count equality.
+
+Take any successor w counted in $P_t$, so $a(w)\le t<\ell(w)$. Its predecessor u has $\ell(u)\le a(w)\le t$, and $e(u)=\ell(w)>t$. Thus u is live at t. The map from pending successors to their predecessors is injective, since each predecessor has at most one successor. By value preservation and nonnegativity, the sum of values over the pending successors equals the sum over this subset of live predecessors and lies between zero and $V_t$. This proves the pending inequality.
+
+For $t\ge1$, if w confirms at t, its predecessor has $\ell(u)\le a(w)<t=e(u)$. The indices are integers, so u is live at $t-1$. Distinct successors confirmed at t have distinct predecessors, and the successor value equals predecessor value. Consequently $Q_t$ is the sum of values over a subset of $U_{t-1}$, implying $0\le Q_t\le V_*$. No successor can confirm at stage zero, hence $Q_0=0$. Summing $Q_t$ over t counts each confirmed transition once, rather than each initial lineage once. $\square$
+
+**Corollary (pending ledger balance).** Let $A_t=\sum_{w:a(w)=t}v(w)$, summing over declared successors authorized at stage t. Put $P_{-1}=0$. Since authorization strictly precedes confirmation, each authorization introduces its value into pending stock and each modeled confirmation removes that same value. By the indicator identity
+
+$$
+\mathbf1[a(w)\le t<\ell(w)]-\mathbf1[a(w)\le t-1<\ell(w)]
+=\mathbf1[a(w)=t]-\mathbf1[\ell(w)=t],
+$$
+
+summing over successors gives
+
+$$
+P_t=P_{t-1}+A_t-Q_t.
+$$
+
+This holds also for stage zero, where there is no confirmed successor, and for unconfirmed successors whose entry index N is outside the horizon. Therefore the final pending stock is precisely the sum of values of unconfirmed successors, equivalently the sum of their live predecessors' values. This identity follows from the definitions; it introduces no new SDK field or transaction capability.
+
+**Illustrative ledger.** A single 100-satoshi lineage is authorized at stage 0, replaced at stage 1, authorized again at stage 1 and replaced again at stage 2. The predecessor and successor at each confirmation are distinct identities with equal value.
+
+| Stage | Tracked value | New authorization flow | Pending value | Confirmed flow |
+|---:|---:|---:|---:|---:|
+| 0 | 100 | 100 | 100 | 0 |
+| 1 | 100 | 100 | 100 | 100 |
+| 2 | 100 | 0 | 0 | 100 |
+
+Cumulative confirmation flow is 200 satoshis while tracked value is 100 at every stage. Adding confirmed flow or pending value to tracked stock would double-count the lineage.
+
+**Boundary.** A fee-bearing transition from value 100 to 99 invalidates the value-preserving hypothesis; conservation then requires an explicit fee sink or a different accounting model. Splits, merges, reorgs and exogenous flows are outside DEF-005. Unresolved inventory value is not silently identified with tracked value. The proof establishes conservation of the declared initial cohort even when a separate unresolved quantity is present, but H5 is required for exact full-horizon exposure metrics. This is modeled accounting, not a proof of monetary conservation across the actual Bitcoin network.
+
+### CRV-LEM-004 — Exact reachable-prefix extrema with independent witnesses
+
+**Hypotheses.** DEF-006–008, H4, and exact stage rewards from the structural model. All states allowed initially are those of the declared state set. For each stage the next-state predicate depends only on the incoming stage and the previous and next state. The schedule and stage rewards are fixed, finite except for permitted positive-infinite cut values, and independent of the prior path except through its current state. No hidden cumulative constraint is permitted.
+
+For state f at stage t define the feasible prefix family
+
+$$
+\mathscr P_t(f)=\{(F_0,\ldots,F_t):F_i\in\mathcal F,\ F_t=f,\
+(F_{i-1},F_i)\in E_i\ \forall\,1\le i\le t\}.
+$$
+
+A state is reachable at t iff this family is nonempty. For prefix p define
+
+$$
+l(p)=\min_{1\le i\le t}k_i(F_i),\quad
+h(p)=\sum_{i=0}^t d_i(F_i),\quad
+w(p)=\sum_{i=0}^t w_i(F_i),
+$$
+
+with $\min\varnothing=+\infty$ for t=0. The symbol $w(p)$ denotes a prefix total, while $w_i$ is the stage reward.
+
+**Statement.** The recurrence of DEF-008 stores precisely the reachable states. For every such state,
+
+$$
+L_t(f)=\min_{p\in\mathscr P_t(f)}l(p),\quad
+H_t(f)=\max_{p\in\mathscr P_t(f)}h(p),\quad
+W_t(f)=\max_{p\in\mathscr P_t(f)}w(p).
+$$
+
+Each stored extremum is attained by its own feasible prefix, recoverable by retaining a minimizing or maximizing predecessor and that predecessor's corresponding witness. This includes infinite L values.
+
+**Proof by induction on t.** At t=0, every admitted state f has exactly one length-one prefix (f). Its transition-stage minimum is infinity and its exposure sums are $d_0(f)$ and $w_0(f)$. DEF-008 initializes exactly those values with witness (f). No inadmissible state is initialized.
+
+Assume the statement at stage $t-1$. The sufficient-state transition hypothesis gives the exact decomposition
+
+$$
+\mathscr P_t(f)=\bigcup_{g\in\operatorname{Pred}_t(f)}
+\{p\mathbin{\Vert} f:p\in\mathscr P_{t-1}(g)\},
+$$
+
+where $\Vert$ appends a state. Each feasible prefix ending in f has a unique penultimate state g and hence occurs on the right. Conversely any right-hand prefix extends by a permitted edge and is feasible; no other historical condition can prohibit the extension under the hypotheses. If the predecessor set is empty then the prefix family is empty, so omitting f is correct. Otherwise the union is finite and nonempty.
+
+For fixed g, appending f transforms the prefix objectives by
+
+$$
+l(p\Vert f)=\min(l(p),k_t(f)),\quad
+h(p\Vert f)=h(p)+d_t(f),\quad
+w(p\Vert f)=w(p)+w_t(f).
+$$
+
+The function $x\mapsto\min(x,k_t(f))$ is nondecreasing on the extended naturals. Each addition by a fixed finite stage reward is also nondecreasing. By the induction hypothesis there is a prefix attaining the minimum L at g, and independently prefixes attaining the maxima H and W at g. A nondecreasing function preserves an attained minimum or maximum in the corresponding direction. Thus for all extensions from that g the minimum first objective is $\min(L_{t-1}(g),k_t(f))$, and the maximum second and third are $H_{t-1}(g)+d_t(f)$ and $W_{t-1}(g)+w_t(f)$, each attained by extending the corresponding prefix.
+
+Taking the minimum or maximum over the finite nonempty predecessor set gives exactly the three recurrences in DEF-008. Choosing an attaining predecessor separately for each coordinate and appending f preserves feasible witnesses. This completes the induction. $\square$
+
+**Sufficient-state boundary.** Storing one optimal prefix per state works because all prefixes ending in the same state admit the same next-state options. Consider an abstract three-stage system with stage-zero states a and b, both reaching state c at stage one. Give the a-prefix accumulated reward 1 and the b-prefix reward 0. Suppose a hidden history-dependent rule allows an extension to d with reward 10 only from the b-prefix, and otherwise the only allowed continuation has reward zero. Keeping just the best prefix at c can discard the true optimum 10; treating d as allowed from c without recording history could instead produce the infeasible score 11. The failure is the omitted state variable, not a contradiction to the theorem. A cumulative acquisition budget, history-dependent response or adaptive migration policy would require an adequate enlarged state or a different proof. The current SDK's simultaneous budget and optional per-transition rate are not such a hidden cumulative budget.
+
+### CRV-THM-007 — Exact structural-temporal objective computation and attainment
+
+**Hypotheses.** DEF-001–008, H1–H6, THM-002, LEM-003–004 and THM-006. The fixed model satisfies complete declared coverage and no unresolved stage value for numerical full-horizon metrics; the admissible trajectory family is nonempty. All required cut queries complete exactly and arithmetic does not exceed the successful computation domain.
+
+**Statement.** Let $\mathcal R_{N-1}$ be the final reachable layer. The abstract assessment algorithm returns
+
+$$
+\boxed{
+J_1=\min_{f\in\mathcal R_{N-1}}L_{N-1}(f),\quad
+J_2=\max_{f\in\mathcal R_{N-1}}H_{N-1}(f),\quad
+J_3=\max_{f\in\mathcal R_{N-1}}W_{N-1}(f).
+}
+$$
+
+These are the exact extrema over all complete admissible trajectories of DEF-007. There exists a separate attaining trajectory for each objective, including an infinite J1. No assumption of a common attaining trajectory is needed.
+
+**Proof.** THM-002 supplies exact stage and asset-specific residual cuts for each declared initiating state and target family. LEM-003 and THM-006 give the correct live inventory and conserved values used by the stage rewards. Consequently $k_t(f)$, $d_t(f)$ and $w_t(f)$ coincide with the mathematical quantities in DEF-007.
+
+Every complete admissible trajectory has exactly one final state. The complete family $\mathscr A$ is therefore the disjoint union of $\mathscr P_{N-1}(f)$ over the reachable final states f. By nonemptiness of $\mathscr A$, this is a nonempty finite union. By LEM-004 each prefix extremum at the final layer is exact and attained. Taking the appropriate outer extrema over the final-state partition gives the minimum transition-stage cut and the two maximum cumulative exposure totals specified by DEF-007. Choosing a final attaining state for each coordinate and its own stored feasible prefix gives an attaining complete trajectory.
+
+If $J_1=+\infty$, every complete trajectory has transition-stage minimum infinity; any of the corresponding attaining paths certifies that mathematical value for its own trace. J2 and J3 are finite because they are finite sums of finite nonnegative dwell and value terms. In particular no arithmetic involving infinity is needed for those rewards; comparing an infinite cut with finite $\tau$ makes the indicator zero. This proves the theorem. $\square$
+
+**Corollary (temporal exposure envelope).** For each live output, $\mathcal T_{u,t}\subseteq\mathcal T_t$. By the disjunctive minimum law (THM-004), $k_t(F)\le k_{u,t}(F)$. Thus an output whose residual cut is below threshold implies that the composite cut is below threshold, but not conversely. Using THM-006 and nonnegative dwell,
+
+$$
+0\le w_t(F)\le V_*d_t(F)\le V_*h_t.
+$$
+
+Summing along any admissible trajectory and maximizing (using the same complete trace family on both sides) gives, with $H_*=\sum_t h_t$,
+
+$$
+\boxed{0\le J_2\le H_*,\qquad 0\le J_3\le V_*J_2\le V_*H_*.}
+$$
+
+The inequality does not require the trajectories attaining J2 and J3 to coincide. If $V_*=0$ or $J_2=0$, then $J_3=0$. The converse need not hold: a stage-wide governance target may be below threshold even when all live output-specific cuts are at or above threshold. This bound applies to the declared tracked cohort and complete-model objective semantics; unknown coverage must not be converted to a numeric zero or a purported exact exposure interval.
+
+**Counterexample to common attainment.** Consider a finite graph with independent roots a,b and components c_a,c_b with respective singleton incidence. No reductions. Two stages have dwell 2 and 1, and threshold $\tau=1$. Stage governance is the singleton target $\{c_a\}$ at both stages. One 100-satoshi asset has empty governance and settlement target families initially; its equal-value successor is authorized at stage 0, confirmed at stage 1, with empty governance and settlement family $\{\{c_b\}\}$. Use a static profile with exactly two admissible initiating states $\{a\}$ and $\{b\}$, budget one. The initial empty target family gives the initial asset an infinite cut. Residual queries use A=R.
+
+| Static initiating state | Transition-stage minimum | Below-target hours | Satoshi-hours below target |
+|---|---:|---:|---:|
+| a | 0 | 3 | 0 |
+| b | 0 | 1 | 100 |
+
+The objective vector is $(J_1,J_2,J_3)=(0,3,100)$, but neither admissible trajectory attains all three coordinates simultaneously. The first trajectory maximizes J2; the second maximizes J3. The output vector is a collection of individual worst-case extrema, not a description of one realized trajectory or a jointly feasible payoff. This is a synthetic mathematical countermodel, not an operational migration proposal.
+
+**Stage-index boundary.** J1 starts at transition stage 1 even if a transition stage has zero dwell. J2 and J3 include stage zero and weight every stage by dwell. For example, with no failures, initial governance target $\{c_a\}$, later governance target $\{c_a,c_b\}$, no assets, threshold 2 and dwell (2,0), the stage cuts are (1,2), hence J1=2, J2=2 and J3=0. Including stage zero in J1 would give the incorrect value 1. Zero dwell does not remove a stage from the J1 minimum. The model has positive total dwell as required.
+
+**Complexity of the abstract recurrence.** For M admissible states and N stages, given precomputed rewards and constant-time transition predicates, the straightforward three-coordinate recurrence checks at most $3(N-1)M^2$ predecessor-state pairs, plus $O(NM)$ initialization/finalization work. This is a polynomial bound in N and M for the recurrence only, not in the number of initiating roots used to generate M. Exact residual-cut computations can require exponentially many root subsets. A predecessor-pointer implementation can store $O(NM)$ witness links and use $O(M)$ rolling objective-value storage, excluding stage reward tables and the input model. The present Python implementation stores/copies explicit prefix traces and has other overheads; the pointer bound is not asserted as its memory bound. The Phase 8F.4 exploratory timings and caps remain implementation-specific.
+
+**Source correspondence and limits.** The frozen [migration implementation](src/crv/_migration.py) constructs half-open live intervals, checks value equality, builds the fixed state relation, uses an infinity reward at stage zero only for J1, and separately applies min or max to each coordinate's predecessor options. At stage zero its empty prefix initialization over all states yields the same values as DEF-008. The reporting [ledger and witness replay](src/crv/migration.py) independently check stock and pending accounting and attainment of reported witnesses. The [Phase 8F.3 exhaustive reference](examples/reference_validation.py) independently enumerated complete traces, corroborating the mathematical recurrence in the recorded finite campaign. Witness replay alone is not global optimality verification. The deduction above proves the specified abstract recurrence; it does not prove a formal refinement relation for all Python operations, schemas, external libraries or accepted implementation branches.
+
+### 9C temporal proof audit
+
+| Obligation | Deductive status | Boundary |
 |---|---|---|
-| CRV-LEM-003 | Valid successor chains are acyclic and every initial lineage has exactly one live representative per stage. | DEF-005, H3 |
-| CRV-THM-006 | For every stage V_t equals initial tracked value, 0 <= P_t <= V_t; Q_t is transition flow. | LEM-003 |
-| CRV-LEM-004 | Every reachable recurrence state has a feasible prefix; the stored values are exact extrema over such prefixes and each has an attaining witness. | DEF-006–008, H4, exact stage cut |
-| CRV-THM-007 | Final recurrence extrema equal J1,J2,J3 and witness chains attain their respective objectives. | LEM-004, THM-002, H5–H6 |
+| CRV-LEM-003 | Proved above | Finite one-to-one causal lineage |
+| CRV-THM-006 | Proved above | Nonnegative, value-preserving modeled assets |
+| CRV-LEM-004 | Proved above | Sufficient Markov state, fixed stage-local rewards |
+| CRV-THM-007 | Proved above | Nonempty complete trace family, exact cuts and valid arithmetic |
 
-Proofs: reserved for 9C. In particular, a recurrence that maximizes an aggregate or shares one witness across all three objectives is not the specified algorithm.
+The four written proofs complete the registered 9C obligations. LAW-005 and LAW-006 are promoted in the cumulative register. The pending ledger identity and exposure envelope are derived corollaries of the proved results, not separately counted theorem obligations. No new algorithms, contract fields, schema changes or execution capabilities are introduced. External review and machine verification remain pending; CSTRAT is still registered, awaiting the optimization proofs and final synthesis.
 
 ## 9D — Registered adversarial and optimization proof obligations
 
@@ -547,14 +726,47 @@ With fixed F, A, settlement targets and settlement blast-radius projection for e
 
 **Foundation:** [CRV-THM-004](#crv-thm-004--disjunctive-boundary-minimum-and-settlement-invariance), DEF-001–003, H1–H2. The equality for the composite is an OR-event relationship, not an AND-event relationship. A governance-only label does not establish that the settlement projection is fixed. A shared reduction or dependency reaching settlement can invalidate the invariance condition.
 
+### CRV-LAW-005 — Modeled lineage value conservation
+
+**Status:** Deductively proved; machine verification pending.
+
+For valid finite, causal, value-preserving one-to-one lineage, every initial asset has exactly one live representative at every stage. Thus
+
+$
+\boxed{V_t=V_*,\qquad 0\le P_t\le V_*}.
+$
+
+With authorization flow $A_t$ and confirmed flow $Q_t$, the derived pending-stock identity is $P_t=P_{t-1}+A_t-Q_t$, with $P_{-1}=0$. Pending value is included in tracked stock; cumulative confirmed flow counts transitions and may exceed the stock.
+
+**Foundation:** [CRV-LEM-003](#crv-lem-003--acyclic-lineage-and-unique-live-representation), [CRV-THM-006](#crv-thm-006--conservation-of-modeled-lineage-value-and-pending-stock-accounting), DEF-005, H3. Applies to the declared initial cohort, not unresolved balances or network-wide value. Fees, splits, merges, reorgs and external value flows require additional accounting.
+
+### CRV-LAW-006 — Exact structural-temporal recurrence
+
+**Status:** Deductively proved; machine verification pending.
+
+With exact residual cuts and a finite nonempty admissible trajectory family over sufficient states, the recurrence extrema satisfy
+
+$
+\boxed{
+(J_1,J_2,J_3)=
+\left(\min_f L_{N-1}(f),\max_f H_{N-1}(f),\max_f W_{N-1}(f)\right).
+}
+$
+
+The extrema range over reachable final states and have independently attaining trajectories. With $H_*=\sum_t h_t$ and conserved tracked value $V_*$, a derived exposure envelope is
+
+$
+0\le J_2\le H_*,\qquad 0\le J_3\le V_*J_2\le V_*H_*.
+$
+
+**Foundation:** [CRV-LEM-004](#crv-lem-004--exact-reachable-prefix-extrema-with-independent-witnesses), [CRV-THM-007](#crv-thm-007--exact-structural-temporal-objective-computation-and-attainment), THM-002, THM-004, THM-006, DEF-006–008, H1–H6. J1 excludes stage zero; cumulative exposure includes it. Separate extrema need not share a witness. The envelope concerns modeled vulnerability, not expected loss or confirmed spendability. Missing coverage, hidden path-dependent constraints and adaptive schedules fall outside the exact claim.
+
 ### Candidate law register — not established by this section
 
 The following labels reserve a place for later mathematical consolidation. The precise statements, hypotheses, and any revisions must follow the cited theorem proofs before promotion into the proved register.
 
 | Stable ID | Candidate relationship | Required theorem(s) | Status |
 |---|---|---|---|
-| CRV-LAW-005 | Modeled lineage value conservation | LEM-003, THM-006 | Registered |
-| CRV-LAW-006 | Exact structural-temporal recurrence | LEM-004, THM-007 | Registered |
 | CRV-LAW-007 | Adversarial feasible-family monotonicity | THM-008, THM-009 | Registered |
 | CRV-LAW-008 | Value/time scaling and identity invariance | THM-010 | Registered |
 | CRV-LAW-009 | Conditional confirmation-timing dominance | THM-011 | Registered |
@@ -583,6 +795,6 @@ Develop 9A–9F on a single review branch and PR #27, preserving incremental com
 
 The Phase 8F baseline records 130 tests per installed distribution across Python 3.11–3.14; 640 randomized reference cells; 221,368 enumerated admissible traces in those cells; 120 metamorphic checks; 32 additional sensitivity cells; 24 frontier checks; nine edge controls; zero detected reference mismatches. The counts overlap and do not establish universal correctness.
 
-Phases 9A.1 and 9B establish CRV-LEM-001–002 and CRV-THM-001–005 deductively under their explicit hypotheses. Four conditional mathematical laws are now supported by written proofs. None of these is yet machine-checked or externally reviewed. Other Phase 9 obligations, including CSTRAT, remain registered. Existing formal/computational results are preserved as evidence for their specific earlier statements, not transferred automatically to these theorem formulations.
+Phases 9A.1–9C establish CRV-LEM-001–004 and CRV-THM-001–007 deductively under their explicit hypotheses. Six conditional mathematical laws are now supported by written proofs. None of these is yet machine-checked or externally reviewed. The optimization and CSTRAT obligations remain registered. Existing formal/computational results are preserved as evidence for their specific earlier statements, not transferred automatically to these theorem formulations.
 
 **Design Top-Down. Verify Bottom-Up. Iterate Across.**
