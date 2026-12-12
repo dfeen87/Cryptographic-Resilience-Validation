@@ -41,6 +41,7 @@
 
 | Release | Purpose | Evidence |
 | --- | --- | --- |
+| v1.2.0 — Adversarial Migration Assessment and Robust Strategy Analysis (release preparation) | Phase 8E migration reporting, matched strategy frontiers and trajectory sensitivity | [Verified Phase 8E results](docs/PHASE8E_RESULTS.md) |
 | [v1.1.0 — Evidence-Conditioned Cryptographic Resilience SDK](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.1.0) | Installable Python application layer, Phases 8A–8D | [SDK results](docs/PHASE8D_RESULTS.md) · [Changelog](CHANGELOG.md) |
 | [v1.0.0 — Frozen scientific reference](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.0.0) | Phase 7A–7F computational research package cited by Paper II | [Scientific consolidation](docs/PHASE7F_SCIENTIFIC_CONSOLIDATION.md) · [Replication guide](docs/PHASE7F_REPLICATION_GUIDE.md) |
 
@@ -146,6 +147,27 @@ Within this fixed cohort, conditional exposure was 100% of observed value and th
 [Empirical results and provenance](docs/PHASE8C1_EMPIRICAL_RESULTS.md) · [Durable aggregate](reports/phase8c1/archival_height_100.json)
 
 ---
+
+## Phase 8E — Migration assessment and robust strategy analysis
+
+The v1.2.0 source release candidate extends the published v1.1.0 SDK with three local assessment interfaces. The latest published release remains v1.1.0 until an explicit v1.2.0 tag is created.
+
+| Increment | Capability |
+|---|---|
+| 8E.1 | [Migration reporting](docs/PHASE8E_MIGRATION_REPORTING.md): stage ledger, confirmation-dependent lineage, objective-specific witness replay and matched comparisons |
+| 8E.2 | [Strategy comparison](docs/PHASE8E_STRATEGY_COMPARISON.md): finite objective and terminal-goal-aware Pareto frontiers |
+| 8E.3 | [Trajectory sensitivity](docs/PHASE8E_TRAJECTORY_SENSITIVITY.md): nested trace-family checks, scenario stability and worst-coordinate envelopes |
+| 8E.4 | [Scientific consolidation](docs/PHASE8E_RESULTS.md): observed CI, reproducibility hashes and limitations |
+
+```python
+from crv.migration import MigrationReportingEngine
+from crv.migration_strategies import MigrationStrategyEngine
+from crv.migration_sensitivity import MigrationSensitivityEngine
+```
+
+After installing this development checkout, run `python examples/migration_reporting.py`, `python examples/migration_strategies.py` and `python examples/migration_sensitivity.py` using synthetic fixtures only. The earlier tagged v1.1.0 quick start remains unchanged above. Phase 8E adds six contracts for 22 total, all independently at schema version 1.0.0.
+
+The merged Phase 8E implementation passed 112 SDK tests per installed distribution on Python 3.11–3.14 and byte-identical replay of all three synthetic examples. In the rotation stress fixture, a budget-one mobile adversary yields 400 satoshi-hours, versus 300 for budget-two persistent compromise. These trace families are nonnested. Goal-aware frontiers preserve distinctions between exposure, pending value and declared terminal-policy attainment. Unknown coverage is not imputed. See the [verified results and provenance](docs/PHASE8E_RESULTS.md). No claim of operational security or universal migration optimality is made.
 
 ## Principal scientific contribution
 
@@ -435,7 +457,8 @@ The regression modules are organized in [tests/](tests/README.md). Their histori
 | 7E | Computational scaling and historical replay | Completed within declared limits |
 | 7F | Scientific consolidation and replication package | Completed within declared limits |
 | 8A–8D | Installable mathematical, observation, exposure and evidence-conditioned assessment SDK | Published v1.1.0; verified within declared scope |
-| 8E (proposed) | Authenticated evidence provenance, scoped appraisal and conditional model refinement | Planned; not implemented in v1.1.0 |
+| 8E | Migration accounting, goal-aware strategy frontiers, adversarial sensitivity | Implemented and CI-verified within declared scope; v1.2.0 release preparation |
+| Future research | Authenticated evidence provenance and scoped appraisal | Proposed; not implemented |
 | Operational assurance | Physical independence, authenticated evidence truth, deployment security and verified recovery | Not established |
 
 The merged Phase 7A–7F research package is documented in the [final validation report](docs/PHASE7F_FINAL_VALIDATION_REPORT.md). The report records the original Phase 7F snapshot; subsequent metadata reconciliation is reflected in the current artifact index. Independent external replication, production assurance and manuscript hypotheses H01–H06 remain unestablished.

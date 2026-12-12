@@ -5,7 +5,7 @@ message: >-
   manuscript when relying on its mathematical framework.
 title: "Cryptographic Resilience Validation"
 type: software
-version: "1.1.0"
+version: "1.2.0"
 authors:
   - family-names: "Feeney"
     given-names: "Don Michael"
@@ -20,6 +20,8 @@ abstract: >-
   analysis, adaptive adversarial modeling, and formal verification.
   The v1.1.0 SDK adds read-only wallet observation, conditional exposure and
   eligibility measurement, and evidence-conditioned structural assessment.
+  Version 1.2.0 extends migration reporting, goal-aware Pareto analysis and
+  adversarial trajectory sensitivity over finite declared strategy families.
   All prospective security results are conditional on their declared models.
 keywords:
   - cryptographic resilience

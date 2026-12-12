@@ -334,9 +334,15 @@ class MigrationTests(unittest.TestCase):
 
 class WireAndEvidenceTests(unittest.TestCase):
     def test_packaged_schemas_are_detached_and_versioned(self):
-        self.assertEqual(SDK_VERSION, "1.1.0")
+        self.assertEqual(SDK_VERSION, "1.2.0")
         self.assertEqual(SCHEMA_VERSION, "1.0.0")
-        for name in ("dependency_inventory", "asset_migration", "adversarial_trajectory", "assessment_result"):
+        for name in ("dependency_inventory", "asset_migration", "adversarial_trajectory", "assessment_result",
+                     "bitcoin_core_observation", "cryptographic_evidence", "cryptographic_threat_model",
+                     "utxo_exposure_inventory", "empirical_wallet_evidence", "mainnet_wallet_observation",
+                     "utxo_temporal_eligibility", "empirical_exposure_report", "authorization_architecture",
+                     "dependency_evidence", "dependency_completion_policy", "evidence_conditioned_assessment",
+                     "migration_report", "migration_comparison", "migration_strategy_family",
+                     "migration_strategy_assessment", "migration_sensitivity_study", "migration_sensitivity_assessment"):
             resource = schema(name)
             self.assertEqual(resource["properties"]["contract"]["const"], name)
             resource.clear()
