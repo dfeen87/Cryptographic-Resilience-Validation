@@ -2,7 +2,7 @@
 
 **Author:** Don Michael Feeney Jr.  
 **Affiliation:** Member of Information Physics Institute  
-**Status:** Phase 9A — specification and foundational deductive proofs (CRV-LEM-001, CRV-LEM-002, CRV-THM-001); remaining obligations registered.  
+**Status:** Phase 9B — foundational and structural deductive proofs complete (CRV-LEM-001–002, CRV-THM-001–005); migration and optimization obligations remain registered.  
 **Computational baseline:** SDK v1.2.0 development source, Phase 8F closure commit d294012ce12edea48a73002c1ad43a965d4c0af3. The published v1.2.0 tag predates Phase 8F.
 
 ## Research purpose and proof discipline
@@ -24,11 +24,11 @@ A result may have several labels. CI success cannot promote a registered theorem
 | Phase | Section | Status |
 |---|---|---|
 | 9A | Definitions, axioms, theorem specification and foundational proofs | Defined / three results deductively proved |
-| 9B | Structural and residual-cut correspondence | Foundational results proved in 9A.1; remaining obligations registered |
+| 9B | Structural resilience laws and proofs | Four additional theorems deductively proved |
 | 9C | Migration conservation and recurrence correctness | Registered |
 | 9D | Adversarial monotonicity, invariance and Pareto correctness | Registered |
 | 9E | Machine-checked formalization | Planned |
-| 9F | Unified theorem, mathematical laws and proof boundary | Registered; initial proved-law register established |
+| 9F | Unified theorem, mathematical laws and proof boundary | Registered; four proved laws, seven candidates |
 
 ## 9A — Definitions and hypotheses
 
@@ -328,19 +328,129 @@ The same feasible-family equality proves the witness assertion: the cardinality-
 
 **Implementation correspondence.** The definitions correspond to [HypergraphSpec and solve_min_cut_id_mhs](appendix_bcd_validation_engine.py), including residual candidate roots, single-root footprints and disjunctive target handling. The proof establishes mathematical equivalence of the two optimization formulations. It does not yet prove the cardinality-layer enumeration, pruning, bounded search or implementation refinement; those remain in 9B. The underlying closure and hitting-set principles are established mathematics, not a claim of novel general combinatorial theory.
 
-## 9B — Structural proof obligations and status
+## 9B — Structural resilience laws and proofs
 
-| Permanent ID | Statement to prove | Hypotheses / dependencies |
+**Status:** All registered structural obligations LEM-001–002 and THM-001–005 have written deductive proofs (the first three in 9A.1). These concern the defined abstract model and the specified search procedures; machine-checking and independent mathematical review remain pending.
+
+### CRV-THM-002 — Correctness of exact cardinality-layer search
+
+**Hypotheses.** DEF-001–004, H1, H6 and LEM-001–002 / THM-001. Fix R, C, D, I, F, A and the finite target family. Arithmetic and enumeration are exact and complete.
+
+Define the usable set $U=A\setminus F$, the residual targets $T_F=T\setminus B(F)$, the relevant components $C_*=\bigcup_{T\in\mathcal T}T_F$ and the reduced candidate universe
+
+$$
+U_*=\{r\in U:B(\{r\})\cap C_*\ne\varnothing\}.
+$$
+
+**Statement.** First return infinity for an empty target family, or zero with empty witness if any target is already compromised. Otherwise enumerate subsets of $U_*$ in increasing cardinality, accepting X precisely when some $T_F\subseteq\bigcup_{r\in X}B(\{r\})$. Return the first successful cardinality k and its accepted witnesses; if all layers fail, return infinity. This procedure returns the exact residual cut. If every candidate of the first successful layer is examined, it returns all minimum witnesses.
+
+**Proof.** The two initial cases follow from DEF-002–003. In the remaining case every residual target is nonempty and no empty candidate succeeds. For any feasible $X\subseteq U$, set $Y=X\cap U_*$. Choose a target T compromised by X. Every $c\in T_F$ belongs to some singleton footprint of a root in X by LEM-002. That root intersects $C_*$ and therefore belongs to Y. Consequently Y still compromises T, with $|Y|\le |X|$. Conversely, every feasible subset of $U_*$ is an allowed subset of U. Thus restricting the search does not change the minimum or turn an infeasible query into a feasible one. In fact, any finite minimum witness X must already be contained in $U_*$, since otherwise Y is a strictly smaller feasible set.
+
+The acceptance test is equivalent to compromise by LEM-001–002. Finiteness guarantees that the cardinality layers partition the finite power set of $U_*$. If the first successful layer is k, no smaller feasible subset exists and every accepted subset in this layer has size k. By the universe reduction, k is also the unrestricted residual minimum. Exhausting the entire successful layer returns every minimum witness, including ties. If no layer succeeds, there is no feasible subset of $U_*$ and hence none of U; the minimum is infinity. This proves correctness and termination of the specified finite exact algorithm. $\square$
+
+**Code correspondence.** The frozen [solve_min_cut_id_mhs](appendix_bcd_validation_engine.py) computes the same usable roots, residual targets, singleton footprints and relevance filter; it returns the entire first successful layer. Its internal None represents positive infinity. This argument establishes the mathematical correctness of the algorithm as specified, not a proof of every Python execution, alternative branch-and-bound solver, parser or runtime dependency. Truncated enumeration cannot invoke the exhaustive-failure conclusion.
+
+### CRV-THM-003 — Structural and residual-cut monotonicity
+
+**Hypotheses.** DEF-001–004, H1, H7 and LEM-001. Compare queries for the same adverse event, with fixed component/root universe and unit costs unless the statement explicitly changes the allowed or prior set. Write $\kappa_{I,D,\mathcal T}(F;A)$ for the cut.
+
+**Statement.** Each of the following changes, considered separately with other parameters fixed, is nonincreasing in residual cut, in the ordered extended naturals:
+
+$$
+\begin{aligned}
+I(c)\subseteq I'(c)\ \forall c,\quad D\subseteq D'
+&\Longrightarrow \kappa_{I',D',\mathcal T}(F;A)\le\kappa_{I,D,\mathcal T}(F;A),\\
+A\subseteq A' &\Longrightarrow \kappa_{\mathcal T}(F;A')\le\kappa_{\mathcal T}(F;A),\\
+F\subseteq F' &\Longrightarrow \kappa_{\mathcal T}(F';A)\le\kappa_{\mathcal T}(F;A).
+\end{aligned}
+$$
+
+The first statement includes incidence-only and reduction-only changes.
+
+**Proof.** For the first inequality, every D-path is also a D'-path. For every initiating set Y, $\operatorname{cl}_D(Y)\subseteq\operatorname{cl}_{D'}(Y)$. Incidence inclusion therefore yields $B_{I,D}(Y)\subseteq B_{I',D'}(Y)$. Every originally feasible X remains feasible with the same cardinality, so minimizing over the enlarged feasible family cannot increase the cut. If the old family is empty, the inequality holds because the old cut is infinity.
+
+For the second inequality, $A\setminus F\subseteq A'\setminus F$, so each original candidate and its compromise predicate are preserved. The same minimum argument applies.
+
+For the third inequality, simply invoking inclusion of candidate families would be incorrect, since the admissible additional set may shrink. Instead take any old feasible X and set $Y=X\setminus F'$. Then $Y\subseteq A\setminus F'$ and $F\cup X\subseteq F'\cup Y$. Monotonicity of closure and blast radius (LEM-001) gives $\psi_{\mathcal T}(F'\cup Y)=1$. Also $|Y|\le|X|$. Taking an old minimum witness establishes the inequality when finite; infinity is again immediate. This proves all three statements, including zero and infinity. $\square$
+
+**Equality and strictness.** Added incidence may be redundant or may affect only components outside every target, so strict decrease is not guaranteed. In a simple disjoint-root target $\{c_1,c_2\}$ with $I(c_1)=\{a\}, I(c_2)=\{b\}$, the cut is two at F empty and A=R. Adding a to the second incidence makes the cut one. By contrast, adding an unrelated component dependency leaves the cut unchanged. Phase 8F observed strict governance-cut decreases in 27 of 40 matched pairs; that count corroborates the scoped inequality, not a probability of decrease for deployed architectures.
+
+**Boundary.** The comparison cannot be carried over unchanged when the target changes. For instance, with $I(c_1)=\{a\}, I(c_2)=\{b\}, I(c_3)=\{d\}$, a target $\{c_1\}$ has cut one. With the root universe $R=\{a,b,d,e\}$ held fixed and e initially unused, add e to $I(c_3)$ and replace the adverse target by $\{c_1,c_2\}$: the new cut is two despite added incidence. The fixed-event assumption is essential. Nor does this theorem compare availability, costs with changing weights, or actual compromise probability.
+
+### CRV-THM-004 — Disjunctive boundary minimum and settlement invariance
+
+**Hypotheses.** DEF-001–003, H1–H2; the two families use the same F, A and graph. For the invariance clause the comparison preserves the direct settlement target family $\mathcal T_s$ and the compromised component projection on $C_s=\bigcup_{T\in\mathcal T_s}T$ for every relevant initiating set $F\cup X$, $X\subseteq A\setminus F$.
+
+**Statement.**
+
+$$
+\kappa_{\mathcal T_g\cup\mathcal T_s}(F;A)
+=\min\{\kappa_{\mathcal T_g}(F;A),\kappa_{\mathcal T_s}(F;A)\}.
+$$
+
+If $B(F\cup X)\cap C_s=B'(F\cup X)\cap C_s$ for all allowed candidates X and the settlement targets are unchanged, then
+
+$$
+\kappa'_{\mathcal T_s}(F;A)=\kappa_{\mathcal T_s}(F;A).
+$$
+
+In particular, changing only governance target declarations preserves the settlement cut. Incidence changes confined to components outside $C_s$, with fixed roots, reduction relation and candidate sets, also satisfy the sufficient projection condition.
+
+**Proof.** By DEF-002 the combined predicate is the logical OR of the two separate predicates. Let $\mathcal X_g$ and $\mathcal X_s$ be their feasible additional-root families. The union predicate is satisfied exactly by $\mathcal X_g\cup\mathcal X_s$. The minimum cardinality on a union of finite families is the lesser of their minima: every union member belongs to at least one family, and if either minimum is finite its attaining member belongs to the union. If both families are empty, the union is empty. This proves the first equality with the stated infinity convention.
+
+For invariance, every settlement target is contained in $C_s$. Whether it is a subset of the blast radius depends only on the blast-radius intersection with $C_s$. Under the projection condition each candidate X has exactly the same settlement predicate before and after the change. The feasible additional-root families are therefore identical, and their minima and minimum witnesses coincide, including infeasibility. With fixed reductions, root universe and allowed/prior sets, changing incidence outside $C_s$ does not change any component membership inside $C_s$, proving the stated sufficient special case. $\square$
+
+**Corollary (settlement ceiling).** For the declared disjunctive composite outcome, $\kappa_{\rm composite}\le\kappa_{\rm settlement}$, independently of governance-cut magnitude. A settlement cut of one therefore caps the composite cut at one; it equals one only if the governance cut is at least one. The relationship is not a claim that a stronger governance system is useless: it concerns the modeled adverse disjunction, not prevention of every attack.
+
+**Counterexamples to stronger claims.** If two distinct root-dependent components form separate singleton governance and settlement targets, both individual cuts are one. Their OR cut is one, whereas requiring both compromises is cut two. The union operation cannot represent that conjunctive adverse event. Also, a change described as governance hardening may alter a shared root or mathematical reduction reaching settlement components. For a settlement target consisting of two components with separate mathematical roots a,b, adding the reduction a to b lowers its cut from two to one. Thus a governance label is not sufficient to guarantee the settlement projection hypothesis.
+
+### CRV-THM-005 — Sound bounded cut and conditional completion-family intervals
+
+**Hypotheses.** DEF-001–004, H1, LEM-001–002 and THM-001–002. A finite fixed graph and query with exact set operations, and a cardinality-layer search whose early return is governed by a finite combination budget. For completion-family results, the nonempty explicitly declared family contains individually valid models with sound extended-real cut bounds for the same specified outcome. No assumption of actual architecture membership is made.
+
+**Statement, part A.** The following bounded algorithm returns either an exact zero/infinity result, a finite exact cut, or a finite sound interval $[L,U]$ with an allowed feasible witness of cardinality U. A finite bound is reported as exact when $L=U$; otherwise no exactness is certified.
+
+**Algorithm and proof.** Handle empty target family and already-compromised target as in THM-002. Remove irrelevant roots; write $P_r=B(\{r\})\cap C_*$ for each remaining root. A residual target is reachable precisely when $T_F\subseteq\bigcup_{r\in U_*}P_r$: necessity follows from inclusion of every candidate's footprint in that union, sufficiency by selecting all roots in $U_*$. Hence if none is reachable, infinity is exact.
+
+For each reachable target start with its full residual component set M and an empty chosen set. While M is nonempty, select a root whose footprint has maximum intersection cardinality with M, and remove its covered components. At least one root covers some component of M by reachability. Therefore the greedy procedure removes at least one component on each iteration. It terminates, and previously selected roots cannot be chosen again while M is nonempty, since their intersections with M are now empty. The selected roots are distinct allowed initiators and their union of footprints covers the target. Choosing the shortest of these greedy witnesses yields a feasible witness W with size $u=|W|\ge1$. By THM-001, $\kappa\le u$.
+
+Now enumerate all combinations at cardinalities $1,2,\ldots,u-1$ in order, testing coverage of every reachable target. The irrelevance reduction and rejection of unreachable targets preserve all minimum witnesses. At the beginning of a layer k, every smaller layer has been completely rejected (including zero), so $\kappa\ge k$. This invariant continues to hold during any partial examination of layer k. Three outcomes are possible:
+
+1. If a candidate in layer k succeeds, it gives $\kappa\le k$, so $\kappa=k$ and the candidate is an exact witness.
+2. If the combination budget is exhausted before examining a candidate in layer k, the invariant and greedy witness give $k\le\kappa\le u$. Return $[k,u]$ with W. In particular, do not advance the lower bound to k+1 unless the entire layer k is rejected.
+3. If every layer below u completes without success, then $\kappa\ge u$. Together with the feasible witness, $\kappa=u$.
+
+These cases are exhaustive and the loop is finite, establishing soundness including an early exit at a layer boundary. The bounded branch is not required to enumerate all tied minimum witnesses. The greedy upper witness alone does not certify optimality. $\square$
+
+**Code correspondence.** [bounded_cut](src/crv/_structure.py) uses exact enumeration for at most eight usable roots and, otherwise, component bit masks, reachable targets, greedy upper witnesses, and cardinality-ordered enumeration with SEARCH_LIMIT=2,048. The bit-mask union operation represents set union on residual components. Its budget check precedes evaluation of a candidate, matching case 2. The theorem does not assert that every accepted larger model yields an exact cut or that the fixed budget is universally sufficient. Unknown/out-of-scope coverage is not a numeric interval. Phase 8F's known-cut scaling controls returned [4,4], [8,8], [6,12], [4,16], [4,20], [3,24] for 4,8,12,16,20,24 roots, respectively.
+
+**Statement, part B (finite completion-family extrema).** For every declared model $m\in\mathcal M$ suppose $l_m\le k_m\le u_m$, where $k_m$ is its true modeled cut. Define $k_-=\min_m k_m$ and $k_+=\max_m k_m$. Then
+
+$$
+\boxed{
+\min_m l_m\le k_-\le\min_m u_m,\qquad
+\max_m l_m\le k_+\le\max_m u_m.
+}
+$$
+
+Consequently $[\min_m l_m,\max_m u_m]$ encloses all modeled cuts. If both respective endpoint pairs coincide, the two extrema are certified exact. For a finite budget b, $\max_m u_m\le b$ certifies all modeled cuts at most b; $\min_m l_m>b$ certifies all modeled cuts exceed b.
+
+**Proof.** Pointwise order is preserved by minimum and maximum over a common nonempty finite index set. Apply this to $l_m\le k_m\le u_m$. More explicitly, the smallest lower bound is at most each true cut, and the model attaining the smallest upper bound has true cut no greater than that bound, proving the minimum inequalities. The model attaining the largest lower bound has true cut at least that bound, and every true cut is at most the largest upper bound, proving the maximum inequalities. Attainment of the extrema follows from finiteness and nonemptiness even when some values are infinity. Equal endpoints squeeze the respective true extremum to that value. The two budget implications follow by transitivity for every model. $\square$
+
+**Interpretation.** The interval is conditional on the explicitly enumerated family and fixed target semantics. Failure to certify either budget implication is mixed or unresolved, not proof of heterogeneous cuts. For example, two intervals [1,3] at budget two could both conceal the same true cut two or could conceal cuts one and three. These interval bounds alone cannot distinguish those cases. Exact extrema do not establish that every individual cut is exact or that the true deployed architecture belongs to the family. The argument corresponds to [assess_family](src/crv/_dependency_completion.py); deadline or resource failure is a rejection, not a successful bound. Nested-family refinement (THM-013) is a separate later result.
+
+### 9B structural proof audit
+
+| Obligation | Deductive status | Boundary |
 |---|---|---|
-| CRV-LEM-001 | Reduction closure is extensive, monotone, idempotent and distributes over arbitrary unions; B distributes over unions. | DEF-001, H1 |
-| CRV-LEM-002 | A target is compromised after additional X iff X intersects every residual hit set of DEF-004. | LEM-001, DEF-002–004 |
-| CRV-THM-001 | Residual minimum-cut cardinality equals the minimum hitting-set cardinality over alternative targets, with zero/infinity conventions. | LEM-002 |
-| CRV-THM-002 | Cardinality-layer enumeration, with irrelevant roots omitted, returns exact cut and feasible minimum witness; exhaustive failure means infinity. | THM-001, H6 |
-| CRV-THM-003 | Adding incidence or reduction edges with fixed R,C,F,A,targets cannot increase the cut; enlarging A cannot increase it; adding prior failures cannot increase the additional-root cut. | LEM-001, DEF-003 |
-| CRV-THM-004 | Disjunction cut is the minimum of constituent cuts. Governance-only changes preserving settlement footprints leave direct settlement cut unchanged. | DEF-002–003 |
-| CRV-THM-005 | For the bounded search procedure, completed cardinality layers give a sound lower bound and a feasible upper witness gives a sound upper bound; conditional family extrema inherit componentwise bounds. | THM-001–002, explicit search and family hypotheses |
+| CRV-LEM-001–002 | Proved in 9A.1 | Binary reachability and OR-incidence |
+| CRV-THM-001 | Proved in 9A.1 | Residual hitting-set equivalence |
+| CRV-THM-002 | Proved above | Completed exact cardinality search; no truncation |
+| CRV-THM-003 | Proved above | Matched event, fixed query semantics, stated interventions |
+| CRV-THM-004 | Proved above | Disjunctive event; fixed settlement projection for invariance |
+| CRV-THM-005 | Proved above | Certified search interval; finite nonempty declared model family |
 
-Proof status: CRV-LEM-001, CRV-LEM-002 and CRV-THM-001 are deductively proved in Section 9A.1 above. CRV-THM-002–005 remain registered for 9B. The equivalence applies to the specified residual initiating-root model, not arbitrary graph cuts.
+The four new proofs complete the written structural obligations. None has yet been externally reviewed or machine-checked. No new algorithm or runtime behavior is introduced by this documentation increment. The two associated mathematical laws (LAW-003 and LAW-004) are promoted in the cumulative register. CSTRAT still depends on the migration and optimization proofs, machine-checking scope review and final synthesis.
 
 ## 9C — Registered migration proof obligations
 
@@ -376,7 +486,7 @@ Reserved. Select theorem statements from the proved deductive sections; formaliz
 
 Proof structure: THM-001–002 supply exact cuts; THM-006 supplies stage accounting; THM-007 supplies dynamic-programming correspondence; THM-008–013 supply scoped corollaries; THM-005 supplies bounded reporting separately. No implication to physical security or complete Python refinement is included. Later proof review must check that the unified statement actually follows from the proved lemmas, narrowing it explicitly if necessary.
 
-## Mathematical Laws of the Declared CRV Model
+## Foundational Mathematical Laws of Structural and Temporal Cybersecurity Resilience
 
 This section is the cumulative, theorem-backed summary of the mathematical relationships established in Phase 9. "Law" denotes a conditional mathematical identity, inequality or invariant in this document's explicitly defined model. It does not denote a new empirical law of nature, a universally valid security principle, a priority claim, or a guarantee about deployed systems. The underlying mathematics may be established in earlier literature; nomenclature here organizes this research programme, not ownership of mathematical ideas.
 
@@ -408,14 +518,41 @@ $
 
 **Foundation:** [CRV-THM-001](#crv-thm-001--residual-minimum-cut--minimum-hitting-set-equivalence), CRV-LEM-001–002, DEF-001–004, H1. The two formulations have identical feasible initiating sets across the alternative targets and therefore identical finite minimum witnesses. Zero and positive infinity are included under the stated conventions. Unknown coverage is not infinity. The joint-trigger countermodel in 9A.1 demonstrates the boundary of the claim. The result does not establish correctness of every solver implementation.
 
+### CRV-LAW-003 — Structural and residual-cut monotonicity
+
+**Status:** Deductively proved; machine verification pending.
+
+For fixed root and component sets, prior failures, additional-root admissibility and adverse targets, adding incidence or binary reduction edges cannot increase the modeled residual cut:
+
+$
+I\subseteq I',\ D\subseteq D'
+\ \Longrightarrow\
+\kappa_{I',D',\mathcal T}(F;A)\le\kappa_{I,D,\mathcal T}(F;A).
+$
+
+Likewise $A\subseteq A'$ implies $\kappa(F;A')\le\kappa(F;A)$, and $F\subseteq F'$ implies $\kappa(F';A)\le\kappa(F;A)$.
+
+**Foundation:** [CRV-THM-003](#crv-thm-003--structural-and-residual-cut-monotonicity), LEM-001, DEF-001–004, H1, H7. Equality is permitted. The prior-failure proof removes already failed roots from an old witness; it does not assume the additional candidate universe expands. These are unit-cost conditional cut inequalities, not probabilities or availability guarantees.
+
+### CRV-LAW-004 — Disjunctive boundary minimum and settlement invariance
+
+**Status:** Deductively proved; machine verification pending.
+
+$
+\kappa_{\mathcal T_g\cup\mathcal T_s}(F;A)
+=\min\{\kappa_{\mathcal T_g}(F;A),\kappa_{\mathcal T_s}(F;A)\}.
+$
+
+With fixed F, A, settlement targets and settlement blast-radius projection for every allowed additional-root set, $\kappa'_{\mathcal T_s}=\kappa_{\mathcal T_s}$. The composite disjunctive cut cannot exceed the settlement cut.
+
+**Foundation:** [CRV-THM-004](#crv-thm-004--disjunctive-boundary-minimum-and-settlement-invariance), DEF-001–003, H1–H2. The equality for the composite is an OR-event relationship, not an AND-event relationship. A governance-only label does not establish that the settlement projection is fixed. A shared reduction or dependency reaching settlement can invalidate the invariance condition.
+
 ### Candidate law register — not established by this section
 
 The following labels reserve a place for later mathematical consolidation. The precise statements, hypotheses, and any revisions must follow the cited theorem proofs before promotion into the proved register.
 
 | Stable ID | Candidate relationship | Required theorem(s) | Status |
 |---|---|---|---|
-| CRV-LAW-003 | Dependency and residual-cut monotonicity | THM-003 | Registered |
-| CRV-LAW-004 | Disjunctive boundary minimum and settlement invariance | THM-004 | Registered |
 | CRV-LAW-005 | Modeled lineage value conservation | LEM-003, THM-006 | Registered |
 | CRV-LAW-006 | Exact structural-temporal recurrence | LEM-004, THM-007 | Registered |
 | CRV-LAW-007 | Adversarial feasible-family monotonicity | THM-008, THM-009 | Registered |
@@ -446,6 +583,6 @@ Develop 9A–9F on a single review branch and PR #27, preserving incremental com
 
 The Phase 8F baseline records 130 tests per installed distribution across Python 3.11–3.14; 640 randomized reference cells; 221,368 enumerated admissible traces in those cells; 120 metamorphic checks; 32 additional sensitivity cells; 24 frontier checks; nine edge controls; zero detected reference mismatches. The counts overlap and do not establish universal correctness.
 
-Phase 9A.1 establishes CRV-LEM-001, CRV-LEM-002 and CRV-THM-001 deductively under their explicit hypotheses. None of these is yet machine-checked. Other Phase 9 obligations, including CSTRAT, remain registered. Existing formal/computational results are preserved as evidence for their specific earlier statements, not transferred automatically to these theorem formulations.
+Phases 9A.1 and 9B establish CRV-LEM-001–002 and CRV-THM-001–005 deductively under their explicit hypotheses. Four conditional mathematical laws are now supported by written proofs. None of these is yet machine-checked or externally reviewed. Other Phase 9 obligations, including CSTRAT, remain registered. Existing formal/computational results are preserved as evidence for their specific earlier statements, not transferred automatically to these theorem formulations.
 
 **Design Top-Down. Verify Bottom-Up. Iterate Across.**
