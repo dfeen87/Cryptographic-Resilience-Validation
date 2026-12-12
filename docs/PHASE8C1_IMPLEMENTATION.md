@@ -61,11 +61,27 @@ satoshis. It preserved unresolved key evidence and unsupported predicates,
 rejected Regtest in the authorized mainnet profile and confirmed that the
 restricted RPC identity could not call a prohibited method.
 
-The archival job then acquired and verified all 100 registered mainnet
-blocks and reproduced the aggregate from the same dataset bytes. The
-[results](PHASE8C1_EMPIRICAL_RESULTS.md) distinguish that completed
-historical research gate from the authorized current-wallet measurement,
-which has no approved synchronized data source in this session.
+The archival job verified 100 historical mainnet blocks and counted 100
+UTXOs with 500,000,000,000 satoshis. Conditional exposure was 100% by
+output count and observed value under the hypothetical secp256k1
+discrete-log break. At candidate height 101, 495,000,000,000 satoshis
+remained maturity-pending and 5,000,000,000 satoshis passed the maturity
+gate. Replay reproduced the dataset digest, context and aggregate.
+
+| Empirical verification receipt | Identity |
+| --- | --- |
+| Evaluated source | [`87d8154ee962f35e6d5cb881e5dbd16c3ae27a65`](https://github.com/dfeen87/Cryptographic-Resilience-Validation/commit/87d8154ee962f35e6d5cb881e5dbd16c3ae27a65) |
+| Completed CI | [Run 48997568784](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/48997568784), [archival mainnet job 150706395392](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/48997568784/job/150706395392) |
+| Dataset SHA-256 | `f004d97c88e3575937cf56fa2f3187774ddcb49007f017d2caa32f408e224763` |
+| Aggregate-only artifact | [`crv-height-100-aggregate-only` (16626287594)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/48997568784/artifacts/16626287594) |
+| Durable record | [Aggregate JSON](../reports/phase8c1/archival_height_100.json) and [results](PHASE8C1_EMPIRICAL_RESULTS.md) |
+
+The historical result applies only to the registered height-100 cohort.
+It leaves present ownership, current exposure, broader population
+representativeness and operational spendability unestablished. The
+authorized current-wallet campaign remains unexecuted because no approved
+synchronized wallet source was available in this session. The Phase 8C.1
+records and aggregate sit outside the Phase 7F artifact scope.
 
 ## Phase 8D scope
 

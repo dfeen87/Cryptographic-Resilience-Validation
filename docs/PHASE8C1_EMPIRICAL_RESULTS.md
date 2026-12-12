@@ -25,7 +25,10 @@ generation in validation used the isolated synthetic Regtest fixture.
 | Verification | 100 blocks, 21,514 bytes. Header linkage, prescribed proof of work, coinbase count and encodings, unique transaction IDs, subsidy bounds and Merkle roots checked against the pinned endpoint. |
 | Dataset digest | `sha256:f004d97c88e3575937cf56fa2f3187774ddcb49007f017d2caa32f408e224763` |
 | Replay | Dataset digest, chain context, aggregate and conventional sensitivity matched. Timed replay including Python startup was 0.139 seconds in this runner. Timing is secondary operational metadata. |
-| Aggregate record | [Archived aggregate JSON](../reports/phase8c1/archival_height_100.json) and [acquisition and replay log](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/48997568784/job/150706395392). |
+| Evaluated commit | [`87d8154ee962f35e6d5cb881e5dbd16c3ae27a65`](https://github.com/dfeen87/Cryptographic-Resilience-Validation/commit/87d8154ee962f35e6d5cb881e5dbd16c3ae27a65) |
+| CI execution | [Workflow run 48997568784](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/48997568784) and [archival mainnet job 150706395392](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/48997568784/job/150706395392), both completed successfully. |
+| CI artifact | [`crv-height-100-aggregate-only`, artifact 16626287594](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/48997568784/artifacts/16626287594). Archive SHA-256 `34fde73fefe42c1cd52c0dd3a25757d17874d958794ec8d9511ff916037bf84d`. |
+| Durable aggregate | [Version-controlled aggregate JSON](../reports/phase8c1/archival_height_100.json). |
 
 The aggregate JSON preserves the verified results and reproducibility
 metadata. Its canonical content digest is
