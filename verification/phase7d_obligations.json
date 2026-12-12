@@ -1,0 +1,517 @@
+{
+  "version": "7D.1",
+  "timeout_ms": 3000,
+  "process_timeout_seconds": 8,
+  "default_budget": 1,
+  "default_family": "persistent",
+  "obligations": [
+    {
+      "id": "I-init",
+      "method": "initialization",
+      "expected": "unsat",
+      "case": "inv"
+    },
+    {
+      "id": "I-init-feasible",
+      "method": "reachability",
+      "expected": "sat",
+      "case": "nonvacuity",
+      "path": []
+    },
+    {
+      "id": "I-static",
+      "method": "strengthened_induction",
+      "expected": "unsat",
+      "case": "inv",
+      "family": "static",
+      "budget": 2
+    },
+    {
+      "id": "I-mobile",
+      "method": "strengthened_induction",
+      "expected": "unsat",
+      "case": "inv",
+      "family": "mobile",
+      "budget": 2
+    },
+    {
+      "id": "I-persistent",
+      "method": "strengthened_induction",
+      "expected": "unsat",
+      "case": "inv",
+      "family": "persistent",
+      "budget": 2
+    },
+    {
+      "id": "I-math",
+      "method": "strengthened_induction",
+      "expected": "unsat",
+      "case": "inv",
+      "family": "math",
+      "budget": 2
+    },
+    {
+      "id": "I-remediation",
+      "method": "strengthened_induction",
+      "expected": "unsat",
+      "case": "inv",
+      "family": "remediation",
+      "budget": 2
+    },
+    {
+      "id": "I-rate",
+      "method": "strengthened_induction",
+      "expected": "unsat",
+      "case": "inv",
+      "family": "rate",
+      "budget": 2
+    },
+    {
+      "id": "I-mixed",
+      "method": "strengthened_induction",
+      "expected": "unsat",
+      "case": "inv",
+      "family": "mixed",
+      "budget": 2
+    },
+    {
+      "id": "I-history",
+      "method": "strengthened_induction",
+      "expected": "unsat",
+      "case": "history"
+    },
+    {
+      "id": "I-commit",
+      "method": "strengthened_induction",
+      "expected": "unsat",
+      "case": "commit"
+    },
+    {
+      "id": "I-restore",
+      "method": "strengthened_induction",
+      "expected": "unsat",
+      "case": "restore"
+    },
+    {
+      "id": "I-crash",
+      "method": "strengthened_induction",
+      "expected": "unsat",
+      "case": "crash"
+    },
+    {
+      "id": "I-release",
+      "method": "strengthened_induction",
+      "expected": "unsat",
+      "case": "release"
+    },
+    {
+      "id": "I-retired",
+      "method": "strengthened_induction",
+      "expected": "unsat",
+      "case": "retired"
+    },
+    {
+      "id": "I-exposure",
+      "method": "strengthened_induction",
+      "expected": "unsat",
+      "case": "exposure"
+    },
+    {
+      "id": "I-settlement",
+      "method": "strengthened_induction",
+      "expected": "unsat",
+      "case": "settlement"
+    },
+    {
+      "id": "I-history-weak",
+      "method": "unstrengthened_induction_attempt",
+      "expected": "sat",
+      "case": "weak_history"
+    },
+    {
+      "id": "I-governance",
+      "method": "strengthened_induction",
+      "expected": "unsat",
+      "case": "gov",
+      "family": "mixed",
+      "budget": 2
+    },
+    {
+      "id": "I-dual-boundary",
+      "method": "conditional_implication",
+      "expected": "unsat",
+      "case": "dual"
+    },
+    {
+      "id": "I-compromise-math",
+      "method": "strengthened_induction",
+      "expected": "unsat",
+      "case": "math_loss",
+      "family": "mixed",
+      "budget": 2
+    },
+    {
+      "id": "R-spend",
+      "method": "reachability",
+      "expected": "sat",
+      "case": "nonvacuity",
+      "path": [
+        "execute"
+      ]
+    },
+    {
+      "id": "R-availability",
+      "method": "reachability",
+      "expected": "sat",
+      "case": "available",
+      "path": [
+        "idle"
+      ]
+    },
+    {
+      "id": "R-commit",
+      "method": "reachability",
+      "expected": "sat",
+      "case": "nonvacuity",
+      "path": [
+        "prepare",
+        "authorize",
+        "ack",
+        "ack",
+        "ack",
+        "commit"
+      ]
+    },
+    {
+      "id": "R-restart-forward",
+      "method": "reachability",
+      "expected": "sat",
+      "case": "forward",
+      "path": [
+        "prepare",
+        "authorize",
+        "ack",
+        "ack",
+        "ack",
+        "commit",
+        "crash",
+        "restore"
+      ]
+    },
+    {
+      "id": "R-release",
+      "method": "reachability",
+      "expected": "sat",
+      "case": "nonvacuity",
+      "path": [
+        "latch",
+        "crash",
+        "sync0",
+        "sync1",
+        "release"
+      ]
+    },
+    {
+      "id": "R-confirm-rollback",
+      "method": "reachability",
+      "expected": "sat",
+      "case": "nonvacuity",
+      "path": [
+        "policy",
+        "txprepare",
+        "submit",
+        "confirm",
+        "rollback"
+      ]
+    },
+    {
+      "id": "R-retry",
+      "method": "reachability",
+      "expected": "sat",
+      "case": "nonvacuity",
+      "path": [
+        "policy",
+        "txprepare",
+        "submit",
+        "reject",
+        "policy",
+        "txprepare",
+        "submit",
+        "replace"
+      ]
+    },
+    {
+      "id": "C-wallet-safe-layer1",
+      "method": "counterexample",
+      "expected": "sat",
+      "case": "layer1_gap",
+      "path": [
+        "fault"
+      ]
+    },
+    {
+      "id": "C-unknown-dependency",
+      "method": "counterexample",
+      "expected": "sat",
+      "case": "gov_break",
+      "path": [
+        "fault",
+        "reveal",
+        "execute"
+      ],
+      "family": "mobile",
+      "budget": 2
+    },
+    {
+      "id": "C-recovered-exposure",
+      "method": "counterexample",
+      "expected": "sat",
+      "case": "exposed_live",
+      "path": [
+        "fault",
+        "latch",
+        "sync0",
+        "sync1",
+        "release",
+        "tick"
+      ]
+    },
+    {
+      "id": "M-omitted-path",
+      "method": "mutation",
+      "expected": "sat",
+      "case": "omitted",
+      "path": [
+        "idle"
+      ],
+      "mutation": "omitted"
+    },
+    {
+      "id": "M-epoch",
+      "method": "mutation",
+      "expected": "sat",
+      "case": "bad_epoch",
+      "path": [
+        "latch",
+        "sync0",
+        "sync1",
+        "release",
+        "latch",
+        "sync0",
+        "sync1",
+        "release"
+      ],
+      "mutation": "epoch"
+    },
+    {
+      "id": "M-missing-acks",
+      "method": "mutation",
+      "expected": "sat",
+      "case": "bad_commit",
+      "path": [
+        "prepare",
+        "authorize",
+        "commit"
+      ],
+      "mutation": "acks"
+    },
+    {
+      "id": "M-nondurable-ack",
+      "method": "mutation",
+      "expected": "sat",
+      "case": "bad_durable",
+      "path": [
+        "prepare",
+        "authorize",
+        "ack"
+      ],
+      "mutation": "durability"
+    },
+    {
+      "id": "M-checkpoint-fields",
+      "method": "mutation",
+      "expected": "sat",
+      "case": "bad_restore",
+      "path": [
+        "prepare",
+        "authorize",
+        "ack",
+        "ack",
+        "ack",
+        "commit",
+        "restore"
+      ],
+      "mutation": "fields"
+    },
+    {
+      "id": "M-context",
+      "method": "mutation",
+      "expected": "sat",
+      "case": "bad_context",
+      "path": [
+        "prepare",
+        "authorize",
+        "ack",
+        "ack",
+        "ack",
+        "commit",
+        "restore"
+      ],
+      "mutation": "context"
+    },
+    {
+      "id": "M-stale-restore",
+      "method": "mutation",
+      "expected": "sat",
+      "case": "bad_restore",
+      "path": [
+        "prepare",
+        "authorize",
+        "ack",
+        "ack",
+        "ack",
+        "commit",
+        "restore"
+      ],
+      "mutation": "stale"
+    },
+    {
+      "id": "M-authorized-only",
+      "method": "mutation",
+      "expected": "sat",
+      "case": "bad_restore",
+      "path": [
+        "prepare",
+        "authorize",
+        "restore"
+      ],
+      "mutation": "auth_receipt"
+    },
+    {
+      "id": "M-stale-revocation",
+      "method": "mutation",
+      "expected": "sat",
+      "case": "bad_release",
+      "path": [
+        "latch",
+        "sync0",
+        "release"
+      ],
+      "mutation": "revocation"
+    },
+    {
+      "id": "M-compromised-recovery",
+      "method": "mutation",
+      "expected": "sat",
+      "case": "bad_recovery",
+      "path": [
+        "fault",
+        "latch",
+        "sync0",
+        "sync1",
+        "release"
+      ],
+      "mutation": "recovery"
+    },
+    {
+      "id": "M-duplicated-lineage",
+      "method": "mutation",
+      "expected": "sat",
+      "case": "bad_lineage",
+      "path": [
+        "policy",
+        "txprepare",
+        "submit",
+        "confirm"
+      ],
+      "mutation": "duplicate"
+    },
+    {
+      "id": "M-premature-settlement",
+      "method": "mutation",
+      "expected": "sat",
+      "case": "bad_lineage",
+      "path": [
+        "policy",
+        "txprepare",
+        "submit"
+      ],
+      "mutation": "premature"
+    },
+    {
+      "id": "M-reset-exposure",
+      "method": "mutation",
+      "expected": "sat",
+      "case": "bad_exposure",
+      "path": [
+        "fault",
+        "tick",
+        "latch",
+        "sync0",
+        "sync1",
+        "release"
+      ],
+      "mutation": "reset_exposure"
+    },
+    {
+      "id": "Q-static",
+      "method": "quorum_finite",
+      "expected": "unsat",
+      "case": "static"
+    },
+    {
+      "id": "Q-mobile",
+      "method": "quorum_finite",
+      "expected": "sat",
+      "case": "mobile"
+    },
+    {
+      "id": "Q-crash",
+      "method": "quorum_finite",
+      "expected": "sat",
+      "case": "crash"
+    },
+    {
+      "id": "Q-disjoint",
+      "method": "quorum_finite",
+      "expected": "sat",
+      "case": "disjoint"
+    },
+    {
+      "id": "Q-joint",
+      "method": "quorum_finite",
+      "expected": "unsat",
+      "case": "joint"
+    },
+    {
+      "id": "Q-fenced",
+      "method": "quorum_finite",
+      "expected": "unsat",
+      "case": "fenced"
+    },
+    {
+      "id": "Q-feasible",
+      "method": "quorum_finite",
+      "expected": "sat",
+      "case": "feasible"
+    },
+    {
+      "id": "F-projection",
+      "method": "finite_exhaustive",
+      "expected": "pass",
+      "case": "projection"
+    },
+    {
+      "id": "F-horizon",
+      "method": "finite_exhaustive",
+      "expected": "pass",
+      "case": "horizon"
+    },
+    {
+      "id": "F-infinity",
+      "method": "finite_exhaustive",
+      "expected": "pass",
+      "case": "infinity"
+    }
+  ]
+}
