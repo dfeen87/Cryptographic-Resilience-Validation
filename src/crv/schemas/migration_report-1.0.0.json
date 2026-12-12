@@ -1,0 +1,957 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dfeen87.github.io/crv/schemas/migration_report-1.0.0.json",
+  "title": "migration_report 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "contract": {
+      "type": "string",
+      "const": "migration_report"
+    },
+    "assessment": {
+      "$ref": "#/$defs/assessment"
+    },
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "stage": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 7
+          },
+          "start_hour": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 70080
+          },
+          "dwell_hours": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8760
+          },
+          "live_output_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16
+          },
+          "tracked_sats": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "unresolved_sats": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "pending_sats": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "confirmed_transition_sats": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "stage",
+          "start_hour",
+          "dwell_hours",
+          "live_output_count",
+          "tracked_sats",
+          "unresolved_sats",
+          "pending_sats",
+          "confirmed_transition_sats"
+        ]
+      },
+      "maxItems": 8,
+      "minItems": 2
+    },
+    "witness_replays": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "objective": {
+            "type": "string",
+            "enum": [
+              "J1",
+              "J2",
+              "J3"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "attainment_verified"
+            ]
+          },
+          "stages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "stage": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 7
+                },
+                "failed_roots": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/identifier"
+                  },
+                  "maxItems": 8,
+                  "minItems": 0
+                },
+                "residual_cut": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "exact",
+                        "infinite"
+                      ]
+                    },
+                    "value": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 8
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ]
+                },
+                "below_target": {
+                  "type": "boolean"
+                },
+                "exposed_sats": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "exposed_satoshi_hours": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "stage",
+                "failed_roots",
+                "residual_cut",
+                "below_target",
+                "exposed_sats",
+                "exposed_satoshi_hours"
+              ]
+            },
+            "maxItems": 8,
+            "minItems": 2
+          }
+        },
+        "required": [
+          "objective",
+          "status",
+          "stages"
+        ]
+      },
+      "maxItems": 3,
+      "minItems": 0
+    },
+    "operational_assurance": {
+      "type": "string",
+      "enum": [
+        "not_established"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 16,
+      "minItems": 1
+    },
+    "report_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "schema_version",
+    "contract",
+    "assessment",
+    "timeline",
+    "witness_replays",
+    "operational_assurance",
+    "limitations",
+    "report_digest"
+  ],
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,39}$"
+    },
+    "cut": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "completeness"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "exact",
+            "bounded",
+            "infinite",
+            "unknown"
+          ]
+        },
+        "lower": {
+          "$ref": "#/$defs/cut_bound"
+        },
+        "upper": {
+          "$ref": "#/$defs/cut_bound"
+        },
+        "witness": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "minItems": 0,
+          "maxItems": 25,
+          "uniqueItems": true
+        },
+        "witness_type": {
+          "type": "string",
+          "enum": [
+            "minimum_cardinality",
+            "feasible_upper_bound"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "empty_target_family",
+            "unreachable_targets",
+            "coverage_incomplete",
+            "out_of_scope"
+          ]
+        },
+        "completeness": {
+          "type": "string",
+          "enum": [
+            "complete",
+            "search_budget_reached",
+            "unresolved"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "exact"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "lower",
+              "upper",
+              "witness",
+              "witness_type"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "reason"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "bounded"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "lower",
+              "upper",
+              "witness",
+              "witness_type"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "reason"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "infinite"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "lower",
+              "upper",
+              "reason"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "witness"
+                  ]
+                },
+                {
+                  "required": [
+                    "witness_type"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "unknown"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "lower"
+                  ]
+                },
+                {
+                  "required": [
+                    "upper"
+                  ]
+                },
+                {
+                  "required": [
+                    "witness"
+                  ]
+                },
+                {
+                  "required": [
+                    "witness_type"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "cut_bound": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "finite",
+            "infinite"
+          ]
+        },
+        "value": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 25
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "finite"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "value"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "infinite"
+              }
+            }
+          },
+          "then": {
+            "required": [],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "value"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "unit"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "exact",
+            "infinite",
+            "unknown"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "initiating_roots",
+            "hours",
+            "satoshi_hours"
+          ]
+        },
+        "value": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "witness": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/identifier"
+            },
+            "minItems": 0,
+            "maxItems": 8,
+            "uniqueItems": true
+          },
+          "minItems": 2,
+          "maxItems": 8,
+          "uniqueItems": false
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "exact"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "value",
+              "witness"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "infinite"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "witness"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "value"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "unknown"
+              }
+            }
+          },
+          "then": {
+            "required": [],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "value"
+                  ]
+                },
+                {
+                  "required": [
+                    "witness"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "1.0.0"
+        },
+        "contract": {
+          "type": "string",
+          "const": "assessment_result"
+        },
+        "scope_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "assumption_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true
+        },
+        "assessment_type": {
+          "type": "string",
+          "enum": [
+            "structural_resilience",
+            "migration_exposure"
+          ]
+        },
+        "input_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "sdk_version": {
+          "type": "string",
+          "pattern": "^[0-9]+[.][0-9]+[.][0-9]+$"
+        },
+        "engine": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "profile",
+            "source_commit",
+            "source_sha256"
+          ],
+          "properties": {
+            "profile": {
+              "type": "string",
+              "enum": [
+                "crv-structural-1",
+                "crv-migration-1"
+              ]
+            },
+            "source_commit": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "source_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "evidence_classification": {
+          "type": "string",
+          "const": "modeled"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "claim",
+              "supplied_status",
+              "verified_status"
+            ],
+            "properties": {
+              "claim": {
+                "type": "string",
+                "enum": [
+                  "structural",
+                  "availability",
+                  "quorum",
+                  "hardware",
+                  "uncertainty",
+                  "temporal",
+                  "recovery",
+                  "exposure"
+                ]
+              },
+              "supplied_status": {
+                "type": "string",
+                "enum": [
+                  "SATISFIED",
+                  "VIOLATED",
+                  "UNKNOWN_OR_NOT_ESTABLISHED"
+                ]
+              },
+              "verified_status": {
+                "type": "string",
+                "const": "UNKNOWN_OR_NOT_ESTABLISHED"
+              },
+              "observation_id": {
+                "$ref": "#/$defs/identifier"
+              }
+            }
+          },
+          "minItems": 0,
+          "maxItems": 8,
+          "uniqueItems": true
+        },
+        "evidence_conjunction": {
+          "type": "string",
+          "const": "UNKNOWN_OR_NOT_ESTABLISHED"
+        },
+        "completeness": {
+          "type": "string",
+          "enum": [
+            "complete",
+            "bounded",
+            "unresolved"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "declared_model_only",
+              "physical_independence_unestablished",
+              "availability_unevaluated",
+              "operational_evidence_unverified",
+              "omitted_dependencies_or_routes",
+              "outside_one_root_completion",
+              "fixed_schedule_only",
+              "financial_loss_unevaluated",
+              "unknown_or_unresolved_asset_value",
+              "empty_feasible_family"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 10,
+          "uniqueItems": true
+        },
+        "structure": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "governance",
+            "settlement",
+            "composite",
+            "unit"
+          ],
+          "properties": {
+            "governance": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "coverage",
+                "cut",
+                "declared_cut",
+                "paths"
+              ],
+              "properties": {
+                "coverage": {
+                  "type": "string",
+                  "enum": [
+                    "declared_complete",
+                    "incomplete",
+                    "out_of_scope"
+                  ]
+                },
+                "cut": {
+                  "$ref": "#/$defs/cut"
+                },
+                "declared_cut": {
+                  "$ref": "#/$defs/cut"
+                },
+                "paths": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "cut"
+                    ],
+                    "properties": {
+                      "id": {
+                        "$ref": "#/$defs/identifier"
+                      },
+                      "cut": {
+                        "$ref": "#/$defs/cut"
+                      }
+                    }
+                  },
+                  "minItems": 0,
+                  "maxItems": 8,
+                  "uniqueItems": true
+                }
+              }
+            },
+            "settlement": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "coverage",
+                "cut",
+                "declared_cut",
+                "paths"
+              ],
+              "properties": {
+                "coverage": {
+                  "type": "string",
+                  "enum": [
+                    "declared_complete",
+                    "incomplete",
+                    "out_of_scope"
+                  ]
+                },
+                "cut": {
+                  "$ref": "#/$defs/cut"
+                },
+                "declared_cut": {
+                  "$ref": "#/$defs/cut"
+                },
+                "paths": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "cut"
+                    ],
+                    "properties": {
+                      "id": {
+                        "$ref": "#/$defs/identifier"
+                      },
+                      "cut": {
+                        "$ref": "#/$defs/cut"
+                      }
+                    }
+                  },
+                  "minItems": 0,
+                  "maxItems": 8,
+                  "uniqueItems": true
+                }
+              }
+            },
+            "composite": {
+              "$ref": "#/$defs/cut"
+            },
+            "uncertainty": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "status",
+                "known",
+                "augmented"
+              ],
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "bounded",
+                    "unknown"
+                  ]
+                },
+                "known": {
+                  "$ref": "#/$defs/cut"
+                },
+                "augmented": {
+                  "$ref": "#/$defs/cut"
+                },
+                "lower": {
+                  "$ref": "#/$defs/cut_bound"
+                },
+                "upper": {
+                  "$ref": "#/$defs/cut_bound"
+                },
+                "added_root": {
+                  "type": "string",
+                  "const": "crv-unknown-root"
+                },
+                "single_root_excluded": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "unit": {
+              "type": "string",
+              "const": "initiating_roots"
+            }
+          }
+        },
+        "migration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "J1",
+            "J2",
+            "J3",
+            "pending_migration_sats",
+            "unresolved_sats_by_stage",
+            "target_cut",
+            "trajectory_mode",
+            "admissible_state_count",
+            "dwell_hours_by_stage"
+          ],
+          "properties": {
+            "J1": {
+              "$ref": "#/$defs/metric"
+            },
+            "J2": {
+              "$ref": "#/$defs/metric"
+            },
+            "J3": {
+              "$ref": "#/$defs/metric"
+            },
+            "pending_migration_sats": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2100000000000000
+            },
+            "unresolved_sats_by_stage": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2100000000000000
+              },
+              "minItems": 2,
+              "maxItems": 8,
+              "uniqueItems": false
+            },
+            "target_cut": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25
+            },
+            "admissible_state_count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 64
+            },
+            "trajectory_mode": {
+              "type": "string",
+              "enum": [
+                "static",
+                "mobile",
+                "persistent",
+                "remediated"
+              ]
+            },
+            "dwell_hours_by_stage": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 8,
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8760
+              }
+            }
+          }
+        },
+        "supplied_evidence_conjunction": {
+          "type": "string",
+          "enum": [
+            "SATISFIED",
+            "VIOLATED",
+            "UNKNOWN_OR_NOT_ESTABLISHED"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "contract",
+        "scope_id",
+        "assumption_ids",
+        "assessment_type",
+        "input_digest",
+        "sdk_version",
+        "engine",
+        "evidence_classification",
+        "evidence",
+        "evidence_conjunction",
+        "completeness",
+        "limitations",
+        "supplied_evidence_conjunction"
+      ]
+    }
+  }
+}
