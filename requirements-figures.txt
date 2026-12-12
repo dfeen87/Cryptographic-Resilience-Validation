@@ -1,0 +1,3 @@
+# The core and replay harnesses use Python's standard library.
+# Version used to render the archived SVG figures.
+matplotlib==3.11.1

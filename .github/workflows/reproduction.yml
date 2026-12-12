@@ -1,0 +1,35 @@
+name: Full modeled research reproduction
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install solver
+        run: sudo apt-get update && sudo apt-get install -y z3
+      - name: Integrity and full replay
+        run: |
+          python -m experiments.phase7e_replay integrity --output-dir reports/phase7e
+          python -m experiments.phase7e_replay replay --output-dir /tmp/phase7e-replay
+          python -m experiments.phase7e_scale --output-dir /tmp/phase7e-scaling
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-modeled-reproduction
+          path: |
+            /tmp/phase7e-replay/comparison.json
+            /tmp/phase7e-replay/commands.json
+            /tmp/phase7e-scaling/*.jsonl.gz
+          if-no-files-found: warn
