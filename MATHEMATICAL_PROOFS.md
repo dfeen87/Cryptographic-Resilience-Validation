@@ -2,7 +2,7 @@
 
 **Author:** Don Michael Feeney Jr.  
 **Affiliation:** Member of Information Physics Institute  
-**Status:** Phase 9D — supporting deductive proofs complete (CRV-LEM-001–004, CRV-THM-001–013, with the explicit strengthened hypothesis of THM-011); Lean 4 formalization candidate registered (9E); kernel verification and unified theorem remain pending.  
+**Status:** Phase 9D — supporting deductive proofs complete (CRV-LEM-001–004, CRV-THM-001–013, with the explicit strengthened hypothesis of THM-011); 25 selected Lean 4 declarations kernel-checked (9E); unified theorem remains pending.  
 **Computational baseline:** SDK v1.2.0 development source, Phase 8F closure commit d294012ce12edea48a73002c1ad43a965d4c0af3. The published v1.2.0 tag predates Phase 8F.
 
 ## Research purpose and proof discipline
@@ -27,7 +27,7 @@ A result may have several labels. CI success cannot promote a registered theorem
 | 9B | Structural resilience laws and proofs | Four additional theorems deductively proved |
 | 9C | Temporal dynamics and conservation | Four additional results deductively proved |
 | 9D | Adversarial optimization laws | Six additional theorems deductively proved; THM-011 hypothesis strengthened |
-| 9E | Lean 4 machine-checked verification | 25 candidate declarations; kernel check pending |
+| 9E | Lean 4 machine-checked verification | 25 registered declarations kernel-checked; scoped coverage |
 | 9F | Unified theorem, mathematical laws and proof boundary | Registered; eleven laws with written proofs |
 
 ## 9A — Definitions and hypotheses
@@ -839,7 +839,7 @@ THM-011's revision is essential and is recorded rather than treated as a proof o
 
 ## 9E — Lean 4 machine-checked verification
 
-**Status:** Formalization candidate committed; kernel verification pending the new workflow. No successful Lean build is claimed before recorded execution. The local execution environment did not have Lean and could not download it. The pinned official release is verified as available in GitHub release metadata; no upstream archive digest was supplied there. CI records the archive's observed SHA-256, not an independently authenticated checksum.
+**Status:** All 25 registered Lean declarations kernel-checked; fail-closed axiom audit passed in workflow 49011231635, job 150750770421, at PR head ef10b217f2570e6fd65143c614c8bb0a321447e7. The local execution environment did not have Lean and could not download it. The pinned official release is verified as available in GitHub release metadata; no upstream archive digest was supplied there. CI records the archive's observed SHA-256, not an independently authenticated checksum.
 
 ### Formal verification protocol
 
@@ -864,7 +864,15 @@ THM-011's revision is essential and is recorded rather than treated as a proof o
 | CRV-THM-012 | `dominance_irreflexive`, `dominance_transitive`, `tied_dominators`, `extremum_over_fibers` | Finite integer-coordinate strict order and tied dominators; robust union extremum core. Infinity orientation, algorithmic frontier and complete scenario coverage remain written. |
 | CRV-THM-013 | `completion_refinement` | Finite-valued attained minimum/maximum contraction; infinity case follows written proof, not this declaration. |
 
-The candidate has 25 registered theorem declarations. These are selected proof cores and some full scoped statements, not 25 fully formalized Markdown theorems. Full cardinality-layer algorithm correctness (THM-002), bounded search and interval propagation (THM-005), lineage causality/bijection (LEM-003), the complete recurrence induction, full timing/scaling statements and CSTRAT are not claimed machine-checked by this source. No Python refinement proof is provided. The eleven laws retain their written deductive status; any machine-check status must refer to exact declarations and their coverage, not a blanket label. The final phase will retain this scope distinction and archive the successful CI run, source digest, toolchain version and axiom report if the gate passes.
+The verified source has 25 registered theorem declarations. These are selected proof cores and some full scoped statements, not 25 fully formalized Markdown theorems. Full cardinality-layer algorithm correctness (THM-002), bounded search and interval propagation (THM-005), lineage causality/bijection (LEM-003), the complete recurrence induction, full timing/scaling statements and CSTRAT are not claimed machine-checked by this source. No Python refinement proof is provided. The eleven laws retain their written deductive status; any machine-check status must refer to exact declarations and their coverage, not a blanket label. The following durable record preserves the successful execution and its scope.
+
+### Observed kernel verification and axiom audit
+
+[Successful workflow](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49011231635) and [artifact](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49011231635/artifacts/16631814857) evaluated PR head `ef10b217f2570e6fd65143c614c8bb0a321447e7`. Lean 4.19.0 (compiler commit 6caaee842e94) compiled all 25 registered theorem declarations; the audit succeeded. 14 declarations reported no axiom dependencies, 11 reported only permitted standard logical axioms, and zero reported unapproved dependencies. The source digest logged by CI was independently recomputed from the exact repository file and matched: `22273b0aa69f9f99d7d09edcba97b1f08f5fd363e5d9958bf381cc1e32f655c3`.
+
+The [exact successful audit JSON](reports/phase9e/verified_axioms.json) and [execution provenance](reports/phase9e/provenance.json) are version-controlled. The initial [failed run](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49011140863) rejected the infinity branch of exact_cut_antitone because CutLE b none did not reduce definitionally before case analysis; timing_residual_order consequently depended on sorryAx in that failed elaboration. The correction split b explicitly without changing the theorem statement, weakening a hypothesis or relaxing the axiom gate. The corrected run contains no such dependency. The failed attempt is retained as part of the scientific record.
+
+All law entries have checked formal coverage at the level explicitly mapped in this section; this is not a blanket kernel proof of every written theorem or law in its entirety. The full abstract recurrence induction and other unformalized arguments remain written proofs. External mathematical review and the final unified theorem remain pending. The verification archive's digest is metadata; its bytes were not independently downloaded and rehashed. No upstream distribution checksum was available in release metadata; the recorded download digest is observational.
 
 ## 9F — Registered unified theorem (CSTRAT, CRV-THM-014)
 
@@ -880,7 +888,7 @@ A law is admitted to the proved register only when its exact statement follows f
 
 ### CRV-LAW-001 — Reduction and blast-radius superposition
 
-**Status:** Deductively proved; machine verification pending.
+**Status:** Deductively proved; selected formal statements kernel-checked (scope in 9E).
 
 For the binary reduction and OR-incidence model, any family of initiating sets $(F_j)_{j\in J}$ satisfies
 
@@ -896,7 +904,7 @@ $
 
 ### CRV-LAW-002 — Residual-cut equivalence
 
-**Status:** Deductively proved; machine verification pending.
+**Status:** Deductively proved; selected formal statements kernel-checked (scope in 9E).
 
 $
 \boxed{\kappa_{\mathcal T}(F;A)=\min_{T\in\mathcal T}m_T(F;A).}
@@ -906,7 +914,7 @@ $
 
 ### CRV-LAW-003 — Structural and residual-cut monotonicity
 
-**Status:** Deductively proved; machine verification pending.
+**Status:** Deductively proved; selected formal statements kernel-checked (scope in 9E).
 
 For fixed root and component sets, prior failures, additional-root admissibility and adverse targets, adding incidence or binary reduction edges cannot increase the modeled residual cut:
 
@@ -922,7 +930,7 @@ Likewise $A\subseteq A'$ implies $\kappa(F;A')\le\kappa(F;A)$, and $F\subseteq F
 
 ### CRV-LAW-004 — Disjunctive boundary minimum and settlement invariance
 
-**Status:** Deductively proved; machine verification pending.
+**Status:** Deductively proved; selected formal statements kernel-checked (scope in 9E).
 
 $
 \kappa_{\mathcal T_g\cup\mathcal T_s}(F;A)
@@ -935,7 +943,7 @@ With fixed F, A, settlement targets and settlement blast-radius projection for e
 
 ### CRV-LAW-005 — Modeled lineage value conservation
 
-**Status:** Deductively proved; machine verification pending.
+**Status:** Deductively proved; selected formal statements kernel-checked (scope in 9E).
 
 For valid finite, causal, value-preserving one-to-one lineage, every initial asset has exactly one live representative at every stage. Thus
 
@@ -949,7 +957,7 @@ With authorization flow $A_t$ and confirmed flow $Q_t$, the derived pending-stoc
 
 ### CRV-LAW-006 — Exact structural-temporal recurrence
 
-**Status:** Deductively proved; machine verification pending.
+**Status:** Deductively proved; selected formal statements kernel-checked (scope in 9E).
 
 With exact residual cuts and a finite nonempty admissible trajectory family over sufficient states, the recurrence extrema satisfy
 
@@ -970,7 +978,7 @@ $
 
 ### CRV-LAW-007 — Adversarial feasible-family monotonicity
 
-**Status:** Deductively proved; machine verification pending.
+**Status:** Deductively proved; selected formal statements kernel-checked (scope in 9E).
 
 For fixed payoff semantics and nonempty nested feasible trace families $\mathscr A\subseteq\mathscr B$,
 
@@ -984,7 +992,7 @@ With all states initially available and self-loops at every incoming stage, trac
 
 ### CRV-LAW-008 — Value, clock and identity invariance
 
-**Status:** Deductively proved; machine verification pending.
+**Status:** Deductively proved; selected formal statements kernel-checked (scope in 9E).
 
 Under matched fixed stage-local semantics, positive integer value and clock scaling satisfy
 
@@ -998,7 +1006,7 @@ Consistent typed bijective identity renaming preserves the objective vector and 
 
 ### CRV-LAW-009 — Conditional confirmation-timing dominance
 
-**Status:** Deductively proved under the strengthened hypothesis of THM-011; machine verification pending.
+**Status:** Deductively proved under the strengthened hypothesis of THM-011; residual implication core kernel-checked (scope in 9E).
 
 For matched fixed schedules E and L with equal-value live representatives paired by initial lineage, unchanged stage governance, common admissible traces, and early compromise implying late compromise on every relevant augmented set $F\cup X$ for $X\subseteq R\setminus F$,
 
@@ -1010,7 +1018,7 @@ $$
 
 ### CRV-LAW-010 — Finite-family Pareto and robust-envelope characterization
 
-**Status:** Deductively proved; machine verification pending.
+**Status:** Deductively proved; selected formal statements kernel-checked (scope in 9E).
 
 For known oriented vectors z on an evaluable finite strategy set K,
 
@@ -1023,7 +1031,7 @@ For a fixed schedule with all declared scenario cells known, the robust oriented
 
 ### CRV-LAW-011 — Conditional completion-family refinement
 
-**Status:** Deductively proved; machine verification pending.
+**Status:** Deductively proved; selected formal statements kernel-checked (scope in 9E).
 
 For a nonempty refined family $\mathcal M'\subseteq\mathcal M$ with a fixed modeled cut function k,
 
@@ -1036,7 +1044,7 @@ $$
 
 ### Law-register status at Phase 9D
 
-All eleven registered relationships have written deductive support within their stated hypotheses, including the explicitly strengthened LAW-009. They are conditional mathematical laws of the defined cybersecurity resilience model, not independent discoveries of physical laws or claims of originality. Machine-verification scope and final independent review remain pending. CSTRAT is still a registered unified theorem.
+All eleven registered relationships have written deductive support within their stated hypotheses, including the explicitly strengthened LAW-009. They are conditional mathematical laws of the defined cybersecurity resilience model, not independent discoveries of physical laws or claims of originality. Machine-verification scope is recorded in 9E; final independent review remains pending. CSTRAT is still a registered unified theorem.
 
 Algorithm-correctness and bounded-search guarantees (THM-002, THM-005), though necessary to the overall theorem, are not counted as separate laws. The unified CSTRAT statement (THM-014) remains the culminating theorem.
 
@@ -1060,6 +1068,6 @@ Develop 9A–9F on a single review branch and PR #27, preserving incremental com
 
 The Phase 8F baseline records 130 tests per installed distribution across Python 3.11–3.14; 640 randomized reference cells; 221,368 enumerated admissible traces in those cells; 120 metamorphic checks; 32 additional sensitivity cells; 24 frontier checks; nine edge controls; zero detected reference mismatches. The counts overlap and do not establish universal correctness.
 
-Phases 9A.1–9D establish CRV-LEM-001–004 and CRV-THM-001–013 deductively under their explicit hypotheses, including the strengthened THM-011 condition recorded in 9D. Eleven conditional mathematical laws are now supported by written proofs. None of these is yet machine-checked or externally reviewed. CSTRAT remains registered for final synthesis. Existing formal/computational results are preserved as evidence for their specific earlier statements, not transferred automatically to these theorem formulations.
+Phases 9A.1–9D establish CRV-LEM-001–004 and CRV-THM-001–013 deductively under their explicit hypotheses, including the strengthened THM-011 condition recorded in 9D. Eleven conditional mathematical laws are now supported by written proofs. Twenty-five selected Lean declarations have passed kernel and axiom verification, with exact coverage recorded in 9E; the written proofs have not undergone external review. CSTRAT remains registered for final synthesis. Existing formal/computational results are preserved as evidence for their specific earlier statements, not transferred automatically to these theorem formulations.
 
 **Design Top-Down. Verify Bottom-Up. Iterate Across.**
