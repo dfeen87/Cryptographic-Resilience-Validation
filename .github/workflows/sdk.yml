@@ -63,3 +63,18 @@ jobs:
           name: crv-phase8d3-synthetic-python-${{ matrix.python }}
           path: ${{ runner.temp }}/crv-phase8d3-synthetic.json
           if-no-files-found: error
+
+      - name: Replay Phase 8E migration reporting across distributions
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          script="$GITHUB_WORKSPACE/examples/migration_reporting.py"
+          wheel/bin/python -I "$script" > crv-phase8e-migration.json
+          sdist/bin/python -I "$script" > crv-phase8e-migration-replay.json
+          cmp crv-phase8e-migration.json crv-phase8e-migration-replay.json
+          sha256sum crv-phase8e-migration.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crv-phase8e-migration-python-${{ matrix.python }}
+          path: ${{ runner.temp }}/crv-phase8e-migration.json
+          if-no-files-found: error
