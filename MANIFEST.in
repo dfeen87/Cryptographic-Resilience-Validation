@@ -11,4 +11,6 @@ include reports/phase8e/verified_aggregate.json
 include docs/PHASE8F1_INTEGRATED_VALIDATION.md examples/integrated_validation.py
 include docs/PHASE8F2_RANDOMIZED_VALIDATION.md examples/randomized_validation.py
 include docs/PHASE8F3_REFERENCE_VALIDATION.md examples/reference_validation.py
+include docs/PHASE8F4_SCALING_CONSOLIDATION.md examples/scaling_validation.py
+include reports/phase8f/verified_baseline.json
 prune tests

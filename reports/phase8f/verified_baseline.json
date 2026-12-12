@@ -1,0 +1,107 @@
+{
+  "classification": "Proposed / Modeled; observed CI execution",
+  "sdk_version": "1.2.0",
+  "evaluated_commit": "31b260abb105aef2210ce06f44377fa820ed2351",
+  "merged_commit": "05dff11ee950ce86d55adcac40b0403d364cd738",
+  "pr_runs": {
+    "sdk": 49006755232,
+    "formal": 49006755298,
+    "regtest": 49006755210
+  },
+  "job_ids": {
+    "3.11": 150736051322,
+    "3.12": 150736051479,
+    "3.13": 150736051526,
+    "3.14": 150736051486
+  },
+  "tests_per_distribution": 126,
+  "report_file_sha256": {
+    "migration": "f6e14a2c6f42a5ed182806ff412ed4668f27006f0c2083b75f29ce14927d8f61",
+    "strategies": "40696ff37b844b2e0254c298fea8e20b77c6066f795eed6fe474ecf51bcb175a",
+    "sensitivity": "b8e7c306a39532017d6a070e1fa204e10b47c21ffec6f886ab752fc7e2b0fc9e",
+    "integrated": "f0ef4ced613521377cff54b605ce49640a4881d634bf8500ef7a678ae1f1cc7a",
+    "randomized": "3e9e4bf7779666e4032b0e353091496e7fd93de39a3946985309a9537c907b90",
+    "reference": "bec5aa9338ed07b87d9cab5324ec3cb7f4109f59b5b9a00832ddb3a704d83395"
+  },
+  "artifacts": [
+    {
+      "name": "crv-phase8f1-integrated-python-3.11",
+      "id": 16630581638,
+      "archive_sha256": "sha256:eccc44df6f48fed9e316dcc88e3a0c353ec2d192d916b22650f9984bd962c57f"
+    },
+    {
+      "name": "crv-phase8f1-integrated-python-3.12",
+      "id": 16630626975,
+      "archive_sha256": "sha256:69eeca8d07d53202632103338fca3fbd87e88ccde0f2d8f95f28a3199583361a"
+    },
+    {
+      "name": "crv-phase8f1-integrated-python-3.13",
+      "id": 16629679414,
+      "archive_sha256": "sha256:ea5afdb352928e16bd1e7b863d683389c2e982439809c2f1d9acb6ef41efaaef"
+    },
+    {
+      "name": "crv-phase8f1-integrated-python-3.14",
+      "id": 16629883472,
+      "archive_sha256": "sha256:6dd909bf89b2507e8fc52d8caf897929e3547313926eb96a53fb6becc5ee9e5c"
+    },
+    {
+      "name": "crv-phase8f2-randomized-python-3.11",
+      "id": 16629679388,
+      "archive_sha256": "sha256:8b4116fefb48a6992b94c59c2b65a86e80945ce302aa959cc5c2a9b61e5b29f5"
+    },
+    {
+      "name": "crv-phase8f2-randomized-python-3.12",
+      "id": 16630133828,
+      "archive_sha256": "sha256:6b2a44760b206156baaaed04225bb3403c681ab52e53c927980c18ac730f46c3"
+    },
+    {
+      "name": "crv-phase8f2-randomized-python-3.13",
+      "id": 16630940547,
+      "archive_sha256": "sha256:195dfe163a16a2dccc7d06df7ec3d5b6d6f2dcd74a089a33cb4b47323ed4eda3"
+    },
+    {
+      "name": "crv-phase8f2-randomized-python-3.14",
+      "id": 16629843796,
+      "archive_sha256": "sha256:0c57428c116716054f6c2b197b95b8fd4e8bcbb94d755e25a7d8ddefd3968b4c"
+    },
+    {
+      "name": "crv-phase8f3-reference-python-3.11",
+      "id": 16630835958,
+      "archive_sha256": "sha256:f9f7d9b874f3b0481ee771fb73a069a44a0d06f8a29a5496328c1c99422fe5d0"
+    },
+    {
+      "name": "crv-phase8f3-reference-python-3.12",
+      "id": 16630109022,
+      "archive_sha256": "sha256:0893019e8debd0c6cc866ed596e4e3c287cbbf1a9f348ccafe75392c4d4690e2"
+    },
+    {
+      "name": "crv-phase8f3-reference-python-3.13",
+      "id": 16631060072,
+      "archive_sha256": "sha256:1053155b537a7981f622bf54cfc965b421b594d52816e8a92f77a5e660a357cb"
+    },
+    {
+      "name": "crv-phase8f3-reference-python-3.14",
+      "id": 16630880823,
+      "archive_sha256": "sha256:a20ee21b1611536f2746ae2db390dfced30f6ed75bdb5a4595474bebc9c78924"
+    }
+  ],
+  "verified_registered_checks": {
+    "integrated_architectures": 8,
+    "evidence_controls": 5,
+    "invalid_bindings": 4,
+    "matched_cells": 18,
+    "pairs": 45,
+    "unknown_pairs": 15,
+    "randomized_base_architectures": 40,
+    "randomized_cells": 640,
+    "paired_vectors": 1120,
+    "coordinate_checks": 3360,
+    "reference_randomized_cells": 640,
+    "metamorphic_checks": 120,
+    "sensitivity_cells": 32,
+    "frontier_checks": 24,
+    "edge_controls": 9,
+    "detected_mismatches": 0
+  },
+  "evidence_basis": "Successful registered assertions and CI job-log file digests. Archive hashes are GitHub metadata, not independently downloaded or rehashed. Detailed trace totals and strict-change counts are not extracted here; candidate consolidation reads replayed report bytes."
+}

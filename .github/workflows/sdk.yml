@@ -160,3 +160,39 @@ jobs:
           name: crv-phase8f3-counterexample-python-${{ matrix.python }}
           path: ${{ runner.temp }}/crv-phase8f3-counterexample.json
           if-no-files-found: ignore
+
+      - name: Replay Phase 8F.4 bounded scaling and consolidate validation
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          script="$GITHUB_WORKSPACE/examples/scaling_validation.py"
+          wheel/bin/python -I "$script" > crv-phase8f4-scaling.json
+          sdist/bin/python -I "$script" > crv-phase8f4-replay.json
+          cmp crv-phase8f4-scaling.json crv-phase8f4-replay.json
+          sha256sum crv-phase8f4-scaling.json
+          wheel/bin/python -I "$script" --consolidate "$RUNNER_TEMP" > crv-phase8f-qualification.json
+          sdist/bin/python -I "$script" --consolidate "$RUNNER_TEMP" > crv-phase8f-qualification-replay.json
+          cmp crv-phase8f-qualification.json crv-phase8f-qualification-replay.json
+          sha256sum crv-phase8f-qualification.json
+          cat crv-phase8f-qualification.json
+      - name: Record exploratory scaling timings separately
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          script="$GITHUB_WORKSPACE/examples/scaling_validation.py"
+          wheel/bin/python -I "$script" --timing wheel > crv-phase8f4-timing-wheel.json
+          sdist/bin/python -I "$script" --timing sdist > crv-phase8f4-timing-sdist.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crv-phase8f4-qualification-python-${{ matrix.python }}
+          path: |
+            ${{ runner.temp }}/crv-phase8f4-scaling.json
+            ${{ runner.temp }}/crv-phase8f-qualification.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crv-phase8f4-timing-python-${{ matrix.python }}
+          path: |
+            ${{ runner.temp }}/crv-phase8f4-timing-wheel.json
+            ${{ runner.temp }}/crv-phase8f4-timing-sdist.json
+          if-no-files-found: error
