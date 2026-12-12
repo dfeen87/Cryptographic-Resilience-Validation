@@ -1,0 +1,57 @@
+name: Prospective computational validation
+on:
+  pull_request:
+  push:
+    branches: [main, "research/**"]
+permissions:
+  contents: read
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify historical JS fixtures
+        run: node scripts/check_original_js_fixtures.cjs
+      - name: Run modeled regression suite
+        run: |
+          set -o pipefail
+          python -m unittest -v test_appendix_bcd_validation 2>&1 | tee regression.log
+      - name: Generate reproducible report
+        run: python appendix_bcd_validation_engine.py --seed 20261211 --summary-only --json-out validation_report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: modeled-validation
+          path: |
+            validation_report.json
+            regression.log
+          if-no-files-found: warn
+  formal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install mandatory Z3 CLI
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y z3
+          z3 --version
+      - name: Run formal verification
+        run: |
+          set -o pipefail
+          python -m unittest -v test_formal_verification 2>&1 | tee formal.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: formal-verification
+          path: formal.log

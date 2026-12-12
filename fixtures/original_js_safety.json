@@ -1,0 +1,926 @@
+{
+  "classification": "Modeled / Proposed",
+  "source": "archive/gemini/dual_boundary_simulator.html",
+  "scope": "Exact original JS baseline safety topology, no injections; availability and acceptance not independently established by original UI",
+  "fixtures": {
+    "D0": {
+      "root_strata": {
+        "a_ECC": "math",
+        "a_MLDSA": "math",
+        "a_SLHDSA": "math",
+        "d_ws": "infra",
+        "d_cloud_IAM": "infra",
+        "d_supply_chain": "impl",
+        "d_admin_shared": "auth",
+        "d_hsm_shared": "infra",
+        "d_unk": "infra",
+        "p_ecdsa_A": "prim",
+        "i_py_stack": "impl",
+        "u_admin_A": "auth",
+        "p_mldsa_B": "prim",
+        "p_rec_R": "prim",
+        "u_admin_R": "auth",
+        "p_hmac_W": "prim",
+        "p_l1_A": "prim",
+        "i_btc_core": "impl",
+        "p_l1_B": "prim"
+      },
+      "component_deps": {
+        "c_A": [
+          "a_ECC",
+          "d_ws",
+          "i_py_stack",
+          "p_ecdsa_A",
+          "u_admin_A"
+        ],
+        "c_B": [
+          "a_MLDSA",
+          "d_ws",
+          "i_py_stack",
+          "p_mldsa_B",
+          "u_admin_A"
+        ],
+        "c_R": [
+          "a_MLDSA",
+          "d_ws",
+          "i_py_stack",
+          "p_rec_R",
+          "u_admin_R"
+        ],
+        "c_W": [
+          "d_ws",
+          "i_py_stack",
+          "p_hmac_W",
+          "u_admin_A"
+        ],
+        "c_L1_A": [
+          "a_ECC",
+          "d_ws",
+          "i_btc_core",
+          "p_l1_A",
+          "u_admin_A"
+        ],
+        "c_L1_B": [
+          "a_ECC",
+          "d_ws",
+          "i_btc_core",
+          "p_l1_B",
+          "u_admin_A"
+        ]
+      },
+      "path_targets": {
+        "spend": [
+          [
+            "c_A"
+          ]
+        ],
+        "rotate": [
+          [
+            "c_R"
+          ]
+        ],
+        "recover": [
+          [
+            "c_R"
+          ]
+        ],
+        "migrate": [
+          [
+            "c_A"
+          ]
+        ],
+        "emergency": [
+          [
+            "c_A"
+          ]
+        ],
+        "L1": [
+          [
+            "c_L1_A",
+            "c_L1_B"
+          ]
+        ]
+      },
+      "reductions": {}
+    },
+    "D1": {
+      "root_strata": {
+        "a_ECC": "math",
+        "a_MLDSA": "math",
+        "a_SLHDSA": "math",
+        "d_ws": "infra",
+        "d_cloud_IAM": "infra",
+        "d_supply_chain": "impl",
+        "d_admin_shared": "auth",
+        "d_hsm_shared": "infra",
+        "d_unk": "infra",
+        "p_ecdsa_A": "prim",
+        "i_py_shared": "impl",
+        "h_host_A": "infra",
+        "u_admin_A": "auth",
+        "p_mldsa_B": "prim",
+        "h_host_B": "infra",
+        "u_admin_B": "auth",
+        "p_slhdsa_C": "prim",
+        "h_host_C": "infra",
+        "u_admin_C": "auth",
+        "p_rec_R": "prim",
+        "i_airgap_R": "impl",
+        "h_host_R": "infra",
+        "u_admin_R": "auth",
+        "p_hmac_W": "prim",
+        "i_wit_W": "impl",
+        "h_mesh_W": "infra",
+        "u_admin_W": "auth",
+        "p_l1_eccA": "prim",
+        "i_l1_A": "impl",
+        "p_l1_eccB": "prim",
+        "i_l1_B": "impl",
+        "p_l1_eccC": "prim",
+        "i_l1_C": "impl"
+      },
+      "component_deps": {
+        "c_A": [
+          "a_ECC",
+          "h_host_A",
+          "i_py_shared",
+          "p_ecdsa_A",
+          "u_admin_A"
+        ],
+        "c_B": [
+          "a_MLDSA",
+          "h_host_B",
+          "i_py_shared",
+          "p_mldsa_B",
+          "u_admin_B"
+        ],
+        "c_C": [
+          "a_SLHDSA",
+          "h_host_C",
+          "i_py_shared",
+          "p_slhdsa_C",
+          "u_admin_C"
+        ],
+        "c_R": [
+          "a_MLDSA",
+          "h_host_R",
+          "i_airgap_R",
+          "p_rec_R",
+          "u_admin_R"
+        ],
+        "c_W": [
+          "h_mesh_W",
+          "i_wit_W",
+          "p_hmac_W",
+          "u_admin_W"
+        ],
+        "c_L1_A": [
+          "a_ECC",
+          "h_host_A",
+          "i_l1_A",
+          "p_l1_eccA",
+          "u_admin_A"
+        ],
+        "c_L1_B": [
+          "a_ECC",
+          "h_host_B",
+          "i_l1_B",
+          "p_l1_eccB",
+          "u_admin_B"
+        ],
+        "c_L1_C": [
+          "a_ECC",
+          "h_host_C",
+          "i_l1_C",
+          "p_l1_eccC",
+          "u_admin_C"
+        ]
+      },
+      "path_targets": {
+        "spend": [
+          [
+            "c_A",
+            "c_B"
+          ]
+        ],
+        "rotate": [
+          [
+            "c_B",
+            "c_R"
+          ]
+        ],
+        "recover": [
+          [
+            "c_B",
+            "c_R"
+          ]
+        ],
+        "migrate": [
+          [
+            "c_A",
+            "c_B"
+          ]
+        ],
+        "emergency": [
+          [
+            "c_A",
+            "c_R"
+          ]
+        ],
+        "L1": [
+          [
+            "c_L1_A",
+            "c_L1_B"
+          ]
+        ]
+      },
+      "reductions": {}
+    },
+    "D2": {
+      "root_strata": {
+        "a_ECC": "math",
+        "a_MLDSA": "math",
+        "a_SLHDSA": "math",
+        "d_ws": "infra",
+        "d_cloud_IAM": "infra",
+        "d_supply_chain": "impl",
+        "d_admin_shared": "auth",
+        "d_hsm_shared": "infra",
+        "d_unk": "infra",
+        "p_ecdsa_A": "prim",
+        "i_py_shared": "impl",
+        "h_host_A": "infra",
+        "u_admin_A": "auth",
+        "p_mldsa_B": "prim",
+        "h_host_B": "infra",
+        "u_admin_B": "auth",
+        "p_slhdsa_C": "prim",
+        "h_host_C": "infra",
+        "u_admin_C": "auth",
+        "p_rec_R": "prim",
+        "i_airgap_R": "impl",
+        "h_host_R": "infra",
+        "u_admin_R": "auth",
+        "p_qc_W": "prim",
+        "i_wit_W": "impl",
+        "h_mesh_W": "infra",
+        "u_admin_W": "auth",
+        "p_l1_eccA": "prim",
+        "i_l1_A": "impl",
+        "p_l1_eccB": "prim",
+        "i_l1_B": "impl",
+        "p_l1_eccC": "prim",
+        "i_l1_C": "impl"
+      },
+      "component_deps": {
+        "c_A": [
+          "a_ECC",
+          "h_host_A",
+          "i_py_shared",
+          "p_ecdsa_A",
+          "u_admin_A"
+        ],
+        "c_B": [
+          "a_MLDSA",
+          "h_host_B",
+          "i_py_shared",
+          "p_mldsa_B",
+          "u_admin_B"
+        ],
+        "c_C": [
+          "a_SLHDSA",
+          "h_host_C",
+          "i_py_shared",
+          "p_slhdsa_C",
+          "u_admin_C"
+        ],
+        "c_R": [
+          "a_MLDSA",
+          "h_host_R",
+          "i_airgap_R",
+          "p_rec_R",
+          "u_admin_R"
+        ],
+        "c_W": [
+          "h_mesh_W",
+          "i_wit_W",
+          "p_qc_W",
+          "u_admin_W"
+        ],
+        "c_L1_A": [
+          "a_ECC",
+          "h_host_A",
+          "i_l1_A",
+          "p_l1_eccA",
+          "u_admin_A"
+        ],
+        "c_L1_B": [
+          "a_ECC",
+          "h_host_B",
+          "i_l1_B",
+          "p_l1_eccB",
+          "u_admin_B"
+        ],
+        "c_L1_C": [
+          "a_ECC",
+          "h_host_C",
+          "i_l1_C",
+          "p_l1_eccC",
+          "u_admin_C"
+        ]
+      },
+      "path_targets": {
+        "spend": [
+          [
+            "c_A",
+            "c_B"
+          ]
+        ],
+        "rotate": [
+          [
+            "c_B",
+            "c_R"
+          ]
+        ],
+        "recover": [
+          [
+            "c_B",
+            "c_R",
+            "c_W"
+          ]
+        ],
+        "migrate": [
+          [
+            "c_A",
+            "c_B"
+          ]
+        ],
+        "emergency": [
+          [
+            "c_R",
+            "c_W"
+          ]
+        ],
+        "L1": [
+          [
+            "c_L1_A",
+            "c_L1_B"
+          ]
+        ]
+      },
+      "reductions": {}
+    },
+    "D3": {
+      "root_strata": {
+        "a_ECC": "math",
+        "a_MLDSA": "math",
+        "a_SLHDSA": "math",
+        "d_ws": "infra",
+        "d_cloud_IAM": "infra",
+        "d_supply_chain": "impl",
+        "d_admin_shared": "auth",
+        "d_hsm_shared": "infra",
+        "d_unk": "infra",
+        "p_ecdsa_A": "prim",
+        "i_py_shared": "impl",
+        "h_hsm_A": "infra",
+        "u_admin_A": "auth",
+        "p_mldsa_B": "prim",
+        "h_hsm_B": "infra",
+        "u_admin_B": "auth",
+        "p_slhdsa_C": "prim",
+        "h_hsm_C": "infra",
+        "u_admin_C": "auth",
+        "p_rec_R": "prim",
+        "i_airgap_R": "impl",
+        "h_hsm_R": "infra",
+        "u_admin_R": "auth",
+        "p_qc_W": "prim",
+        "i_wit_W": "impl",
+        "h_mesh_W": "infra",
+        "u_admin_W": "auth",
+        "p_l1_eccA": "prim",
+        "i_l1_A": "impl",
+        "p_l1_eccB": "prim",
+        "i_l1_B": "impl",
+        "p_l1_eccC": "prim",
+        "i_l1_C": "impl"
+      },
+      "component_deps": {
+        "c_A": [
+          "a_ECC",
+          "h_hsm_A",
+          "i_py_shared",
+          "p_ecdsa_A",
+          "u_admin_A"
+        ],
+        "c_B": [
+          "a_MLDSA",
+          "h_hsm_B",
+          "i_py_shared",
+          "p_mldsa_B",
+          "u_admin_B"
+        ],
+        "c_C": [
+          "a_SLHDSA",
+          "h_hsm_C",
+          "i_py_shared",
+          "p_slhdsa_C",
+          "u_admin_C"
+        ],
+        "c_R": [
+          "a_MLDSA",
+          "h_hsm_R",
+          "i_airgap_R",
+          "p_rec_R",
+          "u_admin_R"
+        ],
+        "c_W": [
+          "h_mesh_W",
+          "i_wit_W",
+          "p_qc_W",
+          "u_admin_W"
+        ],
+        "c_L1_A": [
+          "a_ECC",
+          "h_hsm_A",
+          "i_l1_A",
+          "p_l1_eccA",
+          "u_admin_A"
+        ],
+        "c_L1_B": [
+          "a_ECC",
+          "h_hsm_B",
+          "i_l1_B",
+          "p_l1_eccB",
+          "u_admin_B"
+        ],
+        "c_L1_C": [
+          "a_ECC",
+          "h_hsm_C",
+          "i_l1_C",
+          "p_l1_eccC",
+          "u_admin_C"
+        ]
+      },
+      "path_targets": {
+        "spend": [
+          [
+            "c_A",
+            "c_B"
+          ]
+        ],
+        "rotate": [
+          [
+            "c_B",
+            "c_R"
+          ]
+        ],
+        "recover": [
+          [
+            "c_B",
+            "c_R",
+            "c_W"
+          ]
+        ],
+        "migrate": [
+          [
+            "c_A",
+            "c_B"
+          ]
+        ],
+        "emergency": [
+          [
+            "c_R",
+            "c_W"
+          ]
+        ],
+        "L1": [
+          [
+            "c_L1_A",
+            "c_L1_B"
+          ]
+        ]
+      },
+      "reductions": {}
+    },
+    "D4": {
+      "root_strata": {
+        "a_ECC": "math",
+        "a_MLDSA": "math",
+        "a_SLHDSA": "math",
+        "d_ws": "infra",
+        "d_cloud_IAM": "infra",
+        "d_supply_chain": "impl",
+        "d_admin_shared": "auth",
+        "d_hsm_shared": "infra",
+        "d_unk": "infra",
+        "p_ecdsa_A": "prim",
+        "i_rust_A": "impl",
+        "h_hsm_A": "infra",
+        "u_admin_A": "auth",
+        "p_mldsa_B": "prim",
+        "i_node_B": "impl",
+        "h_hsm_B": "infra",
+        "u_admin_B": "auth",
+        "p_slhdsa_C": "prim",
+        "i_go_C": "impl",
+        "h_hsm_C": "infra",
+        "u_admin_C": "auth",
+        "p_rec_R": "prim",
+        "i_airgap_R": "impl",
+        "h_hsm_R": "infra",
+        "u_admin_R": "auth",
+        "p_qc_W": "prim",
+        "i_wit_W": "impl",
+        "h_mesh_W": "infra",
+        "u_admin_W": "auth",
+        "p_l1_eccA": "prim",
+        "i_l1_A": "impl",
+        "p_l1_eccB": "prim",
+        "i_l1_B": "impl",
+        "p_l1_eccC": "prim",
+        "i_l1_C": "impl"
+      },
+      "component_deps": {
+        "c_A": [
+          "a_ECC",
+          "h_hsm_A",
+          "i_rust_A",
+          "p_ecdsa_A",
+          "u_admin_A"
+        ],
+        "c_B": [
+          "a_MLDSA",
+          "h_hsm_B",
+          "i_node_B",
+          "p_mldsa_B",
+          "u_admin_B"
+        ],
+        "c_C": [
+          "a_SLHDSA",
+          "h_hsm_C",
+          "i_go_C",
+          "p_slhdsa_C",
+          "u_admin_C"
+        ],
+        "c_R": [
+          "a_MLDSA",
+          "h_hsm_R",
+          "i_airgap_R",
+          "p_rec_R",
+          "u_admin_R"
+        ],
+        "c_W": [
+          "h_mesh_W",
+          "i_wit_W",
+          "p_qc_W",
+          "u_admin_W"
+        ],
+        "c_L1_A": [
+          "a_ECC",
+          "h_hsm_A",
+          "i_l1_A",
+          "p_l1_eccA",
+          "u_admin_A"
+        ],
+        "c_L1_B": [
+          "a_ECC",
+          "h_hsm_B",
+          "i_l1_B",
+          "p_l1_eccB",
+          "u_admin_B"
+        ],
+        "c_L1_C": [
+          "a_ECC",
+          "h_hsm_C",
+          "i_l1_C",
+          "p_l1_eccC",
+          "u_admin_C"
+        ]
+      },
+      "path_targets": {
+        "spend": [
+          [
+            "c_A",
+            "c_B"
+          ]
+        ],
+        "rotate": [
+          [
+            "c_B",
+            "c_R"
+          ]
+        ],
+        "recover": [
+          [
+            "c_B",
+            "c_R",
+            "c_W"
+          ]
+        ],
+        "migrate": [
+          [
+            "c_A",
+            "c_B"
+          ]
+        ],
+        "emergency": [
+          [
+            "c_R",
+            "c_W"
+          ]
+        ],
+        "L1": [
+          [
+            "c_L1_A",
+            "c_L1_B"
+          ]
+        ]
+      },
+      "reductions": {}
+    },
+    "D5": {
+      "root_strata": {
+        "a_ECC": "math",
+        "a_MLDSA": "math",
+        "a_SLHDSA": "math",
+        "d_ws": "infra",
+        "d_cloud_IAM": "infra",
+        "d_supply_chain": "impl",
+        "d_admin_shared": "auth",
+        "d_hsm_shared": "infra",
+        "d_unk": "infra",
+        "p_ecdsa_A": "prim",
+        "i_rust_A": "impl",
+        "h_hsm_A": "infra",
+        "u_admin_A": "auth",
+        "p_mldsa_B": "prim",
+        "i_node_B": "impl",
+        "h_hsm_B": "infra",
+        "u_admin_B": "auth",
+        "p_slhdsa_C": "prim",
+        "i_go_C": "impl",
+        "h_hsm_C": "infra",
+        "u_admin_C": "auth",
+        "p_rec_R": "prim",
+        "i_airgap_R": "impl",
+        "h_hsm_R": "infra",
+        "u_admin_R": "auth",
+        "p_qc_W": "prim",
+        "i_wit_W": "impl",
+        "h_mesh_W": "infra",
+        "u_admin_W": "auth",
+        "p_l1_eccA": "prim",
+        "i_l1_A": "impl",
+        "p_l1_eccB": "prim",
+        "i_l1_B": "impl",
+        "p_l1_eccC": "prim",
+        "i_l1_C": "impl"
+      },
+      "component_deps": {
+        "c_A": [
+          "a_ECC",
+          "h_hsm_A",
+          "i_rust_A",
+          "p_ecdsa_A",
+          "u_admin_A"
+        ],
+        "c_B": [
+          "a_MLDSA",
+          "h_hsm_B",
+          "i_node_B",
+          "p_mldsa_B",
+          "u_admin_B"
+        ],
+        "c_C": [
+          "a_SLHDSA",
+          "h_hsm_C",
+          "i_go_C",
+          "p_slhdsa_C",
+          "u_admin_C"
+        ],
+        "c_R": [
+          "a_SLHDSA",
+          "h_hsm_R",
+          "i_airgap_R",
+          "p_rec_R",
+          "u_admin_R"
+        ],
+        "c_W": [
+          "h_mesh_W",
+          "i_wit_W",
+          "p_qc_W",
+          "u_admin_W"
+        ],
+        "c_L1_A": [
+          "a_ECC",
+          "h_hsm_A",
+          "i_l1_A",
+          "p_l1_eccA",
+          "u_admin_A"
+        ],
+        "c_L1_B": [
+          "a_ECC",
+          "h_hsm_B",
+          "i_l1_B",
+          "p_l1_eccB",
+          "u_admin_B"
+        ],
+        "c_L1_C": [
+          "a_ECC",
+          "h_hsm_C",
+          "i_l1_C",
+          "p_l1_eccC",
+          "u_admin_C"
+        ]
+      },
+      "path_targets": {
+        "spend": [
+          [
+            "c_A",
+            "c_B",
+            "c_C"
+          ]
+        ],
+        "rotate": [
+          [
+            "c_B",
+            "c_C",
+            "c_R"
+          ]
+        ],
+        "recover": [
+          [
+            "c_B",
+            "c_R",
+            "c_W"
+          ]
+        ],
+        "migrate": [
+          [
+            "c_A",
+            "c_B",
+            "c_C"
+          ]
+        ],
+        "emergency": [
+          [
+            "c_A",
+            "c_R",
+            "c_W"
+          ]
+        ],
+        "L1": [
+          [
+            "c_L1_A",
+            "c_L1_B",
+            "c_L1_C"
+          ]
+        ]
+      },
+      "reductions": {}
+    },
+    "D6": {
+      "root_strata": {
+        "a_ECC": "math",
+        "a_MLDSA": "math",
+        "a_SLHDSA": "math",
+        "d_ws": "infra",
+        "d_cloud_IAM": "infra",
+        "d_supply_chain": "impl",
+        "d_admin_shared": "auth",
+        "d_hsm_shared": "infra",
+        "d_unk": "infra",
+        "p_ecdsa_A": "prim",
+        "i_rust_A": "impl",
+        "h_hsm_A": "infra",
+        "u_admin_A": "auth",
+        "p_mldsa_B": "prim",
+        "i_node_B": "impl",
+        "h_hsm_B": "infra",
+        "u_admin_B": "auth",
+        "p_slhdsa_C": "prim",
+        "i_go_C": "impl",
+        "h_hsm_C": "infra",
+        "u_admin_C": "auth",
+        "p_rec_R": "prim",
+        "i_airgap_R": "impl",
+        "h_hsm_R": "infra",
+        "u_admin_R": "auth",
+        "p_qc_W": "prim",
+        "i_wit_W": "impl",
+        "h_mesh_W": "infra",
+        "u_admin_W": "auth",
+        "p_l1_eccA": "prim",
+        "i_l1_A": "impl",
+        "p_l1_pqB": "prim",
+        "i_l1_B": "impl",
+        "p_l1_pqC": "prim",
+        "i_l1_C": "impl"
+      },
+      "component_deps": {
+        "c_A": [
+          "a_ECC",
+          "h_hsm_A",
+          "i_rust_A",
+          "p_ecdsa_A",
+          "u_admin_A"
+        ],
+        "c_B": [
+          "a_MLDSA",
+          "h_hsm_B",
+          "i_node_B",
+          "p_mldsa_B",
+          "u_admin_B"
+        ],
+        "c_C": [
+          "a_SLHDSA",
+          "h_hsm_C",
+          "i_go_C",
+          "p_slhdsa_C",
+          "u_admin_C"
+        ],
+        "c_R": [
+          "a_SLHDSA",
+          "h_hsm_R",
+          "i_airgap_R",
+          "p_rec_R",
+          "u_admin_R"
+        ],
+        "c_W": [
+          "h_mesh_W",
+          "i_wit_W",
+          "p_qc_W",
+          "u_admin_W"
+        ],
+        "c_L1_A": [
+          "a_ECC",
+          "h_hsm_A",
+          "i_l1_A",
+          "p_l1_eccA",
+          "u_admin_A"
+        ],
+        "c_L1_B": [
+          "a_MLDSA",
+          "h_hsm_B",
+          "i_l1_B",
+          "p_l1_pqB",
+          "u_admin_B"
+        ],
+        "c_L1_C": [
+          "a_SLHDSA",
+          "h_hsm_C",
+          "i_l1_C",
+          "p_l1_pqC",
+          "u_admin_C"
+        ]
+      },
+      "path_targets": {
+        "spend": [
+          [
+            "c_A",
+            "c_B",
+            "c_C"
+          ]
+        ],
+        "rotate": [
+          [
+            "c_B",
+            "c_C",
+            "c_R"
+          ]
+        ],
+        "recover": [
+          [
+            "c_B",
+            "c_R",
+            "c_W"
+          ]
+        ],
+        "migrate": [
+          [
+            "c_A",
+            "c_B",
+            "c_C"
+          ]
+        ],
+        "emergency": [
+          [
+            "c_A",
+            "c_R",
+            "c_W"
+          ]
+        ],
+        "L1": [
+          [
+            "c_L1_A",
+            "c_L1_B",
+            "c_L1_C"
+          ]
+        ]
+      },
+      "reductions": {}
+    }
+  }
+}
