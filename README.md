@@ -41,6 +41,12 @@ Install from this checkout with `python -m pip install .`. See the
 [Phase 8A implementation record](docs/PHASE8A_IMPLEMENTATION.md). The
 Phase 7 reproduction instructions below still use a full checkout.
 
+Phase 8B develops a read-only wallet observation adapter for isolated Bitcoin
+Core 30.2 Regtest. It records partial, cross-checked wallet observations
+and links them to separately declared models. See the
+[adapter guide](docs/PHASE8B_BITCOIN_CORE_ADAPTER.md) and
+[implementation record](docs/PHASE8B_IMPLEMENTATION.md).
+
 ## Principal scientific contribution
 
 The principal contribution of this research is an integrated and reproducible computational methodology for evaluating structural, temporal, and asset-weighted resilience within cryptographic authorization and migration systems. By connecting dependency-based residual trust-domain cuts, adaptive adversarial trajectories, and confirmed asset-settlement states within a common mathematical framework, this work demonstrates conditional disagreements between security assessments that would otherwise be evaluated independently.
