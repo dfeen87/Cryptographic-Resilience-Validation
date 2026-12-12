@@ -1,7 +1,7 @@
 # CRV Python SDK
 
 CRV measures finite, declared cryptographic authorization and migration models.
-The v1.3.0 release candidate SDK is local and wallet-independent. Its calculations concern the
+The v1.4.1 release candidate SDK is local and wallet-independent. Its calculations concern the
 model you supply. Operational security and physical trust-domain independence
 require external evidence.
 
@@ -36,7 +36,7 @@ assert AssessmentResult.from_json(payload).input_digest == receipt.input_digest
 contract = schema("dependency_inventory", version="1.0.0")
 ```
 
-For the additional Phase 8D API, see the [dependency evidence guide](PHASE8D_DEPENDENCY_EVIDENCE.md), [completion semantics](PHASE8D_MODEL_COMPLETIONS.md), and [verified results](PHASE8D_RESULTS.md). The SDK distribution version is 1.3.0; the independently versioned JSON contracts remain 1.0.0.
+For the additional Phase 8D API, see the [dependency evidence guide](PHASE8D_DEPENDENCY_EVIDENCE.md), [completion semantics](PHASE8D_MODEL_COMPLETIONS.md), and [verified results](PHASE8D_RESULTS.md). The SDK distribution version is 1.4.1; the independently versioned JSON contracts remain 1.0.0.
 
 For migration reporting and strategy analysis see [Phase 8E reporting](PHASE8E_MIGRATION_REPORTING.md), [strategy comparison](PHASE8E_STRATEGY_COMPARISON.md), [trajectory sensitivity](PHASE8E_TRAJECTORY_SENSITIVITY.md) and [verified results](PHASE8E_RESULTS.md).
 
@@ -193,3 +193,8 @@ security-critical input changes require a new, explicitly selected contract
 version. Public imports and existing 1.0.0 meaning are preserved within
 backward-compatible SDK releases. Future adapters should translate read-only
 data into the versioned contracts and report gaps before assessment.
+
+
+### Phase 10 research boundary
+
+The [deployment assurance record](../DEPLOYMENT_ASSURANCE.md) documents a separate experimental qualification harness, not a new SDK execution or custody interface. Run its live experiments only from a repository checkout in the specified disposable Regtest environment. The published v1.4.0 tag is the v1.3.0 snapshot; see the [integration record](../experiments/phase10/INTEGRATION_RECORD.json) for the correction. v1.4.1 is a candidate until final qualification and release.

@@ -20,6 +20,12 @@ PINS = {
     LEDGER: "5271dda3305991188b997db8fed98dd2c4e625713a4eff7bf6245059ee6df156",
     "verification/lean/CRV.lean": "22273b0aa69f9f99d7d09edcba97b1f08f5fd363e5d9958bf381cc1e32f655c3",
 }
+# PINS describes the original audited Phase 9 baseline. The integrated
+# editorial revision is a separate exact-byte pin, not an alternative hash
+# accepted at runtime. See INTEGRATION_RECORD.json for the comparison.
+INTEGRATED_MATH_REVISION = "d71b0d7ccf4ff613daac7c050b03fa3199509248"
+INTEGRATED_MATH_SHA256 = "71d91f6830100777de4aaf44fc656c02987dd08c3dabcfcb312b576f2e341874"
+ACTIVE_PINS = {**PINS, MATH: INTEGRATED_MATH_SHA256}
 MATRIX = "951a6580d28147e878dfb42f9fe9bda8d6dedd78368ee954777185b5020998eb"
 
 
@@ -28,9 +34,13 @@ def check(ok, message):
         raise ValueError(message)
 
 
+def verify_pins(root=ROOT):
+    for path, expected in ACTIVE_PINS.items():
+        check(sha256((root / path).read_bytes()).hexdigest() == expected, path)
+
+
 def validate(raw):
-    for path, expected in PINS.items():
-        check(sha256((ROOT / path).read_bytes()).hexdigest() == expected, path)
+    verify_pins()
     ledger, manifest, audit = (json.loads((ROOT / p).read_bytes())
                                for p in (LEDGER, MANIFEST, AXIOMS))
     names = set(manifest["declarations"])

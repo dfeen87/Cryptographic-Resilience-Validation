@@ -1,8 +1,22 @@
 # Changelog
 
+## v1.4.1 — Scientific Qualification and Deployment Assurance Refinement
+
+Release candidate; integration and main-branch qualification required before publishing.
+
+- Integrate the Phase 10 research harness and evidence-conditioned qualification argument (CSTDAF) into the main release lineage. The historical Phase 10 record maps 45 obligations; it retains authenticated inventory omissions, protocol distinctions, finite checks, same-host fault experiments, journal recovery and chain reversal. Integrated deployment assurance remains unknown.
+- Preserve the original audited mathematical SHA-256 and historical qualification artifacts. Pin the exact editorially revised manuscript separately; verify the proof body and original 26 references are unchanged. Add a regression rejecting modified bytes for every active pinned source.
+- Reconcile SDK version, tests, documentation and citations at 1.4.1. All 22 JSON contracts remain 1.0.0. No SDK runtime algorithm, signing/custody permission or mandatory dependency changes.
+- Reconcile only README/CITATION.cff entries and the enclosing digest of the Phase 7F working index. Preserve the previous index at the v1.3.0 snapshot.
+- See [deployment assurance](DEPLOYMENT_ASSURANCE.md) and [integration record](experiments/phase10/INTEGRATION_RECORD.json). Prior green Phase 10 checks do not qualify this integrated commit; require all applicable CI on the candidate and actual merge. No external human peer review or production assurance is claimed.
+
+## v1.4.0 — Published release targeting discrepancy
+
+[Published release](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.4.0) points to `cd894ccaf683fd2076e9ce7e761add4792f768d0`, exactly the v1.3.0 snapshot (package 1.3.0, without Phase 10). PR #28 merged into the Phase 9 development branch rather than main. The tag is retained for provenance; do not cite v1.4.0 as evidence of integrated Phase 10 code. PR #29 prepares the corrected v1.4.1 release without moving published tags.
+
 ## v1.3.0 — Mathematical Foundations and Scientific Qualification
 
-Release candidate; no tag or release created.
+[Published release](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.3.0) at `cd894ccaf683fd2076e9ce7e761add4792f768d0`.
 
 - Consolidate Phase 8F computational qualification and Phase 9 mathematical foundations: four lemmas, fourteen theorems including CSTRAT, eleven conditional principles and 25 scoped Lean declarations.
 - Link Paper III: [10.5281/zenodo.25134613](https://doi.org/10.5281/zenodo.25134613). Preserve the audited proof body and pinned v1.2.0 evidence.
@@ -10,7 +24,7 @@ Release candidate; no tag or release created.
 - Historical report hashes include SDK version identity; v1.3.0 replay must be evaluated separately. No retroactive relabeling of v1.2.0 receipts.
 - Reconcile only README and CITATION.cff entries in the Phase 7F working integrity index and its enclosing digest. The [prior index](https://github.com/dfeen87/Cryptographic-Resilience-Validation/blob/cdf6b81e38df2cc4d8bb69e5c73441ccfc36c2c9/reports/phase7f/artifact_index.json) and [prior provenance](https://github.com/dfeen87/Cryptographic-Resilience-Validation/blob/cdf6b81e38df2cc4d8bb69e5c73441ccfc36c2c9/reports/phase7f/provenance.json) remain immutable at the audited commit.
 
-No full CSTRAT machine proof, implementation refinement or operational assurance is asserted. Phase 10 remains a separate research branch. Candidate CI pending.
+No full CSTRAT machine proof, implementation refinement or operational assurance is asserted. Phase 10 is separate from this published snapshot.
 
 ## v1.2.0 — Adversarial Migration Assessment and Robust Strategy Analysis
 

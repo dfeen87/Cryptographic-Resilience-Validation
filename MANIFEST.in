@@ -19,4 +19,7 @@ include verification/lean/CRV.lean verification/lean/lean-toolchain verification
 include reports/phase9e/verified_axioms.json reports/phase9e/provenance.json
 include reports/phase9f/closure_register.json
 include verification/phase9/replay.py
+include DEPLOYMENT_ASSURANCE.md
+include experiments/phase10/PROTOCOL.md experiments/phase10/QUALIFICATION_PROTOCOL.md
+include experiments/phase10/matrix.psv experiments/phase10/observations.json experiments/phase10/qualification_record.json experiments/phase10/INTEGRATION_RECORD.json
 prune tests
