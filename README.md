@@ -28,6 +28,14 @@
 
 ---
 
+## Principal scientific contribution
+
+The principal contribution of this research is an integrated and reproducible computational methodology for evaluating structural, temporal, and asset-weighted resilience within cryptographic authorization and migration systems. By connecting dependency-based residual trust-domain cuts, adaptive adversarial trajectories, and confirmed asset-settlement states within a common mathematical framework, this work demonstrates conditional disagreements between security assessments that would otherwise be evaluated independently.
+
+Through paired synthetic experiments, independently formulated optimization references, certified computational bounds, and formal state-transition verification, the research identifies circumstances under which cryptographic diversification, architectural hardening, and governance recovery do not necessarily translate into reduced cumulative asset exposure.
+
+The contribution resides in the methodological integration, application-specific formalization, computational evaluation, and reproducible characterization of these relationships, rather than in a claim to the invention of general cut-set theory, adversarial optimization, or distributed verification methods.
+
 ## The research question
 
 **How many distinct initiating trust-domain failures are sufficient to defeat an authorization system, and how does that resilience change during recovery, cryptographic migration, and settlement?**
@@ -54,9 +62,9 @@ The six-phase campaign is merged in [PR #1](https://github.com/dfeen87/Cryptogra
 
 The [final validation report](docs/PHASE7F_FINAL_VALIDATION_REPORT.md) records 58 passing local Python tests, seven historical JavaScript fixture comparisons and a catalogue of 294 counterexamples, adverse observations and bounded results. These are distinct evidence counts, not independent security proofs. The [mathematical contribution registry](docs/PHASE7F_MATHEMATICAL_CONTRIBUTIONS.md) distinguishes standard mathematical identities from modeling and computational findings; scholarly novelty is not yet established.
 
-![Consolidated scientific evidence](reports/phase7f/evidence_overview.svg)
+![Consolidated scientific evidence (corrected panel C comparator)](reports/phase7f/evidence_overview_corrected.svg)
 
-*Figure source data, denominators and generation instructions: [figure sources](reports/phase7f/figure_sources.json).*
+*Figure source data, denominators and generation instructions: [figure sources](reports/phase7f/figure_sources.json). Panel C's comparator label is corrected to Largest-First; see the [figure erratum](docs/PHASE7F_FIGURE_ERRATUM.md).*
 
 ## Verified research navigation
 

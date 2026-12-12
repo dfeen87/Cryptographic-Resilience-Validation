@@ -24,8 +24,8 @@ Phase 7E repeated all registered historical formal outcomes and widened the comp
 
 ## Quantitative evidence
 
-![Cut distribution, architecture contrasts, migration comparisons and formal outcomes](../reports/phase7f/evidence_overview.svg)
+![Cut distribution, architecture contrasts, migration comparisons and formal outcomes](../reports/phase7f/evidence_overview_corrected.svg)
 
-The exact cut histogram uses the 7E scaling population. Five interval certificates are listed separately in the table. The architecture and migration panels retain Phase 7C's paired estimators, populations and familywise cluster intervals. The formal panel counts proof obligations by design. [Figure data and generation commands](../reports/phase7f/figure_sources.json) · [Numerical tables](../reports/phase7f/evidence_tables.json)
+The exact cut histogram uses the 7E scaling population. Five interval certificates are listed separately in the table. The architecture and migration panels retain Phase 7C's paired estimators, populations and familywise cluster intervals. The formal panel counts proof obligations by design. Panel C is displayed with the corrected Largest-First comparator label; the original archived figure remains unchanged. See the [figure erratum](PHASE7F_FIGURE_ERRATUM.md). [Figure data and generation commands](../reports/phase7f/figure_sources.json) · [Numerical tables](../reports/phase7f/evidence_tables.json)
 
 [Evidence registry](../reports/phase7f/evidence_registry.json) · [Mathematical contributions](PHASE7F_MATHEMATICAL_CONTRIBUTIONS.md) · [Exact hypothesis assessment](PHASE7F_HYPOTHESIS_ASSESSMENT.md) · [Replication guide](PHASE7F_REPLICATION_GUIDE.md)

@@ -21,7 +21,7 @@
   "license_sha256": "69248bb1c5777fc1737cd8dc53c21e78f1c1287116a4b937df707214fa745015",
   "links": {
     "broken": [],
-    "relative_targets_examined": 168,
+    "relative_targets_examined": 180,
     "scope": "Markdown inline destinations, file existence. Anchors and external network availability are excluded."
   },
   "sensitive": {
@@ -36,5 +36,13 @@
   "release_navigation": {
     "base_snapshot": "1130c7fbe25f9f1e2b20a837c884154630c7fda8",
     "scope": "README and archive navigation; all original source, test, dataset and archived evidence paths preserved. New and revised relative Markdown destinations checked. Original sensitive-pattern findings retained; new prose reviewed, not a new full-history security audit."
+  },
+  "figure_erratum": {
+    "base_snapshot": "218e16c945584c3c680c707e56ed0a9b925da177",
+    "original": "reports/phase7f/evidence_overview.svg",
+    "corrected": "reports/phase7f/evidence_overview_corrected.svg",
+    "original_sha256": "5e5ed75e80a8251d5b496605133236b43b478cfcb5334c0415513742247d22f9",
+    "corrected_sha256": "e04b70e1eb2e8f5ac56b2c43ad153035cf1fe099516a1ad51c288c4fb6360c8f",
+    "scope": "Title text only; verified migration summary/table equality and largest-first zero reference. Original figure, renderer and source map retained. README contribution wording and correction documentation added. Prior sensitive-pattern findings retained."
   }
 }
