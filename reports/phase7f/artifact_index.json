@@ -6,9 +6,9 @@
       "sha256": "10205b2ba797b7440094e1d9e420377e0662d01ddbb23d02649663b143300cf4"
     },
     {
-      "bytes": 2855,
+      "bytes": 2978,
       "path": ".github/workflows/validation.yml",
-      "sha256": "2ad47487a20203f0b08bd2a099616080a2f23ceffd971e19a4a6bdd0a8a067ef"
+      "sha256": "793a74938faf14ed8ef6c0a85a95fd6b87d1fb44eb4808ff7f048e2d0fae9c58"
     },
     {
       "bytes": 74,
@@ -26,9 +26,9 @@
       "sha256": "69248bb1c5777fc1737cd8dc53c21e78f1c1287116a4b937df707214fa745015"
     },
     {
-      "bytes": 25011,
+      "bytes": 26408,
       "path": "README.md",
-      "sha256": "a20c32ee3647bc2085c07448a76f5327f241a504ca174fc62286354ceb11c732"
+      "sha256": "552c9e428d7f1f62fdb75602e52336faf6739259f8d92ebf0b8b40fce03f778c"
     },
     {
       "bytes": 139506,
@@ -181,6 +181,11 @@
       "sha256": "d1d68512d44c00217a51eb3330bae511d9c43c2bd602663b4446ef6a20a0301e"
     },
     {
+      "bytes": 2772,
+      "path": "docs/PHASE7F_FIGURE_ERRATUM.md",
+      "sha256": "a58a77efc4fc422498926fbe4055862368e08c9f0da3bde7b78b64b4dda41ee7"
+    },
+    {
       "bytes": 4003,
       "path": "docs/PHASE7F_FINAL_VALIDATION_REPORT.md",
       "sha256": "9f92747de227aec86c4c89fe189555f6be6d2d7fa5b971db263fd9a1dbcbb510"
@@ -196,9 +201,9 @@
       "sha256": "1c5d477d49d462daca83ce463fb4479b1d5037e559d24b76a72613bacdca014b"
     },
     {
-      "bytes": 4142,
+      "bytes": 4607,
       "path": "docs/PHASE7F_REPLICATION_GUIDE.md",
-      "sha256": "edd10d087e6d592768209b42b9bc2114a41b2a1d3deeb2b130db3bb14f829add"
+      "sha256": "a22b829cf6610f5252e2c50b73319b8ac9a11d11e455221290729f8ed096e0be"
     },
     {
       "bytes": 2568,
@@ -206,9 +211,9 @@
       "sha256": "d4ff309dba695fea29a7009f32938ed7847b08ec5a30655a97b410e0fc030ba9"
     },
     {
-      "bytes": 5491,
+      "bytes": 5674,
       "path": "docs/PHASE7F_SCIENTIFIC_CONSOLIDATION.md",
-      "sha256": "465e1701bb78304a371836a2de2c36fe854e56a75f8b0890b4fc0a2a59c0b6a8"
+      "sha256": "9209a26d9bb268e4193df3bfe29815d1430ec9413e1655cbfe1420c1afb7b747"
     },
     {
       "bytes": 8174,
@@ -616,9 +621,9 @@
       "sha256": "6d504fd0b0b186b9f329556ac7cdab6f934eec2426ba3cbc1b0733a10d9a03d5"
     },
     {
-      "bytes": 1578,
+      "bytes": 2244,
       "path": "reports/phase7f/audit.json",
-      "sha256": "e85125471afe486a14cc9d078f82de728a73239547733e2b2218c802592ea96f"
+      "sha256": "59bbe60c5c68f4dce7264e02ef34a55153138a49955e0de7e499df7d5a942dce"
     },
     {
       "bytes": 111590,
@@ -629,6 +634,11 @@
       "bytes": 77485,
       "path": "reports/phase7f/evidence_overview.svg",
       "sha256": "5e5ed75e80a8251d5b496605133236b43b478cfcb5334c0415513742247d22f9"
+    },
+    {
+      "bytes": 77481,
+      "path": "reports/phase7f/evidence_overview_corrected.svg",
+      "sha256": "e04b70e1eb2e8f5ac56b2c43ad153035cf1fe099516a1ad51c288c4fb6360c8f"
     },
     {
       "bytes": 12026,
@@ -669,6 +679,11 @@
       "bytes": 6584,
       "path": "scripts/phase7a_report.py",
       "sha256": "b647f123a04162e0907e66c5a78bca58f0882899c5d7eb4988139eacaa773fbd"
+    },
+    {
+      "bytes": 2777,
+      "path": "scripts/verify_phase7f_figure_correction.py",
+      "sha256": "78ffdd6bbaa010c5507ad41eb7b48b4d395b0791648f7c2622b050d1f5aa8265"
     },
     {
       "bytes": 16646,
