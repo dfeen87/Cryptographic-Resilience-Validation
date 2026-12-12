@@ -1,0 +1,10 @@
+archive/gemini/appendix_bcd_validation_engine.py:251: SyntaxWarning: "\ " is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\ "? A raw string is also an option.
+  Directly evaluates Eq. (B.4): min { |D'| : D' <= (allowed \ F), psi_S(F U D') = 1 }.
+archive/gemini/appendix_bcd_validation_engine.py:288: SyntaxWarning: "\B" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\B"? A raw string is also an option.
+  Exact recursive Branch-and-Bound Minimum Hitting Set for one target family {H(c) : c in M\B(F)}.
+archive/gemini/appendix_bcd_validation_engine.py:379: SyntaxWarning: "\ " is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\ "? A raw string is also an option.
+  Computes H(c) = {r in (allowed \ F) : cl({r}) n S(c) != empty} for each c in M \ B(F),
+----------------------------------------------------------------------
+Ran 11 tests in 0.666s
+
+OK

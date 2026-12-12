@@ -1,0 +1,7 @@
+{
+  "phase7c": {
+    "concentration.svg": "byte_identical",
+    "trajectories.svg": "byte_identical"
+  },
+  "matplotlib": "3.11.1"
+}

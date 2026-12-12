@@ -1,0 +1,5 @@
+----------------------------------------------------------------------
+Ran 58 tests in 3.530s
+
+OK
+7/7 original JS baseline safety fixtures match every root, component and target.

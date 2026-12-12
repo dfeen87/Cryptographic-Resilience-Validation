@@ -1,0 +1,156 @@
+[
+  {
+    "check": "Phase 7A corrected evidence",
+    "classification": "semantically_identical",
+    "keys": [
+      "historic_js",
+      "independent_references",
+      "modeled_results",
+      "z3_v4",
+      "z3_phase7a",
+      "sha256"
+    ]
+  },
+  {
+    "check": "Pre-7A baseline and defects",
+    "classification": "semantically_identical",
+    "keys": [
+      "engine_summary",
+      "legacy_counterexamples",
+      "pinned_commit",
+      "sha256",
+      "z3_v4"
+    ]
+  },
+  {
+    "check": "7B exploratory constructed case",
+    "classification": "semantically_identical"
+  },
+  {
+    "check": "7B architecture",
+    "classification": "byte_identical"
+  },
+  {
+    "check": "7B plane_contrasts",
+    "classification": "byte_identical"
+  },
+  {
+    "check": "7B trajectories",
+    "classification": "byte_identical"
+  },
+  {
+    "check": "7B migration",
+    "classification": "byte_identical"
+  },
+  {
+    "bounds_differences": [
+      {
+        "family": "dense",
+        "historical": [
+          "bounded",
+          2,
+          3
+        ],
+        "radius": "0",
+        "replay": [
+          "optimal",
+          2,
+          2
+        ],
+        "seed": 17351,
+        "size": 128
+      },
+      {
+        "family": "dense",
+        "historical": [
+          "bounded",
+          2,
+          3
+        ],
+        "radius": "0.5",
+        "replay": [
+          "optimal",
+          2,
+          2
+        ],
+        "seed": 17351,
+        "size": 128
+      }
+    ],
+    "check": "7B 600 graph/radius queries",
+    "classification": "solver_bounded_and_witness_variation",
+    "rows": 200
+  },
+  {
+    "check": "7B migration_summary",
+    "classification": "numerically_equivalent"
+  },
+  {
+    "check": "7B trajectory_summary",
+    "classification": "numerically_equivalent"
+  },
+  {
+    "check": "7B historical_and_reconstructed",
+    "classification": "numerically_equivalent"
+  },
+  {
+    "check": "7B H01_H06",
+    "classification": "numerically_equivalent"
+  },
+  {
+    "check": "7C adverse_registry",
+    "classification": "byte_identical"
+  },
+  {
+    "check": "7C architectures",
+    "classification": "semantically_identical_excluding_timing"
+  },
+  {
+    "check": "7C exploratory_limits",
+    "classification": "semantically_identical_excluding_timing"
+  },
+  {
+    "check": "7C migration",
+    "classification": "byte_identical"
+  },
+  {
+    "check": "7C structural",
+    "classification": "semantically_identical_excluding_timing"
+  },
+  {
+    "check": "7C trajectories",
+    "classification": "byte_identical"
+  },
+  {
+    "check": "7C paired statistics",
+    "classification": "numerically_equivalent"
+  },
+  {
+    "check": "original supplied simulator and JS fixtures",
+    "classification": "executed_supplied_simulator_historical_parity_unavailable",
+    "detail": "Original generated-report parameter and environment receipt is incomplete. JS fixture checker is a separate replay.",
+    "output_sha256": "24de5f244c56ed5fcf0f22fe4f5e059883656b83215867f0ab99b95da65f2e23"
+  },
+  {
+    "check": "7D corrected",
+    "classification": "same_queries_and_statuses_allowing_alternative_models",
+    "counts": {
+      "pass": 3,
+      "sat": 29,
+      "unsat": 22
+    },
+    "unexpected": []
+  },
+  {
+    "check": "7D first",
+    "classification": "same_queries_and_statuses_allowing_alternative_models",
+    "counts": {
+      "pass": 3,
+      "sat": 28,
+      "unsat": 23
+    },
+    "unexpected": [
+      "M-epoch"
+    ]
+  }
+]

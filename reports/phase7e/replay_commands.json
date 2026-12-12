@@ -1,0 +1,173 @@
+[
+  {
+    "argv": [
+      "python",
+      "-m",
+      "unittest",
+      "-q"
+    ],
+    "expected": 0,
+    "label": "Full baseline regression",
+    "status": 0,
+    "stderr": "----------------------------------------------------------------------\nRan 53 tests in 3.390s\n\nOK\n",
+    "stdout": "",
+    "wall_s": 3.513080375007121
+  },
+  {
+    "argv": [
+      "node",
+      "scripts/check_original_js_fixtures.cjs"
+    ],
+    "expected": 0,
+    "label": "Historical JS fixtures",
+    "status": 0,
+    "stderr": "",
+    "stdout": "7/7 original JS baseline safety fixtures match every root, component and target.\n",
+    "wall_s": 0.03421033298945986
+  },
+  {
+    "argv": [
+      "python",
+      "scripts/phase7a_report.py",
+      "--baseline",
+      "<sources>/legacy",
+      "--output",
+      "<replay>/phase7a.json"
+    ],
+    "expected": 0,
+    "label": "Phase 7A independent controls and known-defective legacy",
+    "status": 0,
+    "stderr": "",
+    "stdout": "",
+    "wall_s": 6.467341790994396
+  },
+  {
+    "argv": [
+      "python",
+      "-m",
+      "experiments.phase7b_run",
+      "--output-dir",
+      "<replay>/phase7b",
+      "--implementation-commit",
+      "36e653caabe859f28f85b2a39acc4d694b1004ec"
+    ],
+    "expected": 0,
+    "label": "Phase 7B primary",
+    "status": 0,
+    "stderr": "",
+    "stdout": "Architecture complete 84\nGraph benchmarks complete 200\nTrajectory and migration experiments complete 8 32\nDataset hashes, counts, and JSON verified\n",
+    "wall_s": 72.54932533300598
+  },
+  {
+    "argv": [
+      "python",
+      "-m",
+      "experiments.phase7b_exploratory"
+    ],
+    "expected": 0,
+    "label": "Phase 7B exploratory",
+    "status": 0,
+    "stderr": "",
+    "stdout": "{\n  \"addendum\": \"7B.E1\",\n  \"classification\": \"Exploratory / Proposed / Modeled\",\n  \"declared_remediations\": {\n    \"2\": [\n      \"a\",\n      \"b\"\n    ]\n  },\n  \"results\": {\n    \"persistent\": {\n      \"J1_J2_J3\": [\n        1,\n        2,\n        1000\n      ],\n      \"J2_J3_optimizer_overlap\": 0,\n      \"admissible\": 25,\n      \"optimizers\": [\n        [\n          [],\n          [],\n          [\n            \"e\"\n          ],\n          [\n            \"e\"\n          ]\n        ],\n        [\n          [\n            \"a\"\n          ],\n          [\n            \"a\"\n          ],\n          [\n            \"a\"\n          ],\n          [\n            \"a\"\n          ]\n        ],\n        [\n          [],\n          [],\n          [\n            \"e\"\n          ],\n          [\n            \"e\"\n          ]\n        ]\n      ]\n    },\n    \"rate_limited\": {\n      \"J1_J2_J3\": [\n        1,\n        2,\n        1000\n      ],\n      \"J2_J3_optimizer_overlap\": 0,\n      \"admissible\": 9,\n      \"optimizers\": [\n        [\n          [\n            \"a\"\n          ],\n          [\n            \"a\"\n          ],\n          [],\n          []\n        ],\n        [\n          [\n            \"a\"\n          ],\n          [\n            \"a\"\n          ],\n          [],\n          []\n        ],\n        [\n          [\n            \"e\"\n          ],\n          [\n            \"e\"\n          ],\n          [\n            \"e\"\n          ],\n          [\n            \"e\"\n          ]\n        ]\n      ]\n    },\n    \"remediated\": {\n      \"J1_J2_J3\": [\n        1,\n        3,\n        1000\n      ],\n      \"J2_J3_optimizer_overlap\": 4,\n      \"admissible\": 73,\n      \"optimizers\": [\n        [\n          [],\n          [],\n          [\n            \"e\"\n          ],\n          [\n            \"e\"\n          ]\n        ],\n        [\n          [\n            \"a\"\n          ],\n          [\n            \"a\"\n          ],\n          [\n            \"e\"\n          ],\n          [\n            \"e\"\n          ]\n        ],\n        [\n          [],\n          [],\n          [\n            \"e\"\n          ],\n          [\n            \"e\"\n          ]\n        ]\n      ]\n    },\n    \"static_full\": {\n      \"J1_J2_J3\": [\n        1,\n        2,\n        1000\n      ],\n      \"J2_J3_optimizer_overlap\": 0,\n      \"admissible\": 7,\n      \"optimizers\": [\n        [\n          [\n            \"a\"\n          ],\n          [\n            \"a\"\n          ],\n          [\n            \"a\"\n          ],\n          [\n            \"a\"\n          ]\n        ],\n        [\n          [\n            \"a\"\n          ],\n          [\n            \"a\"\n          ],\n          [\n            \"a\"\n          ],\n          [\n            \"a\"\n          ]\n        ],\n        [\n          [\n            \"e\"\n          ],\n          [\n            \"e\"\n          ],\n          [\n            \"e\"\n          ],\n          [\n            \"e\"\n          ]\n        ]\n      ]\n    },\n    \"unrestricted_mobile\": {\n      \"J1_J2_J3\": [\n        1,\n        3,\n        1000\n      ],\n      \"J2_J3_optimizer_overlap\": 56,\n      \"admissible\": 2401,\n      \"optimizers\": [\n        [\n          [],\n          [],\n          [\n            \"e\"\n          ],\n          []\n        ],\n        [\n          [\n            \"a\"\n          ],\n          [\n            \"a\"\n          ],\n          [\n            \"e\"\n          ],\n          []\n        ],\n        [\n          [],\n          [],\n          [\n            \"e\"\n          ],\n          []\n        ]\n      ]\n    }\n  },\n  \"stages\": [\n    {\n      \"assets\": [],\n      \"governance\": [\n        [\n          \"a\",\n          \"b\"\n        ]\n      ],\n      \"hours\": 1\n    },\n    {\n      \"assets\": [],\n      \"governance\": [\n        [\n          \"a\",\n          \"b\"\n        ]\n      ],\n      \"hours\": 1\n    },\n    {\n      \"assets\": [\n        {\n          \"cuts\": [\n            [\n              \"e\",\n              \"f\"\n            ]\n          ],\n          \"id\": \"incoming\",\n          \"sats\": 1000\n        }\n      ],\n      \"governance\": [\n        [\n          \"c\",\n          \"d\",\n          \"e\"\n        ]\n      ],\n      \"hours\": 1\n    },\n    {\n      \"assets\": [\n        {\n          \"cuts\": [\n            [\n              \"a\",\n              \"c\",\n              \"e\"\n            ]\n          ],\n          \"id\": \"successor\",\n          \"sats\": 1000\n        }\n      ],\n      \"governance\": [\n        [\n          \"c\",\n          \"d\",\n          \"e\"\n        ]\n      ],\n      \"hours\": 1\n    }\n  ]\n}\n",
+    "wall_s": 0.0650725000014063
+  },
+  {
+    "argv": [
+      "python",
+      "-m",
+      "experiments.phase7c_run",
+      "--output-dir",
+      "<replay>/phase7c",
+      "--protocol-commit",
+      "61514f1abb79ed35b545b034446ad3a15f728d0f",
+      "--implementation-commit",
+      "97ee80afda65ef6049a2738f8a496579d93bb05c"
+    ],
+    "expected": 0,
+    "label": "Phase 7C primary",
+    "status": 0,
+    "stderr": "",
+    "stdout": "Structural inputs: 96\nArchitecture cells: 2048\nTrajectory schedules and migration pairs: 32 64\nVerified {'structural': 96, 'architectures': 32, 'trajectories': 32, 'migration': 32, 'exploratory_limits': 96, 'adverse_registry': 138}\n",
+    "wall_s": 14.74998362500628
+  },
+  {
+    "argv": [
+      "python",
+      "archive/gemini/appendix_cd_resilience_sim.py",
+      "--json-out",
+      "<replay>/archived_gemini_control.json"
+    ],
+    "expected": 0,
+    "label": "Original supplied simulator exploration",
+    "status": 0,
+    "stderr": "",
+    "stdout": "{\n  \"classification\": \"Modeled / Prospective (Appendices B-D)\",\n  \"ablation_D0_D6\": [\n    {\n      \"config\": \"D0\",\n      \"stratum_vector_gov\": {\n        \"math\": 1,\n        \"prim\": 1,\n        \"impl\": 1,\n        \"infra\": 1,\n        \"auth\": 1\n      },\n      \"kappa_gov\": 1,\n      \"kappa_L1\": 1,\n      \"kappa_total\": 1,\n      \"kappa_total_under_ECC_fail\": 0,\n      \"kappa_L_remediation\": 1,\n      \"accept_eq_D12\": false,\n      \"sample_witnesses\": [\n        [\n          \"a_ECC\"\n        ],\n        [\n          \"d_admin_shared\"\n        ],\n        [\n          \"d_py_shared\"\n        ]\n      ]\n    },\n    {\n      \"config\": \"D1\",\n      \"stratum_vector_gov\": {\n        \"math\": 1,\n        \"prim\": 1,\n        \"impl\": 1,\n        \"infra\": 3,\n        \"auth\": 3\n      },\n      \"kappa_gov\": 1,\n      \"kappa_L1\": 1,\n      \"kappa_total\": 1,\n      \"kappa_total_under_ECC_fail\": 0,\n      \"kappa_L_remediation\": 1,\n      \"accept_eq_D12\": false,\n      \"sample_witnesses\": [\n        [\n          \"a_ECC\"\n        ],\n        [\n          \"d_hsm_shared\"\n        ],\n        [\n          \"d_parser_shared\"\n        ]\n      ]\n    },\n    {\n      \"config\": \"D2\",\n      \"stratum_vector_gov\": {\n        \"math\": 1,\n        \"prim\": 1,\n        \"impl\": 1,\n        \"infra\": 3,\n        \"auth\": 3\n      },\n      \"kappa_gov\": 1,\n      \"kappa_L1\": 1,\n      \"kappa_total\": 1,\n      \"kappa_total_under_ECC_fail\": 0,\n      \"kappa_L_remediation\": 2,\n      \"accept_eq_D12\": false,\n      \"sample_witnesses\": [\n        [\n          \"a_ECC\"\n        ],\n        [\n          \"d_hsm_shared\"\n        ],\n        [\n          \"d_parser_shared\"\n        ]\n      ]\n    },\n    {\n      \"config\": \"D3\",\n      \"stratum_vector_gov\": {\n        \"math\": 1,\n        \"prim\": 1,\n        \"impl\": 1,\n        \"infra\": 3,\n        \"auth\": 3\n      },\n      \"kappa_gov\": 1,\n      \"kappa_L1\": 1,\n      \"kappa_total\": 1,\n      \"kappa_total_under_ECC_fail\": 0,\n      \"kappa_L_remediation\": 2,\n      \"accept_eq_D12\": false,\n      \"sample_witnesses\": [\n        [\n          \"a_ECC\"\n        ],\n        [\n          \"d_parser_shared\"\n        ],\n        [\n          \"d_prim_ecc\"\n        ]\n      ]\n    },\n    {\n      \"config\": \"D4\",\n      \"stratum_vector_gov\": {\n        \"math\": 1,\n        \"prim\": 1,\n        \"impl\": 3,\n        \"infra\": 3,\n        \"auth\": 3\n      },\n      \"kappa_gov\": 1,\n      \"kappa_L1\": 1,\n      \"kappa_total\": 1,\n      \"kappa_total_under_ECC_fail\": 0,\n      \"kappa_L_remediation\": 2,\n      \"accept_eq_D12\": false,\n      \"sample_witnesses\": [\n        [\n          \"a_ECC\"\n        ],\n        [\n          \"d_prim_ecc\"\n        ]\n      ]\n    },\n    {\n      \"config\": \"D5\",\n      \"stratum_vector_gov\": {\n        \"math\": 3,\n        \"prim\": 3,\n        \"impl\": 3,\n        \"infra\": 3,\n        \"auth\": 3\n      },\n      \"kappa_gov\": 3,\n      \"kappa_L1\": 1,\n      \"kappa_total\": 1,\n      \"kappa_total_under_ECC_fail\": 0,\n      \"kappa_L_remediation\": 2,\n      \"accept_eq_D12\": false,\n      \"sample_witnesses\": [\n        [\n          \"a_ECC\"\n        ]\n      ]\n    },\n    {\n      \"config\": \"D6\",\n      \"stratum_vector_gov\": {\n        \"math\": 3,\n        \"prim\": 3,\n        \"impl\": 3,\n        \"infra\": 3,\n        \"auth\": 3\n      },\n      \"kappa_gov\": 3,\n      \"kappa_L1\": 3,\n      \"kappa_total\": 3,\n      \"kappa_total_under_ECC_fail\": 2,\n      \"kappa_L_remediation\": 2,\n      \"accept_eq_D12\": true,\n      \"sample_witnesses\": [\n        [\n          \"a_ECC\",\n          \"a_MLDSA\",\n          \"a_SLHDSA\"\n        ],\n        [\n          \"a_ECC\",\n          \"a_MLDSA\",\n          \"d_prim_SLHDSA\"\n        ],\n        [\n          \"a_ECC\",\n          \"a_SLHDSA\",\n          \"d_prim_MLDSA\"\n        ]\n      ]\n    }\n  ],\n  \"D6_common_mode_injections\": {\n    \"d_cloud_IAM\": {\n      \"kappa_total\": 1,\n      \"witnesses\": [\n        [\n          \"d_cloud_IAM\"\n        ]\n      ]\n    },\n    \"d_attest_shared\": {\n      \"kappa_total\": 1,\n      \"witnesses\": [\n        [\n          \"d_attest_shared\"\n        ]\n      ]\n    },\n    \"d_hsm_shared\": {\n      \"kappa_total\": 1,\n      \"witnesses\": [\n        [\n          \"d_hsm_shared\"\n        ]\n      ]\n    },\n    \"d_supply_chain\": {\n      \"kappa_total\": 1,\n      \"witnesses\": [\n        [\n          \"d_supply_chain\"\n        ]\n      ]\n    }\n  },\n  \"byzantine_witness_matrix\": [\n    {\n      \"scenario\": \"Nominal (f=0)\",\n      \"true_nonce\": 42,\n      \"unfiltered_max_N3\": 42,\n      \"hybrid_ord2_N3\": 42,\n      \"authenticated_dissemination_N4\": 42,\n      \"unauthenticated_masking_N5\": 42\n    },\n    {\n      \"scenario\": \"Single Byzantine inflation (honest Dom B)\",\n      \"true_nonce\": 42,\n      \"unfiltered_max_N3\": 999999,\n      \"hybrid_ord2_N3\": 42,\n      \"authenticated_dissemination_N4\": 42,\n      \"unauthenticated_masking_N5\": 42\n    },\n    {\n      \"scenario\": \"Compromised Dom B (floor=0) + 1 honest outage\",\n      \"true_nonce\": 42,\n      \"unfiltered_max_N3\": 42,\n      \"hybrid_ord2_N3\": 41,\n      \"authenticated_dissemination_N4\": 42,\n      \"unauthenticated_masking_N5\": 42\n    },\n    {\n      \"scenario\": \"Compromised Dom B (floor=999999) + 1 Byzantine witness\",\n      \"true_nonce\": 42,\n      \"unfiltered_max_N3\": 999999,\n      \"hybrid_ord2_N3\": 999999,\n      \"authenticated_dissemination_N4\": 42,\n      \"unauthenticated_masking_N5\": 42\n    }\n  ],\n  \"adaptive_migration\": {\n    \"trajectories\": [\n      {\n        \"strategy\": \"A. Drop-Before-Add (Table B1; sweep at t=3)\",\n        \"J1_snapshot\": 0,\n        \"J1_state_augmented\": 0,\n        \"J2_hours\": 72.0,\n        \"J3_BTC_hours\": 7200.0,\n        \"stage_cuts\": [\n          1,\n          0,\n          1,\n          2,\n          2\n        ],\n        \"stage_V_exp_BTC\": [\n          100.0,\n          100.0,\n          100.0,\n          0,\n          0\n        ]\n      },\n      {\n        \"strategy\": \"B. Make-Before-Break + Legacy u1 Unswept (Prop. B.4)\",\n        \"J1_snapshot\": 2,\n        \"J1_state_augmented\": 0,\n        \"J2_hours\": 120.0,\n        \"J3_BTC_hours\": 7200.0,\n        \"stage_cuts\": [\n          0,\n          0,\n          0,\n          0,\n          0\n        ],\n        \"stage_V_exp_BTC\": [\n          100.0,\n          50.0,\n          50.0,\n          50.0,\n          50.0\n        ]\n      },\n      {\n        \"strategy\": \"C. Make-Before-Break + Smallest-First Sweep\",\n        \"J1_snapshot\": 2,\n        \"J1_state_augmented\": 1,\n        \"J2_hours\": 96.0,\n        \"J3_BTC_hours\": 7800.0,\n        \"stage_cuts\": [\n          1,\n          1,\n          1,\n          1,\n          3\n        ],\n        \"stage_V_exp_BTC\": [\n          100.0,\n          95.0,\n          80.0,\n          50.0,\n          0\n        ]\n      },\n      {\n        \"strategy\": \"D. Make-Before-Break + Largest-First Sweep\",\n        \"J1_snapshot\": 2,\n        \"J1_state_augmented\": 1,\n        \"J2_hours\": 96.0,\n        \"J3_BTC_hours\": 4200.0,\n        \"stage_cuts\": [\n          1,\n          1,\n          1,\n          1,\n          3\n        ],\n        \"stage_V_exp_BTC\": [\n          100.0,\n          50.0,\n          20.0,\n          5.0,\n          0\n        ]\n      },\n      {\n        \"strategy\": \"E. Make-Before-Break + Stage-1 Batch Sweep\",\n        \"J1_snapshot\": 2,\n        \"J1_state_augmented\": 2,\n        \"J2_hours\": 24.0,\n        \"J3_BTC_hours\": 2400.0,\n        \"stage_cuts\": [\n          1,\n          2,\n          2,\n          3,\n          3\n        ],\n        \"stage_V_exp_BTC\": [\n          100.0,\n          0,\n          0,\n          0,\n          0\n        ]\n      }\n    ],\n    \"example_C1\": {\n      \"J1_static\": 1,\n      \"J1_adapt\": 1,\n      \"J2_static\": 1,\n      \"J2_adapt\": 3\n    }\n  }\n}\n",
+    "wall_s": 0.10611799999605864
+  },
+  {
+    "argv": [
+      "python",
+      "archive/gemini/appendix_bcd_validation_engine.py",
+      "--seed",
+      "20261211",
+      "--summary-only"
+    ],
+    "expected": 0,
+    "label": "Original supplied larger engine",
+    "status": 0,
+    "stderr": "<sources>/7d/archive/gemini/appendix_bcd_validation_engine.py:251: SyntaxWarning: \"\\ \" is an invalid escape sequence. Such sequences will not work in the future. Did you mean \"\\\\ \"? A raw string is also an option.\n  Directly evaluates Eq. (B.4): min { |D'| : D' <= (allowed \\ F), psi_S(F U D') = 1 }.\n<sources>/7d/archive/gemini/appendix_bcd_validation_engine.py:288: SyntaxWarning: \"\\B\" is an invalid escape sequence. Such sequences will not work in the future. Did you mean \"\\\\B\"? A raw string is also an option.\n  Exact recursive Branch-and-Bound Minimum Hitting Set for one target family {H(c) : c in M\\B(F)}.\n<sources>/7d/archive/gemini/appendix_bcd_validation_engine.py:379: SyntaxWarning: \"\\ \" is an invalid escape sequence. Such sequences will not work in the future. Did you mean \"\\\\ \"? A raw string is also an option.\n  Computes H(c) = {r in (allowed \\ F) : cl({r}) n S(c) != empty} for each c in M \\ B(F),\n",
+    "stdout": "{\n  \"source_sha256\": \"93342eb33c75aadaa36966cf18c7c4c21a5a8feca27b7c2e4344ca8a976be756\",\n  \"solver_cross_validation\": {\n    \"num_hypergraphs\": 50,\n    \"total_queries_cross_checked\": 150,\n    \"exact_agreements\": 150\n  },\n  \"D0_D7_kappa_total\": {\n    \"D0\": 1,\n    \"D1\": 1,\n    \"D2\": 1,\n    \"D3\": 1,\n    \"D4\": 1,\n    \"D5\": 1,\n    \"D6\": 2,\n    \"D7\": 3\n  },\n  \"D6_rotation_bottleneck_kappa\": 2,\n  \"D7_C_unk_2_counterexample_kappa\": 2,\n  \"eq_D12_realistic_D7\": \"REJECTED\",\n  \"eq_D12_modeled_D7\": \"REJECTED\",\n  \"null_hypotheses\": {\n    \"H01\": \"NOT_FALSIFIED_ON_KAPPA_TOTAL_NEGATIVE_RESULT_PRESERVED\",\n    \"H02\": \"FALSIFIED_DETERMINISTIC_MODEL_ONLY_STOCHASTIC_NOT_EXECUTED\",\n    \"H03\": \"FALSIFIED_DETERMINISTIC_MODEL_ONLY\",\n    \"H04\": \"NOT_ESTABLISHED_REQUIRES_MULTI_RUNTIME_PARSER_EXECUTION\",\n    \"H05\": \"FALSIFIED_DETERMINISTIC_MODEL_ONLY\",\n    \"H06\": \"FALSIFIED_DETERMINISTIC_MODEL_ONLY_STOCHASTIC_NOT_EXECUTED\"\n  }\n}\n",
+    "wall_s": 0.4423106249887496
+  },
+  {
+    "argv": [
+      "z3",
+      "-smt2",
+      "archive/gemini/phase7_appendix_cd_prospective_v3.smt2"
+    ],
+    "expected": 0,
+    "label": "Original supplied SMT v3",
+    "status": 0,
+    "stderr": "",
+    "stdout": "unsat\nunsat\nsat\nsat\nunsat\nsat\nsat\nunsat\nunsat\nsat\n",
+    "wall_s": 0.011339791002683342
+  },
+  {
+    "argv": [
+      "python",
+      "-m",
+      "experiments.phase7d_verify",
+      "--output-dir",
+      "<replay>/7d",
+      "--spec-commit",
+      "06863dfcd836ac83312ca47b10fda58b0ca857db",
+      "--implementation-commit",
+      "2c4b939115c9d96e65086d6893bc99e959f80f8c"
+    ],
+    "expected": 0,
+    "label": "Phase 7D corrected obligations",
+    "status": 0,
+    "stderr": "",
+    "stdout": "I-init unsat expected unsat\nI-init-feasible sat expected sat\nI-static unsat expected unsat\nI-mobile unsat expected unsat\nI-persistent unsat expected unsat\nI-math unsat expected unsat\nI-remediation unsat expected unsat\nI-rate unsat expected unsat\nI-mixed unsat expected unsat\nI-history unsat expected unsat\nI-commit unsat expected unsat\nI-restore unsat expected unsat\nI-crash unsat expected unsat\nI-release unsat expected unsat\nI-retired unsat expected unsat\nI-exposure unsat expected unsat\nI-settlement unsat expected unsat\nI-history-weak sat expected sat\nI-governance unsat expected unsat\nI-dual-boundary unsat expected unsat\nI-compromise-math unsat expected unsat\nR-spend sat expected sat\nR-availability sat expected sat\nR-commit sat expected sat\nR-restart-forward sat expected sat\nR-release sat expected sat\nR-confirm-rollback sat expected sat\nR-retry sat expected sat\nC-wallet-safe-layer1 sat expected sat\nC-unknown-dependency sat expected sat\nC-recovered-exposure sat expected sat\nM-omitted-path sat expected sat\nM-epoch sat expected sat\nM-missing-acks sat expected sat\nM-nondurable-ack sat expected sat\nM-checkpoint-fields sat expected sat\nM-context sat expected sat\nM-stale-restore sat expected sat\nM-authorized-only sat expected sat\nM-stale-revocation sat expected sat\nM-compromised-recovery sat expected sat\nM-duplicated-lineage sat expected sat\nM-premature-settlement sat expected sat\nM-reset-exposure sat expected sat\nQ-static unsat expected unsat\nQ-mobile sat expected sat\nQ-crash sat expected sat\nQ-disjoint sat expected sat\nQ-joint unsat expected unsat\nQ-fenced unsat expected unsat\nQ-feasible sat expected sat\nF-projection pass expected pass\nF-horizon pass expected pass\nF-infinity pass expected pass\nVerified 54 registered outcomes and all archived hashes\n",
+    "wall_s": 3.9887478329910664
+  },
+  {
+    "argv": [
+      "python",
+      "-m",
+      "experiments.phase7d_verify",
+      "--output-dir",
+      "<replay>/7d-first",
+      "--spec-commit",
+      "06863dfcd836ac83312ca47b10fda58b0ca857db",
+      "--implementation-commit",
+      "63468fba38bfd993c6878b62cb5ccd9bc6c558a0"
+    ],
+    "expected": 1,
+    "label": "Phase 7D initial failed mutation",
+    "status": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"<sources>/7d-first/experiments/phase7d_verify.py\", line 196, in <module>\n    main()\n    ~~~~^^\n  File \"<sources>/7d-first/experiments/phase7d_verify.py\", line 192, in main\n    verify(out)\n    ~~~~~~^^^^^\n  File \"<sources>/7d-first/experiments/phase7d_verify.py\", line 140, in verify\n    raise ValueError(\"Verification gate has unexpected outcomes; inspect the preserved report\")\nValueError: Verification gate has unexpected outcomes; inspect the preserved report\n",
+    "stdout": "I-init unsat expected unsat\nI-init-feasible sat expected sat\nI-static unsat expected unsat\nI-mobile unsat expected unsat\nI-persistent unsat expected unsat\nI-math unsat expected unsat\nI-remediation unsat expected unsat\nI-rate unsat expected unsat\nI-mixed unsat expected unsat\nI-history unsat expected unsat\nI-commit unsat expected unsat\nI-restore unsat expected unsat\nI-crash unsat expected unsat\nI-release unsat expected unsat\nI-retired unsat expected unsat\nI-exposure unsat expected unsat\nI-settlement unsat expected unsat\nI-history-weak sat expected sat\nI-governance unsat expected unsat\nI-dual-boundary unsat expected unsat\nI-compromise-math unsat expected unsat\nR-spend sat expected sat\nR-availability sat expected sat\nR-commit sat expected sat\nR-restart-forward sat expected sat\nR-release sat expected sat\nR-confirm-rollback sat expected sat\nR-retry sat expected sat\nC-wallet-safe-layer1 sat expected sat\nC-unknown-dependency sat expected sat\nC-recovered-exposure sat expected sat\nM-omitted-path sat expected sat\nM-epoch unsat expected sat\nM-missing-acks sat expected sat\nM-nondurable-ack sat expected sat\nM-checkpoint-fields sat expected sat\nM-context sat expected sat\nM-stale-restore sat expected sat\nM-authorized-only sat expected sat\nM-stale-revocation sat expected sat\nM-compromised-recovery sat expected sat\nM-duplicated-lineage sat expected sat\nM-premature-settlement sat expected sat\nM-reset-exposure sat expected sat\nQ-static unsat expected unsat\nQ-mobile sat expected sat\nQ-crash sat expected sat\nQ-disjoint sat expected sat\nQ-joint unsat expected unsat\nQ-fenced unsat expected unsat\nQ-feasible sat expected sat\nF-projection pass expected pass\nF-horizon pass expected pass\nF-infinity pass expected pass\n",
+    "wall_s": 4.040118083008565
+  }
+]

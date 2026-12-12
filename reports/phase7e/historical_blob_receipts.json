@@ -1,0 +1,398 @@
+[
+  {
+    "commit": "51b9a206631f5dc2d6128eb4f4afeb6d4ad6efcc",
+    "path": ".github/workflows/validation.yml",
+    "expected": "f4973f1ab126cba59ad29bad3e07599618d435739287167f55572c29e40f0161",
+    "blob": "124a92dfd64ee32be730013770174fc78482847d"
+  },
+  {
+    "commit": "51b9a206631f5dc2d6128eb4f4afeb6d4ad6efcc",
+    "path": "appendix_bcd_validation_engine.py",
+    "expected": "628122aec6b869751cd50850216dfb40a135050b823bc357680ff835f73c0913",
+    "blob": "b226997200adeb0b158dcc211e7463558e4478d5"
+  },
+  {
+    "commit": "51b9a206631f5dc2d6128eb4f4afeb6d4ad6efcc",
+    "path": "fixtures/original_js_safety.json",
+    "expected": "b89814d25dfb8ee77d65068fbda7210180a58469799506e1bc7fdaeb0cf0a463",
+    "blob": "25ebe76a8709eae7ff0e05691a865a2bc042c111"
+  },
+  {
+    "commit": "51b9a206631f5dc2d6128eb4f4afeb6d4ad6efcc",
+    "path": "scripts/check_original_js_fixtures.cjs",
+    "expected": "582830777e67c0a5020f59c815ba74cf0bb4248848092b367237b8ef0ed3be8b",
+    "blob": "ee42f272ddecb357a22cc8d1e4912a259605f38b"
+  },
+  {
+    "commit": "51b9a206631f5dc2d6128eb4f4afeb6d4ad6efcc",
+    "path": "test_appendix_bcd_validation.py",
+    "expected": "82ca5ee09dda2cd8901148414c331f9ef5ae64d1a221129df8d38b196fd08e94",
+    "blob": "628ca7b2896921115ce8b61cf4887ba0302b5e4b"
+  },
+  {
+    "commit": "51b9a206631f5dc2d6128eb4f4afeb6d4ad6efcc",
+    "path": "test_formal_verification.py",
+    "expected": "1f3c2168933f1057502faf7d600a6fa77d0532a5eb182bc0f01c0f5e1f5232b1",
+    "blob": "5f5d7f17783cd81d31d2ff1c2c6a9e29d74bf4bc"
+  },
+  {
+    "commit": "51b9a206631f5dc2d6128eb4f4afeb6d4ad6efcc",
+    "path": "verification/phase7_appendix_cd_prospective_v4.smt2",
+    "expected": "4a01d39a95756bc4471505c47f65ecedc90d9f61eb31d543eb4aebae1b7b06b4",
+    "blob": "9287eaf3c94a21a9de3bc7a215cf890f3cd27a75"
+  },
+  {
+    "commit": "5e3689552015e17634c66ffd1bc1f207a5bcab47",
+    "path": ".github/workflows/validation.yml",
+    "expected": "0f94058c3b4bbabba4e85e6339480ecea68b04a5010396bd74ca82bf6e06e40d",
+    "blob": "8a0c6966ad5962da13480d787bdc1664d2621a0b"
+  },
+  {
+    "commit": "5e3689552015e17634c66ffd1bc1f207a5bcab47",
+    "path": "appendix_bcd_validation_engine.py",
+    "expected": "97e9908c71db5d3e314f36c2ea69d25e73730bfa050770c7d03db47bbe5bc1af",
+    "blob": "1f0d9c0eb0e64b2345f2fbc46ee59e03428520c2"
+  },
+  {
+    "commit": "5e3689552015e17634c66ffd1bc1f207a5bcab47",
+    "path": "fixtures/original_js_safety.json",
+    "expected": "b89814d25dfb8ee77d65068fbda7210180a58469799506e1bc7fdaeb0cf0a463",
+    "blob": "25ebe76a8709eae7ff0e05691a865a2bc042c111"
+  },
+  {
+    "commit": "5e3689552015e17634c66ffd1bc1f207a5bcab47",
+    "path": "scripts/phase7a_legacy_repro.py",
+    "expected": "fc27cfd22b7c3e62112129ce07575b51b89951e6a46c2e14e7b7882d50693b7e",
+    "blob": "9c7b2cc42345631d576352ab9b6a23e223479557"
+  },
+  {
+    "commit": "5e3689552015e17634c66ffd1bc1f207a5bcab47",
+    "path": "scripts/phase7a_report.py",
+    "expected": "b647f123a04162e0907e66c5a78bca58f0882899c5d7eb4988139eacaa773fbd",
+    "blob": "9ebda017996ee495a6b0567f2cd117eaf9e6b29c"
+  },
+  {
+    "commit": "5e3689552015e17634c66ffd1bc1f207a5bcab47",
+    "path": "test_appendix_bcd_validation.py",
+    "expected": "82ca5ee09dda2cd8901148414c331f9ef5ae64d1a221129df8d38b196fd08e94",
+    "blob": "628ca7b2896921115ce8b61cf4887ba0302b5e4b"
+  },
+  {
+    "commit": "5e3689552015e17634c66ffd1bc1f207a5bcab47",
+    "path": "test_formal_verification.py",
+    "expected": "8e106a0d791c027a2960eda93c87cd43613173b42ba12e51fd74f60f375373fa",
+    "blob": "6dac3266f94cd6c2174295cf37f42943033c73b9"
+  },
+  {
+    "commit": "5e3689552015e17634c66ffd1bc1f207a5bcab47",
+    "path": "test_phase7a_audit.py",
+    "expected": "7064aa0bfe0754c693e2b6e4848741ce712a3c8cae4885be3040363dcf813096",
+    "blob": "2306abe56e91b0e0e9881d72d06b30fac34df392"
+  },
+  {
+    "commit": "5e3689552015e17634c66ffd1bc1f207a5bcab47",
+    "path": "verification/phase7_appendix_cd_prospective_v4.smt2",
+    "expected": "4a01d39a95756bc4471505c47f65ecedc90d9f61eb31d543eb4aebae1b7b06b4",
+    "blob": "9287eaf3c94a21a9de3bc7a215cf890f3cd27a75"
+  },
+  {
+    "commit": "5e3689552015e17634c66ffd1bc1f207a5bcab47",
+    "path": "verification/phase7a_transition_obligations.smt2",
+    "expected": "45b2f207bbfb90247159158ab52e84ce7ea9dc284b57dbec759fde8b89b6cdbe",
+    "blob": "5c3a7eba2f6329106c38202838a73258c91d7a69"
+  },
+  {
+    "commit": "36e653caabe859f28f85b2a39acc4d694b1004ec",
+    "path": "appendix_bcd_validation_engine.py",
+    "expected": "97e9908c71db5d3e314f36c2ea69d25e73730bfa050770c7d03db47bbe5bc1af",
+    "blob": "1f0d9c0eb0e64b2345f2fbc46ee59e03428520c2"
+  },
+  {
+    "commit": "36e653caabe859f28f85b2a39acc4d694b1004ec",
+    "path": "docs/PHASE7B_EXPERIMENTAL_PROTOCOL.md",
+    "expected": "e9c3578623d0ecd60887b7c782f8b03a2b41bd58d58e0fa7cf7b7ec7537a0f60",
+    "blob": "4a902077b0fafdb674b1ed545fe37d80325e36b1"
+  },
+  {
+    "commit": "36e653caabe859f28f85b2a39acc4d694b1004ec",
+    "path": "experiments/phase7b_cuts.py",
+    "expected": "83e804c3d92f3f78e7dd0f6317dfda8950383e344bfa3a1252f6bbf36f7f4386",
+    "blob": "3200c1612b151d79794c94dfc15849318b3e94fe"
+  },
+  {
+    "commit": "36e653caabe859f28f85b2a39acc4d694b1004ec",
+    "path": "experiments/phase7b_protocol.json",
+    "expected": "0356c1461cbe2cced8c6dfa4f99bf6c373f65f5cda6235ec6a847ff65f4a979f",
+    "blob": "60419607f4951a80528657e6ad80e138e6036fac"
+  },
+  {
+    "commit": "36e653caabe859f28f85b2a39acc4d694b1004ec",
+    "path": "experiments/phase7b_run.py",
+    "expected": "34d6fd6fc52dea49b4e2e2bfa628b16e3b428f737a4643f275d7feb7434e7564",
+    "blob": "4c84593a6cae56154bfa744d78d68961ec3f580f"
+  },
+  {
+    "commit": "36e653caabe859f28f85b2a39acc4d694b1004ec",
+    "path": "experiments/phase7b_structural.py",
+    "expected": "8962d96b1a1c41fabeba12b1d69d2279503c4f6f50f854646ce8a928d7b1c678",
+    "blob": "2794b43aea0c68cc15b4aaa5ddff89cfd8560236"
+  },
+  {
+    "commit": "36e653caabe859f28f85b2a39acc4d694b1004ec",
+    "path": "experiments/phase7b_temporal.py",
+    "expected": "2b49a378b425a98cd1aed3d91a788e1de5825ccedda240a466c9ce5744731fc8",
+    "blob": "a895c5ca9c4f64bfaa0809832bd15c62f8821c04"
+  },
+  {
+    "commit": "36e653caabe859f28f85b2a39acc4d694b1004ec",
+    "path": "fixtures/original_js_safety.json",
+    "expected": "b89814d25dfb8ee77d65068fbda7210180a58469799506e1bc7fdaeb0cf0a463",
+    "blob": "25ebe76a8709eae7ff0e05691a865a2bc042c111"
+  },
+  {
+    "commit": "36e653caabe859f28f85b2a39acc4d694b1004ec",
+    "path": "test_phase7b.py",
+    "expected": "f0f6fcdbc7f492e7d52ff1aeb1eea0857fa599eb82df407a380d33c9b3e0f311",
+    "blob": "855976eea0f05db69a2548fa4025a9e3ef5f2c36"
+  },
+  {
+    "commit": "36e653caabe859f28f85b2a39acc4d694b1004ec",
+    "path": "verification/phase7b_mathematical_controls.smt2",
+    "expected": "ff1e867ba7adb3609b47d3e745b986acacc8b351519fc784b847d40bb7c610a6",
+    "blob": "0b1d25740a28579f4badcdd807c6ce4355463507"
+  },
+  {
+    "commit": "3d41b0dcec55491cbaefc1989a02e53da0e7c8b9",
+    "path": "docs/PHASE7B_EXPERIMENTAL_PROTOCOL.md",
+    "expected": "e9c3578623d0ecd60887b7c782f8b03a2b41bd58d58e0fa7cf7b7ec7537a0f60",
+    "blob": "4a902077b0fafdb674b1ed545fe37d80325e36b1"
+  },
+  {
+    "commit": "3d41b0dcec55491cbaefc1989a02e53da0e7c8b9",
+    "path": "experiments/phase7b_protocol.json",
+    "expected": "0356c1461cbe2cced8c6dfa4f99bf6c373f65f5cda6235ec6a847ff65f4a979f",
+    "blob": "60419607f4951a80528657e6ad80e138e6036fac"
+  },
+  {
+    "commit": "97ee80afda65ef6049a2738f8a496579d93bb05c",
+    "path": "docs/PHASE7C_CONFIRMATORY_PROTOCOL.md",
+    "expected": "ed4cd5f0aa28edd9be722bb6401fb55546545b9c8b16e2256c3505f0e2377ebe",
+    "blob": "bdced2187d904ccf4a17467dbf9f2314aa7b91ac"
+  },
+  {
+    "commit": "97ee80afda65ef6049a2738f8a496579d93bb05c",
+    "path": "experiments/phase7c_figures.py",
+    "expected": "e25662a7b4f37246ace1717d762cd86d490f162c6cef04d96e113b71c6a9addb",
+    "blob": "16dff25294b45eb9b99751e9fef4c8c62f7871d2"
+  },
+  {
+    "commit": "97ee80afda65ef6049a2738f8a496579d93bb05c",
+    "path": "experiments/phase7c_protocol.json",
+    "expected": "28b63a987e7a62f343855e60f15ba85932f548e8b56f6224e852054bba6a7b82",
+    "blob": "7359fbb0f4a52c1f118d8a11acc5d97371cab933"
+  },
+  {
+    "commit": "97ee80afda65ef6049a2738f8a496579d93bb05c",
+    "path": "experiments/phase7c_run.py",
+    "expected": "0657ffae54795e4268a4ccbe6cd165aec1703933c1f6a8734a023b5c2d0bab51",
+    "blob": "07f6425c8037f4a1829fc69bae60183f5dcb55c2"
+  },
+  {
+    "commit": "97ee80afda65ef6049a2738f8a496579d93bb05c",
+    "path": "experiments/phase7c_stats.py",
+    "expected": "d1b3aa09b97a5b8b921bfba7ebe51d3b2c5268d2c40c22d761a94efe4d573bac",
+    "blob": "2f368db8a5b44ee76c7cf393f41922fbac02ca21"
+  },
+  {
+    "commit": "97ee80afda65ef6049a2738f8a496579d93bb05c",
+    "path": "experiments/phase7c_structure.py",
+    "expected": "5bb2061e6630190af40fc58b8b4154d9d7c170a35d18b1950d2d39f3f3a0fa8e",
+    "blob": "823085ed85ff7743f2496c9fd6f2bddbac50715e"
+  },
+  {
+    "commit": "97ee80afda65ef6049a2738f8a496579d93bb05c",
+    "path": "experiments/phase7c_temporal.py",
+    "expected": "d5413af1012d15f8018dbb30b9ddaab8556add511a534a79e92ee62193921b0d",
+    "blob": "34826fc3e1ff6e7c17dae8c6bfbb70d25f5df814"
+  },
+  {
+    "commit": "97ee80afda65ef6049a2738f8a496579d93bb05c",
+    "path": "test_phase7c.py",
+    "expected": "0b59a1626643e4303c9bc2394a7fb30dec62538508231cb323a69176279246be",
+    "blob": "4e8589fcc592d136a8792fe0338cbfad4585dee3"
+  },
+  {
+    "commit": "61514f1abb79ed35b545b034446ad3a15f728d0f",
+    "path": "docs/PHASE7C_CONFIRMATORY_PROTOCOL.md",
+    "expected": "ed4cd5f0aa28edd9be722bb6401fb55546545b9c8b16e2256c3505f0e2377ebe",
+    "blob": "bdced2187d904ccf4a17467dbf9f2314aa7b91ac"
+  },
+  {
+    "commit": "61514f1abb79ed35b545b034446ad3a15f728d0f",
+    "path": "experiments/phase7c_protocol.json",
+    "expected": "28b63a987e7a62f343855e60f15ba85932f548e8b56f6224e852054bba6a7b82",
+    "blob": "7359fbb0f4a52c1f118d8a11acc5d97371cab933"
+  },
+  {
+    "commit": "2c4b939115c9d96e65086d6893bc99e959f80f8c",
+    "path": "docs/PHASE7D_FORMAL_SPECIFICATION.md",
+    "expected": "95025bc1870309e6520f0c2416e5f784a239a8c2ce0531ba3d6a1ec81a9f6ff0",
+    "blob": "902dbcf3f7c708f767bde64a1dd25c95c617b734"
+  },
+  {
+    "commit": "2c4b939115c9d96e65086d6893bc99e959f80f8c",
+    "path": "docs/PHASE7D_VERIFICATION_PROTOCOL.md",
+    "expected": "d395d3d5b4551944c07174fada4fd66cc3181aeecc6c0c301d11d87907a6a43e",
+    "blob": "6c88a8dccf01b892df9916b3d679dd09859bdfba"
+  },
+  {
+    "commit": "2c4b939115c9d96e65086d6893bc99e959f80f8c",
+    "path": "experiments/phase7d_model.py",
+    "expected": "68af0520b98244b4682cbb8e5ee60520d341240abd19c2a79e5e5fbdeb01dbef",
+    "blob": "96c68381212c96a67779b13abc9262b65c1c5fbb"
+  },
+  {
+    "commit": "2c4b939115c9d96e65086d6893bc99e959f80f8c",
+    "path": "experiments/phase7d_reference.py",
+    "expected": "61bc0bf36679a5805843240b2ca355d0a671443c25c66b1ae03e03ec6740e07e",
+    "blob": "7135a4963636efc896d082eb4322315951c43e53"
+  },
+  {
+    "commit": "2c4b939115c9d96e65086d6893bc99e959f80f8c",
+    "path": "experiments/phase7d_verify.py",
+    "expected": "13b00ae2571854687a296261f8b62177beb6cb7017cfa548bcda0e4b3b80bd51",
+    "blob": "5039d652ed4f686ab87178996a2c3817a8b65518"
+  },
+  {
+    "commit": "2c4b939115c9d96e65086d6893bc99e959f80f8c",
+    "path": "reports/phase7b/phase7b_run.json",
+    "expected": "4e622bb9ebc09a8feb8a5bc877af291c543ac646634d662fd5b477301fd67a3b",
+    "blob": "a47a3739b5917ae029bc3a03376ba972019a2589"
+  },
+  {
+    "commit": "2c4b939115c9d96e65086d6893bc99e959f80f8c",
+    "path": "reports/phase7c/manifest.json",
+    "expected": "ea49d5eb24389edb6ad37b201b1c208084f05eecdeaedd4fdf9f7c06b8388647",
+    "blob": "f64ab287eb3b01b1c0c44b5656f6b7c40df7a34f"
+  },
+  {
+    "commit": "2c4b939115c9d96e65086d6893bc99e959f80f8c",
+    "path": "test_phase7d.py",
+    "expected": "b83e20435854d370c472fbb96c87a50c56340d5d2cf24da37753ff03bbf85184",
+    "blob": "d23c57ceaebef1f11545905330f239949d0283b7"
+  },
+  {
+    "commit": "2c4b939115c9d96e65086d6893bc99e959f80f8c",
+    "path": "verification/phase7_appendix_cd_prospective_v4.smt2",
+    "expected": "4a01d39a95756bc4471505c47f65ecedc90d9f61eb31d543eb4aebae1b7b06b4",
+    "blob": "9287eaf3c94a21a9de3bc7a215cf890f3cd27a75"
+  },
+  {
+    "commit": "2c4b939115c9d96e65086d6893bc99e959f80f8c",
+    "path": "verification/phase7a_transition_obligations.smt2",
+    "expected": "45b2f207bbfb90247159158ab52e84ce7ea9dc284b57dbec759fde8b89b6cdbe",
+    "blob": "5c3a7eba2f6329106c38202838a73258c91d7a69"
+  },
+  {
+    "commit": "2c4b939115c9d96e65086d6893bc99e959f80f8c",
+    "path": "verification/phase7b_mathematical_controls.smt2",
+    "expected": "ff1e867ba7adb3609b47d3e745b986acacc8b351519fc784b847d40bb7c610a6",
+    "blob": "0b1d25740a28579f4badcdd807c6ce4355463507"
+  },
+  {
+    "commit": "2c4b939115c9d96e65086d6893bc99e959f80f8c",
+    "path": "verification/phase7d_obligations.json",
+    "expected": "ef764a3c7d833471774401e35892e1460580ee3bc90301a7ad4bc7c63dd9d764",
+    "blob": "2af7466da7594e7249a9fc8faac65084a65a4182"
+  },
+  {
+    "commit": "06863dfcd836ac83312ca47b10fda58b0ca857db",
+    "path": "docs/PHASE7D_FORMAL_SPECIFICATION.md",
+    "expected": "95025bc1870309e6520f0c2416e5f784a239a8c2ce0531ba3d6a1ec81a9f6ff0",
+    "blob": "902dbcf3f7c708f767bde64a1dd25c95c617b734"
+  },
+  {
+    "commit": "06863dfcd836ac83312ca47b10fda58b0ca857db",
+    "path": "docs/PHASE7D_VERIFICATION_PROTOCOL.md",
+    "expected": "d395d3d5b4551944c07174fada4fd66cc3181aeecc6c0c301d11d87907a6a43e",
+    "blob": "6c88a8dccf01b892df9916b3d679dd09859bdfba"
+  },
+  {
+    "commit": "06863dfcd836ac83312ca47b10fda58b0ca857db",
+    "path": "verification/phase7d_obligations.json",
+    "expected": "ef764a3c7d833471774401e35892e1460580ee3bc90301a7ad4bc7c63dd9d764",
+    "blob": "2af7466da7594e7249a9fc8faac65084a65a4182"
+  },
+  {
+    "commit": "63468fba38bfd993c6878b62cb5ccd9bc6c558a0",
+    "path": "docs/PHASE7D_FORMAL_SPECIFICATION.md",
+    "expected": "95025bc1870309e6520f0c2416e5f784a239a8c2ce0531ba3d6a1ec81a9f6ff0",
+    "blob": "902dbcf3f7c708f767bde64a1dd25c95c617b734"
+  },
+  {
+    "commit": "63468fba38bfd993c6878b62cb5ccd9bc6c558a0",
+    "path": "docs/PHASE7D_VERIFICATION_PROTOCOL.md",
+    "expected": "d395d3d5b4551944c07174fada4fd66cc3181aeecc6c0c301d11d87907a6a43e",
+    "blob": "6c88a8dccf01b892df9916b3d679dd09859bdfba"
+  },
+  {
+    "commit": "63468fba38bfd993c6878b62cb5ccd9bc6c558a0",
+    "path": "experiments/phase7d_model.py",
+    "expected": "576312fb7a0dfed43302a31b75222b0f92b36091c5da8bb144580ef61dbbda3c",
+    "blob": "fe1a0be19ee0820b1e3a6f1b72dfb03ae3edcabc"
+  },
+  {
+    "commit": "63468fba38bfd993c6878b62cb5ccd9bc6c558a0",
+    "path": "experiments/phase7d_reference.py",
+    "expected": "61bc0bf36679a5805843240b2ca355d0a671443c25c66b1ae03e03ec6740e07e",
+    "blob": "7135a4963636efc896d082eb4322315951c43e53"
+  },
+  {
+    "commit": "63468fba38bfd993c6878b62cb5ccd9bc6c558a0",
+    "path": "experiments/phase7d_verify.py",
+    "expected": "13b00ae2571854687a296261f8b62177beb6cb7017cfa548bcda0e4b3b80bd51",
+    "blob": "5039d652ed4f686ab87178996a2c3817a8b65518"
+  },
+  {
+    "commit": "63468fba38bfd993c6878b62cb5ccd9bc6c558a0",
+    "path": "reports/phase7b/phase7b_run.json",
+    "expected": "4e622bb9ebc09a8feb8a5bc877af291c543ac646634d662fd5b477301fd67a3b",
+    "blob": "a47a3739b5917ae029bc3a03376ba972019a2589"
+  },
+  {
+    "commit": "63468fba38bfd993c6878b62cb5ccd9bc6c558a0",
+    "path": "reports/phase7c/manifest.json",
+    "expected": "ea49d5eb24389edb6ad37b201b1c208084f05eecdeaedd4fdf9f7c06b8388647",
+    "blob": "f64ab287eb3b01b1c0c44b5656f6b7c40df7a34f"
+  },
+  {
+    "commit": "63468fba38bfd993c6878b62cb5ccd9bc6c558a0",
+    "path": "test_phase7d.py",
+    "expected": "08910e0ced27593fef17e5401b10d94c7303c43a62eab72e810749279b5eb0b2",
+    "blob": "3e7d7f2c8f26cc8eb7375cf17f3217cab4768daf"
+  },
+  {
+    "commit": "63468fba38bfd993c6878b62cb5ccd9bc6c558a0",
+    "path": "verification/phase7_appendix_cd_prospective_v4.smt2",
+    "expected": "4a01d39a95756bc4471505c47f65ecedc90d9f61eb31d543eb4aebae1b7b06b4",
+    "blob": "9287eaf3c94a21a9de3bc7a215cf890f3cd27a75"
+  },
+  {
+    "commit": "63468fba38bfd993c6878b62cb5ccd9bc6c558a0",
+    "path": "verification/phase7a_transition_obligations.smt2",
+    "expected": "45b2f207bbfb90247159158ab52e84ce7ea9dc284b57dbec759fde8b89b6cdbe",
+    "blob": "5c3a7eba2f6329106c38202838a73258c91d7a69"
+  },
+  {
+    "commit": "63468fba38bfd993c6878b62cb5ccd9bc6c558a0",
+    "path": "verification/phase7b_mathematical_controls.smt2",
+    "expected": "ff1e867ba7adb3609b47d3e745b986acacc8b351519fc784b847d40bb7c610a6",
+    "blob": "0b1d25740a28579f4badcdd807c6ce4355463507"
+  },
+  {
+    "commit": "63468fba38bfd993c6878b62cb5ccd9bc6c558a0",
+    "path": "verification/phase7d_obligations.json",
+    "expected": "ef764a3c7d833471774401e35892e1460580ee3bc90301a7ad4bc7c63dd9d764",
+    "blob": "2af7466da7594e7249a9fc8faac65084a65a4182"
+  }
+]
