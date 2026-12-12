@@ -93,3 +93,18 @@ jobs:
           name: crv-phase8e2-strategies-python-${{ matrix.python }}
           path: ${{ runner.temp }}/crv-phase8e2-strategies.json
           if-no-files-found: error
+
+      - name: Replay Phase 8E.3 adversarial sensitivity across distributions
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          script="$GITHUB_WORKSPACE/examples/migration_sensitivity.py"
+          wheel/bin/python -I "$script" > crv-phase8e3-sensitivity.json
+          sdist/bin/python -I "$script" > crv-phase8e3-replay.json
+          cmp crv-phase8e3-sensitivity.json crv-phase8e3-replay.json
+          sha256sum crv-phase8e3-sensitivity.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crv-phase8e3-sensitivity-python-${{ matrix.python }}
+          path: ${{ runner.temp }}/crv-phase8e3-sensitivity.json
+          if-no-files-found: error

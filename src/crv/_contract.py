@@ -27,6 +27,7 @@ SCHEMAS = frozenset({
     "dependency_completion_policy", "evidence_conditioned_assessment",
     "migration_report", "migration_comparison",
     "migration_strategy_family", "migration_strategy_assessment",
+    "migration_sensitivity_study", "migration_sensitivity_assessment",
 })
 
 
