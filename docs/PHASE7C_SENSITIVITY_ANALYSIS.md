@@ -1,0 +1,16 @@
+# Phase 7C sensitivity analysis
+
+**Proposed / Modeled.** Subgroup, sample-size and leave-one-seed-out summaries are descriptive. The primary thresholds and seed-cluster sample are fixed in the [confirmatory protocol](PHASE7C_CONFIRMATORY_PROTOCOL.md).
+
+| Question | Sensitivity observed | Scope |
+| --- | --- | --- |
+| Generator family and concentration | At full administrative replacement, mean losses were 0.625 roots in dispersed and grouped inventories and 0.438 in uneven inventories. The infrastructure singleton increase was 64.6 pp for low density and 39.6 pp for high density. | Family and graph size are paired in this generator. The density contrast is descriptive across seed-defined conditions. |
+| Mathematical coupling | The mean infrastructure singleton increase was 40.0 pp with directed reductions and 57.6 pp without. | The baseline risk and inventories also differ between these strata. |
+| Budget and rotation | For mobile minus static, mean ΔJ₂ was 0.375 h at b=1 and 3.063 h at b=2. It was 0 h in eight nonrotating schedules and 2.292 h in 24 rotating schedules. Mean normalized ΔJ₃ was positive in each subgroup. | Rotation is co-indexed with budget in this generator. Nonrotating schedules are all at b=1. These comparisons do not independently identify causal effects of rotation or budget. |
+| Remediation timing | Early versus late remediation gave both positive and negative differences for J₂ and J₃. | The two allowed-transition families are not nested. |
+| Capacity, horizon, settlement and fees | The unconditional batch J₃ penalty averaged 9.51 pp in nonbinding fee cells and 2.95 pp in binding cells. It ranged from 5.40 to 7.19 pp across capacities. | Seed rules co-index capacity, horizon and delay regimes. Compare policies within a cell. Between-regime means cannot isolate a resource or delay effect. |
+| Outcome censoring | Batch was higher in all 20 jointly completed pairs and in 52 of 64 unconditionally. The completion-first oracle's normalized mean difference changed from −1.65 pp overall to +0.23 pp after conditioning. | Remaining asset value is retained at horizon. Missing completion times never become completed observations. |
+| Seed selection and sample size | T1 means at prefixes 8, 16 and 32 were 1.250, 1.563 and 1.719 h. M1 means were 2.38, 3.94 and 6.23 pp. Leave-one-cluster-out ranges were [1.516, 1.774] h for T1 and [5.93, 7.35] pp for M1. | Prefixes share clusters and are descriptive. Full-sample intervals remain the registered results. |
+| Candidate timeout and bounded optima | Nine optimum layers were interrupted during witness counting at 2,400 candidates. The separately labeled 24,000-candidate replay completed all nine. | The primary results retain missing witness counts. All structural cut intervals were degenerate, so cut-valued contrasts required no point substitution. No wall-clock timeout preference was tested. |
+
+The shortest grid spacing is 25 percentage points of component coverage, rounded down to a whole component. Neither these grid observations nor their monotone-addition constraint characterize a mathematical phase transition. The full [summary](../reports/phase7c/summary.json) preserves familywise and ordinary uncertainty intervals, all seed-prefix estimates, and denominator and ordering diagnostics.

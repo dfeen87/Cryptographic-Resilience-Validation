@@ -1,0 +1,83 @@
+{
+  "classification": "Proposed / Modeled",
+  "datasets": {
+    "adverse_registry": {
+      "rows": 138,
+      "sha256": "aa83210a68799793decf28ab4290a1eb0bdbf1e0d450a9f9aa108a9884d87386"
+    },
+    "architectures": {
+      "rows": 32,
+      "sha256": "5dbd20e598a22812e26f9e96b6b634f8a52634b752b54f1c3ba08611f0f2d506"
+    },
+    "exploratory_limits": {
+      "rows": 96,
+      "sha256": "bedfe12d1006fd1967493901e8918239375b488dd07edea80f748e5d58c90ace"
+    },
+    "migration": {
+      "rows": 32,
+      "sha256": "6fd675048d4f8680e0028b3eda1c9082e96aab164d4319a686a056057403aaf1"
+    },
+    "structural": {
+      "rows": 96,
+      "sha256": "3bac16c93df7d1a2e014ed91a6c8326a2805c8c9f3e03024bc0b12114ab487fb"
+    },
+    "trajectories": {
+      "rows": 32,
+      "sha256": "24616b879b9f011d997b75c2c3cded174fd15a38a2a6500b78fa8ed829cccd28"
+    }
+  },
+  "environment": {
+    "node": "v24.3.0",
+    "platform": "macOS-26.7.4-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]",
+    "z3": "Z3 version 4.16.0 - 64 bit"
+  },
+  "implementation_commit": "97ee80afda65ef6049a2738f8a496579d93bb05c",
+  "protocol_commit": "61514f1abb79ed35b545b034446ad3a15f728d0f",
+  "runtime_seconds": 14.661,
+  "seeds": [
+    704101,
+    704138,
+    704175,
+    704212,
+    704249,
+    704286,
+    704323,
+    704360,
+    704397,
+    704434,
+    704471,
+    704508,
+    704545,
+    704582,
+    704619,
+    704656,
+    704693,
+    704730,
+    704767,
+    704804,
+    704841,
+    704878,
+    704915,
+    704952,
+    704989,
+    705026,
+    705063,
+    705100,
+    705137,
+    705174,
+    705211,
+    705248
+  ],
+  "source_sha256": {
+    "docs/PHASE7C_CONFIRMATORY_PROTOCOL.md": "ed4cd5f0aa28edd9be722bb6401fb55546545b9c8b16e2256c3505f0e2377ebe",
+    "experiments/phase7c_figures.py": "e25662a7b4f37246ace1717d762cd86d490f162c6cef04d96e113b71c6a9addb",
+    "experiments/phase7c_protocol.json": "28b63a987e7a62f343855e60f15ba85932f548e8b56f6224e852054bba6a7b82",
+    "experiments/phase7c_run.py": "0657ffae54795e4268a4ccbe6cd165aec1703933c1f6a8734a023b5c2d0bab51",
+    "experiments/phase7c_stats.py": "d1b3aa09b97a5b8b921bfba7ebe51d3b2c5268d2c40c22d761a94efe4d573bac",
+    "experiments/phase7c_structure.py": "5bb2061e6630190af40fc58b8b4154d9d7c170a35d18b1950d2d39f3f3a0fa8e",
+    "experiments/phase7c_temporal.py": "d5413af1012d15f8018dbb30b9ddaab8556add511a534a79e92ee62193921b0d",
+    "test_phase7c.py": "0b59a1626643e4303c9bc2394a7fb30dec62538508231cb323a69176279246be"
+  },
+  "summary_sha256": "2b729e0ef8176000150881ef619ce6f252dd905c729f4b6761f22e0265e916b8"
+}
