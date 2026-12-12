@@ -18,6 +18,10 @@ python -m experiments.phase7f_figures --output-dir /tmp/crv-figures
 
 Commands write new outputs separately from archived data. The experimental replay uses Git archive at the named immutable revisions. A prepared source-checked alternative accepts `--worktrees` with subdirectories legacy, 7a, 7b, 7c, 7d and 7d-first. Record exactly how bytes were verified. The frozen first 7D mutation exits nonzero and the replay harness treats that result as expected. The benchmark CLI checks the frozen configuration digest. Figure assembly reads the archived datasets and writes an explicit source map. To rerender the frozen Phase 7C SVGs without writing to its archive, copy `reports/phase7c/summary.json` to an empty directory and pass that directory to `python -m experiments.phase7c_figures`. Use a new directory every time you compare two runs so that commands cannot consume stale outputs.
 
+## Current repository layout
+
+The regression sources now reside in [tests/](../tests/README.md), unchanged byte for byte. The quick and integrity entry points reconstruct their historical paths inside a temporary compatibility workspace; the frozen Phase 7C and 7D source manifests remain unchanged. Run those entry points from a full Git checkout. Direct phase-specific historical commands should be run at the corresponding pinned revision, not by treating the relocated source tree as the old layout.
+
 ## Phase 7F figure correction
 
 The original figure and renderer are preserved for historical replay. To verify the corrected display figure, run `python scripts/verify_phase7f_figure_correction.py`. To reproduce the label-only correction into a fresh destination, run `python scripts/verify_phase7f_figure_correction.py --output /tmp/evidence_overview_corrected.svg`. See the [figure erratum](PHASE7F_FIGURE_ERRATUM.md) for the exact correction and source hashes.

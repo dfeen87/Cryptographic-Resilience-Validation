@@ -261,8 +261,8 @@ Cryptographic-Resilience-Validation/
 ├── archive/                      Pre-Phase 7A exploratory baseline
 │   └── gemini/                   Original supplied artifacts (immutable paths)
 ├── .github/workflows/             CI and full-reproduction automation
-├── appendix_bcd_validation_engine.py
-├── test_*.py                     Regression entry points
+├── appendix_bcd_validation_engine.py  Core engine and stable CLI
+├── tests/                        Regression modules and relocation receipt
 ├── requirements-figures.txt      Figure rendering dependency
 ├── CITATION.cff                  Citation metadata
 ├── LICENSE                       MIT license
@@ -279,10 +279,10 @@ Cryptographic-Resilience-Validation/
 | [scripts](scripts/) | Historical fixture comparison and audit tools |
 | [Pre-Phase 7A exploratory baseline](archive/README.md) | Original supplied simulator and candidate artifacts, retained for provenance rather than treated as corrected reference code |
 | [Validation engine](appendix_bcd_validation_engine.py) | Corrected core engine and established root-level import entry point |
-| Root-level regression modules | Preserved paths for reproducible test discovery, archived source identities and documented execution commands |
+| [tests](tests/) | Original regression modules, preserved byte for byte; see the test guide for the compatibility runner |
 | [Artifact index](reports/phase7f/artifact_index.json) | File-level integrity inventory for the delivered package |
 
-The archive and root-level executable/test paths intentionally remain stable. Renaming or moving them would change historical source identities, replay commands and integrity checks. Logical organization is documented here rather than rewriting the frozen computational structure.
+The regression modules are organized in [tests/](tests/README.md). Their historical bytes and original path identities are preserved through the relocation receipt and a temporary compatibility workspace. Use the documented quick/integrity commands rather than direct unittest discovery. The validation engine and original archive paths remain stable for their established imports and provenance.
 
 ## Research initiative status
 

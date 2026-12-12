@@ -199,6 +199,12 @@ def worktree_snapshots(dest):
 
 
 def integrity(out=None):
+    if (ROOT / "tests/layout.json").is_file() and (ROOT / "tests/test_phase7c.py").is_file():
+        command = [PY, str(ROOT / "scripts/run_research_checks.py"), "integrity"]
+        if out is not None:
+            command.extend(["--output-dir", str(out.resolve())])
+        subprocess.run(command, cwd=ROOT, check=True)
+        return
     for module,path in (("phase7b_run","phase7b"),("phase7c_run","phase7c"),("phase7d_verify","phase7d")):
         subprocess.run([PY,"-m","experiments."+module,"--verify","--output-dir","reports/"+path],cwd=ROOT,check=True)
     if out:
@@ -213,6 +219,9 @@ def main():
     p.add_argument("--worktrees",type=Path,help="Previously source-verified snapshots")
     args=p.parse_args()
     if args.mode=="quick":
+        if (ROOT / "tests/layout.json").is_file() and (ROOT / "tests/test_phase7c.py").is_file():
+            subprocess.run([PY, str(ROOT / "scripts/run_research_checks.py"), "quick"], cwd=ROOT, check=True)
+            return
         subprocess.run([PY,"-m","unittest","-q"],cwd=ROOT,check=True)
         subprocess.run(["node","scripts/check_original_js_fixtures.cjs"],cwd=ROOT,check=True)
         return
