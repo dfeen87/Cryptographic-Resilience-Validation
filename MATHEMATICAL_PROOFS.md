@@ -2,7 +2,7 @@
 
 **Author:** Don Michael Feeney Jr.  
 **Affiliation:** Member of Information Physics Institute  
-**Status:** Phase 9A — specification and proof obligations; no theorem is claimed proved by this increment.  
+**Status:** Phase 9A — specification and foundational deductive proofs (CRV-LEM-001, CRV-LEM-002, CRV-THM-001); remaining obligations registered.  
 **Computational baseline:** SDK v1.2.0 development source, Phase 8F closure commit d294012ce12edea48a73002c1ad43a965d4c0af3. The published v1.2.0 tag predates Phase 8F.
 
 ## Research purpose and proof discipline
@@ -23,8 +23,8 @@ A result may have several labels. CI success cannot promote a registered theorem
 
 | Phase | Section | Status |
 |---|---|---|
-| 9A | Definitions, axioms and theorem specification | Defined / registered |
-| 9B | Structural and residual-cut correspondence | Registered |
+| 9A | Definitions, axioms, theorem specification and foundational proofs | Defined / three results deductively proved |
+| 9B | Structural and residual-cut correspondence | Foundational results proved in 9A.1; remaining obligations registered |
 | 9C | Migration conservation and recurrence correctness | Registered |
 | 9D | Adversarial monotonicity, invariance and Pareto correctness | Registered |
 | 9E | Machine-checked formalization | Planned |
@@ -88,7 +88,7 @@ $$
 H_F(c;A)=\{r\in A\setminus F:c\in B(\{r\})\}.
 $$
 
-The proposed dual query minimizes the number of selected roots that intersect every $H_F(c;A)$ for $c\in T_F$, then takes the minimum over T. The minimum over zero constraints is zero; an empty required hit set makes that target unreachable. The correspondence is a registered obligation, not an assumed theorem. Phase 9B must justify it using union-preserving reduction closure.
+The proposed dual query minimizes the number of selected roots that intersect every $H_F(c;A)$ for $c\in T_F$, then takes the minimum over T. The minimum over zero constraints is zero; an empty required hit set makes that target unreachable. The correspondence is not assumed: Section 9A.1 proves it using union-preserving reduction closure.
 
 ### CRV-DEF-005 — Fixed schedules and value-preserving lineage
 
@@ -226,7 +226,109 @@ For declared completion families (Phase 8D), each model is a fixed alternative e
 
 Unknown dependency/route/asset coverage, nonzero unresolved asset value or empty admissible states block exact migration metrics. A bounded cut has a feasible upper witness and a lower bound certified by completed search layers; not all bounded results are exact. Rejected inputs or resource-limit errors are not numerical assessments. The abstract theorem is not limited by the concrete SDK caps, but any implementation correspondence claim must restrict its domain to successful accepted inputs and the actual algorithm branch. Current SDK exact migration limits include eight roots, 64 failure states and 2,000,000 conservative cut-work units; structural schema allows 24 roots and the larger-search branch caps examined combinations at 2,048. These are implementation limits, not mathematical axioms.
 
-## 9B — Registered structural proof obligations
+### 9A.1 — Foundational deductive proofs: reduction closure and residual-cut equivalence
+
+**Evidence status:** Deductively proved within the abstract model of DEF-001–004 and H1. These results precede the remaining Phase 9B structural obligations. They are not machine-checked and do not prove Python implementation refinement or operational security.
+
+#### CRV-LEM-001 — Union-preserving reduction closure and blast radius
+
+**Hypotheses.** Let R, C, I, D be as in DEF-001. Let $D^*$ be reflexive-transitive reachability; no acyclicity assumption is needed.
+
+**Statement.** The closure operator is extensive, monotone and idempotent. For every indexed family $(F_j)_{j\in J}$ of subsets of R, including the empty family,
+
+$
+\operatorname{cl}_D\left(\bigcup_{j\in J}F_j\right)
+=\bigcup_{j\in J}\operatorname{cl}_D(F_j),
+\qquad
+B\left(\bigcup_{j\in J}F_j\right)=\bigcup_{j\in J}B(F_j).
+$
+
+**Proof.** Reflexivity of $D^*$ gives $F\subseteq\operatorname{cl}_D(F)$. If $F\subseteq G$, every reachability witness originating in F also originates in G, proving monotonicity. If $r\in\operatorname{cl}_D(\operatorname{cl}_D(F))$, there are $f\in F$ and $s\in R$ with $fD^*s$ and $sD^*r$. Transitivity yields $fD^*r$, so $r\in\operatorname{cl}_D(F)$. Extensivity gives the reverse inclusion, proving idempotence.
+
+For arbitrary unions, membership of r in the left-hand closure is equivalent to existence of some $f\in\bigcup_jF_j$ with $fD^*r$. Such an f belongs to at least one $F_j$, and conversely any reachability witness from an $F_j$ is a witness from the union. This proves the closure equality, including the empty case, for which no witness exists.
+
+For a component c, membership in the blast radius of the union is equivalent to
+
+$
+I(c)\cap\bigcup_{j\in J}\operatorname{cl}_D(F_j)\ne\varnothing.
+$
+
+This holds iff there exists j with $I(c)\cap\operatorname{cl}_D(F_j)\ne\varnothing$, exactly membership in the union of blast radii. Hence both equalities hold. In particular,
+
+$
+B(F\cup X)=B(F)\cup\bigcup_{r\in X}B(\{r\}).
+$
+
+The proof uses the binary reachability relation and OR-incidence definition; it does not require or imply transitivity of shared dependencies. $\square$
+
+#### CRV-LEM-002 — Residual hitting-set feasibility correspondence
+
+**Hypotheses.** DEF-001–004 and CRV-LEM-001. Fix prior failures $F\subseteq R$, allowed additional roots $A\subseteq R$, a target $T\in\mathcal T$, and candidate initiators $X\subseteq A\setminus F$.
+
+**Statement.**
+
+$
+T\subseteq B(F\cup X)
+\iff
+\forall c\in T\setminus B(F): X\cap H_F(c;A)\ne\varnothing.
+$
+
+**Proof.** Suppose $T\subseteq B(F\cup X)$. Take any $c\in T\setminus B(F)$. By CRV-LEM-001, c must belong to $B(\{r\})$ for some $r\in X$, since c is not in $B(F)$. Because $X\subseteq A\setminus F$, this r lies in $H_F(c;A)$, and thus the required intersection is nonempty.
+
+Conversely, suppose every required intersection is nonempty. Each c in $T\setminus B(F)$ therefore lies in $B(\{r\})$ for some $r\in X$. CRV-LEM-001 places every such c in $B(F\cup X)$. The remaining components of T lie in $B(F)$ and hence also in $B(F\cup X)$. Together these give $T\subseteq B(F\cup X)$.
+
+When $T\setminus B(F)=\varnothing$, the universal condition is vacuously true, including for $X=\varnothing$. If a required hit set is empty, neither side is satisfiable for any allowed X. $\square$
+
+#### CRV-THM-001 — Residual minimum-cut / minimum hitting-set equivalence
+
+**Hypotheses.** DEF-001–004, H1 and CRV-LEM-002. All initiating roots have unit cardinality cost. The family $\mathcal T$ may be empty.
+
+For each target define the extended hitting-set minimum
+
+$
+m_T(F;A)=\min\left\{
+|X|: X\subseteq A\setminus F,\ 
+\forall c\in T\setminus B(F),\ X\cap H_F(c;A)\ne\varnothing
+\right\}.
+$
+
+The minimum of an empty feasible family is $+\infty$.
+
+**Theorem.**
+
+$
+\boxed{\kappa_{\mathcal T}(F;A)=\min_{T\in\mathcal T}m_T(F;A).}
+$
+
+Moreover, if the cut is finite, an additional-root set of that minimum size is feasible for the original compromise predicate. The minimum witnesses of the two formulations, considered across all alternative targets, coincide.
+
+**Proof.** For each target T let $\mathcal X_T$ be the family of allowed additional-root sets satisfying the residual hitting-set constraints, and let
+
+$
+\mathcal X=\{X\subseteq A\setminus F:\psi_{\mathcal T}(F\cup X)=1\}.
+$
+
+DEF-002 and CRV-LEM-002 give, for every allowed X,
+
+$
+X\in\mathcal X
+\iff\exists T\in\mathcal T:\ T\subseteq B(F\cup X)
+\iff\exists T\in\mathcal T:\ X\in\mathcal X_T.
+$
+
+Therefore $\mathcal X=\bigcup_{T\in\mathcal T}\mathcal X_T$.
+
+If $\mathcal X$ is empty, every $\mathcal X_T$ is empty (or there are no targets), and both sides of the asserted equality are infinity. Otherwise, finiteness of R implies finiteness of the nonempty feasible family. Choose $X^*\in\mathcal X$ with minimum cardinality k. Some target $T^*$ satisfies $X^*\in\mathcal X_{T^*}$, so $m_{T^*}(F;A)\le k$. Conversely, every member of every $\mathcal X_T$ belongs to $\mathcal X$, and therefore every finite $m_T(F;A)$ is at least k. The minimum over targets is exactly k.
+
+The same feasible-family equality proves the witness assertion: the cardinality-k members of $\mathcal X$ are exactly the cardinality-k members of the union of the hitting-set families. No larger set can be a minimum witness in the original problem. This establishes the theorem. $\square$
+
+**Boundary checks.** If some target is already compromised, its residual constraint family is empty and $X=\varnothing$ attains cut zero. If no target is reachable with the allowed roots, the cut is infinity, not a numerical measurement of physical security. An empty target family is a distinct instance of infinity. Unknown model coverage is not one of these mathematical infinity cases; the theorem is about the specified graph and target family.
+
+**Why the binary/OR hypotheses matter.** As a countermodel outside DEF-001, take roots a, b, z; a single component c depending on z; no prior failures; allowed initiators $\{a,b\}$; target $\{c\}$. Replace binary reduction closure with a joint-trigger rule in which z fails only when both a and b initiate. Neither singleton compromises c, but the pair does. The original minimum is 2 while the singleton-derived hit set is empty and the dual minimum is infinity. Thus the theorem cannot be extended to arbitrary synergistic compromise rules by merely retaining the same singleton hitting-set construction.
+
+**Implementation correspondence.** The definitions correspond to [HypergraphSpec and solve_min_cut_id_mhs](appendix_bcd_validation_engine.py), including residual candidate roots, single-root footprints and disjunctive target handling. The proof establishes mathematical equivalence of the two optimization formulations. It does not yet prove the cardinality-layer enumeration, pruning, bounded search or implementation refinement; those remain in 9B. The underlying closure and hitting-set principles are established mathematics, not a claim of novel general combinatorial theory.
+
+## 9B — Structural proof obligations and status
 
 | Permanent ID | Statement to prove | Hypotheses / dependencies |
 |---|---|---|
@@ -238,7 +340,7 @@ Unknown dependency/route/asset coverage, nonzero unresolved asset value or empty
 | CRV-THM-004 | Disjunction cut is the minimum of constituent cuts. Governance-only changes preserving settlement footprints leave direct settlement cut unchanged. | DEF-002–003 |
 | CRV-THM-005 | For the bounded search procedure, completed cardinality layers give a sound lower bound and a feasible upper witness gives a sound upper bound; conditional family extrema inherit componentwise bounds. | THM-001–002, explicit search and family hypotheses |
 
-Proofs: reserved for 9B. Do not equate minimum hitting sets with arbitrary graph cuts unless the reduction is proved.
+Proof status: CRV-LEM-001, CRV-LEM-002 and CRV-THM-001 are deductively proved in Section 9A.1 above. CRV-THM-002–005 remain registered for 9B. The equivalence applies to the specified residual initiating-root model, not arbitrary graph cuts.
 
 ## 9C — Registered migration proof obligations
 
@@ -290,6 +392,6 @@ Proof structure: THM-001–002 supply exact cuts; THM-006 supplies stage account
 
 The Phase 8F baseline records 130 tests per installed distribution across Python 3.11–3.14; 640 randomized reference cells; 221,368 enumerated admissible traces in those cells; 120 metamorphic checks; 32 additional sensitivity cells; 24 frontier checks; nine edge controls; zero detected reference mismatches. The counts overlap and do not establish universal correctness.
 
-No theorem in 9A is marked deductively proved or machine-checked. Existing formal/computational results are preserved as evidence for their specific earlier statements, not transferred automatically to these registered theorem formulations.
+Phase 9A.1 establishes CRV-LEM-001, CRV-LEM-002 and CRV-THM-001 deductively under their explicit hypotheses. None of these is yet machine-checked. Other Phase 9 obligations, including CSTRAT, remain registered. Existing formal/computational results are preserved as evidence for their specific earlier statements, not transferred automatically to these theorem formulations.
 
 **Design Top-Down. Verify Bottom-Up. Iterate Across.**
