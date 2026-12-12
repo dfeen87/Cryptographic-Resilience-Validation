@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 import json
 
-from .._contract import Document, Input, canonical, read_document
+from .._contract import Document, canonical, read_document
 from ..adapters.bitcoin_core import WalletObservation
 from ..adapters.bitcoin_core._observation import MAX_MONEY
 from ..api import SDK_VERSION

@@ -43,6 +43,30 @@ and the separate result classes from [Paper II](https://doi.org/10.5281/zenodo.2
 These are point-in-time balances and permitted temporal-gate observations,
 not new migration trajectories.
 
+## Executed verification and gate status
+
+All 67 SDK tests passed in offline wheel and source installs on Python
+3.11–3.14. New controls include exact maturity, height and MTP locktime
+boundaries, node-local disclosure, same-route negative controls, damaged
+or incomplete empirical input and an independently generated synthetic
+report-schema fixture. The 33 scientific regression and 25 formal tests,
+7 original JavaScript fixtures, phase archive integrity and the Phase 7F
+figure correction passed. The wheel and sdist package the unchanged frozen
+research engine.
+
+The [controlled Bitcoin Core 30.2.0 run](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/48997568784/job/150706318529)
+validated the 99/100-confirmation maturity transition, the strict CLTV
+height boundary and four synthetic outputs totaling 20,000,000,000
+satoshis. It preserved unresolved key evidence and unsupported predicates,
+rejected Regtest in the authorized mainnet profile and confirmed that the
+restricted RPC identity could not call a prohibited method.
+
+The archival job then acquired and verified all 100 registered mainnet
+blocks and reproduced the aggregate from the same dataset bytes. The
+[results](PHASE8C1_EMPIRICAL_RESULTS.md) distinguish that completed
+historical research gate from the authorized current-wallet measurement,
+which has no approved synchronized data source in this session.
+
 ## Phase 8D scope
 
 Establish independently evaluated architecture and custody evidence,
