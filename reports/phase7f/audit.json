@@ -21,7 +21,7 @@
   "license_sha256": "69248bb1c5777fc1737cd8dc53c21e78f1c1287116a4b937df707214fa745015",
   "links": {
     "broken": [],
-    "relative_targets_examined": 135,
+    "relative_targets_examined": 168,
     "scope": "Markdown inline destinations, file existence. Anchors and external network availability are excluded."
   },
   "sensitive": {
@@ -32,5 +32,9 @@
     "phase7f_snapshot": "fd187b04ff119c1e52d661549eaeb105cd4e31b4",
     "main_parent": "32d0649758c50518d9c932868c612c37c87ea68b",
     "scope": "README and citation metadata only; original audit findings retained, relative README links rechecked and index refreshed."
+  },
+  "release_navigation": {
+    "base_snapshot": "1130c7fbe25f9f1e2b20a837c884154630c7fda8",
+    "scope": "README and archive navigation; all original source, test, dataset and archived evidence paths preserved. New and revised relative Markdown destinations checked. Original sensitive-pattern findings retained; new prose reviewed, not a new full-history security audit."
   }
 }

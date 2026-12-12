@@ -4,7 +4,9 @@
 
 ### Beyond cryptographic diversity: structural, temporal, and end-to-end security
 
-**A computational and formal research initiative for post-quantum hybrid Bitcoin wallet governance**
+**An open-source computational research initiative for the future of digital trust**
+
+*Research focus: structural, temporal and economic resilience of cryptographic authorization, with post-quantum Bitcoin wallet governance as the primary modeled application.*
 
 **Python · Dependency hypergraphs · Exact combinatorial optimization · Byzantine quorums · SMT-LIB / Z3**
 
@@ -12,17 +14,17 @@
 [![Research status: Proposed / Modeled](https://img.shields.io/badge/Research-Proposed%20%2F%20Modeled-64748b?style=flat-square)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/pull/1)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2563eb?style=flat-square)](LICENSE)
 
-[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=flat-square&logo=python&logoColor=white)](#reproduce-the-research)
+[![Python CI 3.12](https://img.shields.io/badge/Python_CI-3.12-3776AB?style=flat-square&logo=python&logoColor=white)](#reproduce-the-research)
 [![Formal verification: SMT-LIB / Z3](https://img.shields.io/badge/Formal_Verification-SMT--LIB%20%2F%20Z3-5b4b8a?style=flat-square)](#what-the-baseline-actually-establishes)
-[![Verified baseline: CI passed](https://img.shields.io/badge/Pinned_Baseline-CI_passed-22863a?style=flat-square&logo=githubactions&logoColor=white)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/48920473066)
+[![Merged research snapshot: CI passed](https://img.shields.io/badge/Merged_Research_Snapshot-CI_passed-22863a?style=flat-square&logo=githubactions&logoColor=white)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/48933904025)
 
-[Research candidate](https://github.com/dfeen87/Cryptographic-Resilience-Validation/pull/1) · [Verified baseline](https://github.com/dfeen87/Cryptographic-Resilience-Validation/commit/51b9a206631f5dc2d6128eb4f4afeb6d4ad6efcc) · [Validation results](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/48920473066) · [Research limitations](https://github.com/dfeen87/Cryptographic-Resilience-Validation/blob/51b9a206631f5dc2d6128eb4f4afeb6d4ad6efcc/docs/VALIDATION_SCOPE.md)
+[Scientific findings](docs/PHASE7F_SCIENTIFIC_CONSOLIDATION.md) · [Replication guide](docs/PHASE7F_REPLICATION_GUIDE.md) · [Evidence registry](reports/phase7f/evidence_registry.json) · [Limitations](docs/PHASE7F_RESEARCH_LIMITATIONS.md) · [Citation](CITATION.cff)
 
 *Don Michael Feeney Jr. · Member of Information Physics Institute*
 
 </div>
 
-> **Research status — Proposed / Modeled.** This is a prospective computational validation initiative, not a production wallet, cryptographic implementation, or security certification. Physical trust-domain independence and operational deployment resilience remain unestablished. Native post-quantum Layer-1 enforcement is hypothetical. Do not use this software to authorize or safeguard real assets.
+> **Research status — Proposed / Modeled.** This is a completed six-phase computational research package for independent scrutiny, not a production wallet, cryptographic implementation, or security certification. Physical trust-domain independence and operational deployment resilience remain unestablished. Native post-quantum Layer-1 enforcement is hypothetical. Do not use this software to authorize or safeguard real assets.
 
 ---
 
@@ -35,6 +37,41 @@ Combining classical and post-quantum signatures can provide cryptographic divers
 This repository investigates these dependencies explicitly. It treats wallet governance and blockchain consensus as separate enforcement boundaries, evaluates the weakest modeled authorization path, and measures exposure throughout a migration rather than only at its destination.
 
 The scientific objective is **falsification and reproducibility**, not confirmation of a preferred architecture.
+
+## Research at a glance
+
+The six-phase campaign is merged in [PR #1](https://github.com/dfeen87/Cryptographic-Resilience-Validation/pull/1). The [merged scientific snapshot](https://github.com/dfeen87/Cryptographic-Resilience-Validation/commit/1130c7fbe25f9f1e2b20a837c884154630c7fda8) passed [CI](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/48933904025). Results below are scoped to their registered synthetic populations and abstract models, not real-world attack probabilities or security guarantees.
+
+| Dimension | Selected result |
+| --- | --- |
+| Structural | Full-radius infrastructure additions raised singleton-cut incidence by 52.08 percentage points in 96 paired Phase 7C graphs. |
+| Architectural | Governance hardening was masked in all 16 exposed single-family classical controls; other modeled configurations behaved differently. |
+| Temporal | Mobile compromise increased J₂ in 17/32 and J₃ in 30/32 Phase 7C schedules relative to static compromise. |
+| Economic | Lower cumulative exposure can coexist with more unresolved asset value; completion-first and exposure-first objectives need not agree. |
+| Formal | 54 registered Phase 7D outcomes: 22 UNSAT, 29 SAT and 3 finite checks, including feasibility and adverse controls. |
+| Scaling | 175/180 exact cut cardinalities across inventories up to 512 roots; five certified intervals retained. |
+| Reproducibility | 22 historical comparisons classified; no reported unexplained material correctness mismatch, with original archival parity and environment limits retained. |
+
+The [final validation report](docs/PHASE7F_FINAL_VALIDATION_REPORT.md) records 58 passing local Python tests, seven historical JavaScript fixture comparisons and a catalogue of 294 counterexamples, adverse observations and bounded results. These are distinct evidence counts, not independent security proofs. The [mathematical contribution registry](docs/PHASE7F_MATHEMATICAL_CONTRIBUTIONS.md) distinguishes standard mathematical identities from modeling and computational findings; scholarly novelty is not yet established.
+
+![Consolidated scientific evidence](reports/phase7f/evidence_overview.svg)
+
+*Figure source data, denominators and generation instructions: [figure sources](reports/phase7f/figure_sources.json).*
+
+## Verified research navigation
+
+| Phase | Evidence and reproduction |
+| --- | --- |
+| 7A | [Adversarial audit](docs/PHASE7A_ADVERSARIAL_AUDIT.md) |
+| 7B | [Mathematics](docs/PHASE7B_MATHEMATICAL_AUDIT.md) · [Comparative experiments](docs/PHASE7B_COMPARATIVE_RESULTS.md) |
+| 7C | [Preregistered synthetic-population results](docs/PHASE7C_STATISTICAL_ROBUSTNESS.md) · [Sensitivity](docs/PHASE7C_SENSITIVITY_ANALYSIS.md) |
+| 7D | [Transition invariants](docs/PHASE7D_INDUCTIVE_INVARIANTS.md) · [Executable correspondence and limits](docs/PHASE7D_IMPLEMENTATION_CONFORMANCE.md) |
+| 7E | [Replay](docs/PHASE7E_REPRODUCIBILITY_REPORT.md) · [Scaling](docs/PHASE7E_COMPUTATIONAL_SCALING.md) · [Provenance](docs/PHASE7E_PROVENANCE_AND_LIMITATIONS.md) |
+| 7F | [Scientific consolidation](docs/PHASE7F_SCIENTIFIC_CONSOLIDATION.md) · [Hypotheses](docs/PHASE7F_HYPOTHESIS_ASSESSMENT.md) · [Replication guide](docs/PHASE7F_REPLICATION_GUIDE.md) · [Final validation](docs/PHASE7F_FINAL_VALIDATION_REPORT.md) |
+
+[Consolidated evidence registry](reports/phase7f/evidence_registry.json) · [Counterexamples and bounded results](docs/PHASE7F_COUNTEREXAMPLE_CATALOGUE.md) · [Research artifact index](reports/phase7f/artifact_index.json)
+
+All Phase 7A–7F results are Proposed / Modeled. Manuscript hypotheses H01–H06 remain **NOT ESTABLISHED** under their original criteria.
 
 ## Scientific foundations
 
@@ -177,63 +214,67 @@ No architecture-specific temporal, recovery, or exposure result may be borrowed 
 
 ## Reproduce the research
 
-**The full six-phase research candidate is developed in [PR #1](https://github.com/dfeen87/Cryptographic-Resilience-Validation/pull/1).** For the complete campaign, follow the [replication guide](docs/PHASE7F_REPLICATION_GUIDE.md) using the full commit history. The commands below deliberately check out the original verified baseline, not the final research candidate.
-
-Prerequisites: Git, Python 3.9+ (standard library engine), Node.js 22 for the historical fixture check, and the Z3 command-line executable on PATH. If the repository is private, authorized GitHub access is required.
+Start with the [replication guide](docs/PHASE7F_REPLICATION_GUIDE.md). Use a full Git clone, not a shallow clone or source ZIP: historical replay refers to immutable commits. The recorded reference environment is Python 3.14.6, Node.js 24.3.0 and Z3 4.16.0; routine CI uses Python 3.12 and Node.js 22. The Z3 command-line executable must be installed and available on PATH. Figures additionally require the pinned plotting dependency. See the [environment and provenance record](docs/PHASE7E_PROVENANCE_AND_LIMITATIONS.md) for portability limitations.
 
 ```bash
 git clone https://github.com/dfeen87/Cryptographic-Resilience-Validation.git
 cd Cryptographic-Resilience-Validation
-git checkout 51b9a206631f5dc2d6128eb4f4afeb6d4ad6efcc
 
-python3 --version
-node --version
-z3 --version
+# Check the archived package before generating new files.
+python3 -m experiments.phase7f_package verify
+python3 -m experiments.phase7e_replay integrity --output-dir reports/phase7e
+python3 -m experiments.phase7e_replay quick
 
-python3 -m unittest -v test_appendix_bcd_validation
-node scripts/check_original_js_fixtures.cjs
-python3 -m unittest -v test_formal_verification
+# Reproduce historical evidence and the registered scaling campaign.
+# Use fresh output directories for each execution.
+python3 -m experiments.phase7e_replay replay --output-dir /tmp/crv-replay
+python3 -m experiments.phase7e_scale --output-dir /tmp/crv-scaling
 
-python3 appendix_bcd_validation_engine.py \
-  --seed 20261211 \
-  --summary-only \
-  --json-out validation_report.json
+# Regenerate figures separately from the frozen archives.
+python3 -m pip install -r requirements-figures.txt
+python3 -m experiments.phase7e_figures reports/phase7e --output-dir /tmp/crv-figures
+python3 -m experiments.phase7f_figures --output-dir /tmp/crv-figures
 ```
 
-The formal suite fails if Z3 is missing. The JSON report contains the source SHA-256, runtime metadata, random-query inputs, raw dependency structures, cut witnesses, stage-level UTXO data, adversarial trajectories, predicate evaluations and outstanding limitations.
+For the original historical baseline, use its [pinned source revision](https://github.com/dfeen87/Cryptographic-Resilience-Validation/commit/51b9a206631f5dc2d6128eb4f4afeb6d4ad6efcc) in a separate worktree. Its execution record is distinct from the completed six-phase package. Keep the precise revision, environment, command, seeds, bounds and witnesses when reporting a discrepancy.
 
-Retain the exact input fixtures, commit, seed, environment and output when comparing runs. A generated report is a modeled computational artifact, not evidence of real-world deployment.
+The [routine validation workflow](.github/workflows/validation.yml) checks regression and archive integrity; the [manual full-reproduction workflow](.github/workflows/reproduction.yml) is provided separately. The latter has not been independently executed as part of the archived campaign.
 
-## Repository architecture
+## Repository organization
 
-Paths below refer to the pinned research snapshot; the links remain useful while the draft PR is under review.
+```text
+Cryptographic-Resilience-Validation/
+├── docs/                         Scientific specifications and phase reports
+├── experiments/                  Executable experiments, replay and synthesis
+├── reports/                      Archived datasets, proofs, figures and manifests
+├── verification/                 SMT-LIB models and registered obligations
+├── fixtures/                     Frozen historical topology inputs
+├── scripts/                      Reproducibility and cross-runtime checks
+├── archive/                      Pre-Phase 7A exploratory baseline
+│   └── gemini/                   Original supplied artifacts (immutable paths)
+├── .github/workflows/             CI and full-reproduction automation
+├── appendix_bcd_validation_engine.py
+├── test_*.py                     Regression entry points
+├── requirements-figures.txt      Figure rendering dependency
+├── CITATION.cff                  Citation metadata
+├── LICENSE                       MIT license
+└── README.md                     Research entry point
+```
 
-| Component | Purpose |
+| Directory or file | Purpose |
 | --- | --- |
-| [Validation engine](https://github.com/dfeen87/Cryptographic-Resilience-Validation/blob/51b9a206631f5dc2d6128eb4f4afeb6d4ad6efcc/appendix_bcd_validation_engine.py) | Forward enumeration, dual branch-and-bound, quorum audit, adaptive optimization and report generation |
-| [Regression suite](https://github.com/dfeen87/Cryptographic-Resilience-Validation/blob/51b9a206631f5dc2d6128eb4f4afeb6d4ad6efcc/test_appendix_bcd_validation.py) | Mathematical controls, malformed inputs, topology and evidence checks |
-| [SMT-LIB v4](https://github.com/dfeen87/Cryptographic-Resilience-Validation/blob/51b9a206631f5dc2d6128eb4f4afeb6d4ad6efcc/verification/phase7_appendix_cd_prospective_v4.smt2) | Abstract formal obligations and mutation controls |
-| [Formal test runner](https://github.com/dfeen87/Cryptographic-Resilience-Validation/blob/51b9a206631f5dc2d6128eb4f4afeb6d4ad6efcc/test_formal_verification.py) | Mandatory Z3 outcome verification |
-| [Original safety fixtures](https://github.com/dfeen87/Cryptographic-Resilience-Validation/blob/51b9a206631f5dc2d6128eb4f4afeb6d4ad6efcc/fixtures/original_js_safety.json) | Historical D0–D6 input data |
-| [JavaScript fixture checker](https://github.com/dfeen87/Cryptographic-Resilience-Validation/blob/51b9a206631f5dc2d6128eb4f4afeb6d4ad6efcc/scripts/check_original_js_fixtures.cjs) | Cross-runtime topology provenance check |
-| [Exploratory archive](https://github.com/dfeen87/Cryptographic-Resilience-Validation/tree/51b9a206631f5dc2d6128eb4f4afeb6d4ad6efcc/archive/gemini) | Preserved supplied source and historical reports; not the corrected reference engine |
-| [Validation scope](https://github.com/dfeen87/Cryptographic-Resilience-Validation/blob/51b9a206631f5dc2d6128eb4f4afeb6d4ad6efcc/docs/VALIDATION_SCOPE.md) | Explicit limitations, corrections and research gates |
-| [CI workflow](https://github.com/dfeen87/Cryptographic-Resilience-Validation/blob/51b9a206631f5dc2d6128eb4f4afeb6d4ad6efcc/.github/workflows/validation.yml) | Automated reproducibility and formal checks |
+| [docs](docs/) | Mathematical specifications, frozen protocols, findings and limitations |
+| [experiments](experiments/) | Registered experiment runners, independent computational references, replay and evidence packaging |
+| [reports](reports/) | Raw synthetic datasets, solver outcomes, counterexamples, figures and provenance |
+| [verification](verification/) | Formal verification models and obligation registries |
+| [fixtures](fixtures/) | Historical model inputs |
+| [scripts](scripts/) | Historical fixture comparison and audit tools |
+| [Pre-Phase 7A exploratory baseline](archive/README.md) | Original supplied simulator and candidate artifacts, retained for provenance rather than treated as corrected reference code |
+| [Validation engine](appendix_bcd_validation_engine.py) | Corrected core engine and established root-level import entry point |
+| Root-level regression modules | Preserved paths for reproducible test discovery, archived source identities and documented execution commands |
+| [Artifact index](reports/phase7f/artifact_index.json) | File-level integrity inventory for the delivered package |
 
-## Verified research navigation
-
-| Phase | Evidence and reproduction |
-| --- | --- |
-| 7A | [Adversarial audit](docs/PHASE7A_ADVERSARIAL_AUDIT.md) |
-| 7B | [Mathematics](docs/PHASE7B_MATHEMATICAL_AUDIT.md) · [Comparative experiments](docs/PHASE7B_COMPARATIVE_RESULTS.md) |
-| 7C | [Preregistered synthetic-population results](docs/PHASE7C_STATISTICAL_ROBUSTNESS.md) · [Sensitivity](docs/PHASE7C_SENSITIVITY_ANALYSIS.md) |
-| 7D | [Transition invariants](docs/PHASE7D_INDUCTIVE_INVARIANTS.md) · [Executable correspondence and limits](docs/PHASE7D_IMPLEMENTATION_CONFORMANCE.md) |
-| 7E | [Replay](docs/PHASE7E_REPRODUCIBILITY_REPORT.md) · [Scaling](docs/PHASE7E_COMPUTATIONAL_SCALING.md) · [Provenance](docs/PHASE7E_PROVENANCE_AND_LIMITATIONS.md) |
-| 7F | [Scientific consolidation](docs/PHASE7F_SCIENTIFIC_CONSOLIDATION.md) · [Hypotheses](docs/PHASE7F_HYPOTHESIS_ASSESSMENT.md) · [Replication guide](docs/PHASE7F_REPLICATION_GUIDE.md) · [Final validation](docs/PHASE7F_FINAL_VALIDATION_REPORT.md) |
-
-[Consolidated evidence registry](reports/phase7f/evidence_registry.json) · [Counterexamples and bounded results](docs/PHASE7F_COUNTEREXAMPLE_CATALOGUE.md) · [Research artifact index](reports/phase7f/artifact_index.json)
-
-All Phase 7A–7F results are Proposed / Modeled. Manuscript hypotheses H01–H06 remain **NOT ESTABLISHED** under their original criteria.
+The archive and root-level executable/test paths intentionally remain stable. Renaming or moving them would change historical source identities, replay commands and integrity checks. Logical organization is documented here rather than rewriting the frozen computational structure.
 
 ## Research initiative status
 
@@ -248,13 +289,13 @@ All Phase 7A–7F results are Proposed / Modeled. Manuscript hypotheses H01–H0
 | 7F | Scientific consolidation and replication package | Completed within declared limits |
 | Operational assurance | Physical independence, real certificates, attestation and live cross-runtime verification | Not established |
 
-The Phase 7A–7F research candidate is documented in the [final validation report](docs/PHASE7F_FINAL_VALIDATION_REPORT.md). The report records the original Phase 7F snapshot; subsequent metadata reconciliation is reflected in the current artifact index. Independent external replication, production assurance and manuscript hypotheses H01–H06 remain unestablished.
+The merged Phase 7A–7F research package is documented in the [final validation report](docs/PHASE7F_FINAL_VALIDATION_REPORT.md). The report records the original Phase 7F snapshot; subsequent metadata reconciliation is reflected in the current artifact index. Independent external replication, production assurance and manuscript hypotheses H01–H06 remain unestablished.
 
 ## Evidence policy and collaboration
 
 Use three distinct evidence classes:
 
-- **Observed:** archived measurements or execution traces, with their exact environment and scope. The CI execution above was observed; its simulated security outcomes remain modeled.
+- **Observed:** archived measurements or execution traces, with their exact environment and scope. Recorded CI executions are observed; its simulated security outcomes remain modeled.
 - **Modeled:** conditional mathematical or computational results under explicit assumptions.
 - **Proposed:** architectural designs, experimental hypotheses, and unimplemented verification obligations.
 
