@@ -1,0 +1,247 @@
+{
+  "classification": "Proposed / Modeled",
+  "baseline_commit": "51b9a206631f5dc2d6128eb4f4afeb6d4ad6efcc",
+  "execution_evidence": "phase7a_experiment.json",
+  "records": [
+    {
+      "id": "P7A-01",
+      "manuscript": "B.4; C.8, pp. 38, 49",
+      "input": {
+        "root_inventory": [
+          "a"
+        ],
+        "targets": [],
+        "F": [
+          "unknown"
+        ]
+      },
+      "baseline_behavior": "Both cut solvers returned infinity before validating F; unknown allowed IDs were silently intersected away.",
+      "corrected_outcome": "Validate F and allowed roots before all early exits; both solvers raise ValueError.",
+      "limitations": "Finite declared inventory.",
+      "verification": {
+        "command": "python3 -m unittest test_phase7a_audit.TestCounterexamples.test_unknown_cut_query_rejected_before_early_returns",
+        "outcome": "pass"
+      }
+    },
+    {
+      "id": "P7A-02",
+      "manuscript": "C.10, pp. 49–50",
+      "input": {
+        "known_root": "d_unk",
+        "stratum": "math",
+        "reduction": [
+          "d_unk",
+          "d_unk"
+        ],
+        "C_unk": [
+          "x"
+        ]
+      },
+      "baseline_behavior": "The synthetic root overwrote the existing mathematical root's type and made a valid reduction invalid.",
+      "corrected_outcome": "Allocate a fresh synthetic root. The lower cut is 1 with both original and added singleton witnesses.",
+      "limitations": "At most one added root with trivial closure and declared blast-radius bounds.",
+      "verification": {
+        "command": "python3 -m unittest test_phase7a_audit.TestCounterexamples.test_open_world_unknown_root_is_fresh",
+        "outcome": "pass"
+      }
+    },
+    {
+      "id": "P7A-03",
+      "manuscript": "B.4, B.9–B.10; C.7, pp. 38, 41, 48",
+      "input": {
+        "targets": [],
+        "stage_dwells": [
+          1,
+          1
+        ],
+        "budget": 0,
+        "k_target": 1000000
+      },
+      "baseline_behavior": {
+        "J1": 999999,
+        "J2_hours": 2,
+        "both_migration_implementations_agreed": true
+      },
+      "corrected_outcome": {
+        "J1": "infinity",
+        "JSON_encoding": null,
+        "J2_hours": 0,
+        "one_stage_and_zero_duration": "invalid"
+      },
+      "limitations": "Fixed supplied schedule and an exact search inside the engine's state limit.",
+      "verification": {
+        "command": "python3 -m unittest test_phase7a_audit.TestCounterexamples.test_empty_clutter_is_infinite_throughout_migration",
+        "outcome": "pass"
+      }
+    },
+    {
+      "id": "P7A-04",
+      "manuscript": "C.4–C.6, p. 48",
+      "input": {
+        "stage_targets": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ]
+        ],
+        "a_stratum": "infra",
+        "b_stratum": "auth",
+        "budget": 1,
+        "verified_remediation": {}
+      },
+      "baseline_behavior": "J2 = 2 by dropping a solely because of its stratum.",
+      "corrected_outcome": "J2 = 1 without remediation; explicitly admitting release of a on the transition permits J2 = 2.",
+      "limitations": "Remediation declarations stand for independently verified events; the model currently takes a uniform acquisition cap.",
+      "verification": {
+        "command": "python3 -m unittest test_phase7a_audit.TestCounterexamples.test_remediation_requires_declared_incoming_transition",
+        "outcome": "pass"
+      }
+    },
+    {
+      "id": "P7A-05",
+      "manuscript": "B.11; D.13–D.14, pp. 42–43, 62",
+      "input": {
+        "asset_sats": 7,
+        "hours": [
+          1,
+          1
+        ],
+        "threshold": 2,
+        "takeover_cut": 1,
+        "spending_cut": 2
+      },
+      "baseline_behavior": "Global governance targets counted a takeover-only path as an exposed spend; J3 = 14 satoshi-hours.",
+      "corrected_outcome": "Explicit per-output governance-spend targets give J3 = 0, while the composite architecture J1 stays 1.",
+      "limitations": "Historical fixtures keep their declared all-governance-paths assumption. Script and inventory authenticity remain open.",
+      "verification": {
+        "command": "python3 -m unittest test_phase7a_audit.TestCounterexamples.test_unique_utxo_exposure_can_exclude_unrelated_takeover_path",
+        "outcome": "pass"
+      }
+    },
+    {
+      "id": "P7A-06",
+      "manuscript": "C.11–C.11c; B.11, pp. 42–43, 50–51",
+      "input": {
+        "compromised_credential": "cred_v1",
+        "direct_L1_key": true,
+        "wallet_epoch_after": 2,
+        "ticks_after_release": 3
+      },
+      "baseline_behavior": "The wallet released and exposure ticks stayed at 0 even though the Layer-1 exposure flag persisted. There was no restored-graph input.",
+      "corrected_outcome": "Release still affects wallet policy only. Layer-1 exposure increases by 3 ticks. An explicitly supplied weak restored graph denies release.",
+      "limitations": "Layer-1 remediation and concrete transition evidence are outside this model.",
+      "verification": {
+        "command": "python3 -m unittest test_phase7a_audit.TestCounterexamples.test_release_uses_restored_cut_and_retains_l1_exposure",
+        "outcome": "pass"
+      }
+    },
+    {
+      "id": "P7A-07",
+      "manuscript": "C.2, A1, A4, A6–A8, pp. 45–46",
+      "input": {
+        "read_quorum": 2,
+        "certified_responses": [
+          {
+            "id": "W1",
+            "seq": 12,
+            "nonce": 3
+          },
+          {
+            "id": "W2",
+            "seq": 12,
+            "nonce": 4
+          }
+        ]
+      },
+      "baseline_behavior": "The inlined maximum selected nonce 3 or 4 depending on response order; context verifier relied on the generator's hidden commit truth.",
+      "corrected_outcome": "Reject duplicated identity or conflicting valid tuple. Under the A7 mutation, a valid-marked proposal still defeats selection.",
+      "limitations": "Membership and certification inputs are abstract. Actual commitment soundness and network liveness are separate obligations.",
+      "verification": {
+        "command": "python3 -m unittest test_phase7a_audit.TestCounterexamples.test_checkpoint_selection_requires_distinct_ids_and_unique_tuples",
+        "outcome": "pass"
+      }
+    },
+    {
+      "id": "P7A-08",
+      "manuscript": "B.6; Proposition C.1, pp. 39, 44–45",
+      "input": {
+        "config": "reconstructed D1",
+        "root": "a_ECC",
+        "path": "spend_live"
+      },
+      "baseline_behavior": "A hardness-assumption failure was counted as a replica outage by reusing safety dependency incidence.",
+      "corrected_outcome": "The separately declared outage fixture distinguishes this math failure from a loss of replica availability.",
+      "limitations": "Payload stalling, ordinary outages, authorized alternatives and coverage remain modeled assumptions.",
+      "verification": {
+        "command": "python3 -m unittest test_phase7a_audit.TestCounterexamples.test_mathematical_compromise_does_not_imply_replica_outage",
+        "outcome": "pass"
+      }
+    },
+    {
+      "id": "P7A-09",
+      "manuscript": "D.12, p. 62",
+      "input": {
+        "config": "D7",
+        "asserted_flags": true,
+        "claimed_J3": 0,
+        "J3_max": 0
+      },
+      "baseline_behavior": "Caller assertions yielded ACCEPTED_MODELED_ONLY; repeated HSM records counted as a quorum and a negative J3 passed.",
+      "corrected_outcome": "The full envelope remains NOT_ESTABLISHED; duplicate device capacity fails, negative J3 and mismatched baseline cuts raise ValueError.",
+      "limitations": "All operational evidence and universal trace coverage require separately bound validation.",
+      "verification": {
+        "command": "python3 -m unittest test_phase7a_audit.TestCounterexamples.test_envelope_recomputes_cuts_and_fails_closed_on_evidence",
+        "outcome": "pass"
+      }
+    },
+    {
+      "id": "P7A-10",
+      "manuscript": "C.10a; D.12, pp. 50, 62",
+      "input": {
+        "config": "D0",
+        "b": 0,
+        "k_min": 1,
+        "C_unk": [
+          "l1_classic_script"
+        ]
+      },
+      "baseline_behavior": "UncertaintyBounded was SATISFIED although C.10a was false.",
+      "corrected_outcome": "Reject the failed audit condition even at floor one. Evaluate it also under all budgeted failures.",
+      "limitations": "C_unk applies to the indicated modeled configuration and cut outcome.",
+      "verification": {
+        "command": "python3 -m unittest test_phase7a_audit.TestCounterexamples.test_envelope_requires_c10a_even_at_floor_one",
+        "outcome": "pass"
+      }
+    },
+    {
+      "id": "P7A-11",
+      "manuscript": "D.6, p. 63",
+      "input": {
+        "analyses": [
+          "D2/D3 reconstructed singleton changes",
+          "D4/D5 selected governance paths under ECC failure"
+        ]
+      },
+      "baseline_behavior": "H03 and H05 emitted FALSIFIED_DETERMINISTIC_MODEL_ONLY despite incomplete manuscript comparisons.",
+      "corrected_outcome": "Preserve the model effects and mark H03 and H05 unresolved for the manuscript criteria.",
+      "limitations": "Matched measured baselines, scenarios, and ablation coverage remain open.",
+      "verification": {
+        "command": "python3 -m unittest test_phase7a_audit.TestCounterexamples.test_end_to_end_keeps_unmatched_nulls_unresolved",
+        "outcome": "pass"
+      }
+    }
+  ],
+  "formal_mutations": {
+    "model": "../verification/phase7a_transition_obligations.smt2",
+    "outcomes": {
+      "release-epoch-mutation": "sat",
+      "release-revocation-state-mutation": "sat",
+      "commit-binding-mutation": "sat",
+      "restore-history-mutation": "sat",
+      "bounded-d1-omitted-path-mutation": "sat",
+      "restart-durability-mutation": "sat"
+    }
+  }
+}

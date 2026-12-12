@@ -88,7 +88,7 @@ TRACEABILITY_MATRIX: List[Dict[str, Any]] = [
         "implementation_delta": "Two independently formulated exact solvers (forward iterative-deepening vs. dual hitting-set branch-and-bound with subsumption, unit propagation, and disjoint-packing lower bounds) cross-checked on every query.",
     },
     {
-        "code_symbol": "evaluate_stratum_vector",
+        "code_symbol": "evaluate_architecture_cuts (stratum vectors)",
         "manuscript_ref": "Sec. C.3.1, Eqs. (C.8)-(C.9)",
         "pages_v5": "49",
         "assumptions": "Typed stratum partition Eq. (B.1); unweighted per-stratum initiating root counts.",
@@ -102,7 +102,7 @@ TRACEABILITY_MATRIX: List[Dict[str, Any]] = [
         "implementation_delta": "Computes complete augmented minimum cut kappa_under(F; C_unk) over R^+ = R U {d_unk}, preserving counterexamples where Eq. (C.10a) holds yet kappa_under = 2 < 3.",
     },
     {
-        "code_symbol": "AvailabilityHypergraph.evaluate",
+        "code_symbol": "ArchitectureTopology.availability_hypergraph",
         "manuscript_ref": "Sec. B.3, Eq. (B.6), Prop. B.3; Sec. C.1 (P_rem, d_Wb); Sec. C.3.4 (d_canon)",
         "pages_v5": "39, 44, 51",
         "assumptions": "Explicit unavailability targets M_unavail; separate outage, Byzantine-payload, and canonicalization roots.",
@@ -113,7 +113,7 @@ TRACEABILITY_MATRIX: List[Dict[str, Any]] = [
         "manuscript_ref": "Sec. C.1, Props. C.1-C.2, Def. C.1, Eqs. (C.1)-(C.3), Tables C1a-C1b, A1-A8",
         "pages_v5": "45-47",
         "assumptions": "A1-A8; idealized cryptographic commit-certificate verification (IDEALIZED_CRYPTO_ABSTRACTION).",
-        "implementation_delta": "Exhaustive bounded enumeration of (N,f,q_W,q_R), fault placements, write/read quorums, and Table C1b configurations, plus explicit assumption-violation negative controls (A1, A2, A6, A7). Cryptographic signatures are abstracted.",
+        "implementation_delta": "Exhaustive bounded enumeration of (N,f,q_W,q_R), fault placements and write/read quorums, representative Table C1b controls, and explicit assumption-violation negative controls (A1, A2, A6, A7). Cryptographic signatures are abstracted.",
     },
     {
         "code_symbol": "ContainmentStateMachine",
@@ -130,7 +130,7 @@ TRACEABILITY_MATRIX: List[Dict[str, Any]] = [
         "implementation_delta": "Exact DP over admissible adaptive failure trajectories exporting optimal witness trajectories F*, cross-checked against brute-force enumeration on bounded instances. Distinguishes authorized vs. confirmed UTXO migration.",
     },
     {
-        "code_symbol": "build_historical_d0_d6, build_revised_d7, evaluate_authorization_paths",
+        "code_symbol": "build_historical_d0_d6_and_d7, evaluate_architecture_cuts",
         "manuscript_ref": "Sec. D.1, Def. D.1, Thm. D.1, Eqs. (D.1)-(D.3), Table D1; Sec. D.2-D.3, Eqs. (D.4)-(D.11), Table D2; Sec. D.6, Table D4",
         "pages_v5": "57-63",
         "assumptions": "Exhaustive modeled path set P; explicit plane independence hypotheses D-H1..D-H5.",
@@ -241,24 +241,32 @@ class ExactCutResult:
     cross_validated: bool = False
 
 
+def _cut_universe(
+    spec: HypergraphSpec, assumed_failed: FrozenSet[str], allowed_roots: Optional[FrozenSet[str]]
+) -> Set[str]:
+    roots = set(spec.root_strata)
+    unknown = (assumed_failed | (allowed_roots or frozenset())) - roots
+    if unknown:
+        raise ValueError(f"Unknown cut-query roots for '{spec.name}': {sorted(unknown)}")
+    return (roots if allowed_roots is None else set(allowed_roots)) - assumed_failed
+
+
 def solve_min_cut_id_mhs(
     spec: HypergraphSpec,
     assumed_failed: FrozenSet[str] = frozenset(),
     allowed_roots: Optional[FrozenSet[str]] = None,
 ) -> ExactCutResult:
-    """
+    r"""
     Solver A: Forward iterative-deepening combination enumeration over initiating roots.
     Directly evaluates Eq. (B.4): min { |D'| : D' <= (allowed \ F), psi_S(F U D') = 1 }.
     """
+    avail = sorted(_cut_universe(spec, assumed_failed, allowed_roots))
     if not spec.targets:
         return ExactCutResult(None, tuple(), "SolverA_ID_Combination")
 
     b_f = spec.blast_radius(assumed_failed)
     if any(m <= b_f for m in spec.targets):
         return ExactCutResult(0, (tuple(),), "SolverA_ID_Combination")
-
-    universe = set(spec.root_strata.keys()) if allowed_roots is None else (set(spec.root_strata.keys()) & set(allowed_roots))
-    avail = sorted(universe - set(assumed_failed))
 
     # Precompute single-root blast radii (valid because binary transitive closure distributes over union)
     single_hits: Dict[str, FrozenSet[str]] = {r: spec.blast_radius((r,)) for r in avail}
@@ -284,7 +292,7 @@ def _bnb_hitting_set_single_target(
     comp_hit_sets: List[FrozenSet[str]],
     global_best_k: int,
 ) -> Tuple[Optional[int], Set[Tuple[str, ...]]]:
-    """
+    r"""
     Exact recursive Branch-and-Bound Minimum Hitting Set for one target family {H(c) : c in M\B(F)}.
     Uses subsumption reduction, unit propagation, disjoint-set packing lower bound, and
     disjoint include/exclude branching to enumerate ALL minimum-cardinality hitting sets.
@@ -374,20 +382,18 @@ def solve_min_cut_bnb_dual(
     assumed_failed: FrozenSet[str] = frozenset(),
     allowed_roots: Optional[FrozenSet[str]] = None,
 ) -> ExactCutResult:
-    """
+    r"""
     Solver B: Dual Minimum Hitting Set Branch-and-Bound solver (Sec. 2 dual form).
     Computes H(c) = {r in (allowed \ F) : cl({r}) n S(c) != empty} for each c in M \ B(F),
     solves exact MHS per target M, and takes the minimum across M in M_bad.
     """
+    avail = sorted(_cut_universe(spec, assumed_failed, allowed_roots))
     if not spec.targets:
         return ExactCutResult(None, tuple(), "SolverB_Dual_BnB_MHS")
 
     b_f = spec.blast_radius(assumed_failed)
     if any(m <= b_f for m in spec.targets):
         return ExactCutResult(0, (tuple(),), "SolverB_Dual_BnB_MHS")
-
-    universe = set(spec.root_strata.keys()) if allowed_roots is None else (set(spec.root_strata.keys()) & set(allowed_roots))
-    avail = sorted(universe - set(assumed_failed))
 
     # Build dual incidence: for each component c, roots in avail whose closure hits S(c)
     root_closures: Dict[str, FrozenSet[str]] = {r: spec.closure((r,)) for r in avail}
@@ -545,6 +551,7 @@ class ArchitectureTopology:
     quorum_params: Dict[str, int]  # N, f, q_W, q_R
     hsm_specs: Tuple[Dict[str, Any], ...]
     reductions: Dict[str, FrozenSet[str]] = field(default_factory=dict)
+    outage_component_deps: Optional[Dict[str, FrozenSet[str]]] = None
 
     def path_hypergraph(self, path: str) -> HypergraphSpec:
         return HypergraphSpec(
@@ -575,7 +582,7 @@ class ArchitectureTopology:
         return HypergraphSpec(
             name=f"{self.config_id}::avail_{path_key}",
             root_strata=self.root_strata,
-            component_deps=self.component_deps,
+            component_deps=self.component_deps if self.outage_component_deps is None else self.outage_component_deps,
             targets=self.availability_targets[path_key],
             reductions={},  # outage propagation does not use cryptanalytic reductions
         )
@@ -589,6 +596,9 @@ class ArchitectureTopology:
             "component_deps": {c: sorted(d) for c, d in sorted(self.component_deps.items())},
             "path_targets": {p: [sorted(t) for t in ts] for p, ts in sorted(self.path_targets.items())},
             "availability_targets": {p: [sorted(t) for t in ts] for p, ts in sorted(self.availability_targets.items())},
+            "outage_component_deps": None if self.outage_component_deps is None else {
+                c: sorted(roots) for c, roots in sorted(self.outage_component_deps.items())
+            },
             "quorum_params": dict(self.quorum_params),
             "hsm_specs": list(self.hsm_specs),
             "reductions": {k: sorted(v) for k, v in sorted(self.reductions.items())},
@@ -649,6 +659,10 @@ def evaluate_architecture_cuts(
         "stratum_vector_gov": stratum_vec_gov,
         "stratum_vector_total": stratum_vec_total,
         "availability_cuts": avail_cuts,
+        "availability_dependency_provenance": (
+            "legacy_safety_dependency_proxy" if arch.outage_component_deps is None
+            else "separately_declared_modeled_outages_and_payload_outcomes"
+        ),
     }
 
 
@@ -830,6 +844,14 @@ def _build_plane_architecture(
         "remediation_P_rem": avail_rem_targets,
     }
 
+    # These are fixture-specific outage causes: modeled non-mathematical
+    # disruptions at replicas and witnesses, plus explicit payload/parser outcomes.
+    outage_components = set().union(*(m for targets in availability_targets.values() for m in targets))
+    outage_deps = {
+        c: frozenset(r for r in deps[c] if root_strata[r] != "math")
+        for c in sorted(outage_components)
+    }
+
     return ArchitectureTopology(
         config_id=config_id,
         provenance=provenance,
@@ -840,6 +862,7 @@ def _build_plane_architecture(
         availability_targets=availability_targets,
         quorum_params=q_params,
         hsm_specs=tuple(hsm_specs),
+        outage_component_deps=outage_deps,
     )
 
 
@@ -1014,7 +1037,7 @@ def inject_common_mode_roots(
     injections: Sequence[Tuple[str, str, Sequence[str]]],
     label: str,
 ) -> ArchitectureTopology:
-    """Inject one or more common-mode roots across specified components."""
+    """Inject modeled safety compromise; explicit outage dependencies stay separate."""
     new_strata = dict(arch.root_strata)
     new_deps = {c: set(d) for c, d in arch.component_deps.items()}
     for root_name, stratum, target_comps in injections:
@@ -1034,6 +1057,7 @@ def inject_common_mode_roots(
         quorum_params=arch.quorum_params,
         hsm_specs=arch.hsm_specs,
         reductions=arch.reductions,
+        outage_component_deps=arch.outage_component_deps,
     )
 
 
@@ -1064,9 +1088,12 @@ def evaluate_open_world_uncertainty(
         aug_res = known_res
     else:
         aug_strata = dict(spec.root_strata)
-        aug_strata["d_unk"] = "infra"
+        added_root = "d_unk"
+        while added_root in aug_strata:
+            added_root += "_"
+        aug_strata[added_root] = "infra"
         aug_deps = {
-            c: (d | {"d_unk"} if c in c_unk else d)
+            c: (d | {added_root} if c in c_unk else d)
             for c, d in spec.component_deps.items()
         }
         aug_spec = HypergraphSpec(
@@ -1082,6 +1109,7 @@ def evaluate_open_world_uncertainty(
         "spec_name": spec.name,
         "assumed_failed": sorted(assumed_failed),
         "C_unk": sorted(c_unk),
+        "added_root": added_root if c_unk else None,
         "eq_C10a_holds": eq_c10a_holds,
         "kappa_known_upper": known_res.kappa,
         "kappa_under_lower": aug_res.kappa,
@@ -1142,6 +1170,32 @@ def verify_checkpoint_context(
     return True
 
 
+def select_certified_checkpoint(
+    responses: Sequence[WitnessCheckpoint],
+    read_quorum: int,
+    expected_wallet_id: str,
+    expected_epoch: int,
+    expected_policy_digest: str,
+) -> Optional[WitnessCheckpoint]:
+    """Select one atomic tuple under the stated commit-soundness and membership assumptions."""
+    if type(read_quorum) is not int or read_quorum < 1:
+        raise ValueError("Read quorum must be a positive integer")
+    identities = {cp.witness_id for cp in responses}
+    if len(identities) < read_quorum or len(identities) != len(responses) or "" in identities:
+        return None
+    committed = {}
+    for cp in responses:
+        if not verify_checkpoint_context(
+            cp, expected_wallet_id, expected_epoch, expected_policy_digest, enforce_commit_soundness=False,
+        ):
+            continue
+        # Compare the complete committed payload within the already verified context.
+        previous = committed.setdefault(cp.seq_id, cp)
+        if (previous.nonce, previous.spent_sats, previous.prev_digest) != (cp.nonce, cp.spent_sats, cp.prev_digest):
+            return None
+    return committed[max(committed)] if committed else None
+
+
 def _make_cp(
     wid: str,
     seq_id: int,
@@ -1172,7 +1226,7 @@ def run_exhaustive_byzantine_checkpoint_audit() -> Dict[str, Any]:
     """
     Exhaustively enumerate bounded (N, f, q_W, q_R), fault placements |B| <= f,
     write quorums Q_W, read quorums Q_R, and adversarial strategies under A1-A8,
-    plus Table C1b all 5 hybrid configurations and A1/A2/A6/A7 violation negative controls.
+    plus one pair of controls per hybrid row in Table C1b and A1/A2/A6/A7 negative controls.
     """
     w_old_seq, w_old_nonce, w_old_spent = 10, 41, 140_000
     w_star_seq, w_star_nonce, w_star_spent = 11, 42, 150_000
@@ -1243,19 +1297,12 @@ def run_exhaustive_byzantine_checkpoint_audit() -> Dict[str, Any]:
                                             mask_cex = {"B": sorted(b_set), "Q_W": sorted(qw_set), "Q_R": sorted(qr_set), "attack": attack_mode, "restored": m_val}
 
                                     # 3. Authenticated Dissemination Eq. (C.2): argmax_{CP in S_ver} seq(CP)
-                                    s_ver = [
-                                        cp for cp in cps
-                                        if verify_checkpoint_context(cp, "wallet_alpha", 5, "pol_hash_v5", enforce_commit_soundness=True)
-                                    ]
-                                    if not s_ver:
-                                        if dissem_ok:
-                                            dissem_ok = False
-                                            dissem_cex = {"B": sorted(b_set), "Q_W": sorted(qw_set), "Q_R": sorted(qr_set), "attack": attack_mode, "restored": None}
-                                    else:
-                                        cp_rest = max(s_ver, key=lambda c: c.seq_id)
-                                        if (cp_rest.seq_id, cp_rest.nonce, cp_rest.spent_sats) != (w_star_seq, w_star_nonce, w_star_spent) and dissem_ok:
-                                            dissem_ok = False
-                                            dissem_cex = {"B": sorted(b_set), "Q_W": sorted(qw_set), "Q_R": sorted(qr_set), "attack": attack_mode, "restored_seq": cp_rest.seq_id, "restored_nonce": cp_rest.nonce}
+                                    cp_rest = select_certified_checkpoint(cps, q_r, "wallet_alpha", 5, "pol_hash_v5")
+                                    restored = None if cp_rest is None else (cp_rest.seq_id, cp_rest.nonce, cp_rest.spent_sats)
+                                    if restored != (w_star_seq, w_star_nonce, w_star_spent) and dissem_ok:
+                                        dissem_ok = False
+                                        dissem_cex = {"B": sorted(b_set), "Q_W": sorted(qw_set), "Q_R": sorted(qr_set),
+                                                      "attack": attack_mode, "restored": restored}
 
                     grid_results.append({
                         "N": n, "f": f, "q_W": q_w, "q_R": q_r,
@@ -1269,7 +1316,7 @@ def run_exhaustive_byzantine_checkpoint_audit() -> Dict[str, Any]:
                         "dissemination_cex": dissem_cex,
                     })
 
-    # Exhaustive verification of all 5 fault configurations in Table C1b (Hybrid Eq. (C.3): N=3, q_W=2, f=1)
+    # Representative controls for the 5 fault configurations in Table C1b (Hybrid Eq. (C.3): N=3, q_W=2, f=1)
     table_c1b_rows = [
         {
             "row": 1,
@@ -1386,7 +1433,7 @@ class ContainmentState:
     revocation_complete_verifiers: bool = False
     replacement_bound_valid: bool = False
     continuity_valid: bool = False
-    l1_key_compromised: bool = False
+    exposed_l1_credentials: Set[str] = field(default_factory=set)
 
 
 class ContainmentStateMachine:
@@ -1417,14 +1464,14 @@ class ContainmentStateMachine:
         if type(dt) is not int or dt < 0:
             raise ValueError("Exposure duration must be a nonnegative integer")
         self.state.t += dt
-        for c in self.state.compromised_creds:
+        for c in self.state.compromised_creds | self.state.exposed_l1_credentials:
             self.state.exposure_ticks[c] = self.state.exposure_ticks.get(c, 0) + dt
 
     def inject_compromise(self, cred: str, is_l1_key: bool = False) -> None:
         self.state.compromised_creds.add(cred)
         self.state.exposure_ticks.setdefault(cred, 0)
         if is_l1_key:
-            self.state.l1_key_compromised = True
+            self.state.exposed_l1_credentials.add(cred)
         self.log.append({"event": "compromise", "t": self.state.t, "cred": cred, "is_l1_key": is_l1_key})
 
     def evaluate_A_f(self, cred: str, legit_intent: bool) -> bool:
@@ -1432,9 +1479,11 @@ class ContainmentStateMachine:
         c_valid = cred in self.state.active_creds
         return c_valid and (not legit_intent)
 
-    def cont_valid(self) -> bool:
-        """ContValid(sigma_hat_t; F(t)) fails if L1 key is directly compromised (Prop. B.6 / p. 51)."""
-        return not self.state.l1_key_compromised
+    def cont_valid(self, *, trusted_non_bypassable: Optional[bool] = None) -> Optional[bool]:
+        """A direct Layer-1 path refutes total containment; wallet trust is an explicit input."""
+        if self.state.exposed_l1_credentials:
+            return False
+        return trusted_non_bypassable
 
     def latch_containment(self) -> None:
         self.state.K = 1
@@ -1473,6 +1522,10 @@ class ContainmentStateMachine:
 
     def attempt_policy_update(self, new_epoch: int, enable_cred: str) -> Tuple[bool, str]:
         """Enforce Eq. (B.8): e_{t+1} >= e_t, Ret_t <= Ret_{t+1}, Acc_t n Ret_t = empty."""
+        if type(new_epoch) is not int or new_epoch < 0 or not enable_cred:
+            return False, "INVALID_POLICY_UPDATE"
+        if enable_cred in self.state.compromised_creds | self.state.exposed_l1_credentials:
+            return False, "REJECTED_COMPROMISED_CREDENTIAL"
         if new_epoch < self.state.epoch:
             return False, "REJECTED_EPOCH_REGRESSION_EQ_B8"
         if enable_cred in self.state.retired_creds:
@@ -1492,22 +1545,29 @@ class ContainmentStateMachine:
         replacement_valid: bool,
         continuity_valid: bool,
         active_failed_roots: FrozenSet[str] = frozenset(),
+        restored_gov_spec: Optional[HypergraphSpec] = None,
     ) -> Tuple[bool, Dict[str, Any]]:
         """Enforce Eq. (C.11) and Eq. (C.11a) before allowing K=1 -> K=0 release."""
         if self.state.K != 1:
             return False, {"reason": "NOT_IN_CONTAINMENT"}
 
-        gov_res = solve_min_cut_verified(self.gov_spec, active_failed_roots)
-        resilience_ok = (gov_res.kappa is not None and gov_res.kappa >= self.k_min)
-        epoch_advanced = (self.state.e_lock is not None and new_epoch > self.state.e_lock and new_epoch >= self.state.epoch)
-        no_retired_reenable = (new_cred not in self.state.retired_creds and new_cred not in self.state.compromised_creds and new_cred not in self.state.active_creds)
+        restored_spec = self.gov_spec if restored_gov_spec is None else restored_gov_spec
+        gov_res = solve_min_cut_verified(restored_spec, active_failed_roots)
+        resilience_ok = gov_res.kappa is None or gov_res.kappa >= self.k_min
+        epoch_advanced = (
+            type(new_epoch) is int and self.state.e_lock is not None
+            and new_epoch > self.state.e_lock and new_epoch >= self.state.epoch
+        )
+        unavailable_creds = (self.state.retired_creds | self.state.compromised_creds
+                             | self.state.active_creds | self.state.exposed_l1_credentials)
+        no_retired_reenable = bool(new_cred) and new_cred not in unavailable_creds
 
         checks = {
-            "TrustedRecovery": trusted_recovery,
+            "TrustedRecovery": trusted_recovery is True,
             "epoch_gt_elock": epoch_advanced,
-            "RevocationComplete": revocation_complete,
-            "ReplacementValid": replacement_valid and no_retired_reenable,
-            "ContinuityValid": continuity_valid,
+            "RevocationComplete": revocation_complete is True,
+            "ReplacementValid": replacement_valid is True and no_retired_reenable,
+            "ContinuityValid": continuity_valid is True,
             "kappa_gov_ge_kmin": resilience_ok,
             "kappa_gov_actual": gov_res.kappa,
         }
@@ -1531,6 +1591,7 @@ class ContainmentStateMachine:
             self.state.active_creds.discard(c)
             self.state.retired_creds.add(c)
         self.state.compromised_creds.clear()
+        self.gov_spec = restored_spec
         self.state.epoch = new_epoch
         self.state.active_creds.add(new_cred)
         self.state.exposure_ticks.setdefault(new_cred, 0)
@@ -1639,6 +1700,8 @@ class StageUTXO:
     post_l1_targets: Tuple[FrozenSet[str], ...]  # L1 targets after confirmed migration
     authorized_stage: Optional[int]
     confirmed_stage: Optional[int]  # RecoveryAuthorized != RecoveryConfirmed
+    # None retains the legacy fixture assumption that every governance target can spend this output.
+    spend_governance_targets: Optional[Tuple[FrozenSet[str], ...]] = None
 
     def __post_init__(self) -> None:
         if type(self.value_sats) is not int or not self.utxo_id:
@@ -1680,10 +1743,15 @@ def build_state_augmented_stage_hypergraph(stage: MigrationStageSpec) -> Tuple[H
     per_utxo_specs: Dict[str, HypergraphSpec] = {}
 
     for u in stage.utxos:
+        if u.utxo_id in per_utxo_specs:
+            raise ValueError(f"Duplicate UTXO ID '{u.utxo_id}' in stage {stage.stage_t}")
         is_confirmed = (u.confirmed_stage is not None and stage.stage_t >= u.confirmed_stage)
         u_strata = dict(stage.gov_hypergraph.root_strata)
         u_deps = dict(stage.gov_hypergraph.component_deps)
-        u_targets = list(stage.gov_hypergraph.targets)
+        gov_targets = stage.gov_hypergraph.targets if u.spend_governance_targets is None else u.spend_governance_targets
+        if any(target not in stage.gov_hypergraph.targets for target in gov_targets):
+            raise ValueError("Per-output spend targets must be declared in the stage governance graph")
+        u_targets = list(gov_targets)
 
         if not is_confirmed:
             # Unconfirmed UTXO remains encumbered under pre-migration script roots
@@ -1704,9 +1772,11 @@ def build_state_augmented_stage_hypergraph(stage: MigrationStageSpec) -> Tuple[H
             u_targets.append(t_set)
         else:
             # Confirmed UTXO encumbered under post-migration L1 targets (e.g., 3-family PQ)
+            if not u.post_l1_targets:
+                raise ValueError("Confirmed output requires declared post-migration spending targets")
             for t_post in u.post_l1_targets:
                 for comp in t_post:
-                    if comp not in aug_deps:
+                    if comp not in stage.gov_hypergraph.component_deps:
                         raise ValueError(f"Post-migration L1 target component '{comp}' missing from stage {stage.stage_t}")
                 aug_targets.append(t_post)
                 u_targets.append(t_post)
@@ -1736,6 +1806,7 @@ def solve_exact_adaptive_migration(
     budget_b: int,
     k_target: int,
     remediable_strata: FrozenSet[str] = frozenset({"infra", "auth"}),
+    verified_remediations: Optional[Dict[int, FrozenSet[str]]] = None,
     acquisition_rate_beta: Optional[int] = None,
     restricted_static_family: Optional[Sequence[FrozenSet[str]]] = None,
     verify_bruteforce_if_small: bool = True,
@@ -1747,13 +1818,18 @@ def solve_exact_adaptive_migration(
     for J1, J2, and J3 (in exact integer satoshi-hours) and compares unique UTXO
     exposure vs. credential-weighted exposure index (p. 62).
     """
-    if not stages or type(budget_b) is not int or budget_b < 0 or type(k_target) is not int or k_target < 1:
+    if len(stages) < 2 or type(budget_b) is not int or budget_b < 0 or type(k_target) is not int or k_target < 1:
         raise ValueError("Invalid migration horizon, budget or resilience target")
     if acquisition_rate_beta is not None and (type(acquisition_rate_beta) is not int or acquisition_rate_beta < 0):
         raise ValueError("Invalid acquisition rate")
     for i, st in enumerate(stages):
-        if st.stage_t != i or type(st.dwell_hours) is not int or st.dwell_hours < 0:
+        if type(st.stage_t) is not int or st.stage_t != i or type(st.dwell_hours) is not int or st.dwell_hours < 0:
             raise ValueError("Stages must be consecutive with nonnegative integer dwell")
+    if not any(st.dwell_hours for st in stages):
+        raise ValueError("Migration requires positive elapsed duration")
+    if not remediable_strata <= {"infra", "auth"}:
+        raise ValueError("Only infrastructure and authority roots permit modeled remediation")
+
     # Build unified root universe and stage-augmented hypergraphs
     all_root_strata: Dict[str, str] = {}
     sigma_hats: List[HypergraphSpec] = []
@@ -1769,8 +1845,15 @@ def solve_exact_adaptive_migration(
 
     all_roots = sorted(all_root_strata.keys())
     remediable_roots = frozenset(r for r, s in all_root_strata.items() if s in remediable_strata)
-    non_remediable_roots = frozenset(all_roots) - remediable_roots
+    remediations = {} if verified_remediations is None else verified_remediations
+    for stage_t, roots in remediations.items():
+        if type(stage_t) is not int or not 1 <= stage_t < len(stages) or not roots <= remediable_roots:
+            raise ValueError("Remediation requires eligible roots and a valid incoming stage")
 
+    # Bound this exact implementation before constructing the quadratic transition space.
+    state_count = sum(math.comb(len(all_roots), sz) for sz in range(min(budget_b, len(all_roots)) + 1))
+    if state_count > 2_000:
+        raise ValueError(f"Exact migration search exceeds the 2000-state limit ({state_count}); search not run")
     # Full budget family U_b = {F <= R : |F| <= b}
     u_b: List[FrozenSet[str]] = [
         frozenset(comb)
@@ -1793,13 +1876,7 @@ def solve_exact_adaptive_migration(
 
     for t, st in enumerate(stages):
         # Validate total UTXO inventory uniqueness & BTC max supply bound
-        seen_ids: Set[str] = set()
-        total_sats = 0
-        for u in st.utxos:
-            if u.utxo_id in seen_ids:
-                raise ValueError(f"Duplicate UTXO ID '{u.utxo_id}' in stage {t}")
-            seen_ids.add(u.utxo_id)
-            total_sats += u.value_sats
+        total_sats = sum(u.value_sats for u in st.utxos)
         if total_sats > BTC_MAX_SUPPLY_SATS:
             raise ValueError(f"Stage {t} total supply {total_sats} exceeds 21M BTC")
 
@@ -1810,8 +1887,8 @@ def solve_exact_adaptive_migration(
             f_aug = f_set & frozenset(s_hat.root_strata.keys())
             k_snap = solve_min_cut_verified(st.gov_hypergraph, f_snap).kappa
             k_aug = solve_min_cut_verified(s_hat, f_aug).kappa
-            snap_cuts[t][f_set] = 999_999 if k_snap is None else k_snap
-            aug_cuts[t][f_set] = 999_999 if k_aug is None else k_aug
+            snap_cuts[t][f_set] = math.inf if k_snap is None else k_snap
+            aug_cuts[t][f_set] = math.inf if k_aug is None else k_aug
 
             unique_sum = 0
             cred_sum = 0
@@ -1820,7 +1897,7 @@ def solve_exact_adaptive_migration(
                 u_sp = u_specs[u.utxo_id]
                 f_u = f_set & frozenset(u_sp.root_strata.keys())
                 k_u = solve_min_cut_verified(u_sp, f_u).kappa
-                k_u_val = 999_999 if k_u is None else k_u
+                k_u_val = math.inf if k_u is None else k_u
                 if k_u_val < k_target:
                     exposed_ids[t][f_set].append(u.utxo_id)
                     unique_sum += u.value_sats
@@ -1830,14 +1907,10 @@ def solve_exact_adaptive_migration(
 
     # Admissible transitions F_prev -> F_curr (Eq. (C.4) + remediation + acquisition rate)
     adj_prev: Dict[FrozenSet[str], List[FrozenSet[str]]] = {f: [] for f in u_b}
-    for f_prev in u_b:
-        must_keep = f_prev & non_remediable_roots
-        for f_curr in u_b:
-            if not (must_keep <= f_curr):
-                continue
-            if acquisition_rate_beta is not None and len(f_curr - f_prev) > acquisition_rate_beta:
-                continue
-            adj_prev[f_curr].append(f_prev)
+    for f_curr in u_b:
+        for f_prev in u_b:
+            if acquisition_rate_beta is None or len(f_curr - f_prev) <= acquisition_rate_beta:
+                adj_prev[f_curr].append(f_prev)
 
     # Static objectives over static_family
     best_j1_stat_val: Optional[int] = None
@@ -1850,8 +1923,8 @@ def solve_exact_adaptive_migration(
     best_cred_stat_val = -1
 
     for f_set in static_family:
-        j1_s = min(aug_cuts[t][f_set] for t in range(1, t_len)) if t_len > 1 else aug_cuts[0][f_set]
-        j1_sn = min(snap_cuts[t][f_set] for t in range(1, t_len)) if t_len > 1 else snap_cuts[0][f_set]
+        j1_s = min(aug_cuts[t][f_set] for t in range(1, t_len))
+        j1_sn = min(snap_cuts[t][f_set] for t in range(1, t_len))
         if best_j1_stat_val is None or j1_s < best_j1_stat_val:
             best_j1_stat_val = j1_s
             best_j1_stat_f = f_set
@@ -1873,22 +1946,19 @@ def solve_exact_adaptive_migration(
             best_cred_stat_val = c_s
 
     # Exact Adaptive DP for J1_adapt (Eq. (C.5): min_{1 <= t <= T})
-    INF = 10**9
+    INF = math.inf
     dp1: List[Dict[FrozenSet[str], int]] = [{} for _ in range(t_len)]
     bp1: List[Dict[FrozenSet[str], Optional[FrozenSet[str]]]] = [{} for _ in range(t_len)]
     for f0 in u_b:
-        dp1[0][f0] = INF if t_len > 1 else aug_cuts[0][f0]
+        dp1[0][f0] = INF
         bp1[0][f0] = None
     for t in range(1, t_len):
         for f_curr in u_b:
-            best_v = INF
-            best_p: Optional[FrozenSet[str]] = None
-            for f_prev in adj_prev[f_curr]:
-                cand = min(dp1[t - 1][f_prev], aug_cuts[t][f_curr])
-                if cand < best_v:
-                    best_v = cand
-                    best_p = f_prev
-            dp1[t][f_curr] = best_v
+            best_p = min(
+                (f_prev for f_prev in adj_prev[f_curr] if f_prev - f_curr <= remediations.get(t, frozenset())),
+                key=dp1[t - 1].__getitem__,
+            )
+            dp1[t][f_curr] = min(dp1[t - 1][best_p], aug_cuts[t][f_curr])
             bp1[t][f_curr] = best_p
 
     end_f1 = min(u_b, key=lambda f: dp1[t_len - 1][f])
@@ -1913,6 +1983,8 @@ def solve_exact_adaptive_migration(
             best_v = -1
             best_p = None
             for f_prev in adj_prev[f_curr]:
+                if not f_prev - f_curr <= remediations.get(t, frozenset()):
+                    continue
                 cand = dp2[t - 1][f_prev] + inc
                 if cand > best_v:
                     best_v = cand
@@ -1942,6 +2014,8 @@ def solve_exact_adaptive_migration(
             best_v = -1
             best_p = None
             for f_prev in adj_prev[f_curr]:
+                if not f_prev - f_curr <= remediations.get(t, frozenset()):
+                    continue
                 cand = dp3[t - 1][f_prev] + inc
                 if cand > best_v:
                     best_v = cand
@@ -1975,7 +2049,9 @@ def solve_exact_adaptive_migration(
                 return
             nxt_t = t_idx + 1
             for f_nxt in u_b:
-                if f_cur not in adj_prev[f_nxt]:
+                if not f_cur - f_nxt <= remediations.get(nxt_t, frozenset()):
+                    continue
+                if acquisition_rate_beta is not None and len(f_nxt - f_cur) > acquisition_rate_beta:
                     continue
                 dfs(
                     nxt_t,
@@ -1989,7 +2065,7 @@ def solve_exact_adaptive_migration(
             dfs(
                 0,
                 f0,
-                INF if t_len > 1 else aug_cuts[0][f0],
+                INF,
                 stages[0].dwell_hours if aug_cuts[0][f0] < k_target else 0,
                 stages[0].dwell_hours * v_exp_sats[0][f0],
             )
@@ -2002,21 +2078,26 @@ def solve_exact_adaptive_migration(
 
     # Proposition C.3 theoretical upper bound check (Eq. (C.7a)-(C.7b))
     baseline_k_t = [aug_cuts[t][frozenset()] for t in range(t_len)]
-    prop_c3_floor = min(max(0, baseline_k_t[t] - budget_b) for t in range(1, t_len)) if t_len > 1 else max(0, baseline_k_t[0] - budget_b)
+    prop_c3_floor = min(max(0, k - budget_b) for k in baseline_k_t[1:])
     prop_c3_j2_upper = sum(stages[t].dwell_hours for t in range(t_len) if max(0, baseline_k_t[t] - budget_b) < k_target)
+
+    def exported_cut(value: Any) -> Optional[int]:
+        return None if value == math.inf else value
 
     return {
         "scenario": name,
+        "cut_encoding": "null represents infinity",
+        "scope": "Fixed modeled schedule and declared failure trajectories; migration feasibility is unevaluated.",
         "budget_b": budget_b,
         "k_target": k_target,
         "num_stages": t_len,
-        "stage_baseline_augmented_cuts_k_t": baseline_k_t,
-        "J1_snapshot_static": best_j1_snap_val,
-        "J1_static_augmented": best_j1_stat_val,
+        "stage_baseline_augmented_cuts_k_t": [exported_cut(k) for k in baseline_k_t],
+        "J1_snapshot_static": exported_cut(best_j1_snap_val),
+        "J1_static_augmented": exported_cut(best_j1_stat_val),
         "J1_static_witness_F": sorted(best_j1_stat_f),
-        "J1_adapt_augmented": j1_adapt_val,
+        "J1_adapt_augmented": exported_cut(j1_adapt_val),
         "J1_adapt_witness_trajectory": traj_j1,
-        "prop_C3_exact_floor_formula": prop_c3_floor,
+        "prop_C3_exact_floor_formula": exported_cut(prop_c3_floor),
         "J2_static_hours": best_j2_stat_val,
         "J2_static_witness_F": sorted(best_j2_stat_f),
         "J2_adapt_hours": j2_adapt_val,
@@ -2030,7 +2111,7 @@ def solve_exact_adaptive_migration(
         "J3_adapt_witness_trajectory": traj_j3,
         "credential_weighted_index_static_BTC_hours": best_cred_stat_val / 1e8,
         "dp_verified_against_bruteforce": bruteforce_checked,
-        "adversary_inputs": {"remediable_strata": sorted(remediable_strata), "acquisition_rate_beta": acquisition_rate_beta, "static_failure_family": [sorted(f) for f in static_family], "stage_failure_family": [sorted(f) for f in u_b]},
+        "adversary_inputs": {"remediable_strata": sorted(remediable_strata), "verified_remediations": {t: sorted(r) for t, r in sorted(remediations.items())}, "acquisition_rate_beta": acquisition_rate_beta, "static_failure_family": [sorted(f) for f in static_family], "stage_failure_family": [sorted(f) for f in u_b]},
         "J3_adapt_exposure_trace": [{"stage_t": t, "F": fs, "exposed_utxo_ids": sorted(exposed_ids[t][frozenset(fs)]), "value_sats": v_exp_sats[t][frozenset(fs)]} for t, fs in enumerate(traj_j3)],
         "stage_utxo_inventories": [
             {
@@ -2048,6 +2129,7 @@ def solve_exact_adaptive_migration(
                         "post_script_type": u.post_script_type,
                         "pre_l1_roots": sorted(u.pre_l1_roots),
                         "post_l1_targets": [sorted(x) for x in u.post_l1_targets],
+                        "spend_governance_targets": None if u.spend_governance_targets is None else [sorted(x) for x in u.spend_governance_targets],
                         "authorized_stage": u.authorized_stage,
                         "confirmed_stage": u.confirmed_stage,
                     }
@@ -2127,6 +2209,7 @@ def run_migration_and_utxo_experiments() -> Dict[str, Any]:
     ]
     ex_c1_res = solve_exact_adaptive_migration(
         "Example_C1_Rotating_Clutters", ex_stages, budget_b=1, k_target=2,
+        verified_remediations={2: frozenset({"a"}), 3: frozenset({"c"})},
     )
 
     # Helper for Make-Before-Break governance hypergraphs (Table B1)
@@ -2330,6 +2413,7 @@ class OperationalEvidenceBundle:
     k_min: int = 2
     budget_b: int = 1
     l_min: int = 2
+    stratum_minimums: Dict[str, int] = field(default_factory=dict)
 
 
 def evaluate_eq_D12_envelope(
@@ -2341,86 +2425,98 @@ def evaluate_eq_D12_envelope(
     Evaluate all 8 Eq. (D.12) predicates strictly from mathematical and evidentiary inputs.
     Missing operational evidence produces UNKNOWN_OR_NOT_ESTABLISHED -> NOT_ESTABLISHED.
     """
+    for value, minimum in ((evidence.k_min, 1), (evidence.l_min, 1),
+                           (evidence.budget_b, 0), (evidence.j3_max_budget_sats_hours, 0)):
+        if type(value) is not int or value < minimum:
+            raise ValueError("Invalid acceptance-envelope threshold or budget")
+    j3 = evidence.j3_measured_sats_hours
+    if j3 is not None and (type(j3) is not int or j3 < 0):
+        raise ValueError("J3 evidence must be a nonnegative integer satoshi-hour value")
+    actual_cuts = evaluate_architecture_cuts(arch)
+    if arch_cuts != actual_cuts:
+        raise ValueError("Acceptance requires baseline cuts recomputed for this architecture")
     k_req = evidence.k_min + evidence.budget_b
 
-    # 1. StructuralSafe: kappa_total(empty) >= k_min + b across all paths in P (Thm. D.1)
-    k_tot = arch_cuts["kappa_total"]
-    p1_struct = Verdict.SATISFIED if (k_tot is not None and k_tot >= k_req) else Verdict.VIOLATED
-
-    # 2. AvailabilityValid: exact availability cuts >= l_min on every modeled availability path
-    a_cuts = arch_cuts["availability_cuts"]
-    avail_ok = all(
-        (entry["kappa_L"] is not None and entry["kappa_L"] >= evidence.l_min)
-        for entry in a_cuts.values()
+    # 1. StructuralSafe: all declared paths and any explicitly applicable stratum requirements.
+    k_tot = actual_cuts["kappa_total"]
+    for stratum, minimum in evidence.stratum_minimums.items():
+        if stratum not in STRATA or type(minimum) is not int or minimum < 1:
+            raise ValueError("Invalid required stratum floor")
+    stratum_ok = all(
+        actual_cuts["stratum_vector_total"][stratum] is None
+        or actual_cuts["stratum_vector_total"][stratum] >= minimum
+        for stratum, minimum in evidence.stratum_minimums.items()
     )
-    p2_avail = (Verdict.UNKNOWN_OR_NOT_ESTABLISHED if not a_cuts else Verdict.SATISFIED if avail_ok else Verdict.VIOLATED)
+    p1_struct = Verdict.SATISFIED if (k_tot is None or k_tot >= k_req) and stratum_ok else Verdict.VIOLATED
 
-    # 3. QuorumValid: Eq. (D.4) 2q-N > f ^ q <= N-f => N >= 3f+1 AND witness dissemination quorum
+    # 2. A failing declared path is decisive. Passing fixture cuts do not establish path
+    # coverage, outage propagation, Byzantine acceptance semantics or progress.
+    a_cuts = actual_cuts["availability_cuts"]
+    p2_avail = (
+        Verdict.VIOLATED if arch.outage_component_deps is not None and any(
+            entry["kappa_L"] is not None and entry["kappa_L"] < evidence.l_min
+            for entry in a_cuts.values()
+        ) else Verdict.UNKNOWN_OR_NOT_ESTABLISHED
+    )
+
+    # 3. Eq. (D.4) and Prop. C.2(ii) supply arithmetic constraints only.
     qp = arch.quorum_params
-    gov_ok = (2 * qp["gov_q"] - qp["gov_N"] > qp["f"]) and (qp["gov_q"] <= qp["gov_N"] - qp["f"]) and (qp["gov_N"] >= 3 * qp["f"] + 1)
-    wit_ok = (qp["q_W"] + qp["q_R"] >= qp["N"] + qp["f"] + 1) and (qp["q_W"] <= qp["N"] - qp["f"]) and (qp["q_R"] <= qp["N"] - qp["f"])
-    p3_quorum = Verdict.SATISFIED if (gov_ok and wit_ok) else Verdict.VIOLATED
-
-    # 4. HardwareValid: Eq. (D.8) H_i for at least an authorizing quorum (gov_q), plus external RATS evidence
-    valid_hsms = sum(
-        1 for h in arch.hsm_specs
-        if (
-            h["attestation_valid"]
-            and h["fresh"]
-            and h["firmware_approved"]
-            and h["key_bound"]
-            and h["epoch_valid"]
-            and h["not_revoked"]
-            and h["key_lifecycle_ok"]
-            and h["age_sec"] <= h["max_age_sec"]
-            and h["supports_secp256k1_and_pq"]
-        )
+    f, n, qw, qr, gov_n, gov_q = (qp[key] for key in ("f", "N", "q_W", "q_R", "gov_N", "gov_q"))
+    valid_sizes = (
+        all(type(i) is int for i in (f, n, qw, qr, gov_n, gov_q))
+        and f >= 0 and min(n, qw, qr, gov_n, gov_q) >= 1
     )
-    if valid_hsms < qp["gov_q"]:
-        p4_hw = Verdict.VIOLATED
-    elif evidence.external_rats_attestation_verified is None:
-        p4_hw = Verdict.UNKNOWN_OR_NOT_ESTABLISHED
-    elif not evidence.external_rats_attestation_verified:
-        p4_hw = Verdict.VIOLATED
-    else:
-        p4_hw = Verdict.SATISFIED
+    gov_ok = valid_sizes and 2 * gov_q - gov_n > f and gov_q <= gov_n - f and gov_n >= 3 * f + 1
+    wit_ok = valid_sizes and qw + qr >= n + f + 1 and qw <= n - f and qr <= n - f
+    p3_quorum = Verdict.UNKNOWN_OR_NOT_ESTABLISHED if gov_ok and wit_ok else Verdict.VIOLATED
 
-    # 5. UncertaintyBounded: exact Eq. (C.10) augmented cut >= k_min + b? (or >= k_min under F)
-    uni_spec = arch.unified_hypergraph(AUTH_PATHS)
-    valid_c_unk = evidence.c_unk_components  # unknown component IDs must not be silently discarded
-    unc_eval = evaluate_open_world_uncertainty(uni_spec, valid_c_unk)
-    if unc_eval["kappa_under_lower"] is None or unc_eval["kappa_under_lower"] < k_req:
+    # 4. Count distinct devices with explicit fixture checks. Key enrollment, anchor
+    # trust, authorizing membership and attestation provenance remain open obligations.
+    valid_hsms = {
+        h["hsm_id"] for h in arch.hsm_specs
+        if h.get("hsm_id")
+        and all(h.get(key) is True for key in (
+            "attestation_valid", "fresh", "firmware_approved", "key_bound", "epoch_valid",
+            "not_revoked", "key_lifecycle_ok", "supports_secp256k1_and_pq",
+        ))
+        and type(h.get("age_sec")) is int and type(h.get("max_age_sec")) is int
+        and 0 <= h["age_sec"] <= h["max_age_sec"]
+    }
+    p4_hw = (
+        Verdict.VIOLATED if (valid_sizes and len(valid_hsms) < gov_q)
+        or evidence.external_rats_attestation_verified is False
+        else Verdict.UNKNOWN_OR_NOT_ESTABLISHED
+    )
+
+    # 5. Evaluate both the bound and audit condition for the baseline query.
+    unified = arch.unified_hypergraph()
+    unc_eval = evaluate_open_world_uncertainty(unified, evidence.c_unk_components)
+    lower = unc_eval["kappa_under_lower"]
+    # A failure set violates C.10a precisely when it can cover the components
+    # remaining after C_unk is removed from each target.
+    if not unc_eval["eq_C10a_holds"]:
+        unknown_root_completion_cut = 0
+    else:
+        incomplete_targets = tuple(target - evidence.c_unk_components for target in unified.targets)
+        unknown_root_completion_cut = solve_min_cut_verified(replace(unified, targets=incomplete_targets)).kappa
+    c10a_holds_under_budget = (
+        unknown_root_completion_cut is None or unknown_root_completion_cut > evidence.budget_b
+    )
+    unc_eval["eq_C10a_holds_for_all_budgeted_failures"] = c10a_holds_under_budget
+    if not c10a_holds_under_budget or (lower is not None and lower < k_req):
         p5_uncert = Verdict.VIOLATED
-    elif evidence.external_inventory_audit_complete is None:
-        p5_uncert = Verdict.UNKNOWN_OR_NOT_ESTABLISHED
-    elif not evidence.external_inventory_audit_complete:
-        p5_uncert = Verdict.VIOLATED
     else:
-        p5_uncert = Verdict.SATISFIED
+        p5_uncert = (Verdict.VIOLATED if evidence.external_inventory_audit_complete is False
+                     else Verdict.UNKNOWN_OR_NOT_ESTABLISHED)
 
-    # 6. TemporalSafe: epoch/revocation/make-before-break evidence
-    if evidence.temporal_migration_verified is None:
-        p6_temp = Verdict.UNKNOWN_OR_NOT_ESTABLISHED
-    elif not evidence.temporal_migration_verified:
-        p6_temp = Verdict.VIOLATED
-    else:
-        p6_temp = Verdict.SATISFIED
-
-    # 7. RecoveryValid: Box(Release_t => RecoveryValid_{t+1}) + Eq. (D.6)
-    if evidence.containment_recovery_verified is None:
-        p7_rec = Verdict.UNKNOWN_OR_NOT_ESTABLISHED
-    elif not evidence.containment_recovery_verified:
-        p7_rec = Verdict.VIOLATED
-    else:
-        p7_rec = Verdict.SATISFIED
-
-    # 8. ExposureBounded: J_3(pi) <= J_max (Eq. (D.14))
-    if evidence.j3_measured_sats_hours is None:
-        p8_exp = Verdict.UNKNOWN_OR_NOT_ESTABLISHED
-    elif evidence.j3_measured_sats_hours <= evidence.j3_max_budget_sats_hours:
-        p8_exp = Verdict.SATISFIED
-    else:
-        p8_exp = Verdict.VIOLATED
+    # 6–8. Positive caller assertions cannot establish universal trace results. An
+    # admitted modeled exceedance is enough to refute a bound; a small sample cannot prove it.
+    p6_temp = (Verdict.VIOLATED if evidence.temporal_migration_verified is False
+               else Verdict.UNKNOWN_OR_NOT_ESTABLISHED)
+    p7_rec = (Verdict.VIOLATED if evidence.containment_recovery_verified is False
+              else Verdict.UNKNOWN_OR_NOT_ESTABLISHED)
+    p8_exp = (Verdict.VIOLATED if j3 is not None and j3 > evidence.j3_max_budget_sats_hours
+              else Verdict.UNKNOWN_OR_NOT_ESTABLISHED)
 
     predicates = {
         "StructuralSafe": p1_struct.value,
@@ -2468,12 +2564,8 @@ def evaluate_null_hypotheses(
     """
     d0 = ablation_cuts["D0"]
     d1 = ablation_cuts["D1"]
-    d2 = ablation_cuts["D2"]
     d3 = ablation_cuts["D3"]
     d4 = ablation_cuts["D4"]
-    d5 = ablation_cuts["D5"]
-    d6 = ablation_cuts["D6"]
-    d7 = ablation_cuts["D7"]
 
     # H01: adding Plane 1 does not raise the measured baseline cut over D0.
     # NEGATIVE RESULT PRESERVED: D1 still has kappa_total = 1 because HSM/parser/L1 roots remain shared!
@@ -2486,8 +2578,14 @@ def evaluate_null_hypotheses(
     h02_det_improved = (not n3_q2_row["unfiltered_max_exact_all"]) and n4_q3_row["dissemination_eq_C2_exact_all"] and containment_res["eq_D6_rollback_t_lt_tCP_rejected"]
 
     # H03: Plane 3 does not change the common-mode collapse set (D2 vs D3).
-    d2_w = set(tuple(w) for w in d2["total_witnesses"])
-    d3_w = set(tuple(w) for w in d3["total_witnesses"])
+    topologies = build_historical_d0_d6_and_d7()
+
+    def singleton_collapses(config: str) -> Set[Tuple[str, ...]]:
+        graph = topologies[config].unified_hypergraph()
+        return {(root,) for root in graph.root_strata if graph.is_compromised((root,))}
+
+    d2_w = singleton_collapses("D2")
+    d3_w = singleton_collapses("D3")
     h03_changed = (d2_w != d3_w)
 
     # H04: Plane 4 does not reduce cross-parser disagreement.
@@ -2535,8 +2633,9 @@ def evaluate_null_hypotheses(
         },
         "H03": {
             "criterion": "Plane 3 does not change the common-mode collapse set (D2 vs D3, deterministic).",
-            "verdict": "FALSIFIED_DETERMINISTIC_MODEL_ONLY" if h03_changed else "NOT_FALSIFIED",
+            "verdict": "NOT_ESTABLISHED_RECONSTRUCTED_ABLATION_ONLY",
             "evidence": {
+                "reconstructed_singleton_collapse_changed": h03_changed,
                 "D2_size1_collapse_set": sorted([list(w) for w in d2_w]),
                 "D3_size1_collapse_set": sorted([list(w) for w in d3_w]),
                 "removed_roots": sorted([list(w) for w in (d2_w - d3_w)]),
@@ -2554,15 +2653,16 @@ def evaluate_null_hypotheses(
         },
         "H05": {
             "criterion": "Plane 5 does not raise the per-family residual cut above that of D4 (deterministic).",
-            "verdict": "FALSIFIED_DETERMINISTIC_MODEL_ONLY" if h05_raised else "NOT_FALSIFIED",
+            "verdict": "NOT_ESTABLISHED_SINGLE_FAMILY_SUBSET_CONTROL",
             "evidence": {
+                "restricted_governance_cut_raised": h05_raised,
                 "D4_math_cut_under_ECC_failure": d4_math_ecc,
                 "D5_math_cut_under_ECC_failure": d5_math_ecc,
                 "note": "Applies to governance paths with 3-family diversity; Layer-1 dominance (Prop. B.6) still caps D5 kappa_total({a_ECC}) at 0.",
             },
         },
         "H06": {
-            "criterion": "D6/D7 Layer-1 stage controls do not reduce J_3 relative to D5.",
+            "criterion": "D6 does not reduce J3 relative to D5.",
             "verdict": "NOT_ESTABLISHED_UNMATCHED_SCENARIOS",
             "evidence": {
                 "D5_classical_L1_unmigrated_50BTC_J3_sats_h": j3_unmigrated,
@@ -2731,7 +2831,7 @@ def run_full_validation_suite(seed: int = DEFAULT_RANDOM_SEED) -> Dict[str, Any]
             "Persistent containment verification is a bounded executable transition suite, not a mechanized Z3 SMT or program-refinement proof.",
             "Reconstructed plane models D0-D6 are not the original JS graphs. Original safety fixtures are reported separately; their availability and acceptance are unknown.",
             "Architecture-specific temporal, recovery and exposure evidence is not established; standalone migration examples are not transferred to unrelated topologies.",
-            "Availability models are simplified, and share component dependencies with safety models. Real outage propagation and network liveness require separate evidence.",
+            "Reconstructed plane availability cuts use declared outage inputs and illustrative payload outcomes. Their completeness, outage propagation and network liveness require separate evidence.",
             "Post-migration script targets are supplied stage-wise; these fixtures do not establish on-chain policy-transition feasibility or asset conservation across actual transactions.",
             "Modeled cuts and ACCEPTED_MODELED_ONLY verdicts do not establish physical independence, operational deployment cut kappa_deploy >= 2 (unknown), or Bitcoin Layer-1 post-quantum security.",
         ],

@@ -26,3 +26,13 @@
 - Independent scientific replication, hardware custody and attestation, live cross-runtime parser tests, and production deployment assurance remain outstanding.
 
 No changes to the frozen paper or AILEE v10.8.0 Observed evidence are authorized by this repository.
+
+## Phase 7A audit status
+
+The [Phase 7A audit and conformance matrix](PHASE7A_ADVERSARIAL_AUDIT.md) supersede earlier candidate claims about verification coverage. The [counterexample registry](../reports/phase7a_counterexamples.json) and [execution report](../reports/phase7a_experiment.json) preserve the observed behavior of the pinned computational baseline and the outcomes of the corrected modeled checks.
+
+- An independent bounded oracle now evaluates raw dependency graphs and migration traces. The two production cut solvers still share a propagation implementation; their agreement is a regression check within that implementation.
+- Availability fixtures explicitly model their outage dependencies. General availability and liveness, the authorization-path inventory, root-to-replica fault mapping and end-to-end Byzantine state-machine correctness remain open.
+- The fixed-schedule migration evaluator enforces explicit modeled remediation and separates governance takeover from per-output spends when the fixture declares that scope. Bitcoin transactions, reorgs, durable continuity and verifier-wide revocation remain outside its model.
+- The envelope evaluator rejects contradictions and retains unknown predicates where evidence remains unbound or incomplete. No H01–H06 manuscript-level falsification is claimed.
+- SMT v4 remains the historical check set. Phase 7A adds bounded state-effect, restore, restart and cut obligations. Protocol liveness and a refinement proof relating the Python engine to the SMT abstraction remain open.
