@@ -41,7 +41,12 @@ The installed SDK suite combines 22 Phase 8A tests with 16 adapter tests.
 The adapter tests cover strict RPC access, malformed responses, credential
 handling, wallet scope, network mismatch, monetary precision, script types,
 provenance, consistency retry, resource limits, redaction and projection.
-The existing scientific and artifact workflows continue on the Phase 8B PR.
+All 38 tests passed from outside the repository with clean wheel and isolated
+sdist installs on Python 3.11, 3.12, 3.13 and 3.14. The four existing synthetic
+SDK scenarios and the adapter example's packaged-schema check ran in those
+environments. Scientific validation passed 33 regression tests and 25 formal
+or compatibility tests, with 7/7 original JS fixtures plus Phase 7B–7F archive,
+integrity and figure-correction checks.
 
 The [live Regtest workflow](../.github/workflows/bitcoin-core-regtest.yml)
 downloads the official Linux x86-64 Bitcoin Core 30.2 archive and verifies
@@ -55,12 +60,27 @@ does not perform a new OpenPGP signature verification.
 The live command uses the installed package outside the checkout and runs
 `python -I tests/regtest/bitcoin_core_30_2.py /path/to/verified/bitcoind`
 with the test script path resolved from the checkout. The fixture creates a
-fresh test directory and explicit ephemeral RPC port, uses loopback with P2P
-disabled, separates setup and assessment RPC users, and checks the two server
-whitelists. The mocked suite and the live workflow are separate evidence.
-Look for the live result and executable evidence on the PR's exact-head
-Bitcoin Core 30.2 run. The local workspace denied binding a loopback socket,
-so it was used for mocked and packaging verification only.
+fresh test directory and explicitly selects an ephemeral RPC port. It binds
+loopback with P2P disabled and configures separate setup and assessment RPC
+users. The local workspace denied loopback binding, so the live gate ran on
+GitHub's isolated Linux runner.
+
+The [first live run](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/48991590146/job/150687176312)
+verified the archive hash and identified the executable as Bitcoin Core daemon
+v30.2.0. The independent fixture matched all three outpoints and exact amounts.
+
+| State at collection | Confirmations | Satoshis |
+| --- | ---: | ---: |
+| Confirmed | 2 | 12,345,678 |
+| Unconfirmed | 0 | 4,567 |
+| Immature coinbase | 1 | 5,000,000,000 |
+
+The live adapter rejected the private-key-enabled miner wallet. Calls using
+the restricted observer identity received HTTP 403 for both prohibited
+fixture requests. The modeled projection returned an unknown composite and
+unknown independently established evidence. The daemon exited successfully
+and the temporary fixture directory was removed. The mocked network tests
+separately verified that a reported mainnet node receives no wallet calls.
 
 ## Remaining scope
 
