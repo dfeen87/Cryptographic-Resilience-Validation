@@ -1,7 +1,7 @@
 # CRV Python SDK
 
 CRV measures finite, declared cryptographic authorization and migration models.
-The v1.2.0 SDK is local and wallet-independent. Its calculations concern the
+The v1.3.0 release candidate SDK is local and wallet-independent. Its calculations concern the
 model you supply. Operational security and physical trust-domain independence
 require external evidence.
 
@@ -36,9 +36,11 @@ assert AssessmentResult.from_json(payload).input_digest == receipt.input_digest
 contract = schema("dependency_inventory", version="1.0.0")
 ```
 
-For the additional Phase 8D API, see the [dependency evidence guide](PHASE8D_DEPENDENCY_EVIDENCE.md), [completion semantics](PHASE8D_MODEL_COMPLETIONS.md), and [verified results](PHASE8D_RESULTS.md). The SDK distribution version is 1.2.0; the independently versioned JSON contracts remain 1.0.0.
+For the additional Phase 8D API, see the [dependency evidence guide](PHASE8D_DEPENDENCY_EVIDENCE.md), [completion semantics](PHASE8D_MODEL_COMPLETIONS.md), and [verified results](PHASE8D_RESULTS.md). The SDK distribution version is 1.3.0; the independently versioned JSON contracts remain 1.0.0.
 
 For migration reporting and strategy analysis see [Phase 8E reporting](PHASE8E_MIGRATION_REPORTING.md), [strategy comparison](PHASE8E_STRATEGY_COMPARISON.md), [trajectory sensitivity](PHASE8E_TRAJECTORY_SENSITIVITY.md) and [verified results](PHASE8E_RESULTS.md).
+
+For the Phase 8F computational qualification and Phase 9 mathematical foundation, see [verified qualification](PHASE8F_RESULTS.md) and [CSTRAT and the scientific audit](../CRYPTOGRAPHIC_MIGRATION_RESILIENCE.md). Paper III: [10.5281/zenodo.25134613](https://doi.org/10.5281/zenodo.25134613). No new operational assurance is implied.
 
 ## Public contract
 

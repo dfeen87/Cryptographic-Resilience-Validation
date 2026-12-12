@@ -13,4 +13,10 @@ include docs/PHASE8F2_RANDOMIZED_VALIDATION.md examples/randomized_validation.py
 include docs/PHASE8F3_REFERENCE_VALIDATION.md examples/reference_validation.py
 include docs/PHASE8F4_SCALING_CONSOLIDATION.md examples/scaling_validation.py
 include reports/phase8f/verified_baseline.json
+include CRYPTOGRAPHIC_MIGRATION_RESILIENCE.md MATHEMATICAL_PROOFS.md docs/PHASE8F_RESULTS.md
+include reports/phase8f/verified_qualification.json reports/phase8f/qualification_provenance.json
+include verification/lean/CRV.lean verification/lean/lean-toolchain verification/lean/proof_manifest.json verification/lean/audit.py
+include reports/phase9e/verified_axioms.json reports/phase9e/provenance.json
+include reports/phase9f/closure_register.json
+include verification/phase9/replay.py
 prune tests

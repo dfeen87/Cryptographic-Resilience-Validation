@@ -1,0 +1,40 @@
+{
+  "phase": "9E",
+  "classification": "Observed kernel verification of registered formal statements",
+  "evaluated_pr_head": "ef10b217f2570e6fd65143c614c8bb0a321447e7",
+  "evaluated_tree": "54cb040d1bfc62cc1fd37fc6d4b160025b8b982d",
+  "evaluated_checkout_commit": "1fbfb6b7caab7a9ce1c6bc2eeff999994d6003bb",
+  "workflow_run": 49011231635,
+  "job_id": 150750770421,
+  "conclusion": "success",
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "distribution_observed_sha256": "6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe",
+  "source_sha256": "22273b0aa69f9f99d7d09edcba97b1f08f5fd363e5d9958bf381cc1e32f655c3",
+  "source_hash_independently_recomputed": true,
+  "verification_report_sha256": "ff1bcce55bcc8a240e892aa7bb6cafdf304c27257a1fb9506dc9975f2a22f4d5",
+  "counts": {
+    "no_axiom_dependencies": 14,
+    "standard_axiom_dependencies": 11,
+    "unapproved_axiom_dependencies": 0
+  },
+  "artifact": {
+    "id": 16631814857,
+    "name": "crv-phase9e-lean-verification",
+    "archive_sha256": "sha256:f333599ad00c4e645884cb6e7f8c4133682f36ff1b94a0f6495f06f8ac2782b8"
+  },
+  "failed_attempt": {
+    "head": "ad5a133b3371266ee2326f83758806de00299408",
+    "run": 49011140863,
+    "job": 150750460560,
+    "artifact": 16631779726,
+    "archive_sha256": "b36ed40a50dcaafa0558dbd5853e79209cea367141ab80bf8118280a1db76b77",
+    "error": "CutLE b none did not definitionally reduce before case split; exact_cut_antitone rejected and dependent timing_residual_order reported sorryAx",
+    "resolution": "Explicit Option case analysis; theorem statements and axiom gate unchanged"
+  },
+  "limitations": [
+    "Scope mapped to exact Lean declarations; no universal Python refinement",
+    "Archive digest is GitHub metadata, not independently rehashed download",
+    "Upstream distribution digest absent; observed download hash only",
+    "Formal source and statement register checked, not Markdown prose or external mathematical review"
+  ]
+}
