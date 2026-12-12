@@ -138,3 +138,25 @@ jobs:
           name: crv-phase8f2-randomized-python-${{ matrix.python }}
           path: ${{ runner.temp }}/crv-phase8f2-randomized.json
           if-no-files-found: error
+
+      - name: Replay Phase 8F.3 independent exhaustive reference campaign
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          script="$GITHUB_WORKSPACE/examples/reference_validation.py"
+          wheel/bin/python -I "$script" > crv-phase8f3-reference.json
+          sdist/bin/python -I "$script" > crv-phase8f3-replay.json
+          cmp crv-phase8f3-reference.json crv-phase8f3-replay.json
+          sha256sum crv-phase8f3-reference.json
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: crv-phase8f3-reference-python-${{ matrix.python }}
+          path: ${{ runner.temp }}/crv-phase8f3-reference.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: crv-phase8f3-counterexample-python-${{ matrix.python }}
+          path: ${{ runner.temp }}/crv-phase8f3-counterexample.json
+          if-no-files-found: ignore
