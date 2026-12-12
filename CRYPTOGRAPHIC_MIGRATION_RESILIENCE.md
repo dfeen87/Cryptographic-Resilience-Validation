@@ -1,7 +1,6 @@
 # Structural and Temporal Resilience in Cryptographic Migration — Residual Cuts, Asset Exposure, and Conditional Correctness
 
 **Author:** Don Michael Feeney Jr.  
-**Affiliation:** Member of Information Physics Institute  
 **Manuscript DOI:** [10.5281/zenodo.25134613](https://doi.org/10.5281/zenodo.25134613)  
 **Status:** Phase 9 audit revision. Four lemmas, fourteen theorems and eleven conditional principles. Twenty-five selected Lean declarations checked. Independent human peer review and implementation refinement remain open.  
 **Computational baseline:** SDK v1.2.0 development source, Phase 8F closure commit d294012ce12edea48a73002c1ad43a965d4c0af3. The published v1.2.0 tag predates Phase 8F.
@@ -1477,5 +1476,15 @@ The original filename remains a forwarding note for historical references. CSTRA
 24. I. M. Gershteyn and J. A. Alber (2026). Quantum Horizon: An evaluation of quantum computing as a threat to Bitcoin and Ethereum. arXiv preprint 2606.14484. [Source](https://arxiv.org/abs/2606.14484)
 25. L. de Moura and S. Ullrich (2021). The Lean 4 Theorem Prover and Programming Language. *CADE 2021*, LNCS 12699, 625–635. [doi:10.1007/978-3-030-79876-5_37](https://doi.org/10.1007/978-3-030-79876-5_37)
 26. G. Klein et al. (2014). Comprehensive Formal Verification of an OS Microkernel. *ACM Transactions on Computer Systems* 32(1), article 2. [doi:10.1145/2560537](https://doi.org/10.1145/2560537)
+27. D. Feeney (2026). *Cryptographic Failure Resilience and Minimum Trust-Domain Cut Analysis for Post-Quantum Hybrid Bitcoin Wallet Governance* (Version 5). Zenodo. [https://doi.org/10.5281/zenodo.25109083](https://doi.org/10.5281/zenodo.25109083)
+28. D. Feeney (2026). *Beyond Cryptographic Diversity* (Version 1). Zenodo. [https://doi.org/10.5281/zenodo.25114601](https://doi.org/10.5281/zenodo.25114601)
 
-**Design Top-Down. Verify Bottom-Up. Iterate Across.**
+### AI-Assistance Disclosure and Acknowledgments
+
+The author used OpenAI ChatGPT and associated reasoning models to assist with conceptual investigation, mathematical development, computational implementation, formal verification, scholarly literature review and editorial refinement. Microsoft Copilot assisted with document formatting, mathematical presentation and editorial clarity.
+
+The research was directed by the author, with mathematical statements, computational results and scientific interpretations subjected to iterative examination, verification and critical review.
+
+The author acknowledges the contributions of the researchers and engineers whose development of artificial intelligence technologies has enabled new opportunities for independent scientific investigation, mathematical exploration and reproducible computational research.
+
+The author assumes full responsibility for the mathematical arguments, research methodology, scientific conclusions and final manuscript. AI-assisted mathematical and computational review does not constitute independent human peer review or institutional endorsement.
