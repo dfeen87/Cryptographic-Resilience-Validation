@@ -220,6 +220,21 @@ Paths below refer to the pinned research snapshot; the links remain useful while
 | [Validation scope](https://github.com/dfeen87/Cryptographic-Resilience-Validation/blob/51b9a206631f5dc2d6128eb4f4afeb6d4ad6efcc/docs/VALIDATION_SCOPE.md) | Explicit limitations, corrections and research gates |
 | [CI workflow](https://github.com/dfeen87/Cryptographic-Resilience-Validation/blob/51b9a206631f5dc2d6128eb4f4afeb6d4ad6efcc/.github/workflows/validation.yml) | Automated reproducibility and formal checks |
 
+## Verified research navigation
+
+| Phase | Evidence and reproduction |
+| --- | --- |
+| 7A | [Adversarial audit](docs/PHASE7A_ADVERSARIAL_AUDIT.md) |
+| 7B | [Mathematics](docs/PHASE7B_MATHEMATICAL_AUDIT.md) · [Comparative experiments](docs/PHASE7B_COMPARATIVE_RESULTS.md) |
+| 7C | [Preregistered synthetic-population results](docs/PHASE7C_STATISTICAL_ROBUSTNESS.md) · [Sensitivity](docs/PHASE7C_SENSITIVITY_ANALYSIS.md) |
+| 7D | [Transition invariants](docs/PHASE7D_INDUCTIVE_INVARIANTS.md) · [Executable correspondence and limits](docs/PHASE7D_IMPLEMENTATION_CONFORMANCE.md) |
+| 7E | [Replay](docs/PHASE7E_REPRODUCIBILITY_REPORT.md) · [Scaling](docs/PHASE7E_COMPUTATIONAL_SCALING.md) · [Provenance](docs/PHASE7E_PROVENANCE_AND_LIMITATIONS.md) |
+| 7F | [Scientific consolidation](docs/PHASE7F_SCIENTIFIC_CONSOLIDATION.md) · [Hypotheses](docs/PHASE7F_HYPOTHESIS_ASSESSMENT.md) · [Replication guide](docs/PHASE7F_REPLICATION_GUIDE.md) · [Final validation](docs/PHASE7F_FINAL_VALIDATION_REPORT.md) |
+
+[Consolidated evidence registry](reports/phase7f/evidence_registry.json) · [Counterexamples and bounded results](docs/PHASE7F_COUNTEREXAMPLE_CATALOGUE.md) · [Research artifact index](reports/phase7f/artifact_index.json)
+
+All Phase 7A–7F results are Proposed / Modeled. Manuscript hypotheses H01–H06 remain **NOT ESTABLISHED** under their original criteria.
+
 ## Prospective research programme
 
 | Phase | Research objective | Status |

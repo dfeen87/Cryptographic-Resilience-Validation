@@ -64,6 +64,9 @@ jobs:
       - name: Verify archived Phase 7D outcomes and source hashes
         if: ${{ hashFiles('reports/phase7d/manifest.json') != '' }}
         run: python -m experiments.phase7d_verify --verify --output-dir reports/phase7d
+      - name: Verify consolidated research artifact index
+        if: ${{ hashFiles('reports/phase7f/provenance.json') != '' }}
+        run: python -m experiments.phase7f_package verify
       - uses: actions/upload-artifact@v4
         if: always()
         with:

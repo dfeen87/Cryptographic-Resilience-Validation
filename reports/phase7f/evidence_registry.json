@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "classification": "Proposed / Modeled",
+  "entries": [
+    {
+      "id": "S-closure",
+      "question": "How do shared dependencies and mathematical reductions propagate?",
+      "definition": "Appendix B monotone component coverage and Appendix C declared reduction closure",
+      "assumptions": ["Finite initiating-root inventory", "Unary directed mathematical implication edges", "Least fixed point"],
+      "method": "Worklist closure compared with iterative set saturation and exact coverage checks",
+      "result": "Cycles terminate without generating roots absent an initiating derivation. Reductions preserve reachable closure; effective incidence can overlap.",
+      "classification": "Established mathematical identity and independently cross-validated computation",
+      "counterexamples": ["STRUCT-SHARED"],
+      "limitations": "Each tested reduction is a declared unary edge. Joint antecedents need an extended encoding.",
+      "evidence": ["docs/PHASE7B_MATHEMATICAL_AUDIT.md", "docs/PHASE7E_INDEPENDENT_CROSS_VALIDATION.md", "reports/phase7e/replay_comparison.json"]
+    },
+    {
+      "id": "S-minimum",
+      "question": "When is a cut the minimum hitting set and when is it certified?",
+      "definition": "Appendix B minimum cardinality over roots covering every component of at least one target",
+      "assumptions": ["Disjunctive alternative targets for the same outcome", "Unit-cost roots", "Correct incidence compilation"],
+      "method": "Whole-set enumeration, component branching, and cardinality SMT",
+      "result": "For a fixed target the component cover is the hitting set of inverse-incidence sets. After intersecting certificates, 175 of 180 scaling rows were exact. Five at 512 roots remained intervals.",
+      "classification": "Conditional theorem, independently cross-validated computation and bounded observations",
+      "counterexamples": [],
+      "limitations": "One returned minimum witness establishes feasibility but cannot certify complete witness enumeration.",
+      "evidence": ["docs/PHASE7E_INDEPENDENT_CROSS_VALIDATION.md", "reports/phase7e/cuts.jsonl.gz", "reports/phase7e/resource_and_discrepancy_registry.json"]
+    },
+    {
+      "id": "S-residual",
+      "question": "Which residual-cut identities transfer between failure models?",
+      "definition": "Appendix B residual cut and Appendix C typed initiating-root cut",
+      "assumptions": ["Complete monotone inventory", "All subsets up to budget for worst-case equality", "Typed restrictions apply to initiating roots"],
+      "method": "Cut witness splitting and whole-set reference with prefailed roots",
+      "result": "Worst residual of a finite baseline cut k under unrestricted budget b is max(0,k-b). Cross-stratum effects can follow typed initiations.",
+      "classification": "Conditional theorem and independently cross-validated computation",
+      "counterexamples": ["TEMP-100"],
+      "limitations": "Infinity, weighting, restricted pre-failures and changing inventories need explicit handling.",
+      "evidence": ["docs/PHASE7B_MATHEMATICAL_AUDIT.md", "test_phase7e.py", "reports/phase7e/cuts.jsonl.gz"]
+    },
+    {
+      "id": "S-open",
+      "question": "What do unknown roots and pure concentration do to the cut?",
+      "definition": "Appendix C open-world completion and dependency addition",
+      "assumptions": ["Fixed outcome and original targets", "Old witnesses remain feasible under pure additions", "Completion family is declared"],
+      "method": "Monotonicity proof, 7C paired concentration grids, and bounded disclosure counterexample",
+      "result": "Pure additions preserve or lower the minimum. Full-radius infrastructure additions increased singleton incidence by 52.1 percentage points in 96 paired synthetic graphs.",
+      "classification": "Conditional theorem, confirmatory synthetic-population finding and counterexample",
+      "counterexamples": ["C-unknown-dependency", "STRUCT-SHARED"],
+      "limitations": "Replacement/deletion may reverse a direction. No frequency estimates are available for omitted real-world roots.",
+      "evidence": ["docs/PHASE7C_STATISTICAL_ROBUSTNESS.md", "reports/phase7c/structural.jsonl.gz", "reports/phase7d/solver_outcomes.jsonl.gz"]
+    },
+    {
+      "id": "A-path",
+      "question": "When does stronger governance strengthen overall authorization?",
+      "definition": "Appendix D dual-boundary composition as a minimum across all paths",
+      "assumptions": ["Common adverse outcome", "All applicable direct, governance, recovery and rotation pathways modeled"],
+      "method": "Set-union minimum, paired factorial architecture, and mutation controls",
+      "result": "All 16 single-family exposed classical cases tied. Eight of 16 two-component classical controls gained one root. The hypothesized alternate boundary showed a positive five-way interaction in eight of 32.",
+      "classification": "Conditional theorem, confirmatory synthetic-population finding and counterexample",
+      "counterexamples": ["STRUCT-D6", "STRUCT-L1", "C-wallet-safe-layer1", "M-omitted-path"],
+      "limitations": "Exhaustiveness and non-bypassability are assumptions. The alternate settlement boundary is hypothetical.",
+      "evidence": ["docs/PHASE7C_STATISTICAL_ROBUSTNESS.md", "reports/phase7c/architectures.jsonl.gz", "reports/phase7d/solver_outcomes.jsonl.gz"]
+    },
+    {
+      "id": "Q-durable",
+      "question": "When can a quorum certificate justify restoration?",
+      "definition": "Appendix C A1–A8 durable checkpoint intersection and watermark conditions",
+      "assumptions": ["Durable non-equivocation", "Full checkpoint field binding and matching context", "Bound on union of faulty voters when comparing decisions"],
+      "method": "Set intersection arithmetic, 7D induction and finite quorum controls",
+      "result": "Restoration in the modeled relation preserves durable history. Loss of a lock, mobile fault unions, or a disjoint reconfiguration admit conflicts.",
+      "classification": "Conditional theorem, inductively established abstract invariant and counterexample",
+      "counterexamples": ["I-history-weak", "Q-mobile", "Q-crash", "Q-disjoint", "M-authorized-only", "M-checkpoint-fields", "M-missing-acks"],
+      "limitations": "Trusted persistence, same-context evidence and the cross-epoch handoff are model assumptions. Liveness remains unresolved.",
+      "evidence": ["docs/PHASE7D_INDUCTIVE_INVARIANTS.md", "docs/PHASE7D_TRANSITION_VERIFICATION.md", "reports/phase7d/solver_outcomes.jsonl.gz"]
+    },
+    {
+      "id": "T-floor",
+      "question": "When is adaptive J1 equal to static J1?",
+      "definition": "Appendices B–D post-initial residual resilience floor",
+      "assumptions": ["Stage-local residual evaluated under the same budget and schedule", "Adaptive family contains every legal constant static trajectory", "Common per-stage feasible sets"],
+      "method": "Separate minimum over state and stage with explicit infinity and witness comparisons",
+      "result": "A constant choice can realize a stagewise minimizing state under the stated conditions. Non-nested admissibility removes the implied ordering.",
+      "classification": "Conditional theorem and bounded implementation check",
+      "counterexamples": ["TEMP-PERSIST", "TEMP-100"],
+      "limitations": "Changing root availability or history-dependent protection can prevent constant trajectories.",
+      "evidence": ["docs/PHASE7B_MATHEMATICAL_AUDIT.md", "docs/PHASE7D_INDUCTIVE_INVARIANTS.md", "reports/phase7e/trajectories.jsonl.gz"]
+    },
+    {
+      "id": "T-time",
+      "question": "Can a mobile adversary increase J2 or J3, and can the maximizers differ?",
+      "definition": "Appendices C and D dwell-weighted shortfall and unique-asset exposure objectives",
+      "assumptions": ["Frozen schedules and dwell durations", "Independent maximization for each objective", "Declared remediation and acquisition transitions"],
+      "method": "Matched static/mobile trajectories and small exhaustive Cartesian comparison",
+      "result": "Phase 7B primary tied on J2. Phase 7C showed strict increases for mobile J2 in 17 of 32 and J3 in 30 of 32, including disjoint optimizer families.",
+      "classification": "Confirmatory synthetic-population finding with counterexamples to unconditional equalities",
+      "counterexamples": [],
+      "limitations": "Zero dwell cannot require state-wise saturation for cumulative equality. Some Cartesian comparisons exceeded the registered limit.",
+      "evidence": ["reports/phase7b", "reports/phase7c/trajectories.jsonl.gz", "reports/phase7c/adverse_registry.jsonl.gz", "reports/phase7e/trajectories.jsonl.gz"]
+    },
+    {
+      "id": "E-migration",
+      "question": "When do exposure minimization and settlement completion disagree?",
+      "definition": "Appendix D exposure with unique UTXO lineage and modeled confirmation",
+      "assumptions": ["Integer satoshis", "Explicit fees and timing", "Controlled finite action set", "Offline delays declared as available to the optimizer"],
+      "method": "Phase 7C paired migration and Phase 7E independent assignment/modeled-clock reference",
+      "result": "Batch had larger J3 in 52 of 64 comparisons and all 20 jointly completed pairs. Four overall outcomes favored batch. Twelve Phase 7E finite Pareto comparisons agreed.",
+      "classification": "Confirmatory synthetic-population finding and independently cross-validated computation",
+      "counterexamples": ["MIG-RANK", "M-premature-settlement", "M-duplicated-lineage", "M-reset-exposure"],
+      "limitations": "Completion-conditioned cells select on outcomes. Realized-delay offline optimizers do not define an online strategy.",
+      "evidence": ["reports/phase7c/migration.jsonl.gz", "reports/phase7c/summary.json", "reports/phase7e/migration.jsonl.gz"]
+    },
+    {
+      "id": "F-containment",
+      "question": "What can containment and recovery establish over all modeled events?",
+      "definition": "Appendix D persistent containment release conditions and layered authorization",
+      "assumptions": ["Finite modeled authorities and verifiers", "Trusted evidence and agreed epochs", "Atomic persisted state", "Declared residual resilience floor"],
+      "method": "Initialization, strengthened induction, reachable legitimate release, and mutations",
+      "result": "Containment persists through restart and the release guard enforces eligible evidence and synchronization. Recovery can coexist with exposed legacy policy and accumulated exposure.",
+      "classification": "Inductively established abstract invariant and reachable counterexample",
+      "counterexamples": ["FORMAL-FIRST", "M-epoch", "M-stale-revocation", "M-compromised-recovery", "C-recovered-exposure"],
+      "limitations": "The abstract verifier and durability bits are not external attestation or implementation refinement.",
+      "evidence": ["docs/PHASE7D_FORMAL_SPECIFICATION.md", "reports/phase7d/solver_outcomes.jsonl.gz", "reports/phase7d/initial_attempt/primary.log"]
+    },
+    {
+      "id": "F-acceptance",
+      "question": "Which operational conclusions follow from Eq. (D.12)?",
+      "definition": "Appendix D conjunctive eight-predicate acceptance envelope",
+      "assumptions": ["Evidence classification explicitly represented", "Layer-1 and availability predicates evaluated separately"],
+      "method": "Per-predicate mutation and traceability review",
+      "result": "A false or unestablished predicate blocks modeled acceptance. A valid modeled state does not supply missing external evidence.",
+      "classification": "Logical identity with unresolved operational verification",
+      "counterexamples": [],
+      "limitations": "Protocol liveness, real verifiers, consensus conformance and operational acceptance are not established.",
+      "evidence": ["docs/PHASE7A_ADVERSARIAL_AUDIT.md", "docs/PHASE7B_MATHEMATICAL_AUDIT.md", "docs/PHASE7F_HYPOTHESIS_ASSESSMENT.md"]
+    }
+  ]
+}

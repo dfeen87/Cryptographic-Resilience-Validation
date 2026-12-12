@@ -1,0 +1,31 @@
+{
+  "baseline_differences": [
+    {
+      "path": ".github/workflows/validation.yml",
+      "type": "changed"
+    },
+    {
+      "path": "README.md",
+      "type": "changed"
+    }
+  ],
+  "baseline_unmodified_blobs": 94,
+  "citation": "README metadata preserved. Foundational DOI identifies the manuscript.",
+  "ignored_generated_paths": [
+    "__pycache__",
+    ".mpl-cache",
+    ".git",
+    ".venv",
+    ".DS_Store"
+  ],
+  "license_sha256": "69248bb1c5777fc1737cd8dc53c21e78f1c1287116a4b937df707214fa745015",
+  "links": {
+    "broken": [],
+    "relative_targets_examined": 132,
+    "scope": "Markdown inline destinations, file existence. Anchors and external network availability are excluded."
+  },
+  "sensitive": {
+    "indicators": [],
+    "scope": "Targeted patterns in text and compressed JSONL. No matched values recorded."
+  }
+}
