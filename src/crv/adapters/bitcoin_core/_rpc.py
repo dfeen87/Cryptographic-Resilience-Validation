@@ -6,6 +6,9 @@ import http.client
 from itertools import count
 import json
 import re
+import socket
+from threading import Timer
+from time import monotonic
 
 from ..._contract import canonical
 from ...exceptions import ResourceLimitError
@@ -100,6 +103,7 @@ class _RpcClient:
 
     def __init__(self, config: BitcoinCoreConfig, credentials: CredentialProvider):
         self._config = config
+        self._deadline = monotonic() + config.collection_timeout
         self._wallet_path = f"/wallet/{config.wallet_name}"
         self._ids = count(1)
         try:
@@ -111,19 +115,28 @@ class _RpcClient:
             raise AuthenticationError("Bitcoin Core RPC credential provider failed") from None
         self._authorization = "Basic " + b64encode(value).decode("ascii")
 
+    def _remaining(self) -> float:
+        remaining = self._deadline - monotonic()
+        if remaining <= 0:
+            raise ResourceLimitError("Bitcoin Core observation collection deadline exceeded")
+        return remaining
+
     def call(self, method: str, params: list | None = None) -> object:
         params = [] if params is None else params
         wallet = _endpoint(method, params)
         target = self._wallet_path if wallet else "/"
         for _ in range(2):
+            self._remaining()
             request_id = next(self._ids)
             body = canonical({"jsonrpc": "2.0", "id": request_id, "method": method, "params": params}).encode("ascii")
             if len(body) > 1024:
                 raise ResourceLimitError("Bitcoin Core RPC request exceeds the size limit")
             try:
-                return _decode(self._exchange(target, body), request_id)
+                result = _decode(self._exchange(target, body), request_id)
+                self._remaining()
+                return result
             except (OSError, http.client.HTTPException, _RetryableHttpError):
-                continue
+                self._remaining()
         raise RpcTransportError("Bitcoin Core RPC exchange failed on both attempts")
 
     def unspent(self) -> object:
@@ -133,10 +146,24 @@ class _RpcClient:
         headers = {"Authorization": self._authorization, "Content-Type": "application/json",
                    "Accept": "application/json", "Connection": "close"}
         config = self._config
-        con = http.client.HTTPConnection(config.host, config.port, timeout=config.connect_timeout)
+        timeout = min(config.connect_timeout, self._remaining())
+        con = http.client.HTTPConnection(config.host, config.port, timeout=timeout)
+        timer = None
         try:
             con.connect()
-            con.sock.settimeout(config.read_timeout)
+            connection_socket = con.sock
+            remaining = self._remaining()
+            connection_socket.settimeout(min(config.read_timeout, remaining))
+
+            def interrupt():
+                try:
+                    connection_socket.shutdown(socket.SHUT_RDWR)
+                except OSError:
+                    pass
+
+            timer = Timer(remaining, interrupt)
+            timer.daemon = True
+            timer.start()
             con.request("POST", target, body=body, headers=headers)
             response = con.getresponse()
             try:
@@ -164,4 +191,6 @@ class _RpcClient:
             finally:
                 response.close()
         finally:
+            if timer is not None:
+                timer.cancel()
             con.close()

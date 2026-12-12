@@ -53,8 +53,8 @@ def _http(port, identity, method, params, wallet=None):
 
 
 @contextmanager
-def _node(binary):
-    setup, setup_config = _identity("fixture-setup", SETUP)
+def _node(binary, *, setup_methods=SETUP):
+    setup, setup_config = _identity("fixture-setup", setup_methods)
     observer, observer_config = _identity("crv-observer", OBSERVER)
     with tempfile.TemporaryDirectory(prefix="crv-core-regtest-") as tmp:
         with socket.socket() as candidate:

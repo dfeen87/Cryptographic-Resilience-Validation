@@ -1,9 +1,12 @@
 """Collect and cross-check a bounded observable Bitcoin Core wallet view."""
 
+from __future__ import annotations
+
 from dataclasses import dataclass, field
 from decimal import Decimal
 from hashlib import sha256
 import re
+from typing import TYPE_CHECKING
 
 from ...api import SDK_VERSION
 from ...exceptions import ResourceLimitError, ValidationError
@@ -11,6 +14,9 @@ from ._config import BitcoinCoreConfig, CredentialProvider
 from ._errors import RpcError, RpcProtocolError, SnapshotConsistencyError, UnsupportedNodeError, UnsupportedWalletError
 from ._observation import LIMITATIONS, MAX_MONEY, WalletObservation, _state
 from ._rpc import CORE_VERSION, HEX_32, MAX_CONFIRMATIONS, MAX_OUTPUTS, MAX_VOUT, RPC_PROFILE, _RpcClient
+
+if TYPE_CHECKING:
+    from ...exposure import CryptographicEvidence
 
 _SCRIPT = re.compile(r"(?:[0-9a-f]{2}){0,10000}")
 
@@ -177,6 +183,26 @@ class BitcoinCoreAdapter:
 
     def observe_wallet(self) -> WalletObservation:
         """Collect a repeated, cross-checked view or raise with an explicit failure reason."""
+        observation, _ = self._collect()
+        return observation
+
+    def observe_wallet_with_evidence(self) -> tuple[WalletObservation, CryptographicEvidence]:
+        """Return the same observation and an explicit local bundle of cross-checked output scripts."""
+        from ...exposure import CryptographicEvidence
+
+        observation, listed = self._collect()
+        records = [
+            {"id": f"observed-script-{index}", "txid": txid, "vout": vout,
+             "kind": "output_script", "data": row.script}
+            for index, ((txid, vout), row) in enumerate(sorted(listed.items()), 1)
+        ]
+        evidence = CryptographicEvidence({
+            "schema_version": "1.0.0", "contract": "cryptographic_evidence", "network": "regtest",
+            "observation_digest": observation.content_digest, "records": records,
+        })
+        return observation, evidence
+
+    def _collect(self) -> tuple[WalletObservation, dict[tuple[str, int], _Listed]]:
         rpc = _RpcClient(self._config, self._credentials)
         for attempt in range(2):
             try:
@@ -186,7 +212,7 @@ class BitcoinCoreAdapter:
                     raise
         raise AssertionError("Snapshot retry loop exited unexpectedly")
 
-    def _observe(self, rpc: _RpcClient) -> WalletObservation:
+    def _observe(self, rpc: _RpcClient) -> tuple[WalletObservation, dict[tuple[str, int], _Listed]]:
         before = _chain(rpc)
         info = _object(rpc.call("getnetworkinfo"))
         if _uint(info.get("version")) != CORE_VERSION:
@@ -205,7 +231,7 @@ class BitcoinCoreAdapter:
             raise SnapshotConsistencyError("chain_tip_changed")
         if wallet_before != wallet_after:
             raise SnapshotConsistencyError("wallet_sync_incomplete")
-        return WalletObservation._collect({
+        observation = WalletObservation._collect({
             "adapter_version": SDK_VERSION, "rpc_profile": RPC_PROFILE, "endpoint_scope": "loopback",
             "consistency": "repeated_agreement_non_atomic", "inventory_coverage": "partial_wallet_rpc",
             "node": {"core_version": CORE_VERSION, "height": after.height, "headers": after.headers,
@@ -218,3 +244,4 @@ class BitcoinCoreAdapter:
             "outputs": outputs, "observed_total_sats": sum(output["value_sats"] for output in outputs),
             "limitations": list(LIMITATIONS),
         })
+        return observation, first

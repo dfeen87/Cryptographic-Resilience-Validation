@@ -20,7 +20,8 @@ Input: TypeAlias = Document | str | bytes
 
 SCHEMAS = frozenset({
     "dependency_inventory", "adversarial_trajectory", "asset_migration", "assessment_result",
-    "bitcoin_core_observation",
+    "bitcoin_core_observation", "cryptographic_evidence", "cryptographic_threat_model",
+    "utxo_exposure_inventory",
 })
 
 
@@ -81,7 +82,7 @@ def _decode(value: str | bytes) -> JsonValue:
         raise ResourceLimitError("JSON nesting limit exceeded") from None
 
 
-def _copy_json(value: JsonValue, remaining: list[int], depth: int = 0) -> JsonValue:
+def _copy_json(value: JsonValue, remaining: list[int], depth: int = 0, *, string_limit: int = 128) -> JsonValue:
     if depth > MAX_JSON_DEPTH or remaining[0] <= 0:
         raise ResourceLimitError("JSON depth or node limit exceeded")
     remaining[0] -= 1
@@ -93,14 +94,14 @@ def _copy_json(value: JsonValue, remaining: list[int], depth: int = 0) -> JsonVa
             if type(key) is not str or len(key) > 64 or not key.isascii():
                 raise ValidationError("Object keys must be short ASCII strings")
             remaining[1] -= len(key)
-            result[key] = _copy_json(child, remaining, depth + 1)
+            result[key] = _copy_json(child, remaining, depth + 1, string_limit=string_limit)
         return result
     if type(value) is list:
         if len(value) > remaining[0]:
             raise ResourceLimitError("JSON node limit exceeded")
-        return [_copy_json(child, remaining, depth + 1) for child in value]
+        return [_copy_json(child, remaining, depth + 1, string_limit=string_limit) for child in value]
     if type(value) is str:
-        if len(value) > 128 or not value.isascii():
+        if len(value) > string_limit or not value.isascii():
             raise ValidationError("Strings must be short ASCII strings")
         remaining[1] -= len(value)
         if remaining[1] < 0:
@@ -153,7 +154,8 @@ def _check(value: JsonValue, rule: Document, defs: Document, loc: str) -> None:
 def read_document(value: Input, name: str) -> Document:
     if type(value) in (str, bytes):
         value = _decode(value)
-    document = _copy_json(value, [MAX_JSON_NODES, MAX_JSON_BYTES])
+    string_limit = 32_768 if name == "cryptographic_evidence" else 128
+    document = _copy_json(value, [MAX_JSON_NODES, MAX_JSON_BYTES], string_limit=string_limit)
     if type(document) is not dict:
         raise ValidationError("Expected a JSON object")
     if "schema_version" in document and document["schema_version"] != SCHEMA_VERSION:
