@@ -38,6 +38,18 @@ jobs:
         working-directory: ${{ runner.temp }}
         run: python -I "$GITHUB_WORKSPACE/tests/regtest/bitcoin_eligibility_30_2.py" "$RUNNER_TEMP/bitcoin-30.2/bin/bitcoind"
 
+      - name: Compute paired Phase 8D.3 live dependency assessment
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          python -I "$GITHUB_WORKSPACE/tests/regtest/bitcoin_dependency_30_2.py" "$RUNNER_TEMP/bitcoin-30.2/bin/bitcoind" > crv-phase8d3-regtest.json
+          cat crv-phase8d3-regtest.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crv-phase8d3-regtest-aggregate
+          path: ${{ runner.temp }}/crv-phase8d3-regtest.json
+          if-no-files-found: error
+
   archival-mainnet:
     name: Registered archival mainnet census
     needs: bitcoin-core

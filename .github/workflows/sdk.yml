@@ -48,3 +48,18 @@ jobs:
             "$py" -I "$GITHUB_WORKSPACE/examples/utxo_exposure.py"
             "$py" -I "$GITHUB_WORKSPACE/examples/bitcoin_exposure_regtest.py" --check-install
             "$py" -I "$GITHUB_WORKSPACE/examples/authorized_mainnet_wallet.py" --check-install
+
+      - name: Compute and replay eight Phase 8D.3 synthetic architecture experiments
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          script="$GITHUB_WORKSPACE/examples/dependency_evidence.py"
+          wheel/bin/python -I "$script" > crv-phase8d3-synthetic.json
+          sdist/bin/python -I "$script" > crv-phase8d3-replay.json
+          cmp crv-phase8d3-synthetic.json crv-phase8d3-replay.json
+          sha256sum crv-phase8d3-synthetic.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crv-phase8d3-synthetic-python-${{ matrix.python }}
+          path: ${{ runner.temp }}/crv-phase8d3-synthetic.json
+          if-no-files-found: error
