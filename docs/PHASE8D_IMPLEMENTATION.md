@@ -31,3 +31,7 @@ Outstanding until the candidate CI completes: verified computed architecture res
 Remaining scope limitations: only bounded local digest checking; no independent architectural truth or source authentication; fixed-path addition-only families; no proof of actual membership; reference enumeration capped at eight usable roots; cooperative deadline; no verified operational recovery, spendability or deployment assurance. The authorized mainnet wallet campaign remains separate and is not executed by this phase.
 
 Suggested Phase 8E: evidence provenance and supported independently scoped verification methods, followed by explicit non-monotone completion semantics only after mathematical justification. No new mainnet permissions or release publication are authorized.
+
+## Verified Phase 8D closure — 2026-12-12
+
+The preceding candidate-status statements are retained as historical implementation notes and are superseded by the verified closure in [Phase 8D results](PHASE8D_RESULTS.md). PR #16 merged at `5d67ea5046f6c3c039dc28eda3cd7d2cbbd501d5` after all three corrected PR workflows passed. All three main-branch workflows also passed. The eight synthetic cases, wheel/sdist replay on Python 3.11–3.14, paired live Regtest aggregate and historical integrity checks are confirmed by CI. Operational and model-scope limitations remain unchanged. The v1.1.0 source release preparation retains contract version 1.0.0 and the frozen engine. Tagging and publication remain separate author-controlled actions.

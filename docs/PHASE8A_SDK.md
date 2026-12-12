@@ -14,12 +14,13 @@ from source requires pip or another PEP 517 frontend and setuptools 77 or newer.
 python -m pip install .
 python examples/structural_boundaries.py
 python examples/value_time.py
+python examples/dependency_evidence.py
 ```
 
 From a built distribution, run `python -m pip install <wheel-or-sdist>`.
 Installation from a wheel requires no build backend or network access.
 An offline source build needs the build backend available locally. The wheel
-includes the four schemas and the unchanged research engine. A full checkout
+includes all sixteen version 1.0.0 contracts and the unchanged research engine. A full checkout
 is needed for historical replay, including its separate Node.js, Z3 and Git
 history requirements. The research engine module is importable as a packaging
 detail. Its functions are outside the SDK compatibility contract.
@@ -34,6 +35,8 @@ payload = receipt.to_json()
 assert AssessmentResult.from_json(payload).input_digest == receipt.input_digest
 contract = schema("dependency_inventory", version="1.0.0")
 ```
+
+For the additional Phase 8D API, see the [dependency evidence guide](PHASE8D_DEPENDENCY_EVIDENCE.md), [completion semantics](PHASE8D_MODEL_COMPLETIONS.md), and [verified results](PHASE8D_RESULTS.md). The SDK distribution version is 1.1.0; the independently versioned JSON contracts remain 1.0.0.
 
 ## Public contract
 

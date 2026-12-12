@@ -29,12 +29,14 @@
 
 ---
 
-## Python SDK development
+## Python SDK — v1.1.0
 
 The [v1.0.0 release](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.0.0)
-is the frozen scientific reference cited by Paper II. Phase 8A develops the
-v1.1.0 Python application layer for local, wallet-independent assessment of
-declared authorization and migration models.
+is the frozen scientific reference cited by Paper II. The v1.1.0 SDK
+source incorporates Phases 8A–8D for local assessment of declared authorization,
+migration and dependency evidence models. See the [v1.1.0 release notes](CHANGELOG.md)
+and [verified Phase 8D results](docs/PHASE8D_RESULTS.md). Publication requires
+an explicit release tag; package metadata alone is not evidence of publication.
 
 Install from this checkout with `python -m pip install .`. See the
 [SDK guide](docs/PHASE8A_SDK.md), [synthetic examples](examples), and

@@ -32,3 +32,7 @@ Installed SDK unittest discovery includes replay, malformed inputs, oversized pa
 Minimum cuts over initiating roots and explicit common-cause relationships are established fault-tree techniques. The potential application-layer extension is the reproducible binding of bounded, versioned evidence evaluation to a declared finite family of residual cryptographic authorization models and independent observed settlement predicates. See NRC, *Fault Tree Handbook*, NUREG-0492 (1981), https://www.nrc.gov/regulations-legislation/nureg-series-publications/publications-prepared-by-nrc-staff/sr0492; and NIST SP 800-160 Vol. 2 Rev. 1, *Developing Cyber-Resilient Systems* (2021), https://csrc.nist.gov/pubs/sp/800/160/v2/r1/final. These are preliminary comparison anchors, not a comprehensive novelty review. No new cut-set theorem or operational assurance is claimed.
 
 Model-family membership remains a conditional assumption; computed extrema do not establish real independence, truth of evidence, availability, spendability, revocation or operational security. The controlled Regtest result cannot generalize to a deployed mainnet population. The published papers and frozen release remain unchanged.
+
+## Executed validation
+
+The candidate protocol above is retained for reproducibility. See [verified Phase 8D results](PHASE8D_RESULTS.md) for the passing PR and main CI identities, confirmed assertions, recovered Regtest aggregate and artifact digest references. This does not enlarge the scientific scope of the protocol.
