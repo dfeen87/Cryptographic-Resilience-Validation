@@ -86,7 +86,7 @@
       "declarations": [
         "CRV.nested_extremum"
       ],
-      "scope": "Generic attained extrema over nested feasible families, both orientations; includes extended values when relation supplied."
+      "scope": "One-step recurrence and attained extrema over tagged fibers. Full induction is written. Executable refinement remains unproved."
     },
     {
       "id": "CRV-THM-009",
@@ -117,14 +117,14 @@
         "CRV.tied_dominators",
         "CRV.extremum_over_fibers"
       ],
-      "scope": "Finite integer-coordinate strict order and tied dominators; robust union extremum core. Infinity orientation, algorithmic frontier and complete scenario coverage remain written."
+      "scope": "Generic implication between predicates over any candidate type, with exact cuts supplied. The augmented candidate domain, policy implication and schedule comparison remain written."
     },
     {
       "id": "CRV-THM-013",
       "declarations": [
         "CRV.completion_refinement"
       ],
-      "scope": "Finite-valued attained minimum/maximum contraction; infinity case follows written proof, not this declaration."
+      "scope": "Integer-valued dominance on an arbitrary index type, tied dominators and tagged fiber extrema. Extended coordinates, frontier procedure and scenario semantics remain written."
     }
   ],
   "not_formalized": [
@@ -134,5 +134,5 @@
     "CRV-THM-014 unified theorem",
     "Python implementation refinement"
   ],
-  "status": "candidate_pending_kernel_verification"
+  "status": "kernel_checked_registered_declarations"
 }

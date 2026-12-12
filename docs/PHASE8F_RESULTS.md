@@ -44,4 +44,4 @@ Structural scaling retained intervals containing the independently known exact c
 
 These results corroborate the declared mathematical model, not its validity as a representation of a particular deployed architecture. They do not establish a universal implementation theorem, physical independence, actual cryptographic compromise, real migration feasibility, operational recovery, or external scientific replication. No authorized mainnet wallet campaign was performed by Phase 8F.
 
-The next deductive research programme is registered in [MATHEMATICAL_PROOFS.md](../MATHEMATICAL_PROOFS.md).
+The subsequent [Phase 9 proof and audit](../CRYPTOGRAPHIC_MIGRATION_RESILIENCE.md) includes a [computational reconciliation](../CRYPTOGRAPHIC_MIGRATION_RESILIENCE.md#97-formal-and-computational-evidence) and a later observation about the Python 3.13 timing archive. The original observations above are preserved.
