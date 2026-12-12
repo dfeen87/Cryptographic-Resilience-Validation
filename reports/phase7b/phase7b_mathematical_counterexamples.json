@@ -1,0 +1,67 @@
+{
+  "classification": "Proposed / Modeled",
+  "manuscript": "10.5281/zenodo.25109083",
+  "records": [
+    {
+      "id": "7B-M01",
+      "reference": "Proposition C.3(iii), p. 48",
+      "kind": "qualification_to_upper_bound_equality",
+      "input": {"math_roots": ["a", "b"], "budget": 1, "target": 1, "stage_cut_families": [[["a"]], [["b"]]], "dwells": [0, 1]},
+      "observed": {"upper_bound": 1, "optimum": 1, "witness": [["b"], ["b"]], "can_expose_both": false},
+      "correction": "Equality requires exposure at every positive-dwell stage where exposure is pointwise attainable. The stated inequality remains valid.",
+      "verification": "zero-dwell-tight-without-all-stage-exposure; positive-dwell-forced-gap; persistence-mutation-reaches-upper-bound"
+    },
+    {
+      "id": "7B-M02",
+      "reference": "Proposition B.3, p. 39",
+      "kind": "availability_prose_qualification",
+      "input": {"assumed_outage": ["a"], "base_halts_if": ["a"], "new_mandatory_component_halts_if": ["b"]},
+      "observed": {"baseline_conditional_availability_cut": 0, "new_conditional_availability_cut": 0},
+      "correction": "The added outage requirement bounds the residual cut by one when a corresponding new outage is possible. Equating it to one also requires that the path has not already halted."
+    },
+    {
+      "id": "7B-M03",
+      "reference": "C.2a/A7, pp. 45–46",
+      "kind": "inequality_weaker_than_textual_assumption",
+      "input": {"latest": {"seq": 1, "watermark": 2, "committed": true}, "proposal": {"seq": 2, "watermark": 1, "committed": false}},
+      "observed": {"inequality_holds": true, "selected_seq_with_only_numerical_check": 2, "selected_watermark": 1},
+      "correction": "Bind an admissible certificate to a completed, uniquely ordered contextual transition. Numeric ceiling alone is insufficient.",
+      "verification": "numerical-ceiling-alone-allows-rollback; commit-binding-blocks-uncommitted-rollback"
+    },
+    {
+      "id": "7B-M04",
+      "reference": "C.10a, p. 50; D-H3 and D.3, pp. 58 and 60",
+      "kind": "partial_overlap_defeats_higher_floor",
+      "input": {"targets": [["x", "y", "z"]], "original_singletons": {"x": "a", "y": "b", "z": "c"}, "additional_root_radius": ["x", "y"]},
+      "observed": {"baseline": 3, "new": 2, "C10a_at_empty": true, "budget_one_residual": 1},
+      "correction": "Check the full budget-adjusted cut. Excluding one-root completion does not preserve arbitrary higher cut floors.",
+      "verification": "test_generalized_threshold_and_partial_overlap"
+    },
+    {
+      "id": "7B-M05",
+      "reference": "Theorem D.1 and Proposition B.3, pp. 39 and 57–58",
+      "kind": "path_completeness_boundary",
+      "input": {"preexisting_spend_cut": [["a", "b"]], "strengthened_spend_cut": [["a", "b", "c"]], "new_exception": [["b"]]},
+      "observed": {"baseline_composite_cut": 2, "new_composite_cut": 1},
+      "correction": "Include the new authority-bearing path in the common protected outcome and verify the complete path family.",
+      "verification": "test_new_path_can_make_hardening_worse"
+    },
+    {
+      "id": "7B-M06",
+      "reference": "C.4, p. 48",
+      "kind": "changing_inventory_boundary",
+      "input": {"math_root": "a", "inventories": [["a"], [], ["a"]], "initial_failure": ["a"]},
+      "observed": {"stage_local_projection": [["a"], [], ["a"]], "global_failure_history": [["a"], ["a"], ["a"]]},
+      "correction": "Retain a stable global identity and irreversible history. Project at the point of scoring, not when enforcing transitions."
+    },
+    {
+      "id": "7B-M07",
+      "reference": "D.11–D.14, pp. 61–62",
+      "kind": "settlement_transition_mutation",
+      "input": {"authorize": 1, "delay": 1, "confirm": 2, "evaluate": 1},
+      "observed": {"valid_output": "legacy", "mutated_output": "successor"},
+      "correction": "Activate the successor only at the modeled confirmation event and keep value lineage unique.",
+      "verification": "settlement-preserves-legacy-before-confirmation; authorization-switch-mutation; settlement-reachable"
+    }
+  ]
+}

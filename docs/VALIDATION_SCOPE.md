@@ -36,3 +36,9 @@ The [Phase 7A audit and conformance matrix](PHASE7A_ADVERSARIAL_AUDIT.md) supers
 - The fixed-schedule migration evaluator enforces explicit modeled remediation and separates governance takeover from per-output spends when the fixture declares that scope. Bitcoin transactions, reorgs, durable continuity and verifier-wide revocation remain outside its model.
 - The envelope evaluator rejects contradictions and retains unknown predicates where evidence remains unbound or incomplete. No H01–H06 manuscript-level falsification is claimed.
 - SMT v4 remains the historical check set. Phase 7A adds bounded state-effect, restore, restart and cut obligations. Protocol liveness and a refinement proof relating the Python engine to the SMT abstraction remain open.
+
+## Phase 7B scope
+
+The [mathematical audit](PHASE7B_MATHEMATICAL_AUDIT.md) derives structural and temporal conditions independently and records qualifications to Proposition C.3(iii), the availability wording in B.3, and the numerical checkpoint soundness bound. The [frozen protocol](PHASE7B_EXPERIMENTAL_PROTOCOL.md) and [comparative results](PHASE7B_COMPARATIVE_RESULTS.md) document the new factorial models, seeded graph, trajectory and settlement experiments and preserve the historical provenance classes.
+
+The frozen study supports controlled claims about declared graph incidences and short, modeled schedules. General search performance, physical root mappings, Byzantine protocol progress, actual Bitcoin scripts and settlement, concurrent state histories and proof of implementation refinement remain open. Larger root inventories are paired with small target families, and the stated bounds and wall-clock limits apply per query. The examination does not establish any manuscript-level H01–H06 verdict beyond NOT ESTABLISHED.
