@@ -1,0 +1,321 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dfeen87.github.io/crv/schemas/asset_migration-1.0.0.json",
+  "title": "Asset migration 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "contract",
+    "scope_id",
+    "assumption_ids",
+    "graph",
+    "dependency_coverage",
+    "route_coverage",
+    "asset_coverage",
+    "target_cut",
+    "stages",
+    "assets"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "contract": {
+      "type": "string",
+      "const": "asset_migration"
+    },
+    "scope_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "assumption_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/identifier"
+      },
+      "minItems": 1,
+      "maxItems": 32,
+      "uniqueItems": true
+    },
+    "graph": {
+      "$ref": "#/$defs/graph"
+    },
+    "dependency_coverage": {
+      "type": "string",
+      "enum": [
+        "declared_complete",
+        "incomplete"
+      ]
+    },
+    "route_coverage": {
+      "type": "string",
+      "enum": [
+        "declared_complete",
+        "incomplete"
+      ]
+    },
+    "asset_coverage": {
+      "type": "string",
+      "enum": [
+        "declared_complete",
+        "incomplete"
+      ]
+    },
+    "target_cut": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 25
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "dwell_hours",
+          "governance_targets",
+          "unresolved_sats"
+        ],
+        "properties": {
+          "dwell_hours": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8760
+          },
+          "governance_targets": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/identifier"
+              },
+              "minItems": 1,
+              "maxItems": 64,
+              "uniqueItems": true
+            },
+            "minItems": 0,
+            "maxItems": 32,
+            "uniqueItems": true
+          },
+          "unresolved_sats": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2100000000000000
+          }
+        }
+      },
+      "minItems": 2,
+      "maxItems": 8,
+      "uniqueItems": false
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "value_sats",
+          "governance_targets",
+          "settlement_targets"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/identifier"
+          },
+          "value_sats": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2100000000000000
+          },
+          "governance_targets": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/identifier"
+              },
+              "minItems": 1,
+              "maxItems": 64,
+              "uniqueItems": true
+            },
+            "minItems": 0,
+            "maxItems": 32,
+            "uniqueItems": true
+          },
+          "settlement_targets": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/identifier"
+              },
+              "minItems": 1,
+              "maxItems": 64,
+              "uniqueItems": true
+            },
+            "minItems": 0,
+            "maxItems": 32,
+            "uniqueItems": true
+          },
+          "predecessor_id": {
+            "$ref": "#/$defs/identifier"
+          },
+          "authorized_stage": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 7
+          },
+          "confirmed_stage": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 7
+          }
+        }
+      },
+      "minItems": 0,
+      "maxItems": 16,
+      "uniqueItems": true
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim",
+          "status"
+        ],
+        "properties": {
+          "claim": {
+            "type": "string",
+            "enum": [
+              "structural",
+              "availability",
+              "quorum",
+              "hardware",
+              "uncertainty",
+              "temporal",
+              "recovery",
+              "exposure"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "SATISFIED",
+              "VIOLATED",
+              "UNKNOWN_OR_NOT_ESTABLISHED"
+            ]
+          },
+          "observation_id": {
+            "$ref": "#/$defs/identifier"
+          }
+        }
+      },
+      "minItems": 0,
+      "maxItems": 8,
+      "uniqueItems": true
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,39}$"
+    },
+    "graph": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "roots",
+        "components"
+      ],
+      "properties": {
+        "roots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "stratum"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/identifier"
+              },
+              "stratum": {
+                "type": "string",
+                "enum": [
+                  "math",
+                  "prim",
+                  "impl",
+                  "infra",
+                  "auth"
+                ]
+              }
+            }
+          },
+          "minItems": 1,
+          "maxItems": 24,
+          "uniqueItems": true
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "roots"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/identifier"
+              },
+              "roots": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/identifier"
+                },
+                "minItems": 1,
+                "maxItems": 24,
+                "uniqueItems": true
+              }
+            }
+          },
+          "minItems": 0,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "reductions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source",
+              "target",
+              "assumption_id"
+            ],
+            "properties": {
+              "source": {
+                "$ref": "#/$defs/identifier"
+              },
+              "target": {
+                "$ref": "#/$defs/identifier"
+              },
+              "assumption_id": {
+                "$ref": "#/$defs/identifier"
+              }
+            }
+          },
+          "minItems": 0,
+          "maxItems": 64,
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

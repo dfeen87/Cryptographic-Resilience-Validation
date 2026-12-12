@@ -1,0 +1,46 @@
+name: SDK contracts and installation
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  sdk:
+    name: Installed SDK (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Build source and wheel distributions
+        run: |
+          python -m pip install build "setuptools>=77"
+          python -m build --outdir "$RUNNER_TEMP/crv-dist"
+          python -m pip download --no-deps --only-binary=:all: -d "$RUNNER_TEMP/crv-build-deps" "setuptools>=77"
+      - name: Install and verify both distributions offline
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          for format in wheel sdist; do
+            python -m venv "$format"
+            py="$format/bin/python"
+            if [[ "$format" == wheel ]]; then
+              "$py" -m pip install --no-index crv-dist/*.whl
+            else
+              "$py" -m pip install --no-index --find-links crv-build-deps crv-dist/*.tar.gz
+            fi
+            "$py" -Im pip check
+            "$py" -I -c 'import crv; assert "site-packages" in crv.__file__'
+            "$py" -Im unittest discover -s "$GITHUB_WORKSPACE/tests/sdk" -v
+            "$py" -I "$GITHUB_WORKSPACE/examples/structural_boundaries.py"
+            "$py" -I "$GITHUB_WORKSPACE/examples/value_time.py"
+          done

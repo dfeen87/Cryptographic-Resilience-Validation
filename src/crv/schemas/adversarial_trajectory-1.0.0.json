@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dfeen87.github.io/crv/schemas/adversarial_trajectory-1.0.0.json",
+  "title": "Adversarial trajectory 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "contract",
+    "mode",
+    "failure_budget",
+    "math_irreversible"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "contract": {
+      "type": "string",
+      "const": "adversarial_trajectory"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "static",
+        "mobile",
+        "persistent",
+        "remediated"
+      ]
+    },
+    "failure_budget": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8
+    },
+    "math_irreversible": {
+      "type": "boolean"
+    },
+    "allowed_roots": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/identifier"
+      },
+      "minItems": 0,
+      "maxItems": 8,
+      "uniqueItems": true
+    },
+    "acquisition_rate": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8
+    },
+    "static_failure_sets": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/identifier"
+        },
+        "minItems": 0,
+        "maxItems": 8,
+        "uniqueItems": true
+      },
+      "minItems": 0,
+      "maxItems": 64,
+      "uniqueItems": true
+    },
+    "assumed_remediations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "stage",
+          "roots",
+          "assumption_id"
+        ],
+        "properties": {
+          "stage": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7
+          },
+          "roots": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/identifier"
+            },
+            "minItems": 1,
+            "maxItems": 8,
+            "uniqueItems": true
+          },
+          "assumption_id": {
+            "$ref": "#/$defs/identifier"
+          }
+        }
+      },
+      "minItems": 0,
+      "maxItems": 7,
+      "uniqueItems": true
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,39}$"
+    }
+  }
+}
