@@ -75,3 +75,18 @@ The verifier accepts inclusive integer UTC windows up to 300 seconds, checks rec
 **Counterexample C1.** Treating relay eligibility as block validity misclassifies the included zero-fee spend. External approval labels are a negative control for an input absent from the protocol. The observed vector supports the tested script and context only. THM-004 applies to a declared loss-of-either-control alarm. It cannot generally be used for actual unauthorized settlement. No observation establishes a cryptographic break, post-quantum settlement or a complete attack model.
 
 **Campaign I gate.** The four head runs succeeded (49016102493 SDK, 49016102474 Lean, 49016102505 computational including formal, 49016102501 Regtest including the seven contract methods). Archival acquisition was skipped. The traceability, authentication, uncertainty, protocol and regression gate permits scoped Campaign II experiments. This gate does not satisfy A.
+
+## 10D · Finite verification register
+
+[Transition implementation](experiments/phase10/model.py) · [exhaustive checks](experiments/phase10/test_model.py) · [separate witness evaluator](experiments/phase10/oracle.py). CPython 3.12.8, SDK 1.2.0, 13 cumulative tests passed. Explicit finite enumeration with executable reference relations, no admitted axioms or new kernel proofs. Assumes Python semantics, trusted harness, exact integers and the specified finite domains.
+
+| Statement and hypotheses | Verification and result | Exclusions |
+|---|---|---|
+| D1. Satisfaction iff every scoped input is satisfied. Replacing one input with any non-satisfaction cannot create satisfaction | All 1,024 vectors and 15,360 replacements matched an ordered reference | Abstract statuses cannot authenticate evidence. The criterion has no permission output. |
+| D2. Require authenticity, identity, consistency, freshness, completeness, sufficient resources, a valid witness and matching boundary | All 256 masks and each one-field unknown substitution rejected whenever required. Only all true admits computation | Predicate extraction and trusted clock are assumptions. 10B exercises concrete negative cases. |
+| D3. Accept exactly initial → authorized → confirmed with next serial, valid evidence and equal nonnegative amounts | Independent relation table over 648 combinations, values 0–2, serials 0–3, three stages, three event names and two validity states. Six accepted, all conserved live stock with pending as a subset | No split, reorg or concurrent schedules |
+| D4. Under distinct unit roots a,b,s, governance a AND b and settlement s | Eight states give union cut 1 and conjunction cut 3 | Fixed alarm only |
+| D5. Exact static witness attainment and optimum under DEF-007 | 32 SDK profiles with values 0/2, middle dwell 0/1, thresholds 1/2, predecessor a, successor a or a AND b and static budgets 0/1. Closed-form remaining-root counts and direct trace enumeration matched all three coordinates. Altered J1 values, traces and unknown results rejected | No dynamic adversary, reductions or general refinement |
+| D6. Assessment code has no explicit imports of experimental execution modules | AST import check passed on the SDK and four assessment modules | Syntactic check only. No proof against dynamic execution or arbitrary code |
+
+The check covers the selected Python functions on these finite inputs. It does not discharge full H1–H7 correspondence. Proceed to controlled process tests only.
