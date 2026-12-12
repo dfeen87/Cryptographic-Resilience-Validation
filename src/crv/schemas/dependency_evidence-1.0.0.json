@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dfeen87.github.io/crv/schemas/dependency_evidence-1.0.0.json",
+  "title": "dependency_evidence 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "contract": {
+      "type": "string",
+      "const": "dependency_evidence"
+    },
+    "scope_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/identifier"
+          },
+          "subject": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "incidence",
+                  "root_pair"
+                ]
+              },
+              "root_id": {
+                "$ref": "#/$defs/identifier"
+              },
+              "component_id": {
+                "$ref": "#/$defs/identifier"
+              },
+              "other_root_id": {
+                "$ref": "#/$defs/identifier"
+              },
+              "dimension": {
+                "type": "string",
+                "enum": [
+                  "mathematical",
+                  "implementation",
+                  "infrastructure",
+                  "custody",
+                  "governance",
+                  "state_continuity"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "root_id"
+            ]
+          },
+          "claim": {
+            "type": "string",
+            "enum": [
+              "present",
+              "absent",
+              "independent",
+              "shared"
+            ]
+          },
+          "source_id": {
+            "$ref": "#/$defs/identifier"
+          },
+          "acquisition_method": {
+            "type": "string",
+            "enum": [
+              "documentation",
+              "configuration",
+              "manifest",
+              "hardware_inventory",
+              "role_declaration",
+              "custody",
+              "recovery_policy",
+              "attestation",
+              "fault_test",
+              "cryptographic_observation"
+            ]
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "declared",
+              "observed"
+            ]
+          },
+          "observed_at": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 253402300799
+          },
+          "valid_until": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 253402300799
+          },
+          "verification_method": {
+            "$ref": "#/$defs/identifier"
+          },
+          "expected_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/identifier"
+            },
+            "maxItems": 16,
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "subject",
+          "claim",
+          "source_id",
+          "acquisition_method",
+          "origin",
+          "observed_at",
+          "valid_until",
+          "verification_method",
+          "limitations"
+        ]
+      },
+      "maxItems": 128,
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "contract",
+    "scope_id",
+    "records"
+  ],
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,39}$"
+    }
+  }
+}

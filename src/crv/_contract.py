@@ -23,6 +23,7 @@ SCHEMAS = frozenset({
     "bitcoin_core_observation", "cryptographic_evidence", "cryptographic_threat_model",
     "utxo_exposure_inventory", "empirical_wallet_evidence", "mainnet_wallet_observation",
     "utxo_temporal_eligibility", "empirical_exposure_report",
+    "authorization_architecture", "dependency_evidence",
 })
 
 
