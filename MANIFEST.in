@@ -1,3 +1,6 @@
 include docs/PHASE8A_SDK.md docs/PHASE8B_BITCOIN_CORE_ADAPTER.md docs/PHASE8C_UTXO_EXPOSURE_INVENTORY.md docs/PHASE8C1_EMPIRICAL_PROTOCOL.md docs/PHASE8C1_CONSENSUS_ELIGIBILITY.md
 include examples/structural_boundaries.py examples/value_time.py examples/bitcoin_core_readonly.py examples/utxo_exposure.py examples/bitcoin_exposure_regtest.py examples/authorized_mainnet_wallet.py
+include CITATION.cff CHANGELOG.md
+include docs/PHASE8D_DEPENDENCY_EVIDENCE.md docs/PHASE8D_EVIDENCE_SEMANTICS.md docs/PHASE8D_MODEL_COMPLETIONS.md docs/PHASE8D_IMPLEMENTATION.md docs/PHASE8D_VALIDATION.md docs/PHASE8D_RESULTS.md
+include examples/dependency_evidence.py
 prune tests
