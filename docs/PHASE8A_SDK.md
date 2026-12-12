@@ -1,7 +1,7 @@
 # CRV Python SDK
 
 CRV measures finite, declared cryptographic authorization and migration models.
-The v1.1.0 SDK is local and wallet-independent. Its calculations concern the
+The v1.2.0 SDK is local and wallet-independent. Its calculations concern the
 model you supply. Operational security and physical trust-domain independence
 require external evidence.
 
@@ -20,7 +20,7 @@ python examples/dependency_evidence.py
 From a built distribution, run `python -m pip install <wheel-or-sdist>`.
 Installation from a wheel requires no build backend or network access.
 An offline source build needs the build backend available locally. The wheel
-includes all sixteen version 1.0.0 contracts and the unchanged research engine. A full checkout
+includes all twenty-two version 1.0.0 contracts and the unchanged research engine. A full checkout
 is needed for historical replay, including its separate Node.js, Z3 and Git
 history requirements. The research engine module is importable as a packaging
 detail. Its functions are outside the SDK compatibility contract.
@@ -36,7 +36,9 @@ assert AssessmentResult.from_json(payload).input_digest == receipt.input_digest
 contract = schema("dependency_inventory", version="1.0.0")
 ```
 
-For the additional Phase 8D API, see the [dependency evidence guide](PHASE8D_DEPENDENCY_EVIDENCE.md), [completion semantics](PHASE8D_MODEL_COMPLETIONS.md), and [verified results](PHASE8D_RESULTS.md). The SDK distribution version is 1.1.0; the independently versioned JSON contracts remain 1.0.0.
+For the additional Phase 8D API, see the [dependency evidence guide](PHASE8D_DEPENDENCY_EVIDENCE.md), [completion semantics](PHASE8D_MODEL_COMPLETIONS.md), and [verified results](PHASE8D_RESULTS.md). The SDK distribution version is 1.2.0; the independently versioned JSON contracts remain 1.0.0.
+
+For migration reporting and strategy analysis see [Phase 8E reporting](PHASE8E_MIGRATION_REPORTING.md), [strategy comparison](PHASE8E_STRATEGY_COMPARISON.md), [trajectory sensitivity](PHASE8E_TRAJECTORY_SENSITIVITY.md) and [verified results](PHASE8E_RESULTS.md).
 
 ## Public contract
 

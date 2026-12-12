@@ -1,0 +1,209 @@
+{
+  "classification": "Proposed / Modeled; CI executions observed",
+  "evaluated_sdk_version": "1.1.0",
+  "evaluated_commit": "9ccff5c1b3085cf8738b8bc455345eb0e7fb655b",
+  "merged_commit": "2213a43c0c69e3e34ed551429e6be37d8064491b",
+  "date_utc": "2026-12-12",
+  "verification_basis": "Successful registered assertions and job-log file digests; archive digests from Actions metadata, not independently downloaded or rehashed",
+  "pr_runs": {
+    "sdk": 49004322473,
+    "formal": 49004322506,
+    "regtest": 49004322526
+  },
+  "main_runs": {
+    "sdk": 49004562838,
+    "formal": 49004562825,
+    "regtest": 49004562824
+  },
+  "sdk_tests_per_distribution": 112,
+  "report_file_sha256": {
+    "migration": "17fcf81358e9ca530e648182bc9f55769083ad2441e5f270fb085f35195194d2",
+    "strategies": "13d5f4b99f31ee11ecb25c7d2fe5351c17659f0f02246e95356d37f23d4485ab",
+    "sensitivity": "aa599de6ce5f63d5c1d1c9380c388602a4ecfdd7a9f037f218064d0fb0e5bf08"
+  },
+  "artifacts": [
+    {
+      "python": "3.11",
+      "job": 150728179701,
+      "reports": [
+        {
+          "name": "migration",
+          "id": 16629875802,
+          "archive_sha256": "742a39564fdd86e0d3bd43ee9971f95ec37b2c5153200cb74fc448a382a4eb84"
+        },
+        {
+          "name": "strategies",
+          "id": 16629621951,
+          "archive_sha256": "460f24dfbb064a4f9c79cd3d163fe83583fe6b6972088c2fad1af060fe1e490b"
+        },
+        {
+          "name": "sensitivity",
+          "id": 16630000231,
+          "archive_sha256": "52fa6093a32e990fb31c18db905688b32e39a598a9c294c29b4045b9bfdacf6e"
+        }
+      ]
+    },
+    {
+      "python": "3.12",
+      "job": 150728179895,
+      "reports": [
+        {
+          "name": "migration",
+          "id": 16629557809,
+          "archive_sha256": "646bab8e4428261342b0ed1ba2020a33f31ce88ca4af21da736b64438dcaca48"
+        },
+        {
+          "name": "strategies",
+          "id": 16629463438,
+          "archive_sha256": "92dffc5f1c8f46117a35280f43a7523a484d29920902cf848f1817347079def4"
+        },
+        {
+          "name": "sensitivity",
+          "id": 16628759213,
+          "archive_sha256": "dc029550b9f4976d3137166802c9deed2c61d26f26b4d057b90dca49c5858670"
+        }
+      ]
+    },
+    {
+      "python": "3.13",
+      "job": 150728179995,
+      "reports": [
+        {
+          "name": "migration",
+          "id": 16629153483,
+          "archive_sha256": "3e369ef1a56afb9b6dca871666e1e6f760150ba049a7b2c0c1f732a53a77ba6f"
+        },
+        {
+          "name": "strategies",
+          "id": 16629930632,
+          "archive_sha256": "217dae9c56779f820e1ce08a063bc5c0aaafd2433d3695a0d5616b6f6af024e9"
+        },
+        {
+          "name": "sensitivity",
+          "id": 16629323120,
+          "archive_sha256": "823c3140c28cc60a701743f7013a4dc8f13e86b20cee905496bc211ab64db644"
+        }
+      ]
+    },
+    {
+      "python": "3.14",
+      "job": 150728179897,
+      "reports": [
+        {
+          "name": "migration",
+          "id": 16628888722,
+          "archive_sha256": "3f289343d2560ff203b3d55de183a052d6970434c4cf1ba8d46b37d7be5f43fe"
+        },
+        {
+          "name": "strategies",
+          "id": 16628878741,
+          "archive_sha256": "49494baefb27060214a3bedea4b107c62b49e76d8f71b531e37f5cce9cc1a05e"
+        },
+        {
+          "name": "sensitivity",
+          "id": 16628888728,
+          "archive_sha256": "2920e69b0a852d4708479107fad63712ccf1b758a7184ca5e2fb203d5f291dea"
+        }
+      ]
+    }
+  ],
+  "confirmed_assertions": {
+    "pair": {
+      "delayed_J3": 400,
+      "confirmed_J3": 300,
+      "delayed_pending": 100,
+      "confirmed_pending": 0
+    },
+    "strategies": [
+      [
+        "balanced",
+        1,
+        1,
+        110,
+        0
+      ],
+      [
+        "large-first",
+        1,
+        3,
+        30,
+        0
+      ],
+      [
+        "early-alternative",
+        2,
+        0,
+        0,
+        110
+      ],
+      [
+        "deferred",
+        1,
+        4,
+        440,
+        110
+      ],
+      [
+        "no-op",
+        1,
+        4,
+        440,
+        110
+      ]
+    ],
+    "objective_frontier": [
+      "early-alternative"
+    ],
+    "goal_aware_frontier": [
+      "balanced",
+      "early-alternative",
+      "large-first"
+    ],
+    "unresolved_strategy": "unresolved",
+    "budget_two_goal_aware_frontier": [
+      "balanced",
+      "large-first"
+    ],
+    "rotation": [
+      [
+        "static-one",
+        2,
+        200
+      ],
+      [
+        "persistent-one",
+        2,
+        200
+      ],
+      [
+        "mobile-one",
+        4,
+        400
+      ],
+      [
+        "mobile-frozen",
+        2,
+        200
+      ],
+      [
+        "remediated-one",
+        4,
+        400
+      ],
+      [
+        "persistent-two",
+        3,
+        300
+      ],
+      [
+        "restricted-a",
+        1,
+        100
+      ]
+    ],
+    "rotation_robust_goal_aware_frontier": [
+      "rotate"
+    ],
+    "sensitivity_cells": 32
+  }
+}

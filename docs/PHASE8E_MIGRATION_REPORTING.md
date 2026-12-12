@@ -31,3 +31,7 @@ Require the same scope, graph, initial output identities and policies, initial g
 Run `python examples/migration_reporting.py` from an installed checkout. The synthetic case compares a delayed successor with a modeled confirmed successor using the same initial 100 satoshis and clock. Expected J3 values are 400 and 300 satoshi-hours, respectively; pending value 100 and 0. Test the original receipt, ledger conservation, witness replay, unknown/infinite results, mismatched comparison context, immutability, deterministic order, and adaptive trajectories. Installed wheel and sdist CI must run the example and compare its JSON bytes. Actual execution evidence remains pending until candidate CI succeeds.
 
 No new mainnet access, key handling, signing, migration execution, blockchain transaction generation, real-asset recommendations or automated schedules. The historical research engine, releases and manuscripts remain frozen. The SDK source version remains 1.1.0 during this incremental PR; a distinct release version must be selected before publication of new functionality.
+
+## Verified closure
+
+Candidate notes above are retained for historical provenance. The registered assertions and pre-release execution record are confirmed in [Phase 8E scientific consolidation](PHASE8E_RESULTS.md). The source release preparation now targets SDK 1.2.0; publication remains separate. Scope limitations are unchanged.

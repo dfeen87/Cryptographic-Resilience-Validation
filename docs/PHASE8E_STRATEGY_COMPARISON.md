@@ -41,3 +41,7 @@ Expected known-subset objective frontier: early-alternative. Expected goal-aware
 ## Limitations
 
 No automatic schedule search, real wallet access, transaction signing, broadcasting, migration execution, fee/price modeling, splits or merges, reorg modeling, independent physical assurance or authenticated provenance. Local full receipts may contain sensitive model identifiers and amounts; redacted summaries are counts only. The frozen engine, existing schemas and v1.1.0 tag remain unchanged. Source package version remains 1.1.0 until a later release-preparation decision.
+
+## Verified closure
+
+Candidate notes above are retained for historical provenance. The registered assertions and pre-release execution record are confirmed in [Phase 8E scientific consolidation](PHASE8E_RESULTS.md). The source release preparation now targets SDK 1.2.0; publication remains separate. Scope limitations are unchanged.

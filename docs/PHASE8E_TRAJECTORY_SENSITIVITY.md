@@ -44,3 +44,7 @@ Persistent-two and mobile-one trace families are nonnested. Remediation is adver
 Run python examples/migration_sensitivity.py after SDK installation. The CI matrix compares installed wheel/sdist output byte-for-byte and uploads only synthetic reports. Additional controls cover empty trace sets, infinity, resource limits, malformed references, deterministic ordering, privacy and injected monotonicity failure. Record actual computed results and digests only after successful execution.
 
 No frozen engine changes, new mainnet permissions, signing, automated migration execution, real-asset advice, or authenticated evidence appraisal. Source version stays 1.1.0 during this development increment; published tag remains unchanged.
+
+## Verified closure
+
+Candidate notes above are retained for historical provenance. The registered assertions and pre-release execution record are confirmed in [Phase 8E scientific consolidation](PHASE8E_RESULTS.md). The source release preparation now targets SDK 1.2.0; publication remains separate. Scope limitations are unchanged.

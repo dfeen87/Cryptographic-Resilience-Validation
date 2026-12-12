@@ -1,8 +1,20 @@
 # Changelog
 
-## v1.1.0 — Evidence-Conditioned Cryptographic Resilience SDK
+## v1.2.0 — Adversarial Migration Assessment and Robust Strategy Analysis
 
 Release preparation; publication requires an explicit tag and release.
+
+- Stage-by-stage modeled migration accounting, objective-specific witness replay and matched pair comparisons.
+- Finite matched strategy families, terminal-policy goal shortfall, exact objective and goal-aware Pareto frontiers.
+- Bounded multi-scenario adversarial sensitivity, finite trace-family inclusion and monotonicity checks, scenario frontier stability and robust worst-coordinate envelopes.
+- Six additional versioned contracts; all 22 contracts retain schema version 1.0.0.
+- Three reproducible synthetic reports, 112 passing SDK tests per distribution on the pre-release baseline, and scientific consolidation with explicit evidence provenance and limitations. See [Phase 8E results](docs/PHASE8E_RESULTS.md).
+
+The original engine and published releases are preserved. No authenticated evidence appraisal, operational assurance, transaction execution or new mainnet permissions.
+
+## v1.1.0 — Evidence-Conditioned Cryptographic Resilience SDK
+
+[Published release](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.1.0).
 
 Phases 8A–8D add:
 
