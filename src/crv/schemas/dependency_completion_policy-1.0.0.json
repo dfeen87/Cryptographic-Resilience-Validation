@@ -1,0 +1,282 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dfeen87.github.io/crv/schemas/dependency_completion_policy-1.0.0.json",
+  "title": "dependency_completion_policy 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "contract": {
+      "type": "string",
+      "const": "dependency_completion_policy"
+    },
+    "scope_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "family_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "assumption_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "adversarial_budget": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 24
+    },
+    "new_roots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/identifier"
+          },
+          "stratum": {
+            "type": "string",
+            "enum": [
+              "math",
+              "prim",
+              "impl",
+              "infra",
+              "auth"
+            ]
+          },
+          "admissible": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "stratum",
+          "admissible"
+        ]
+      },
+      "maxItems": 24,
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "required_incidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "root_id": {
+            "$ref": "#/$defs/identifier"
+          },
+          "component_id": {
+            "$ref": "#/$defs/identifier"
+          }
+        },
+        "required": [
+          "root_id",
+          "component_id"
+        ]
+      },
+      "maxItems": 128,
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "forbidden_incidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "root_id": {
+            "$ref": "#/$defs/identifier"
+          },
+          "component_id": {
+            "$ref": "#/$defs/identifier"
+          }
+        },
+        "required": [
+          "root_id",
+          "component_id"
+        ]
+      },
+      "maxItems": 128,
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/identifier"
+          },
+          "additional_roots": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/identifier"
+            },
+            "maxItems": 24,
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "additional_incidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "root_id": {
+                  "$ref": "#/$defs/identifier"
+                },
+                "component_id": {
+                  "$ref": "#/$defs/identifier"
+                }
+              },
+              "required": [
+                "root_id",
+                "component_id"
+              ]
+            },
+            "maxItems": 128,
+            "minItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "additional_roots",
+          "additional_incidence"
+        ]
+      },
+      "maxItems": 16,
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "outcomes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/identifier"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "recovery",
+              "containment",
+              "composite"
+            ]
+          },
+          "path_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/identifier"
+            },
+            "maxItems": 16,
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "assumption_id": {
+            "$ref": "#/$defs/identifier"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "path_ids",
+          "assumption_id"
+        ]
+      },
+      "maxItems": 6,
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "continuity": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "path_id",
+          "status",
+          "evidence_ids"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/identifier"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "recovery_authority",
+              "authorization_epoch",
+              "credential_revocation",
+              "replacement_enrollment",
+              "checkpoint",
+              "rollback_resistance",
+              "recovery_quorum",
+              "emergency_route"
+            ]
+          },
+          "path_id": {
+            "$ref": "#/$defs/identifier"
+          },
+          "root_id": {
+            "$ref": "#/$defs/identifier"
+          },
+          "epoch": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "declared",
+              "observed",
+              "unresolved"
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/identifier"
+            },
+            "maxItems": 128,
+            "minItems": 0,
+            "uniqueItems": true
+          }
+        }
+      },
+      "maxItems": 64,
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "contract",
+    "scope_id",
+    "family_id",
+    "assumption_id",
+    "adversarial_budget",
+    "new_roots",
+    "required_incidence",
+    "forbidden_incidence",
+    "models",
+    "outcomes"
+  ],
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,39}$"
+    }
+  }
+}
