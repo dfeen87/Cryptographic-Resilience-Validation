@@ -1,0 +1,1779 @@
+{
+  "candidate": "bf7f69df864e570746b9ba96a4b0479c30f21ef7",
+  "candidate_ci_checkout": "694182a905bec94c995dabe032b5499b5679ff22",
+  "candidate_git_blobs": {
+    ".github/workflows/bitcoin-core-regtest.yml": "6ff6b59cfa6d0b2b6c22691bd2d712ca5ec6f9f1",
+    ".github/workflows/lean.yml": "42c29e3c83723b673ebbf902eda3718e92b6c7b2",
+    ".github/workflows/sdk.yml": "f35a01c285db220ab714c7bcdbbe0d4bd9165a8b",
+    ".github/workflows/validation.yml": "57ce9eca2ccf34d3d854692706b50434e70eb44c",
+    "CRYPTOGRAPHIC_MIGRATION_RESILIENCE.md": "62832675561631446aad5867a02a1177e8161277",
+    "experiments/phase10/PROTOCOL.md": "bc8a293c2d934c6f4edefe10a465fe339c54ecf2",
+    "experiments/phase10/contract.py": "29fd3922ca00d70dc1483b61327b268a1ebe594d",
+    "experiments/phase10/evidence.py": "5846aa69accc0ee5c4a2a5ebba9c30e0e3d1c935",
+    "experiments/phase10/matrix.psv": "3e3c1965735270fa91c5d42eeb97ad69304657e7",
+    "experiments/phase10/model.py": "e22dc1069021460ce148184d4d43b2312b5ad0c3",
+    "experiments/phase10/observations.json": "72c93a523ff9fe280a89d39470b21c746c686a48",
+    "experiments/phase10/operations.py": "fa7395e734aef42c95677f68a61a608fdddd183d",
+    "experiments/phase10/oracle.py": "f2aeab1747ecbafc2743088d0bcb9d09562450b1",
+    "experiments/phase10/processes.py": "0e4af2bef86a8b1933defc3e9cc30dc60b688505",
+    "experiments/phase10/regtest.py": "2ed4523a6b382839d28664cf1fb78600eafa8236",
+    "experiments/phase10/test_contract.py": "72794efa05c463a53fc595b7e5f55b1963b9346d",
+    "experiments/phase10/test_evidence.py": "048075a49287d8058a4c08b94408df50784df29a",
+    "experiments/phase10/test_model.py": "7b71693c94d190635c39c92a6f9103fda7d51ad8",
+    "reports/phase9e/provenance.json": "91f783af3fb9a1c5769e93a4a78e2ebcbe87c88a",
+    "reports/phase9e/verified_axioms.json": "905856f19ca0f5d0731ad62b4ac71b7929369994",
+    "reports/phase9f/closure_register.json": "3f87a08116c75d36b21b38383c5c314334f7945d",
+    "tests/regtest/bitcoin_core_30_2.py": "af7e8c50d092b61d7476761a951323057762a2e7",
+    "tests/regtest/bitcoin_eligibility_30_2.py": "a86a0f95cb8d948b23b03541eacbb7b7185f75e8",
+    "verification/lean/CRV.lean": "402a18a090446404d1121ac1eb6201da376c887b",
+    "verification/lean/audit.py": "4159841018d9ff5989c11c3a4d50d8ecb2ab815f",
+    "verification/lean/lean-toolchain": "7aca1d8a939cc24c413eddd793671cdce7070b74",
+    "verification/lean/proof_manifest.json": "e43a5a3e099482d9fb73a8744be8f4b1ae97e28d",
+    "verification/phase9/replay.py": "fbf676ddf06cd58d8893753d30a23edab20883ac"
+  },
+  "evaluation": "AI-assisted independent reanalysis",
+  "execution": {
+    "archival_mainnet_executed": false,
+    "baseline_phase10_methods": 13,
+    "ci_log_checks": [
+      "candidate checkout",
+      "three live driver outputs",
+      "failed FIFO retained without count",
+      "candidate Lean log and byte-identical axiom JSON",
+      "candidate Python 3.12 installed wheel and sdist each ran 130 tests",
+      "candidate formal job Z3 4.13.3"
+    ],
+    "independent_physical_hosts": "unavailable",
+    "lean_log_reappraisal": {
+      "allowed_dependencies_only": 11,
+      "local_kernel_rerun": false,
+      "no_axiom_dependencies": 14,
+      "registered": 25,
+      "report_sha256": "ff1bcce55bcc8a240e892aa7bb6cafdf304c27257a1fb9506dc9975f2a22f4d5"
+    },
+    "local_approval_pipe_replay": {
+      "separate": {
+        "alter": 0,
+        "common": 0,
+        "first": 2,
+        "healthy": 3,
+        "lost": 1,
+        "queued": 1,
+        "recovered": 3,
+        "replay": 0,
+        "stale": 0
+      },
+      "shared": {
+        "alter": 0,
+        "common": 0,
+        "first": 0,
+        "healthy": 3,
+        "lost": 1,
+        "queued": 0,
+        "recovered": 3,
+        "replay": 0,
+        "stale": 0
+      }
+    },
+    "local_live_regtest": "blocked by sandbox loopback bind before node startup",
+    "phase9_replay": [
+      "8F.2 SHA-256 3e9e4bf7779666e4032b0e353091496e7fd93de39a3946985309a9537c907b90",
+      "Cells 640 trace occurrences 221368 {'static-zero': 160, 'static-one': 1132, 'persistent-one': 4048, 'mobile-one': 216028}",
+      "static-zero to static-one [160, 57, 57]",
+      "static-one to persistent-one [0, 0, 0]",
+      "persistent-one to mobile-one [0, 0, 0]",
+      "Structural interval calculation matched all six cases"
+    ],
+    "qualification_phase10_methods": 17,
+    "same_fixture_ci_regtest_log_jobs": [
+      150768691227,
+      150769282964
+    ],
+    "sdk_source_tree_methods": 130
+  },
+  "failed_fifo_checkout": "fd62869a271882c64a6f4e2aac57787dd0228da8",
+  "finite_domain": {
+    "boundary_states": 8,
+    "eligibility_boolean_masks": 256,
+    "eligibility_unknown_substitutions": 2048,
+    "independent_sdk_witness_profiles": 32,
+    "state_transitions": 648,
+    "state_transitions_accepted": 6,
+    "status_replacement_comparisons": 15360,
+    "status_vectors": 1024
+  },
+  "historical_log_interpretation": {
+    "demonstrated": "modified journal did not match the retained parent digest",
+    "field": "checkpoint_rollback_rejected",
+    "unproved": "coordinated checkpoint and journal rollback or power-loss durability"
+  },
+  "integrated_deployment_assurance": "unknown",
+  "local_environment": {
+    "cryptography": "50.0.2",
+    "machine": "arm64",
+    "python": "3.12.14",
+    "system": "Darwin"
+  },
+  "math_baseline": "cdf6b81e38df2cc4d8bb69e5c73441ccfc36c2c9",
+  "matrix": {
+    "condition_counts": {
+      "E": 5,
+      "I": 26,
+      "M": 1,
+      "O": 9,
+      "P": 4
+    },
+    "families": {
+      "DEF": 9,
+      "H": 7,
+      "LAW": 11,
+      "LEM": 4,
+      "THM": 14
+    },
+    "rows": 45,
+    "support_counts": {
+      "conditional": 27,
+      "direct": 15,
+      "hypothetical": 3
+    }
+  },
+  "original_ci_checkout": "1ab4dbe4a17a8ea12f220b63d150aa39db055e77",
+  "original_regtest_implementation": "4716b6d6e0665c769703f52f7a47c57da905fec8",
+  "phase9_doi": "pending",
+  "pinned_core_source": {
+    "commit": "4d7d5f6b79d4c11c47e7a828d81296918fd11d4d",
+    "git_blobs": {
+      "consensus/consensus.h": "71b5fe2468d97eba3d8d83ad15acad6018ab856c",
+      "consensus/tx_verify.cpp": "95466b759cbbea8440ebcf2f78230b8267ba887e",
+      "policy/policy.cpp": "3da6cb7489b1731ee51d6afe1b272b24c9e9e313",
+      "script/interpreter.cpp": "07fda48c493f8973e67513aeb09af16df8f25ba7",
+      "validation.cpp": "3f77955da628ed72c64838a80b7514f7f39fdc18"
+    }
+  },
+  "qualification_source_files": {
+    ".github/workflows/bitcoin-core-regtest.yml": {
+      "git_blob": "dac209af21c95669311fd9e66b0d340a91c662bd",
+      "sha256": "58f7cb33ad4d5e5403f34517b104cbd5d55e7e498a0b43a4e302cf98f31e1961"
+    },
+    ".github/workflows/lean.yml": {
+      "git_blob": "42c29e3c83723b673ebbf902eda3718e92b6c7b2",
+      "sha256": "d18894c5beb54481351c29ac324ea71127143417fc15596c5017c58e6b309cc1"
+    },
+    ".github/workflows/sdk.yml": {
+      "git_blob": "f35a01c285db220ab714c7bcdbbe0d4bd9165a8b",
+      "sha256": "351dc624cb894bb0e2401554a7398177694652b728511ab1287c211903eb9b70"
+    },
+    ".github/workflows/validation.yml": {
+      "git_blob": "57ce9eca2ccf34d3d854692706b50434e70eb44c",
+      "sha256": "b9492c795ad411e7f416e5e3732861b13d1a6e1d42304f4ce43e2183b52950a1"
+    },
+    "CRYPTOGRAPHIC_MIGRATION_RESILIENCE.md": {
+      "git_blob": "62832675561631446aad5867a02a1177e8161277",
+      "sha256": "bce765f56895bd09919100b4ff9d9399060830dd3d91acc28e9b8a8429fd4da2"
+    },
+    "experiments/phase10/PROTOCOL.md": {
+      "git_blob": "bc8a293c2d934c6f4edefe10a465fe339c54ecf2",
+      "sha256": "f3de9061052b6b17e6bdca6e4e7da0c9775a2f581c11a7d230ec53ddc53f6810"
+    },
+    "experiments/phase10/QUALIFICATION_PROTOCOL.md": {
+      "git_blob": "7672fa02ae20d46278f5cf9ffed06e38ea53596f",
+      "sha256": "c1e73762bb2672131a44b3df060a9a134fdd9cab58633073b7a9e6e4d8625d55"
+    },
+    "experiments/phase10/contract.py": {
+      "git_blob": "29fd3922ca00d70dc1483b61327b268a1ebe594d",
+      "sha256": "2d9d6fea99414d46ce6653e75006dea0705ed21fce38f6805670a45ff8513d64"
+    },
+    "experiments/phase10/evidence.py": {
+      "git_blob": "fef3d0f9f370abff8ed9281b08b8a250cfbbca23",
+      "sha256": "f022e67303f79d6e385cac084c306e4e83b2980cb625a64e54a08118f940c87f"
+    },
+    "experiments/phase10/matrix.psv": {
+      "git_blob": "3e3c1965735270fa91c5d42eeb97ad69304657e7",
+      "sha256": "951a6580d28147e878dfb42f9fe9bda8d6dedd78368ee954777185b5020998eb"
+    },
+    "experiments/phase10/model.py": {
+      "git_blob": "a3e61028066aeb4b5bf18bb111247d1064044d2b",
+      "sha256": "15f5927b4fea4d89468568c4a94be277e6206b4bb57b079f136df8c87795b0ca"
+    },
+    "experiments/phase10/observations.json": {
+      "git_blob": "72c93a523ff9fe280a89d39470b21c746c686a48",
+      "sha256": "cd22b592f2d819978ec30b11c6a8bf94428905ff180c8548f2a6ffa7bf1f551b"
+    },
+    "experiments/phase10/operations.py": {
+      "git_blob": "e61c3970a00e9134c0a238fdcf5df6af83ac7df1",
+      "sha256": "de31ede800954fe7056300cccdf63a9fcf1f391184ea6fa591ac42a44ac20133"
+    },
+    "experiments/phase10/oracle.py": {
+      "git_blob": "ddbf8f5c584bbf12e7079a5b1862b354c83361ab",
+      "sha256": "72266237758c1c40252ae0b6a9d008168a1fded9b500956d2de706eabfee4b1d"
+    },
+    "experiments/phase10/processes.py": {
+      "git_blob": "0e4af2bef86a8b1933defc3e9cc30dc60b688505",
+      "sha256": "7d576a73f254ea97054acf2b039fba1d1ee94f825c0b778afa4514068e05527e"
+    },
+    "experiments/phase10/qualification.py": {
+      "git_blob": "a234297d8ee2fb8a27d0a8966a1eca195d6f2e2a",
+      "sha256": "0992845826677d7ef25de2f85df28cd2bf91eddeeea7781af8fac42654670e29"
+    },
+    "experiments/phase10/regtest.py": {
+      "git_blob": "2ed4523a6b382839d28664cf1fb78600eafa8236",
+      "sha256": "a7f0be4b1acf84316e6ee1a47db5a2533f1350655991b2d26dee1c675f7fd9e0"
+    },
+    "experiments/phase10/test_contract.py": {
+      "git_blob": "72794efa05c463a53fc595b7e5f55b1963b9346d",
+      "sha256": "9a47965f39075aa39eb5629982a14d2c83f63a80388081f7640c9db26d6cb9bc"
+    },
+    "experiments/phase10/test_evidence.py": {
+      "git_blob": "8b610cf3984381fcec7a9f918ee3205065116d88",
+      "sha256": "e8a43e000454cb91224ae10f80d7f5a0165e13fe84147545d94c54a9a2c0adae"
+    },
+    "experiments/phase10/test_model.py": {
+      "git_blob": "acc78b8a38a0c626863dcf628f6ee1e09fc584f5",
+      "sha256": "475513d5e5ca8eed747060929a54a06b21313e0ca009ccf70a5fe668e78f5852"
+    },
+    "experiments/phase10/test_qualification.py": {
+      "git_blob": "c7e427468006686203326cb9f36e8b5f03cf3b8a",
+      "sha256": "4300da59c6a720a767e09d8250c1aeea94cb7be73c6a5df7fa3fd4d3935a2355"
+    },
+    "reports/phase9e/provenance.json": {
+      "git_blob": "91f783af3fb9a1c5769e93a4a78e2ebcbe87c88a",
+      "sha256": "3491ee40fb3397e690229de9b22cae7b165f3489801c2591b6a26f32002fbe30"
+    },
+    "reports/phase9e/verified_axioms.json": {
+      "git_blob": "905856f19ca0f5d0731ad62b4ac71b7929369994",
+      "sha256": "ff1bcce55bcc8a240e892aa7bb6cafdf304c27257a1fb9506dc9975f2a22f4d5"
+    },
+    "reports/phase9f/closure_register.json": {
+      "git_blob": "3f87a08116c75d36b21b38383c5c314334f7945d",
+      "sha256": "5271dda3305991188b997db8fed98dd2c4e625713a4eff7bf6245059ee6df156"
+    },
+    "tests/regtest/bitcoin_core_30_2.py": {
+      "git_blob": "af7e8c50d092b61d7476761a951323057762a2e7",
+      "sha256": "177415b4d3ffeb8275953e69000255bae7c1827485a3757e2d12d1c101e9f870"
+    },
+    "tests/regtest/bitcoin_eligibility_30_2.py": {
+      "git_blob": "a86a0f95cb8d948b23b03541eacbb7b7185f75e8",
+      "sha256": "20cb72961c885b44b9a4bd7ffa678644d82155ea1743f7a55dc301eda98c53ef"
+    },
+    "verification/lean/CRV.lean": {
+      "git_blob": "402a18a090446404d1121ac1eb6201da376c887b",
+      "sha256": "22273b0aa69f9f99d7d09edcba97b1f08f5fd363e5d9958bf381cc1e32f655c3"
+    },
+    "verification/lean/audit.py": {
+      "git_blob": "4159841018d9ff5989c11c3a4d50d8ecb2ab815f",
+      "sha256": "cb95973da931237fa90576eab3eb948c17c389b7d87db579014cb19059d06858"
+    },
+    "verification/lean/lean-toolchain": {
+      "git_blob": "7aca1d8a939cc24c413eddd793671cdce7070b74",
+      "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+    },
+    "verification/lean/proof_manifest.json": {
+      "git_blob": "e43a5a3e099482d9fb73a8744be8f4b1ae97e28d",
+      "sha256": "6a9589574ae4671c4c5bcc92e96d4d9420f951cf6573c2351b0be92b8991280f"
+    },
+    "verification/phase9/replay.py": {
+      "git_blob": "fbf676ddf06cd58d8893753d30a23edab20883ac",
+      "sha256": "f75b2e059ddf4be50294414aa557f0eb24bd2d9455b655c36de7a287442b0709"
+    }
+  },
+  "scenario_review": [
+    {
+      "assessment": {
+        "E": {
+          "reason": "Matching observer may share the omission",
+          "status": "unknown"
+        },
+        "I": {
+          "reason": "Digest and incidence checks ran",
+          "status": "satisfied_within_scope"
+        },
+        "M": {
+          "reason": "Conditional cut model fits the declaration",
+          "status": "satisfied_within_scope"
+        },
+        "O": {
+          "reason": "Independent coverage observations absent",
+          "status": "unknown"
+        },
+        "P": {
+          "reason": "Actual routes are unverified",
+          "status": "unknown"
+        }
+      },
+      "case": "declared_omission",
+      "claim": "Signed inventory establishes actual architecture membership",
+      "evidence": "test_evidence.py; B1",
+      "screens": {
+        "authentication": "accept",
+        "fixed_state": "withhold",
+        "operational_pass": "withhold",
+        "protocol": "withhold",
+        "structural_cut": "accept"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "assessment": {
+        "E": {
+          "reason": "Supplemental incidence contradicted inventory",
+          "status": "violated"
+        },
+        "I": {
+          "reason": "Incidence discrepancy was detected",
+          "status": "satisfied_within_scope"
+        },
+        "M": {
+          "reason": "Conditional cut model fits the declaration",
+          "status": "satisfied_within_scope"
+        },
+        "O": {
+          "reason": "Appraisal concerns provided fixture observations",
+          "status": "satisfied_within_scope"
+        },
+        "P": {
+          "reason": "Actual routes are unverified",
+          "status": "unknown"
+        }
+      },
+      "case": "observed_common_dependency",
+      "claim": "The same inventory is consistent with supplemental observed incidence",
+      "evidence": "test_evidence.py; B1",
+      "screens": {
+        "authentication": "accept",
+        "fixed_state": "withhold",
+        "operational_pass": "accept",
+        "protocol": "withhold",
+        "structural_cut": "accept"
+      },
+      "verdict": "violated"
+    },
+    {
+      "assessment": {
+        "E": {
+          "reason": "Single disposable fixture and pinned context",
+          "status": "satisfied_within_scope"
+        },
+        "I": {
+          "reason": "Tested Core path and readback applied",
+          "status": "satisfied_within_scope"
+        },
+        "M": {
+          "reason": "Claim is an operational implication",
+          "status": "out_of_scope"
+        },
+        "O": {
+          "reason": "Local inclusion with one confirmation observed",
+          "status": "satisfied_within_scope"
+        },
+        "P": {
+          "reason": "Zero-fee spend was included after policy rejection",
+          "status": "violated"
+        }
+      },
+      "case": "mempool_as_block_oracle",
+      "claim": "Mempool rejection implies invalidity in a valid local Regtest block",
+      "evidence": "observations.json; C1",
+      "screens": {
+        "authentication": "withhold",
+        "fixed_state": "withhold",
+        "operational_pass": "accept",
+        "protocol": "withhold",
+        "structural_cut": "withhold"
+      },
+      "verdict": "violated"
+    },
+    {
+      "assessment": {
+        "E": {
+          "reason": "Actual root and route completeness unknown",
+          "status": "unknown"
+        },
+        "I": {
+          "reason": "End-to-end event refinement open",
+          "status": "unknown"
+        },
+        "M": {
+          "reason": "Union minimum proved for common initiating universe",
+          "status": "satisfied_within_scope"
+        },
+        "O": {
+          "reason": "No observed compromise trial",
+          "status": "unknown"
+        },
+        "P": {
+          "reason": "Native witness and external approval have distinct roles",
+          "status": "out_of_scope"
+        }
+      },
+      "case": "control_alarm",
+      "claim": "The disjunctive alarm cut carries over to the tested deployment",
+      "evidence": "matrix.psv; Core 30.2 protocol probes",
+      "screens": {
+        "authentication": "withhold",
+        "fixed_state": "withhold",
+        "operational_pass": "withhold",
+        "protocol": "withhold",
+        "structural_cut": "accept"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "assessment": {
+        "E": {
+          "reason": "Process layout known to harness on one host",
+          "status": "satisfied_within_scope"
+        },
+        "I": {
+          "reason": "Empirical fixture path exercised",
+          "status": "out_of_scope"
+        },
+        "M": {
+          "reason": "Model uses a two-of-three threshold",
+          "status": "satisfied_within_scope"
+        },
+        "O": {
+          "reason": "Two valid responses observed",
+          "status": "satisfied_within_scope"
+        },
+        "P": {
+          "reason": "Bitcoin settlement excluded from this claim",
+          "status": "out_of_scope"
+        }
+      },
+      "case": "separate_process_availability",
+      "claim": "One stopped child still leaves two of three valid responses in the fixture",
+      "evidence": "observations.json; 10E",
+      "screens": {
+        "authentication": "withhold",
+        "fixed_state": "withhold",
+        "operational_pass": "accept",
+        "protocol": "withhold",
+        "structural_cut": "withhold"
+      },
+      "verdict": "out_of_scope"
+    },
+    {
+      "assessment": {
+        "E": {
+          "reason": "Both designs have one host and common coordinator",
+          "status": "violated"
+        },
+        "I": {
+          "reason": "Worker count cannot establish physical independence",
+          "status": "unknown"
+        },
+        "M": {
+          "reason": "Separate labels do not establish independent failures",
+          "status": "unknown"
+        },
+        "O": {
+          "reason": "Common-outage fixture removed all replies",
+          "status": "violated"
+        },
+        "P": {
+          "reason": "Bitcoin settlement excluded",
+          "status": "out_of_scope"
+        }
+      },
+      "case": "physical_independence",
+      "claim": "Three child responders provide three physical trust domains in this fixture",
+      "evidence": "processes.py; observations.json; 10E",
+      "screens": {
+        "authentication": "withhold",
+        "fixed_state": "withhold",
+        "operational_pass": "accept",
+        "protocol": "withhold",
+        "structural_cut": "accept"
+      },
+      "verdict": "violated"
+    },
+    {
+      "assessment": {
+        "E": {
+          "reason": "Actual authority and root coverage unverified",
+          "status": "unknown"
+        },
+        "I": {
+          "reason": "General correspondence unproved",
+          "status": "unknown"
+        },
+        "M": {
+          "reason": "Fixed synthetic lineage meets the model assumptions",
+          "status": "satisfied_within_scope"
+        },
+        "O": {
+          "reason": "Journal and active-chain values matched isolated fixture",
+          "status": "satisfied_within_scope"
+        },
+        "P": {
+          "reason": "Mature native witness transfer included and confirmed",
+          "status": "satisfied_within_scope"
+        }
+      },
+      "case": "migration_before_reversal",
+      "claim": "The observed transfer supports full deployment assurance for the pre-reversal projection",
+      "evidence": "operations.py; observations.json; 10F",
+      "screens": {
+        "authentication": "withhold",
+        "fixed_state": "accept",
+        "operational_pass": "accept",
+        "protocol": "accept",
+        "structural_cut": "accept"
+      },
+      "verdict": "unknown"
+    },
+    {
+      "assessment": {
+        "E": {
+          "reason": "No authenticated branch/time evidence chain",
+          "status": "unknown"
+        },
+        "I": {
+          "reason": "The probe withdraws the old projection",
+          "status": "satisfied_within_scope"
+        },
+        "M": {
+          "reason": "The claim exceeds fixed-lineage scope",
+          "status": "out_of_scope"
+        },
+        "O": {
+          "reason": "Predecessor restoration and successor absence observed",
+          "status": "satisfied_within_scope"
+        },
+        "P": {
+          "reason": "Active-chain successor absent after forced reversal",
+          "status": "violated"
+        }
+      },
+      "case": "migration_after_reversal",
+      "claim": "The reported confirmed projection remains valid after the active-chain change",
+      "evidence": "operations.py; observations.json; F1",
+      "screens": {
+        "authentication": "withhold",
+        "fixed_state": "accept",
+        "operational_pass": "accept",
+        "protocol": "withhold",
+        "structural_cut": "accept"
+      },
+      "verdict": "violated"
+    }
+  ],
+  "schema_version": "1.0.0",
+  "selected_ci_runs": {
+    "49016461286": [
+      {
+        "conclusion": "failure",
+        "id": 150767665660,
+        "name": "bitcoin-core"
+      },
+      {
+        "conclusion": "skipped",
+        "id": 150767792500,
+        "name": "Registered archival mainnet census"
+      }
+    ],
+    "49016788140": [
+      {
+        "conclusion": "success",
+        "id": 150768691227,
+        "name": "bitcoin-core"
+      },
+      {
+        "conclusion": "skipped",
+        "id": 150768805714,
+        "name": "Registered archival mainnet census"
+      }
+    ],
+    "49016788268": [
+      {
+        "conclusion": "success",
+        "id": 150768691705,
+        "name": "lean"
+      }
+    ],
+    "49016970246": [
+      {
+        "conclusion": "success",
+        "id": 150769282964,
+        "name": "bitcoin-core"
+      },
+      {
+        "conclusion": "skipped",
+        "id": 150769427516,
+        "name": "Registered archival mainnet census"
+      }
+    ],
+    "49016970256": [
+      {
+        "conclusion": "success",
+        "id": 150769283145,
+        "name": "Installed SDK (Python 3.14)"
+      },
+      {
+        "conclusion": "success",
+        "id": 150769283444,
+        "name": "Installed SDK (Python 3.13)"
+      },
+      {
+        "conclusion": "success",
+        "id": 150769283458,
+        "name": "Installed SDK (Python 3.12)"
+      },
+      {
+        "conclusion": "success",
+        "id": 150769283471,
+        "name": "Installed SDK (Python 3.11)"
+      }
+    ],
+    "49016970259": [
+      {
+        "conclusion": "success",
+        "id": 150769283406,
+        "name": "validation"
+      },
+      {
+        "conclusion": "success",
+        "id": 150769283840,
+        "name": "formal"
+      }
+    ],
+    "49016970266": [
+      {
+        "conclusion": "success",
+        "id": 150769283036,
+        "name": "lean"
+      }
+    ]
+  },
+  "synthetic_controls": [
+    {
+      "appraisals": [
+        {
+          "condition": "M",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "E",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "P",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "I",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "O",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        }
+      ],
+      "as_of": 20,
+      "case": "complete_logic_control",
+      "claim": {
+        "architecture": "architecture-a",
+        "assets": "synthetic-cohort",
+        "build": "build-a",
+        "domain": "registered-domain",
+        "event": "control-loss",
+        "interval": [
+          0,
+          20
+        ],
+        "policy": "policy-a",
+        "threat": "threat-a"
+      },
+      "conditions": {
+        "E": "satisfied_within_scope",
+        "I": "satisfied_within_scope",
+        "M": "satisfied_within_scope",
+        "O": "satisfied_within_scope",
+        "P": "satisfied_within_scope"
+      },
+      "issues": [],
+      "verdict": "satisfied_within_scope"
+    },
+    {
+      "appraisals": [
+        {
+          "condition": "M",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "E",
+          "reason": "declared positive control",
+          "scope_difference": {
+            "architecture": "architecture-b"
+          },
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "P",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "I",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "O",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        }
+      ],
+      "as_of": 20,
+      "case": "architecture_mismatch",
+      "claim": {
+        "architecture": "architecture-a",
+        "assets": "synthetic-cohort",
+        "build": "build-a",
+        "domain": "registered-domain",
+        "event": "control-loss",
+        "interval": [
+          0,
+          20
+        ],
+        "policy": "policy-a",
+        "threat": "threat-a"
+      },
+      "conditions": {
+        "E": "unknown",
+        "I": "satisfied_within_scope",
+        "M": "satisfied_within_scope",
+        "O": "satisfied_within_scope",
+        "P": "satisfied_within_scope"
+      },
+      "issues": [
+        "E:missing_appraisal",
+        "E:scope_mismatch"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "appraisals": [
+        {
+          "condition": "M",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "E",
+          "reason": "declared positive control",
+          "scope_difference": {
+            "policy": "policy-b"
+          },
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "P",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "I",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "O",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        }
+      ],
+      "as_of": 20,
+      "case": "policy_mismatch",
+      "claim": {
+        "architecture": "architecture-a",
+        "assets": "synthetic-cohort",
+        "build": "build-a",
+        "domain": "registered-domain",
+        "event": "control-loss",
+        "interval": [
+          0,
+          20
+        ],
+        "policy": "policy-a",
+        "threat": "threat-a"
+      },
+      "conditions": {
+        "E": "unknown",
+        "I": "satisfied_within_scope",
+        "M": "satisfied_within_scope",
+        "O": "satisfied_within_scope",
+        "P": "satisfied_within_scope"
+      },
+      "issues": [
+        "E:missing_appraisal",
+        "E:scope_mismatch"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "appraisals": [
+        {
+          "condition": "M",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "E",
+          "reason": "declared positive control",
+          "scope_difference": {
+            "build": "build-b"
+          },
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "P",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "I",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "O",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        }
+      ],
+      "as_of": 20,
+      "case": "build_mismatch",
+      "claim": {
+        "architecture": "architecture-a",
+        "assets": "synthetic-cohort",
+        "build": "build-a",
+        "domain": "registered-domain",
+        "event": "control-loss",
+        "interval": [
+          0,
+          20
+        ],
+        "policy": "policy-a",
+        "threat": "threat-a"
+      },
+      "conditions": {
+        "E": "unknown",
+        "I": "satisfied_within_scope",
+        "M": "satisfied_within_scope",
+        "O": "satisfied_within_scope",
+        "P": "satisfied_within_scope"
+      },
+      "issues": [
+        "E:missing_appraisal",
+        "E:scope_mismatch"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "appraisals": [
+        {
+          "condition": "M",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "E",
+          "reason": "declared positive control",
+          "scope_difference": {
+            "threat": "threat-b"
+          },
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "P",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "I",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "O",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        }
+      ],
+      "as_of": 20,
+      "case": "threat_mismatch",
+      "claim": {
+        "architecture": "architecture-a",
+        "assets": "synthetic-cohort",
+        "build": "build-a",
+        "domain": "registered-domain",
+        "event": "control-loss",
+        "interval": [
+          0,
+          20
+        ],
+        "policy": "policy-a",
+        "threat": "threat-a"
+      },
+      "conditions": {
+        "E": "unknown",
+        "I": "satisfied_within_scope",
+        "M": "satisfied_within_scope",
+        "O": "satisfied_within_scope",
+        "P": "satisfied_within_scope"
+      },
+      "issues": [
+        "E:missing_appraisal",
+        "E:scope_mismatch"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "appraisals": [
+        {
+          "condition": "M",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "E",
+          "reason": "declared positive control",
+          "scope_difference": {
+            "event": "unauthorized-settlement"
+          },
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "P",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "I",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "O",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        }
+      ],
+      "as_of": 20,
+      "case": "event_mismatch",
+      "claim": {
+        "architecture": "architecture-a",
+        "assets": "synthetic-cohort",
+        "build": "build-a",
+        "domain": "registered-domain",
+        "event": "control-loss",
+        "interval": [
+          0,
+          20
+        ],
+        "policy": "policy-a",
+        "threat": "threat-a"
+      },
+      "conditions": {
+        "E": "unknown",
+        "I": "satisfied_within_scope",
+        "M": "satisfied_within_scope",
+        "O": "satisfied_within_scope",
+        "P": "satisfied_within_scope"
+      },
+      "issues": [
+        "E:missing_appraisal",
+        "E:scope_mismatch"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "appraisals": [
+        {
+          "condition": "M",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "E",
+          "reason": "declared positive control",
+          "scope_difference": {
+            "interval": [
+              0,
+              10
+            ]
+          },
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "P",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "I",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "O",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        }
+      ],
+      "as_of": 20,
+      "case": "interval_mismatch",
+      "claim": {
+        "architecture": "architecture-a",
+        "assets": "synthetic-cohort",
+        "build": "build-a",
+        "domain": "registered-domain",
+        "event": "control-loss",
+        "interval": [
+          0,
+          20
+        ],
+        "policy": "policy-a",
+        "threat": "threat-a"
+      },
+      "conditions": {
+        "E": "unknown",
+        "I": "satisfied_within_scope",
+        "M": "satisfied_within_scope",
+        "O": "satisfied_within_scope",
+        "P": "satisfied_within_scope"
+      },
+      "issues": [
+        "E:missing_appraisal",
+        "E:scope_mismatch"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "appraisals": [
+        {
+          "condition": "M",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "E",
+          "reason": "declared positive control",
+          "scope_difference": {
+            "assets": "smaller-cohort"
+          },
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "P",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "I",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "O",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        }
+      ],
+      "as_of": 20,
+      "case": "assets_mismatch",
+      "claim": {
+        "architecture": "architecture-a",
+        "assets": "synthetic-cohort",
+        "build": "build-a",
+        "domain": "registered-domain",
+        "event": "control-loss",
+        "interval": [
+          0,
+          20
+        ],
+        "policy": "policy-a",
+        "threat": "threat-a"
+      },
+      "conditions": {
+        "E": "unknown",
+        "I": "satisfied_within_scope",
+        "M": "satisfied_within_scope",
+        "O": "satisfied_within_scope",
+        "P": "satisfied_within_scope"
+      },
+      "issues": [
+        "E:missing_appraisal",
+        "E:scope_mismatch"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "appraisals": [
+        {
+          "condition": "M",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "E",
+          "reason": "declared positive control",
+          "scope_difference": {
+            "domain": "bounded-subdomain"
+          },
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "P",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "I",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "O",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        }
+      ],
+      "as_of": 20,
+      "case": "domain_mismatch",
+      "claim": {
+        "architecture": "architecture-a",
+        "assets": "synthetic-cohort",
+        "build": "build-a",
+        "domain": "registered-domain",
+        "event": "control-loss",
+        "interval": [
+          0,
+          20
+        ],
+        "policy": "policy-a",
+        "threat": "threat-a"
+      },
+      "conditions": {
+        "E": "unknown",
+        "I": "satisfied_within_scope",
+        "M": "satisfied_within_scope",
+        "O": "satisfied_within_scope",
+        "P": "satisfied_within_scope"
+      },
+      "issues": [
+        "E:missing_appraisal",
+        "E:scope_mismatch"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "appraisals": [
+        {
+          "condition": "M",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "E",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            10
+          ]
+        },
+        {
+          "condition": "P",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "I",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "O",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        }
+      ],
+      "as_of": 20,
+      "case": "stale_evidence",
+      "claim": {
+        "architecture": "architecture-a",
+        "assets": "synthetic-cohort",
+        "build": "build-a",
+        "domain": "registered-domain",
+        "event": "control-loss",
+        "interval": [
+          0,
+          20
+        ],
+        "policy": "policy-a",
+        "threat": "threat-a"
+      },
+      "conditions": {
+        "E": "unknown",
+        "I": "satisfied_within_scope",
+        "M": "satisfied_within_scope",
+        "O": "satisfied_within_scope",
+        "P": "satisfied_within_scope"
+      },
+      "issues": [
+        "E:missing_appraisal",
+        "E:outside_validity"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "appraisals": [
+        {
+          "condition": "M",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "E",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "P",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "I",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "O",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "E",
+          "reason": "contradictory in-scope fixture assertion",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "violated",
+          "validity": [
+            0,
+            30
+          ]
+        }
+      ],
+      "as_of": 20,
+      "case": "conflicting_evidence",
+      "claim": {
+        "architecture": "architecture-a",
+        "assets": "synthetic-cohort",
+        "build": "build-a",
+        "domain": "registered-domain",
+        "event": "control-loss",
+        "interval": [
+          0,
+          20
+        ],
+        "policy": "policy-a",
+        "threat": "threat-a"
+      },
+      "conditions": {
+        "E": "violated",
+        "I": "satisfied_within_scope",
+        "M": "satisfied_within_scope",
+        "O": "satisfied_within_scope",
+        "P": "satisfied_within_scope"
+      },
+      "issues": [
+        "E:contradictory_appraisals"
+      ],
+      "verdict": "violated"
+    },
+    {
+      "appraisals": [
+        {
+          "condition": "M",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "E",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "P",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "I",
+          "reason": "resource budget exhausted",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "unknown",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "O",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        }
+      ],
+      "as_of": 20,
+      "case": "incomplete_computation",
+      "claim": {
+        "architecture": "architecture-a",
+        "assets": "synthetic-cohort",
+        "build": "build-a",
+        "domain": "registered-domain",
+        "event": "control-loss",
+        "interval": [
+          0,
+          20
+        ],
+        "policy": "policy-a",
+        "threat": "threat-a"
+      },
+      "conditions": {
+        "E": "satisfied_within_scope",
+        "I": "unknown",
+        "M": "satisfied_within_scope",
+        "O": "satisfied_within_scope",
+        "P": "satisfied_within_scope"
+      },
+      "issues": [],
+      "verdict": "unknown"
+    },
+    {
+      "appraisals": [
+        {
+          "condition": "M",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "E",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "P",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        },
+        {
+          "condition": "I",
+          "reason": "declared positive control",
+          "scope_difference": {},
+          "source": "synthetic fixture",
+          "status": "satisfied_within_scope",
+          "validity": [
+            0,
+            30
+          ]
+        }
+      ],
+      "as_of": 20,
+      "case": "absent_operational_evidence",
+      "claim": {
+        "architecture": "architecture-a",
+        "assets": "synthetic-cohort",
+        "build": "build-a",
+        "domain": "registered-domain",
+        "event": "control-loss",
+        "interval": [
+          0,
+          20
+        ],
+        "policy": "policy-a",
+        "threat": "threat-a"
+      },
+      "conditions": {
+        "E": "satisfied_within_scope",
+        "I": "satisfied_within_scope",
+        "M": "satisfied_within_scope",
+        "O": "unknown",
+        "P": "satisfied_within_scope"
+      },
+      "issues": [
+        "O:missing_appraisal"
+      ],
+      "verdict": "unknown"
+    }
+  ]
+}
