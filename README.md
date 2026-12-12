@@ -4,11 +4,17 @@
 
 ### Beyond cryptographic diversity: structural, temporal, and end-to-end security
 
-**An open-source computational research initiative for the future of digital trust**
+**An open-source scientific research initiative and evidence-conditioned cryptographic resilience SDK**
 
 *Research focus: structural, temporal and economic resilience of cryptographic authorization, with post-quantum Bitcoin wallet governance as the primary modeled application.*
 
-**Python · Dependency hypergraphs · Exact combinatorial optimization · Byzantine quorums · SMT-LIB / Z3**
+**Python · Dependency hypergraphs · Combinatorial optimization · Bitcoin Core · SMT-LIB / Z3**
+
+[![SDK release v1.1.0](https://img.shields.io/badge/SDK-v1.1.0-0f766e?style=flat-square&logo=github)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.1.0)
+[![Python 3.11–3.14](https://img.shields.io/badge/Python-3.11--3.14-3776AB?style=flat-square&logo=python&logoColor=white)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49001723204)
+[![Runtime dependencies: zero](https://img.shields.io/badge/Runtime_dependencies-0-64748b?style=flat-square)](docs/PHASE8A_SDK.md)
+[![88 SDK tests](https://img.shields.io/badge/SDK_tests-88_passed-22863a?style=flat-square)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49000844592)
+[![Bitcoin Core 30.2 Regtest](https://img.shields.io/badge/Bitcoin_Core-30.2_Regtest-F7931A?style=flat-square&logo=bitcoin&logoColor=white)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49001723239)
 
 [![Paper I DOI](https://img.shields.io/badge/Paper_I_DOI-10.5281%2Fzenodo.25109083-0b7285?style=flat-square&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25109083)
 [![Paper II DOI](https://img.shields.io/badge/Paper_II_DOI-10.5281%2Fzenodo.25114601-0b7285?style=flat-square&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25114601)
@@ -19,59 +25,127 @@
 [![Formal verification: SMT-LIB / Z3](https://img.shields.io/badge/Formal_Verification-SMT--LIB%20%2F%20Z3-5b4b8a?style=flat-square)](#what-the-baseline-actually-establishes)
 [![Merged research snapshot: CI passed](https://img.shields.io/badge/Merged_Research_Snapshot-CI_passed-22863a?style=flat-square&logo=githubactions&logoColor=white)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/48933904025)
 
-[Scientific findings](docs/PHASE7F_SCIENTIFIC_CONSOLIDATION.md) · [Replication guide](docs/PHASE7F_REPLICATION_GUIDE.md) · [Evidence registry](reports/phase7f/evidence_registry.json) · [Limitations](docs/PHASE7F_RESEARCH_LIMITATIONS.md) · [Citation](CITATION.cff)
+[Quick start](#quick-start) · [SDK capabilities](#sdk-capabilities) · [Verified SDK results](#verified-sdk-results) · [Research findings](#research-at-a-glance) · [Reproduce the research](#reproduce-the-research) · [Citation](#citation-and-license)
+
+[Release v1.1.0](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.1.0) · [SDK guide](docs/PHASE8A_SDK.md) · [Evidence registry](reports/phase7f/evidence_registry.json) · [Research limitations](docs/PHASE7F_RESEARCH_LIMITATIONS.md)
 
 *Don Michael Feeney Jr. · Member of Information Physics Institute*
 
 </div>
 
-> **Research status — Proposed / Modeled.** This is a completed six-phase computational research package for independent scrutiny, not a production wallet, cryptographic implementation, or security certification. Physical trust-domain independence and operational deployment resilience remain unestablished. Native post-quantum Layer-1 enforcement is hypothetical. Do not use this software to authorize or safeguard real assets.
+> **Research status — Proposed / Modeled.** CRV combines the frozen six-phase computational research package with a locally installable, non-custodial assessment SDK. Observed executions and conditional modeled results are distinct. CRV is not a production wallet, signing service, custody platform, or security certification. Physical independence, authenticated architectural truth and operational resilience remain unestablished. Native post-quantum Layer-1 enforcement is hypothetical. Do not use this software to authorize or safeguard real assets.
 
 ---
 
-## Python SDK — v1.1.0
+## Start here — two scientific software releases
 
-The [v1.0.0 release](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.0.0)
-is the frozen scientific reference cited by Paper II. The v1.1.0 SDK
-source incorporates Phases 8A–8D for local assessment of declared authorization,
-migration and dependency evidence models. See the [v1.1.0 release notes](CHANGELOG.md)
-and [verified Phase 8D results](docs/PHASE8D_RESULTS.md). Publication requires
-an explicit release tag; package metadata alone is not evidence of publication.
+| Release | Purpose | Evidence |
+| --- | --- | --- |
+| [v1.1.0 — Evidence-Conditioned Cryptographic Resilience SDK](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.1.0) | Installable Python application layer, Phases 8A–8D | [SDK results](docs/PHASE8D_RESULTS.md) · [Changelog](CHANGELOG.md) |
+| [v1.0.0 — Frozen scientific reference](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.0.0) | Phase 7A–7F computational research package cited by Paper II | [Scientific consolidation](docs/PHASE7F_SCIENTIFIC_CONSOLIDATION.md) · [Replication guide](docs/PHASE7F_REPLICATION_GUIDE.md) |
 
-Install from this checkout with `python -m pip install .`. See the
-[SDK guide](docs/PHASE8A_SDK.md), [synthetic examples](examples), and
-[Phase 8A implementation record](docs/PHASE8A_IMPLEMENTATION.md). The
-Phase 7 reproduction instructions below still use a full checkout.
+The published v1.1.0 tag resolves to [`a4b56c3`](https://github.com/dfeen87/Cryptographic-Resilience-Validation/commit/a4b56c367cd8c070c6363ada3ed12a3ea77c0b71). All three workflows passed for that commit: [SDK installation](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49001723204), [computational/formal validation](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49001723161) and [live Regtest](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49001723239). These are pinned execution records, not a live CI-status claim.
 
-Phase 8B develops a read-only wallet observation adapter for isolated Bitcoin
-Core 30.2 Regtest. It records partial, cross-checked wallet observations
-and links them to separately declared models. See the
-[adapter guide](docs/PHASE8B_BITCOIN_CORE_ADAPTER.md) and
-[implementation record](docs/PHASE8B_IMPLEMENTATION.md).
+### Quick start
 
-Phase 8C develops a per-UTXO exposure inventory for the isolated Regtest
-profile. It verifies supported script commitments, distinguishes local and
-public disclosure evidence, and reconciles observed satoshis under a declared
-threat model. See the [exposure guide](docs/PHASE8C_UTXO_EXPOSURE_INVENTORY.md)
-and [implementation record](docs/PHASE8C_IMPLEMENTATION.md).
+Python 3.11–3.14; no mandatory third-party runtime dependencies. Install the published SDK from its tagged source in an isolated environment:
 
-Phase 8C.1 adds an explicit authorized watch-only mainnet profile and a separate
-archival mainnet census. Conditional cryptographic exposure and observable
-next-block eligibility are measured independently. See the
-[empirical protocol](docs/PHASE8C1_EMPIRICAL_PROTOCOL.md) and
-[eligibility specification](docs/PHASE8C1_CONSENSUS_ELIGIBILITY.md).
+```bash
+git clone --branch v1.1.0 --depth 1 https://github.com/dfeen87/Cryptographic-Resilience-Validation.git
+cd Cryptographic-Resilience-Validation
+python -m venv .venv
+# Activate the environment (POSIX shells):
+source .venv/bin/activate
+python -m pip install .
+python examples/structural_boundaries.py
+python examples/dependency_evidence.py
+```
 
-Phase 8D adds versioned architecture and dependency evidence, local bounded
-content checks, and explicit finite completion families with independently
-checked small-model cuts. Governance, observed settlement and operational
-assurance remain distinct. See the [evidence guide](docs/PHASE8D_DEPENDENCY_EVIDENCE.md),
-[completion semantics](docs/PHASE8D_MODEL_COMPLETIONS.md),
-[controlled validation protocol](docs/PHASE8D_VALIDATION.md), and
-[implementation record](docs/PHASE8D_IMPLEMENTATION.md). Run
-`python examples/dependency_evidence.py` after SDK installation to compute
-the eight synthetic architecture experiments; the live Regtest workflow
-compares two declared custody models over the same observed output.
-These are conditional modeled assessments, not deployment certifications.
+On Windows, activate the environment using the appropriate shell script or run its Python executable directly. Building from source requires setuptools 77 or newer and the build frontend. The examples use declared synthetic inputs; neither command requires access to a Bitcoin node or real wallet. For historical Phase 7 replay, use a **full Git clone** and the separate [reproduction instructions](#reproduce-the-research).
+
+```python
+from crv import SDK_VERSION, SCHEMA_VERSION, ResilienceEngine
+from crv.dependencies import DependencyEvidenceEngine
+from crv.exposure import ExposureEngine
+
+print(SDK_VERSION, SCHEMA_VERSION)  # 1.1.0, 1.0.0
+```
+
+See the [SDK guide](docs/PHASE8A_SDK.md) and [worked examples](examples/) for complete inputs. Package version 1.1.0 and the sixteen JSON contract versions (1.0.0) are independent identities.
+
+### SDK capabilities
+
+| Phase | Capability | Documentation |
+| --- | --- | --- |
+| 8A | Structural cuts, residual resilience, fixed-schedule migration metrics and deterministic receipts | [SDK guide](docs/PHASE8A_SDK.md) · [Implementation](docs/PHASE8A_IMPLEMENTATION.md) |
+| 8B | Bounded, read-only Bitcoin Core 30.2 Regtest wallet observation | [Adapter](docs/PHASE8B_BITCOIN_CORE_ADAPTER.md) · [Implementation](docs/PHASE8B_IMPLEMENTATION.md) |
+| 8C | Per-UTXO supported script predicates, public-key visibility, exposure bounds and satoshi accounting | [Exposure inventory](docs/PHASE8C_UTXO_EXPOSURE_INVENTORY.md) · [Implementation](docs/PHASE8C_IMPLEMENTATION.md) |
+| 8C.1 | Conditional exposure separated from observable next-block eligibility; registered archival census and restricted authorized mainnet watch-only interface | [Protocol](docs/PHASE8C1_EMPIRICAL_PROTOCOL.md) · [Eligibility](docs/PHASE8C1_CONSENSUS_ELIGIBILITY.md) · [Results](docs/PHASE8C1_EMPIRICAL_RESULTS.md) |
+| 8D | Versioned architecture/evidence, bounded content checks, explicit completion families, conditional cuts, independently checked small models and redacted receipts | [Evidence framework](docs/PHASE8D_DEPENDENCY_EVIDENCE.md) · [Semantics](docs/PHASE8D_EVIDENCE_SEMANTICS.md) · [Completions](docs/PHASE8D_MODEL_COMPLETIONS.md) · [Validation](docs/PHASE8D_VALIDATION.md) · [Results](docs/PHASE8D_RESULTS.md) |
+
+### How the SDK fits together
+
+```mermaid
+flowchart TD
+    A["Declared architecture and dependency incidence"] --> E["Evidence evaluation: scope, integrity, freshness and conflicts"]
+    B["Local evidence records and bounded content"] --> E
+    E --> U["Explicit admissible completion family"]
+    U --> C["Residual cuts and conditional extrema"]
+    O["Read-only wallet observation"] --> X["Supported cryptographic predicates and exposure inventory"]
+    X --> T["Separate observable temporal eligibility"]
+    X --> P["Selected settlement projection"]
+    P --> C
+    T --> R["Local assessment receipt"]
+    C --> R
+    R --> S["Governance, settlement and scoped outcome results"]
+    R --> Q["Redacted counts"]
+```
+
+The diagram is conceptual: the caller explicitly binds selected exposure observations to compatible declared models. Content hashes establish agreement with supplied bytes, not source authenticity or claim truth. Missing evidence does not prove an absent dependency. Finite addition-only model families are conditional on actual membership, and direct settlement is not inferred from governance. Recovery and containment metadata do not establish operational execution.
+
+### Verified SDK results
+
+| Validation measure | Recorded result |
+| --- | --- |
+| Installed-package SDK tests | 88 per distribution, on Python 3.11, 3.12, 3.13 and 3.14 |
+| Controlled architecture experiments | Eight confirmed regression cases |
+| Reproducibility | Byte-identical wheel/sdist synthetic reports and identical report SHA-256 across all four Python versions |
+| Paired live Regtest | One synthetic observed output; 5,000,000,000 satoshis; prohibited transaction RPC denied |
+| Historical integrity | Prospective computational/formal and archived artifact checks passed |
+
+#### Controlled architecture comparison
+
+The minimum initiating-root cut κ is a **count of additional modeled failures**, not an attack probability, cost or security rating. All eight experiments retain the same declared direct settlement target.
+
+| Declared architecture | Governance κ interval | Direct settlement κ |
+| --- | ---: | ---: |
+| Separate signing domains | [2, 2] | 1 |
+| Shared host | [1, 1] | 1 |
+| Shared implementation | [1, 1] | 1 |
+| Shared administrator | [1, 1] | 1 |
+| Shared recovery authority | [1, 1] | 1 |
+| Shared mathematical dependency | [1, 1] | 1 |
+| Incomplete inventory, optional shared root | [1, 2] | 1 |
+| Strengthened governance | [3, 3] | 1 |
+
+The paired live Regtest fixture separately confirmed governance κ = 2 versus κ = 1 for two declared custody models applied to the **same observed output**, while settlement κ remained 1 and known temporal conditions were unchanged. The observation is real within the isolated fixture; custody architecture and hypothetical compromise remain modeled.
+
+[Verified Phase 8D results](docs/PHASE8D_RESULTS.md) contains the exact evaluated commits, run/job identities, report file SHA-256 and artifact archive digests. The complete synthetic reports are reproducible from the tagged example.
+
+#### Restricted historical mainnet census
+
+| Registered historical cohort | Observed outputs | Satoshis |
+| --- | ---: | ---: |
+| Total, heights 1–100 | 100 | 500,000,000,000 |
+| Conditional exposure under the declared hypothetical secp256k1 DLP break | 100 | 500,000,000,000 |
+| Exposed, coinbase maturity pending at candidate height 101 | 99 | 495,000,000,000 |
+| Exposed, known temporal conditions satisfied at candidate height 101 | 1 | 5,000,000,000 |
+
+Within this fixed cohort, conditional exposure was 100% of observed value and the same-route exposure/known temporal intersection was 1%. This is a restricted historical census, not a sample of the current UTXO set. It establishes neither present-day exposure nor operational spendability, achievable cryptographic compromise, or population-wide risk. The separate authorized mainnet wallet campaign remains unexecuted. No individual outpoints are included in this summary.
+
+[Empirical results and provenance](docs/PHASE8C1_EMPIRICAL_RESULTS.md) · [Durable aggregate](reports/phase8c1/archival_height_100.json)
+
+---
 
 ## Principal scientific contribution
 
@@ -311,6 +385,8 @@ The [routine validation workflow](.github/workflows/validation.yml) checks regre
 
 ```text
 Cryptographic-Resilience-Validation/
+├── src/crv/                      Installable Python SDK, adapters and contracts
+├── examples/                     Read-only and synthetic SDK demonstrations
 ├── docs/                         Scientific specifications and phase reports
 ├── experiments/                  Executable experiments, replay and synthesis
 ├── reports/                      Archived datasets, proofs, figures and manifests
@@ -321,7 +397,9 @@ Cryptographic-Resilience-Validation/
 │   └── gemini/                   Original supplied artifacts (immutable paths)
 ├── .github/workflows/             CI and full-reproduction automation
 ├── appendix_bcd_validation_engine.py  Core engine and stable CLI
-├── tests/                        Regression modules and relocation receipt
+├── tests/                        Historical regressions, SDK and live Regtest tests
+├── pyproject.toml                Package build and version metadata
+├── CHANGELOG.md                  Software release history
 ├── requirements-figures.txt      Figure rendering dependency
 ├── CITATION.cff                  Citation metadata
 ├── LICENSE                       MIT license
@@ -330,6 +408,8 @@ Cryptographic-Resilience-Validation/
 
 | Directory or file | Purpose |
 | --- | --- |
+| [src/crv](src/crv/) | Typed SDK, packaged JSON contracts, read-only adapters, exposure and evidence assessments |
+| [examples](examples/) | Executable synthetic examples and explicit read-only usage |
 | [docs](docs/) | Mathematical specifications, frozen protocols, findings and limitations |
 | [experiments](experiments/) | Registered experiment runners, independent computational references, replay and evidence packaging |
 | [reports](reports/) | Raw synthetic datasets, solver outcomes, counterexamples, figures and provenance |
@@ -338,7 +418,7 @@ Cryptographic-Resilience-Validation/
 | [scripts](scripts/) | Historical fixture comparison and audit tools |
 | [Pre-Phase 7A exploratory baseline](archive/README.md) | Original supplied simulator and candidate artifacts, retained for provenance rather than treated as corrected reference code |
 | [Validation engine](appendix_bcd_validation_engine.py) | Corrected core engine and established root-level import entry point |
-| [tests](tests/) | Original regression modules, preserved byte for byte; see the test guide for the compatibility runner |
+| [tests](tests/) | Original regression modules, preserved byte for byte; additional SDK and live Regtest suites |
 | [Artifact index](reports/phase7f/artifact_index.json) | File-level integrity inventory for the delivered package |
 
 The regression modules are organized in [tests/](tests/README.md). Their historical bytes and original path identities are preserved through the relocation receipt and a temporary compatibility workspace. Use the documented quick/integrity commands rather than direct unittest discovery. The validation engine and original archive paths remain stable for their established imports and provenance.
@@ -354,7 +434,9 @@ The regression modules are organized in [tests/](tests/README.md). Their histori
 | 7D | Formal state-transition verification and counterexamples | Completed within modeled scope |
 | 7E | Computational scaling and historical replay | Completed within declared limits |
 | 7F | Scientific consolidation and replication package | Completed within declared limits |
-| Operational assurance | Physical independence, real certificates, attestation and live cross-runtime verification | Not established |
+| 8A–8D | Installable mathematical, observation, exposure and evidence-conditioned assessment SDK | Published v1.1.0; verified within declared scope |
+| 8E (proposed) | Authenticated evidence provenance, scoped appraisal and conditional model refinement | Planned; not implemented in v1.1.0 |
+| Operational assurance | Physical independence, authenticated evidence truth, deployment security and verified recovery | Not established |
 
 The merged Phase 7A–7F research package is documented in the [final validation report](docs/PHASE7F_FINAL_VALIDATION_REPORT.md). The report records the original Phase 7F snapshot; subsequent metadata reconciliation is reflected in the current artifact index. Independent external replication, production assurance and manuscript hypotheses H01–H06 remain unestablished.
 
@@ -386,7 +468,9 @@ This acknowledgment recognizes AI-assisted research tools, not institutional col
 
 **Companion preprint:** Feeney Jr., D. M. (2026). *Beyond Cryptographic Diversity: Structural Cuts, Adaptive Compromise, and Settlement Exposure in Cryptographic Authorization*. Zenodo. [https://doi.org/10.5281/zenodo.25114601](https://doi.org/10.5281/zenodo.25114601).
 
-**Computational artifacts:** Feeney Jr., D. M. (2026). *Cryptographic Resilience Validation* (Version 1.0.0) [Computer software]. GitHub. [v1.0.0 release](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.0.0). See [CITATION.cff](CITATION.cff) and cite the exact commit or verified archived version used. No software DOI has been verified for this repository.
+**Frozen computational artifacts:** Feeney Jr., D. M. (2026). *Cryptographic Resilience Validation* (Version 1.0.0) [Computer software]. GitHub. [v1.0.0 release](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.0.0).
+
+**Assessment SDK:** Feeney Jr., D. M. (2026). *Cryptographic Resilience Validation* (Version 1.1.0) [Computer software]. GitHub. [v1.1.0 release](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.1.0). See [CITATION.cff](CITATION.cff) and cite the exact commit or verified archived version used. The manuscript DOIs identify their respective manuscripts, not the SDK. No new software DOI is asserted here.
 
 The software is provided under the [MIT License](https://github.com/dfeen87/Cryptographic-Resilience-Validation/blob/main/LICENSE). It is supplied without warranty and is not suitable for production asset custody.
 
