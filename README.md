@@ -33,8 +33,6 @@
 
 </div>
 
-**Phase 9 research** · [Structural and Temporal Resilience in Cryptographic Migration — Residual Cuts, Asset Exposure, and Conditional Correctness](CRYPTOGRAPHIC_MIGRATION_RESILIENCE.md) · [Scientific assessment](CRYPTOGRAPHIC_MIGRATION_RESILIENCE.md#scientific-originality-theoretical-significance-and-research-contributions) · [Independent randomized replay](verification/phase9/replay.py)
-
 > **Research status — Proposed / Modeled.** CRV combines the frozen six-phase computational research package with a locally installable, non-custodial assessment SDK. Observed executions and conditional modeled results are distinct. CRV is not a production wallet, signing service, custody platform, or security certification. Physical independence, authenticated architectural truth and operational resilience remain unestablished. Native post-quantum Layer-1 enforcement is hypothetical. Do not use this software to authorize or safeguard real assets.
 
 ---
