@@ -123,3 +123,18 @@ jobs:
           name: crv-phase8f1-integrated-python-${{ matrix.python }}
           path: ${{ runner.temp }}/crv-phase8f1-integrated.json
           if-no-files-found: error
+
+      - name: Replay Phase 8F.2 registered randomized ablations
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          script="$GITHUB_WORKSPACE/examples/randomized_validation.py"
+          wheel/bin/python -I "$script" > crv-phase8f2-randomized.json
+          sdist/bin/python -I "$script" > crv-phase8f2-replay.json
+          cmp crv-phase8f2-randomized.json crv-phase8f2-replay.json
+          sha256sum crv-phase8f2-randomized.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crv-phase8f2-randomized-python-${{ matrix.python }}
+          path: ${{ runner.temp }}/crv-phase8f2-randomized.json
+          if-no-files-found: error
