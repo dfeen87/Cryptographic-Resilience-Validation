@@ -1,0 +1,13 @@
+----------------------------------------------------------------------
+Ran 58 tests in 3.517s
+
+OK
+7/7 original JS baseline safety fixtures match every root, component and target.
+{'architecture': 84, 'hypergraphs': 200, 'migration': 32, 'plane_contrasts': 62, 'trajectories': 8}
+Verified Phase 7C dataset and source hashes
+Verified 54 registered outcomes and all archived hashes
+Matplotlib 3.11.1
+Five SVGs and two derived JSON tables/source maps reproduced byte for byte.
+Historical replay classifications: 22
+Formal baseline statuses: {'unsat': 22, 'sat': 29, 'pass': 3}
+Scaling certificates, formal classifications, figures and required consolidation docs checked.

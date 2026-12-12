@@ -1,0 +1,41 @@
+# Phase 7D formal specification
+
+**Frozen version 7D.1. Proposed / Modeled.** Design Top-Down. Verify Bottom-Up. Iterate Across.
+
+The model has one wallet (identity 7), four acknowledgment identities, two authorization verifiers, six initiating roots, one asset lineage and one pending candidate per subsystem. The quorum submodel has eight identities and two decision requests. Epoch, sequence, watermark, elapsed time and economic exposure use mathematical integers. The model is an abstraction for Appendices B, C and D, with no refinement claim for Bitcoin or AILEE.
+
+| Kind | State, input or predicate |
+| --- | --- |
+| Persistent state | Policy epoch E and active credential generation E, verifier revocation floors R₀ and R₁, durable checkpoint sequence Q, nonce N and epoch D, containment K, failed roots F, and disclosure U of a shared dependency. |
+| Volatile state | Installed sequence and nonce V,W, checkpoint stage C (idle, prepared, authorized), candidate tuple (q,n,e), and admitted durable acknowledgment identity mask M. A crash discards aggregation and cache. Underlying attested durable records are abstracted as inputs. |
+| Settlement state | Stage P (legacy, policy authorized, prepared, pending, confirmed, rejected/expired), satoshi balances L,S at fixed distinct predecessor/successor identities, and fee ledger B. Transfers outside the lineage are zero. Active output identity follows its positive balance. |
+| Economic state | Clock H and accumulated exposure X. Both advance only on Tick, with integer duration in [1,3]. Other events are instantaneous. |
+| Trusted environmental inputs | Evidence fields (wallet, epoch, sequence, nonce), verified-signature bit, separately observed genuine intent, enrollment attestation, per-identity durable attestation, verified remediation, and external settlement/rollback observations. Cryptographic binding is abstract equality and validity over supplied tuple fields. |
+| Derived | Retired generations are integers below E. Three governance components have independent modeled roots g0,g1,g2. If U, extra root u covers the first two. Governance failure requires all three components covered. Compute residual cut by minimizing the uncovered singleton roots versus use of the additional shared root plus any uncovered third component. |
+
+Init zeros counters and flags and places 100 sats in L. Any initial F within budget is admitted. Active math assumptions are m0 and m1 with no modeled reduction edge. Legacy direct settlement can be compromised by m0. The hypothetical successor requires failure of both. The governance gate requires valid signatures and either genuine intent or full compromise of its three authorization components. Genuine intent and valid signatures are independent inputs. The unauthorized outcomes of both paths are disjunctive. Exhaustiveness and non-bypassability hold only by construction and by the stated intent semantics. The extra emergency-path mutation challenges exhaustiveness. The direct path does not consult K.
+
+S comprises the typed fields above. T is a successful guarded event with an explicit frame preserving every unassigned field. Idle stutters. A imposes the failure model and budget separately from the event could-be-authorized condition. Static keeps F. Mobile allows any in-budget mask. Persistent keeps all failed roots. Math-persistent keeps failed math roots while allowing operational mobility. Verified remediation allows only removal of operational g0 upon authenticated wallet and current-epoch evidence from uncompromised g2. Rate-limited allows that remediation model with at most one new acquisition per step. Mixed includes the math-persistence and rate conditions with the same remediation evidence. Reveal monotonically enables the declared shared incidence. Disclosure and acquisition of u are separate. No budget silently counts identities as roots.
+
+| Event | Guard and state update |
+| --- | --- |
+| Prepare, Authorize | Live, idle and context-bound preparation with q=Q+1, n≥N, e=E. Clears acknowledgments. Authorization requires prepared stage, observed intent and evidence bound to the full candidate tuple. |
+| Acknowledge, Commit | Authorized candidate. Evidence binds wallet 7, candidate epoch, sequence and nonce and certifies persisted data from one of four identities. Adds identity idempotently. Three distinct admitted acknowledgments enable atomic commit of the candidate to Q,N,D and V,W, clearing the phase and mask. |
+| Restore, Crash | Accept a receipt matching the durable tuple and install it atomically. Crash clears installed cache and candidate stage/mask but preserves durable state, lock, revocation and economic fields. |
+| Latch, Sync0, Sync1, Release | Persist K. While K holds, each verifier can check authenticated wallet 7 evidence for E+1 and advance its floor independently. Release needs the fresh bound and attested generation, uncompromised g2 authority, both floors E+1, idle checkpoint and installed history matching durable history, and residual governance cut ≥2. Advance E and clear K without changing asset or exposure state. |
+| Execute | Live with current credential generation admitted by both floors. A modeled successful spend event requires a valid signature and genuine intent or all governance components compromised. The event does not transfer the research asset. |
+| Policy, TxPrepare, Submit, Confirm | From legacy or retry, authorize successor policy while live with authenticated context and intent, prepare, and submit to pending. Confirm requires pending and authenticated external settlement evidence, atomically replacing (L,S,B)=(100,0,0) by (0,99,1). |
+| Reject, Replace, Rollback | Reject pending to expired with balances intact. Replace sends pending back to prepared with live authenticated current context. Authenticated rollback from confirmed restores the predecessor and reverses the single modeled fee. No fork competition, conflicting outputs or consensus finality are modeled. |
+| Fault, Reveal, Tick | Fault updates F under A. Reveal changes U. Tick adds duration to H and duration × (exposed legacy or successor balance using pre-dwell F) to X. |
+
+The strengthening I combines typed ranges, D≤E, pending q=Q+1 and n≥N and e=E, a cache bounded by durable history with exact nonce equality at equal sequence, floors E≤Rᵢ≤E+1, and phase/balance consistency. Nonsettled states have (100,0,0); confirmed states have (0,99,1). Pairwise obligations separately test durable sequence and nonce monotonicity, recovery and restart. A weak proof attempt omits candidate preparation facts to check the need for strengthening. Safety requires that modeled unauthorized outcomes are absent. All-time composite safety is tested separately from I. Enabled cooperative progress is conditional on three responsive certified acknowledgments and applicable action guards. There is no fairness, network timing or liveness assertion.
+
+At a terminal time τ, use a right-continuous post-event convention for completion, and test the pre-event alternative. Both exclude boundary-point contributions to the integral over [0,τ). Preserve the positive-dwell qualification from Phase 7B. J₁ uses explicit infinity for a minimum over no post-initial stages and remains independent of maxima for J₂ and J₃.
+
+## Quorum submodel
+
+Two vote sets use eight identities, fixed membership 0–3 or disjoint old 0–3 and new 4–7, and quorum size three. Honest durable locks forbid conflicting votes by identities outside the union of compromise sets across both operations. A union bound of one is stronger than per-operation bounds of one. Test lock loss, epoch fencing against stale membership and a joint certificate condition requiring a common old-committee quorum. This pairwise abstraction does not implement membership consensus, instantiate network assumptions or prove temporal liveness.
+
+## Evidence limitations
+
+Credential retirement is a generation cutoff. No real parser, receipt, hardware attestation, complete Bitcoin state, arbitrary topology or real trust-domain assignment is modeled. Authority integrity, meaningful attestation flags, accurate settlement observations and sufficient topology inventory are explicit premises.

@@ -1,0 +1,2366 @@
+{
+  "classification": "Proposed / Modeled",
+  "entries": [
+    {
+      "corrected_interpretation": "Validate F and allowed roots before all early exits; both solvers raise ValueError.",
+      "description": "Both cut solvers returned infinity before validating F; unknown allowed IDs were silently intersected away.",
+      "id": "P7A-01",
+      "locator": "P7A-01",
+      "property_or_assumption": "B.4; C.8, pp. 38, 49",
+      "source": "reports/phase7a_counterexamples.json"
+    },
+    {
+      "corrected_interpretation": "Allocate a fresh synthetic root. The lower cut is 1 with both original and added singleton witnesses.",
+      "description": "The synthetic root overwrote the existing mathematical root's type and made a valid reduction invalid.",
+      "id": "P7A-02",
+      "locator": "P7A-02",
+      "property_or_assumption": "C.10, pp. 49\u201350",
+      "source": "reports/phase7a_counterexamples.json"
+    },
+    {
+      "corrected_interpretation": {
+        "J1": "infinity",
+        "J2_hours": 0,
+        "JSON_encoding": null,
+        "one_stage_and_zero_duration": "invalid"
+      },
+      "description": {
+        "J1": 999999,
+        "J2_hours": 2,
+        "both_migration_implementations_agreed": true
+      },
+      "id": "P7A-03",
+      "locator": "P7A-03",
+      "property_or_assumption": "B.4, B.9\u2013B.10; C.7, pp. 38, 41, 48",
+      "source": "reports/phase7a_counterexamples.json"
+    },
+    {
+      "corrected_interpretation": "J2 = 1 without remediation; explicitly admitting release of a on the transition permits J2 = 2.",
+      "description": "J2 = 2 by dropping a solely because of its stratum.",
+      "id": "P7A-04",
+      "locator": "P7A-04",
+      "property_or_assumption": "C.4\u2013C.6, p. 48",
+      "source": "reports/phase7a_counterexamples.json"
+    },
+    {
+      "corrected_interpretation": "Explicit per-output governance-spend targets give J3 = 0, while the composite architecture J1 stays 1.",
+      "description": "Global governance targets counted a takeover-only path as an exposed spend; J3 = 14 satoshi-hours.",
+      "id": "P7A-05",
+      "locator": "P7A-05",
+      "property_or_assumption": "B.11; D.13\u2013D.14, pp. 42\u201343, 62",
+      "source": "reports/phase7a_counterexamples.json"
+    },
+    {
+      "corrected_interpretation": "Release still affects wallet policy only. Layer-1 exposure increases by 3 ticks. An explicitly supplied weak restored graph denies release.",
+      "description": "The wallet released and exposure ticks stayed at 0 even though the Layer-1 exposure flag persisted. There was no restored-graph input.",
+      "id": "P7A-06",
+      "locator": "P7A-06",
+      "property_or_assumption": "C.11\u2013C.11c; B.11, pp. 42\u201343, 50\u201351",
+      "source": "reports/phase7a_counterexamples.json"
+    },
+    {
+      "corrected_interpretation": "Reject duplicated identity or conflicting valid tuple. Under the A7 mutation, a valid-marked proposal still defeats selection.",
+      "description": "The inlined maximum selected nonce 3 or 4 depending on response order; context verifier relied on the generator's hidden commit truth.",
+      "id": "P7A-07",
+      "locator": "P7A-07",
+      "property_or_assumption": "C.2, A1, A4, A6\u2013A8, pp. 45\u201346",
+      "source": "reports/phase7a_counterexamples.json"
+    },
+    {
+      "corrected_interpretation": "The separately declared outage fixture distinguishes this math failure from a loss of replica availability.",
+      "description": "A hardness-assumption failure was counted as a replica outage by reusing safety dependency incidence.",
+      "id": "P7A-08",
+      "locator": "P7A-08",
+      "property_or_assumption": "B.6; Proposition C.1, pp. 39, 44\u201345",
+      "source": "reports/phase7a_counterexamples.json"
+    },
+    {
+      "corrected_interpretation": "The full envelope remains NOT_ESTABLISHED; duplicate device capacity fails, negative J3 and mismatched baseline cuts raise ValueError.",
+      "description": "Caller assertions yielded ACCEPTED_MODELED_ONLY; repeated HSM records counted as a quorum and a negative J3 passed.",
+      "id": "P7A-09",
+      "locator": "P7A-09",
+      "property_or_assumption": "D.12, p. 62",
+      "source": "reports/phase7a_counterexamples.json"
+    },
+    {
+      "corrected_interpretation": "Reject the failed audit condition even at floor one. Evaluate it also under all budgeted failures.",
+      "description": "UncertaintyBounded was SATISFIED although C.10a was false.",
+      "id": "P7A-10",
+      "locator": "P7A-10",
+      "property_or_assumption": "C.10a; D.12, pp. 50, 62",
+      "source": "reports/phase7a_counterexamples.json"
+    },
+    {
+      "corrected_interpretation": "Preserve the model effects and mark H03 and H05 unresolved for the manuscript criteria.",
+      "description": "H03 and H05 emitted FALSIFIED_DETERMINISTIC_MODEL_ONLY despite incomplete manuscript comparisons.",
+      "id": "P7A-11",
+      "locator": "P7A-11",
+      "property_or_assumption": "D.6, p. 63",
+      "source": "reports/phase7a_counterexamples.json"
+    },
+    {
+      "corrected_interpretation": "Equality requires exposure at every positive-dwell stage where exposure is pointwise attainable. The stated inequality remains valid.",
+      "description": "qualification_to_upper_bound_equality",
+      "id": "7B-M01",
+      "locator": "7B-M01",
+      "property_or_assumption": "Proposition C.3(iii), p. 48",
+      "source": "reports/phase7b/phase7b_mathematical_counterexamples.json"
+    },
+    {
+      "corrected_interpretation": "The added outage requirement bounds the residual cut by one when a corresponding new outage is possible. Equating it to one also requires that the path has not already halted.",
+      "description": "availability_prose_qualification",
+      "id": "7B-M02",
+      "locator": "7B-M02",
+      "property_or_assumption": "Proposition B.3, p. 39",
+      "source": "reports/phase7b/phase7b_mathematical_counterexamples.json"
+    },
+    {
+      "corrected_interpretation": "Bind an admissible certificate to a completed, uniquely ordered contextual transition. Numeric ceiling alone is insufficient.",
+      "description": "inequality_weaker_than_textual_assumption",
+      "id": "7B-M03",
+      "locator": "7B-M03",
+      "property_or_assumption": "C.2a/A7, pp. 45\u201346",
+      "source": "reports/phase7b/phase7b_mathematical_counterexamples.json"
+    },
+    {
+      "corrected_interpretation": "Check the full budget-adjusted cut. Excluding one-root completion does not preserve arbitrary higher cut floors.",
+      "description": "partial_overlap_defeats_higher_floor",
+      "id": "7B-M04",
+      "locator": "7B-M04",
+      "property_or_assumption": "C.10a, p. 50; D-H3 and D.3, pp. 58 and 60",
+      "source": "reports/phase7b/phase7b_mathematical_counterexamples.json"
+    },
+    {
+      "corrected_interpretation": "Include the new authority-bearing path in the common protected outcome and verify the complete path family.",
+      "description": "path_completeness_boundary",
+      "id": "7B-M05",
+      "locator": "7B-M05",
+      "property_or_assumption": "Theorem D.1 and Proposition B.3, pp. 39 and 57\u201358",
+      "source": "reports/phase7b/phase7b_mathematical_counterexamples.json"
+    },
+    {
+      "corrected_interpretation": "Retain a stable global identity and irreversible history. Project at the point of scoring, not when enforcing transitions.",
+      "description": "changing_inventory_boundary",
+      "id": "7B-M06",
+      "locator": "7B-M06",
+      "property_or_assumption": "C.4, p. 48",
+      "source": "reports/phase7b/phase7b_mathematical_counterexamples.json"
+    },
+    {
+      "corrected_interpretation": "Activate the successor only at the modeled confirmation event and keep value lineage unique.",
+      "description": "settlement_transition_mutation",
+      "id": "7B-M07",
+      "locator": "7B-M07",
+      "property_or_assumption": "D.11\u2013D.14, pp. 61\u201362",
+      "source": "reports/phase7b/phase7b_mathematical_counterexamples.json"
+    },
+    {
+      "corrected_interpretation": "Cryptographic detector diversity can share infrastructure or authority.",
+      "description": "Shared initiating root reaches distinct controls",
+      "id": "STRUCT-SHARED",
+      "locator": "D0\u2013D6",
+      "property_or_assumption": "Independence of dependency sets",
+      "source": "fixtures/original_js_safety.json"
+    },
+    {
+      "corrected_interpretation": "Check every declared path for the same protected outcome.",
+      "description": "Two-root rotation path persists in D6",
+      "id": "STRUCT-D6",
+      "locator": "modeled_results",
+      "property_or_assumption": "Composite cut asserted from preferred path",
+      "source": "reports/phase7a_experiment.json"
+    },
+    {
+      "corrected_interpretation": "The weakest declared Layer-1 path can mask governance. Modeled two-component classical paths can behave differently.",
+      "description": "All 16 exposed single-family classical cells tie after governance hardening",
+      "id": "STRUCT-L1",
+      "locator": "Factorial architecture",
+      "property_or_assumption": "An improved governance cut raises the composite cut",
+      "source": "docs/PHASE7C_STATISTICAL_ROBUSTNESS.md"
+    },
+    {
+      "corrected_interpretation": "Persistent can acquire two roots in one event. Rate-limited verified remediation can drop g0. Each has an excluded transition in the other.",
+      "description": "Persistent and rate-limited/verified-remediation families are not nested at budget two",
+      "id": "TEMP-PERSIST",
+      "locator": "Adversary inclusion",
+      "property_or_assumption": "Transferring a worst-case ordering between different feasible sets",
+      "source": "docs/PHASE7D_INDUCTIVE_INVARIANTS.md"
+    },
+    {
+      "corrected_interpretation": "New generalized calculations represent infinity explicitly. Archived Phase 7C computations remain pinned.",
+      "description": "The historical Phase 7C initializer would clip a generalized valid post-initial floor of 210 at 100",
+      "id": "TEMP-100",
+      "locator": "test_infinity_and_different_optimization_goals",
+      "property_or_assumption": "Finite sentinel represents infinity",
+      "source": "test_phase7d.py"
+    },
+    {
+      "corrected_interpretation": "Permit the initial legitimate release before relaxing epoch monotonicity. Preserve both runs.",
+      "description": "The first epoch mutation returned UNSAT because it blocked the first release",
+      "id": "FORMAL-FIRST",
+      "locator": "M-epoch",
+      "property_or_assumption": "Negative control must reach the guarded transition",
+      "source": "reports/phase7d/initial_attempt/primary.log"
+    },
+    {
+      "corrected_interpretation": "Report the unconditional and jointly completed comparisons with unresolved value.",
+      "description": "Batch is worse in all jointly completed pairs yet improves exposure in four overall pairs",
+      "id": "MIG-RANK",
+      "locator": "migration:batch",
+      "property_or_assumption": "One J3 ranking holds across completion denominators",
+      "source": "reports/phase7c/summary.json"
+    },
+    {
+      "corrected_interpretation": "The pending nonce is unconstrained by the weaker premise. The strengthening binds it to the durable watermark.",
+      "description": "weak_history under unstrengthened_induction_attempt",
+      "id": "I-history-weak",
+      "locator": 18,
+      "property_or_assumption": "unstrengthened_induction_attempt",
+      "source": "reports/phase7d/solver_outcomes.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "The legacy balance is exposed under m0 despite positive governance cut.",
+      "description": "layer1_gap under counterexample",
+      "id": "C-wallet-safe-layer1",
+      "locator": 29,
+      "property_or_assumption": "counterexample",
+      "source": "reports/phase7d/solver_outcomes.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Budget two, g2 plus disclosed u, completes the target. The closed inventory cannot certify omitted incidence.",
+      "description": "gov_break under counterexample",
+      "id": "C-unknown-dependency",
+      "locator": 30,
+      "property_or_assumption": "counterexample",
+      "source": "reports/phase7d/solver_outcomes.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Wallet release preserves both accumulated exposure and the exposed legacy script.",
+      "description": "exposed_live under counterexample",
+      "id": "C-recovered-exposure",
+      "locator": 31,
+      "property_or_assumption": "counterexample",
+      "source": "reports/phase7d/solver_outcomes.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Conditional disjunctive safety requires every relevant execution route.",
+      "description": "omitted under mutation",
+      "id": "M-omitted-path",
+      "locator": 32,
+      "property_or_assumption": "mutation",
+      "source": "reports/phase7d/solver_outcomes.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep credential epoch monotone across legitimate release and reject retired authority.",
+      "description": "bad_epoch under mutation",
+      "id": "M-epoch",
+      "locator": 33,
+      "property_or_assumption": "mutation",
+      "source": "reports/phase7d/solver_outcomes.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Require three distinct persisted endorsements before atomic commit.",
+      "description": "bad_commit under mutation",
+      "id": "M-missing-acks",
+      "locator": 34,
+      "property_or_assumption": "mutation",
+      "source": "reports/phase7d/solver_outcomes.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Bind each admitted record to actual durable persistence.",
+      "description": "bad_durable under mutation",
+      "id": "M-nondurable-ack",
+      "locator": 35,
+      "property_or_assumption": "mutation",
+      "source": "reports/phase7d/solver_outcomes.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Bind the nonce and every candidate field to the accepted certificate.",
+      "description": "bad_restore under mutation",
+      "id": "M-checkpoint-fields",
+      "locator": 36,
+      "property_or_assumption": "mutation",
+      "source": "reports/phase7d/solver_outcomes.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Bind wallet and epoch before restore.",
+      "description": "bad_context under mutation",
+      "id": "M-context",
+      "locator": 37,
+      "property_or_assumption": "mutation",
+      "source": "reports/phase7d/solver_outcomes.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Install the latest durable tuple within the declared model.",
+      "description": "bad_restore under mutation",
+      "id": "M-stale-restore",
+      "locator": 38,
+      "property_or_assumption": "mutation",
+      "source": "reports/phase7d/solver_outcomes.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Authorization cannot substitute for durable commit evidence.",
+      "description": "bad_restore under mutation",
+      "id": "M-authorized-only",
+      "locator": 39,
+      "property_or_assumption": "mutation",
+      "source": "reports/phase7d/solver_outcomes.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Every applicable verifier must synchronize before release.",
+      "description": "bad_release under mutation",
+      "id": "M-stale-revocation",
+      "locator": 40,
+      "property_or_assumption": "mutation",
+      "source": "reports/phase7d/solver_outcomes.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Recovery authority integrity and resilience floor are separately necessary.",
+      "description": "bad_recovery under mutation",
+      "id": "M-compromised-recovery",
+      "locator": 41,
+      "property_or_assumption": "mutation",
+      "source": "reports/phase7d/solver_outcomes.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Confirmation atomically replaces the predecessor balance with one successor plus fee.",
+      "description": "bad_lineage under mutation",
+      "id": "M-duplicated-lineage",
+      "locator": 42,
+      "property_or_assumption": "mutation",
+      "source": "reports/phase7d/solver_outcomes.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Preserve the legacy output through preparation and submission.",
+      "description": "bad_lineage under mutation",
+      "id": "M-premature-settlement",
+      "locator": 43,
+      "property_or_assumption": "mutation",
+      "source": "reports/phase7d/solver_outcomes.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Recovery may change governance without changing historical economic exposure.",
+      "description": "bad_exposure under mutation",
+      "id": "M-reset-exposure",
+      "locator": 44,
+      "property_or_assumption": "mutation",
+      "source": "reports/phase7d/solver_outcomes.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Use a bound on the union across decisions. A per-operation bound permits different corruptions of the overlap.",
+      "description": "mobile under quorum_finite",
+      "id": "Q-mobile",
+      "locator": 46,
+      "property_or_assumption": "quorum_finite",
+      "source": "reports/phase7d/solver_outcomes.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Preserve honest non-equivocation locks across restart.",
+      "description": "crash under quorum_finite",
+      "id": "Q-crash",
+      "locator": 47,
+      "property_or_assumption": "quorum_finite",
+      "source": "reports/phase7d/solver_outcomes.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Overlap within each epoch does not establish cross-epoch agreement. Joint old certification or an independently verified handoff is required.",
+      "description": "disjoint under quorum_finite",
+      "id": "Q-disjoint",
+      "locator": 48,
+      "property_or_assumption": "quorum_finite",
+      "source": "reports/phase7d/solver_outcomes.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-001",
+      "locator": 1,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-002",
+      "locator": 2,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-003",
+      "locator": 3,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-004",
+      "locator": 4,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-005",
+      "locator": 5,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-006",
+      "locator": 6,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-007",
+      "locator": 7,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-008",
+      "locator": 8,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-009",
+      "locator": 9,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-010",
+      "locator": 10,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-011",
+      "locator": 11,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-012",
+      "locator": 12,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-013",
+      "locator": 13,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-014",
+      "locator": 14,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-015",
+      "locator": 15,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-016",
+      "locator": 16,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-017",
+      "locator": 17,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-018",
+      "locator": 18,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-019",
+      "locator": 19,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-020",
+      "locator": 20,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-021",
+      "locator": 21,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-022",
+      "locator": 22,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-023",
+      "locator": 23,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-024",
+      "locator": 24,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-025",
+      "locator": 25,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-026",
+      "locator": 26,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-027",
+      "locator": 27,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-028",
+      "locator": 28,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-029",
+      "locator": 29,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-030",
+      "locator": 30,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-031",
+      "locator": 31,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-032",
+      "locator": 32,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-033",
+      "locator": 33,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-034",
+      "locator": 34,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-035",
+      "locator": 35,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-036",
+      "locator": 36,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-037",
+      "locator": 37,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-038",
+      "locator": 38,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-039",
+      "locator": 39,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-040",
+      "locator": 40,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-041",
+      "locator": 41,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-042",
+      "locator": 42,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-043",
+      "locator": 43,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-044",
+      "locator": 44,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-045",
+      "locator": 45,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-046",
+      "locator": 46,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-047",
+      "locator": 47,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-048",
+      "locator": 48,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-049",
+      "locator": 49,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-050",
+      "locator": 50,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-051",
+      "locator": 51,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-052",
+      "locator": 52,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-053",
+      "locator": 53,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-054",
+      "locator": 54,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-055",
+      "locator": 55,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-056",
+      "locator": 56,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-057",
+      "locator": 57,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-058",
+      "locator": 58,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-059",
+      "locator": 59,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-060",
+      "locator": 60,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-061",
+      "locator": 61,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-062",
+      "locator": 62,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-063",
+      "locator": 63,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-064",
+      "locator": 64,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-065",
+      "locator": 65,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-066",
+      "locator": 66,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-067",
+      "locator": 67,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-068",
+      "locator": 68,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-069",
+      "locator": 69,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-070",
+      "locator": 70,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-071",
+      "locator": 71,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-072",
+      "locator": 72,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-073",
+      "locator": 73,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-074",
+      "locator": 74,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-075",
+      "locator": 75,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-076",
+      "locator": 76,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-077",
+      "locator": 77,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-078",
+      "locator": 78,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-079",
+      "locator": 79,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-080",
+      "locator": 80,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-081",
+      "locator": 81,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-082",
+      "locator": 82,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-083",
+      "locator": 83,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-084",
+      "locator": 84,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-085",
+      "locator": 85,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-086",
+      "locator": 86,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-087",
+      "locator": 87,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-088",
+      "locator": 88,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-089",
+      "locator": 89,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-090",
+      "locator": 90,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-091",
+      "locator": 91,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-092",
+      "locator": 92,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-093",
+      "locator": 93,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-094",
+      "locator": 94,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-095",
+      "locator": 95,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-096",
+      "locator": 96,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-097",
+      "locator": 97,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-098",
+      "locator": 98,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-099",
+      "locator": 99,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-100",
+      "locator": 100,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-101",
+      "locator": 101,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-102",
+      "locator": 102,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-103",
+      "locator": 103,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-104",
+      "locator": 104,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-105",
+      "locator": 105,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-106",
+      "locator": 106,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-107",
+      "locator": 107,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-108",
+      "locator": 108,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-109",
+      "locator": 109,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-110",
+      "locator": 110,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-111",
+      "locator": 111,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-112",
+      "locator": 112,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-113",
+      "locator": 113,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-114",
+      "locator": 114,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-115",
+      "locator": 115,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-116",
+      "locator": 116,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-117",
+      "locator": 117,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-118",
+      "locator": 118,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-119",
+      "locator": 119,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-120",
+      "locator": 120,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-121",
+      "locator": 121,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-122",
+      "locator": 122,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-123",
+      "locator": 123,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-124",
+      "locator": 124,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-125",
+      "locator": 125,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-126",
+      "locator": 126,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-127",
+      "locator": 127,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-128",
+      "locator": 128,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-129",
+      "locator": 129,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Keep objective-specific witnesses.",
+      "description": "J\u2082 and J\u2083 maximizing sets are disjoint",
+      "id": "7C-adverse-130",
+      "locator": 130,
+      "property_or_assumption": "disjoint_optimizers",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Include completion and unresolved value.",
+      "description": "Lower J\u2083 coincides with greater unresolved value",
+      "id": "7C-adverse-131",
+      "locator": 131,
+      "property_or_assumption": "exposure_completion_tradeoff",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Include completion and unresolved value.",
+      "description": "Lower J\u2083 coincides with greater unresolved value",
+      "id": "7C-adverse-132",
+      "locator": 132,
+      "property_or_assumption": "exposure_completion_tradeoff",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Include completion and unresolved value.",
+      "description": "Lower J\u2083 coincides with greater unresolved value",
+      "id": "7C-adverse-133",
+      "locator": 133,
+      "property_or_assumption": "exposure_completion_tradeoff",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Include completion and unresolved value.",
+      "description": "Lower J\u2083 coincides with greater unresolved value",
+      "id": "7C-adverse-134",
+      "locator": 134,
+      "property_or_assumption": "exposure_completion_tradeoff",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Include completion and unresolved value.",
+      "description": "Lower J\u2083 coincides with greater unresolved value",
+      "id": "7C-adverse-135",
+      "locator": 135,
+      "property_or_assumption": "exposure_completion_tradeoff",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Include completion and unresolved value.",
+      "description": "Lower J\u2083 coincides with greater unresolved value",
+      "id": "7C-adverse-136",
+      "locator": 136,
+      "property_or_assumption": "exposure_completion_tradeoff",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Include completion and unresolved value.",
+      "description": "Lower J\u2083 coincides with greater unresolved value",
+      "id": "7C-adverse-137",
+      "locator": 137,
+      "property_or_assumption": "exposure_completion_tradeoff",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Include completion and unresolved value.",
+      "description": "Lower J\u2083 coincides with greater unresolved value",
+      "id": "7C-adverse-138",
+      "locator": 138,
+      "property_or_assumption": "exposure_completion_tradeoff",
+      "source": "reports/phase7c/adverse_registry.jsonl.gz"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "16-root cover_blocks query: enum returned witness_count_bounded.",
+      "id": "7E-bound-001",
+      "locator": 1,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "16-root cover_blocks query: enum returned witness_count_bounded.",
+      "id": "7E-bound-002",
+      "locator": 2,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "16-root cover_blocks query: enum returned witness_count_bounded.",
+      "id": "7E-bound-003",
+      "locator": 3,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "64-root sparse query: enum returned witness_count_bounded.",
+      "id": "7E-bound-004",
+      "locator": 4,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "64-root sparse query: enum returned witness_count_bounded.",
+      "id": "7E-bound-005",
+      "locator": 5,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "64-root clustered query: enum returned witness_count_bounded.",
+      "id": "7E-bound-006",
+      "locator": 6,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "64-root clustered query: enum returned witness_count_bounded.",
+      "id": "7E-bound-007",
+      "locator": 7,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "64-root clustered query: enum returned witness_count_bounded.",
+      "id": "7E-bound-008",
+      "locator": 8,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "64-root cover_blocks query: enum returned bounded.",
+      "id": "7E-bound-009",
+      "locator": 9,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "64-root cover_blocks query: enum returned bounded.",
+      "id": "7E-bound-010",
+      "locator": 10,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "64-root cover_blocks query: enum returned bounded.",
+      "id": "7E-bound-011",
+      "locator": 11,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "64-root cover_blocks query: enum returned bounded.",
+      "id": "7E-bound-012",
+      "locator": 12,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "64-root cover_blocks query: enum returned bounded.",
+      "id": "7E-bound-013",
+      "locator": 13,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "64-root cover_blocks query: enum returned bounded.",
+      "id": "7E-bound-014",
+      "locator": 14,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "128-root sparse query: enum returned witness_count_bounded.",
+      "id": "7E-bound-015",
+      "locator": 15,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "128-root sparse query: enum returned witness_count_bounded.",
+      "id": "7E-bound-016",
+      "locator": 16,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "128-root sparse query: enum returned bounded.",
+      "id": "7E-bound-017",
+      "locator": 17,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "128-root sparse query: enum returned bounded.",
+      "id": "7E-bound-018",
+      "locator": 18,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "128-root sparse query: enum returned bounded.",
+      "id": "7E-bound-019",
+      "locator": 19,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "128-root sparse query: enum returned bounded.",
+      "id": "7E-bound-020",
+      "locator": 20,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "128-root dense query: enum returned witness_count_bounded.",
+      "id": "7E-bound-021",
+      "locator": 21,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "128-root dense query: enum returned witness_count_bounded.",
+      "id": "7E-bound-022",
+      "locator": 22,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "128-root dense query: enum returned witness_count_bounded.",
+      "id": "7E-bound-023",
+      "locator": 23,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "128-root dense query: enum returned witness_count_bounded.",
+      "id": "7E-bound-024",
+      "locator": 24,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "128-root dense query: enum returned witness_count_bounded.",
+      "id": "7E-bound-025",
+      "locator": 25,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "128-root dense query: enum returned witness_count_bounded.",
+      "id": "7E-bound-026",
+      "locator": 26,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "128-root clustered query: enum returned bounded.",
+      "id": "7E-bound-027",
+      "locator": 27,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "128-root clustered query: enum returned bounded.",
+      "id": "7E-bound-028",
+      "locator": 28,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "128-root clustered query: enum returned bounded.",
+      "id": "7E-bound-029",
+      "locator": 29,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "128-root clustered query: enum returned bounded.",
+      "id": "7E-bound-030",
+      "locator": 30,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "128-root clustered query: enum returned bounded.",
+      "id": "7E-bound-031",
+      "locator": 31,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "128-root clustered query: enum returned bounded.",
+      "id": "7E-bound-032",
+      "locator": 32,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "128-root cover_blocks query: enum returned bounded.",
+      "id": "7E-bound-033",
+      "locator": 33,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "128-root cover_blocks query: enum returned bounded.",
+      "id": "7E-bound-034",
+      "locator": 34,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "128-root cover_blocks query: enum returned bounded.",
+      "id": "7E-bound-035",
+      "locator": 35,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "128-root cover_blocks query: enum returned bounded.",
+      "id": "7E-bound-036",
+      "locator": 36,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "128-root cover_blocks query: enum returned bounded.",
+      "id": "7E-bound-037",
+      "locator": 37,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "128-root cover_blocks query: enum returned bounded.",
+      "id": "7E-bound-038",
+      "locator": 38,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "256-root sparse query: enum returned bounded.",
+      "id": "7E-bound-039",
+      "locator": 39,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "256-root sparse query: enum returned bounded.",
+      "id": "7E-bound-040",
+      "locator": 40,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "256-root sparse query: enum returned bounded.",
+      "id": "7E-bound-041",
+      "locator": 41,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "256-root sparse query: enum returned bounded.",
+      "id": "7E-bound-042",
+      "locator": 42,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "256-root sparse query: enum returned bounded.",
+      "id": "7E-bound-043",
+      "locator": 43,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "256-root sparse query: enum returned bounded.",
+      "id": "7E-bound-044",
+      "locator": 44,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "256-root dense query: enum returned bounded.",
+      "id": "7E-bound-045",
+      "locator": 45,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "256-root dense query: enum returned witness_count_bounded.",
+      "id": "7E-bound-046",
+      "locator": 46,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "256-root dense query: enum returned bounded.",
+      "id": "7E-bound-047",
+      "locator": 47,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "256-root dense query: enum returned witness_count_bounded.",
+      "id": "7E-bound-048",
+      "locator": 48,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "256-root dense query: enum returned bounded.",
+      "id": "7E-bound-049",
+      "locator": 49,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "256-root dense query: enum returned witness_count_bounded.",
+      "id": "7E-bound-050",
+      "locator": 50,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "256-root clustered query: enum returned bounded.",
+      "id": "7E-bound-051",
+      "locator": 51,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "256-root clustered query: enum returned bounded.",
+      "id": "7E-bound-052",
+      "locator": 52,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "256-root clustered query: enum returned bounded.",
+      "id": "7E-bound-053",
+      "locator": 53,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "256-root clustered query: enum returned bounded.",
+      "id": "7E-bound-054",
+      "locator": 54,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "256-root clustered query: enum returned bounded.",
+      "id": "7E-bound-055",
+      "locator": 55,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "256-root clustered query: enum returned bounded.",
+      "id": "7E-bound-056",
+      "locator": 56,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "256-root overlap query: enum returned witness_count_bounded.",
+      "id": "7E-bound-057",
+      "locator": 57,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "256-root overlap query: enum returned witness_count_bounded.",
+      "id": "7E-bound-058",
+      "locator": 58,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "256-root overlap query: enum returned witness_count_bounded.",
+      "id": "7E-bound-059",
+      "locator": 59,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "256-root overlap query: enum returned witness_count_bounded.",
+      "id": "7E-bound-060",
+      "locator": 60,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "256-root cover_blocks query: enum returned bounded.",
+      "id": "7E-bound-061",
+      "locator": 61,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "256-root cover_blocks query: enum returned bounded.",
+      "id": "7E-bound-062",
+      "locator": 62,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "256-root cover_blocks query: enum returned bounded.",
+      "id": "7E-bound-063",
+      "locator": 63,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "256-root cover_blocks query: enum returned bounded.",
+      "id": "7E-bound-064",
+      "locator": 64,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "256-root cover_blocks query: enum returned bounded.",
+      "id": "7E-bound-065",
+      "locator": 65,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "256-root cover_blocks query: enum returned bounded.",
+      "id": "7E-bound-066",
+      "locator": 66,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root sparse query: enum returned bounded.",
+      "id": "7E-bound-067",
+      "locator": 67,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root sparse query: enum returned bounded.",
+      "id": "7E-bound-068",
+      "locator": 68,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root sparse query: enum returned bounded.",
+      "id": "7E-bound-069",
+      "locator": 69,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root sparse query: smt returned bounded.",
+      "id": "7E-bound-070",
+      "locator": 70,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root sparse query: enum returned bounded.",
+      "id": "7E-bound-071",
+      "locator": 71,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root sparse query: enum returned bounded.",
+      "id": "7E-bound-072",
+      "locator": 72,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root sparse query: enum returned bounded.",
+      "id": "7E-bound-073",
+      "locator": 73,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root sparse query: smt returned bounded.",
+      "id": "7E-bound-074",
+      "locator": 74,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root dense query: enum returned bounded.",
+      "id": "7E-bound-075",
+      "locator": 75,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root dense query: smt returned bounded.",
+      "id": "7E-bound-076",
+      "locator": 76,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root dense query: enum returned bounded.",
+      "id": "7E-bound-077",
+      "locator": 77,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root dense query: smt returned bounded.",
+      "id": "7E-bound-078",
+      "locator": 78,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root dense query: enum returned bounded.",
+      "id": "7E-bound-079",
+      "locator": 79,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root dense query: smt returned bounded.",
+      "id": "7E-bound-080",
+      "locator": 80,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root dense query: enum returned witness_count_bounded.",
+      "id": "7E-bound-081",
+      "locator": 81,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root dense query: enum returned bounded.",
+      "id": "7E-bound-082",
+      "locator": 82,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root dense query: smt returned bounded.",
+      "id": "7E-bound-083",
+      "locator": 83,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root dense query: enum returned bounded.",
+      "id": "7E-bound-084",
+      "locator": 84,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root clustered query: enum returned bounded.",
+      "id": "7E-bound-085",
+      "locator": 85,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root clustered query: enum returned bounded.",
+      "id": "7E-bound-086",
+      "locator": 86,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root clustered query: enum returned bounded.",
+      "id": "7E-bound-087",
+      "locator": 87,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root clustered query: enum returned bounded.",
+      "id": "7E-bound-088",
+      "locator": 88,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root clustered query: enum returned bounded.",
+      "id": "7E-bound-089",
+      "locator": 89,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root clustered query: smt returned bounded.",
+      "id": "7E-bound-090",
+      "locator": 90,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root clustered query: enum returned bounded.",
+      "id": "7E-bound-091",
+      "locator": 91,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root hierarchical query: smt returned bounded.",
+      "id": "7E-bound-092",
+      "locator": 92,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root hierarchical query: enum returned witness_count_bounded.",
+      "id": "7E-bound-093",
+      "locator": 93,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root overlap query: enum returned bounded.",
+      "id": "7E-bound-094",
+      "locator": 94,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root overlap query: enum returned bounded.",
+      "id": "7E-bound-095",
+      "locator": 95,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root overlap query: enum returned bounded.",
+      "id": "7E-bound-096",
+      "locator": 96,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root overlap query: enum returned bounded.",
+      "id": "7E-bound-097",
+      "locator": 97,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root overlap query: enum returned bounded.",
+      "id": "7E-bound-098",
+      "locator": 98,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root overlap query: enum returned bounded.",
+      "id": "7E-bound-099",
+      "locator": 99,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root cover_blocks query: enum returned bounded.",
+      "id": "7E-bound-100",
+      "locator": 100,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root cover_blocks query: enum returned bounded.",
+      "id": "7E-bound-101",
+      "locator": 101,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root cover_blocks query: enum returned bounded.",
+      "id": "7E-bound-102",
+      "locator": 102,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root cover_blocks query: enum returned bounded.",
+      "id": "7E-bound-103",
+      "locator": 103,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root cover_blocks query: enum returned bounded.",
+      "id": "7E-bound-104",
+      "locator": 104,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "512-root cover_blocks query: enum returned bounded.",
+      "id": "7E-bound-105",
+      "locator": 105,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "trajectories independent comparator reached a registered resource limit.",
+      "id": "7E-bound-106",
+      "locator": 106,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "trajectories independent comparator reached a registered resource limit.",
+      "id": "7E-bound-107",
+      "locator": 107,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "trajectories independent comparator reached a registered resource limit.",
+      "id": "7E-bound-108",
+      "locator": 108,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "trajectories independent comparator reached a registered resource limit.",
+      "id": "7E-bound-109",
+      "locator": 109,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "trajectories independent comparator reached a registered resource limit.",
+      "id": "7E-bound-110",
+      "locator": 110,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    },
+    {
+      "corrected_interpretation": "Use the recorded interval or incomplete status. An upper witness does not certify optimum or witness-family completeness.",
+      "description": "trajectories independent comparator reached a registered resource limit.",
+      "id": "7E-bound-111",
+      "locator": 111,
+      "property_or_assumption": "Exactness and search completeness",
+      "source": "reports/phase7e/resource_and_discrepancy_registry.json"
+    }
+  ]
+}

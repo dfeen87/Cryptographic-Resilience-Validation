@@ -1,0 +1,254 @@
+{
+  "simulator": "Dual-Boundary Cryptographic Resilience Simulator (Appendices B–D)",
+  "classification": "Modeled / Proposed (does not establish observed prototype results or operational κ_deploy)",
+  "exported_at": "2026-12-12T01:49:10.504Z",
+  "tab1": {
+    "preset": "D6",
+    "budget_b": 1,
+    "k_min": 2,
+    "assumed_failures_F": [],
+    "common_mode_injections": {
+      "ws": false,
+      "iam": false,
+      "supply": false,
+      "admin": false,
+      "hsm": false,
+      "canon": false
+    },
+    "C_unk_mode": "none",
+    "kappa_total_baseline": 2,
+    "kappa_total_residual": 2,
+    "kappa_open_world_lower_bound": 2,
+    "kappa_L_availability": 2,
+    "theorem_D1_pass": false,
+    "solver_runtime_ms": 1,
+    "paths": [
+      {
+        "id": "p_spend",
+        "name": "p_spend (Nominal Spending)",
+        "baseCut": 3,
+        "resCut": 3,
+        "openCut": 3,
+        "witness": [
+          "a_ECC",
+          "a_MLDSA",
+          "a_SLHDSA"
+        ]
+      },
+      {
+        "id": "p_rotate",
+        "name": "p_rotate (Policy & Key Rotation)",
+        "baseCut": 2,
+        "resCut": 2,
+        "openCut": 2,
+        "witness": [
+          "a_SLHDSA",
+          "a_MLDSA"
+        ]
+      },
+      {
+        "id": "p_recover",
+        "name": "p_recover (Credential Recovery)",
+        "baseCut": 3,
+        "resCut": 3,
+        "openCut": 3,
+        "witness": [
+          "a_SLHDSA",
+          "a_MLDSA",
+          "p_qc_W"
+        ]
+      },
+      {
+        "id": "p_migrate",
+        "name": "p_migrate (Cryptographic Migration)",
+        "baseCut": 3,
+        "resCut": 3,
+        "openCut": 3,
+        "witness": [
+          "a_ECC",
+          "a_MLDSA",
+          "a_SLHDSA"
+        ]
+      },
+      {
+        "id": "p_emergency",
+        "name": "p_emergency (Containment & Release)",
+        "baseCut": 3,
+        "resCut": 3,
+        "openCut": 3,
+        "witness": [
+          "a_ECC",
+          "a_SLHDSA",
+          "p_qc_W"
+        ]
+      },
+      {
+        "id": "p_L1",
+        "name": "p_L1 (Direct Layer-1 Consensus)",
+        "baseCut": 3,
+        "resCut": 3,
+        "openCut": 3,
+        "witness": [
+          "a_ECC",
+          "a_MLDSA",
+          "a_SLHDSA"
+        ]
+      }
+    ],
+    "stratum_cuts": {
+      "R_math": 2,
+      "R_prim": 3,
+      "R_impl": 3,
+      "R_infra": 3,
+      "R_auth": 3
+    },
+    "acceptance_envelope_D12": {
+      "verdict": "REJECTED",
+      "predicates": [
+        {
+          "name": "StructuralSafe",
+          "ok": false,
+          "desc": "κ_base ≥ 3 ∧ κ_res ≥ 2"
+        },
+        {
+          "name": "AvailabilityValid",
+          "ok": true,
+          "desc": "κ_L = 2 (req ≥ 2)"
+        },
+        {
+          "name": "QuorumValid",
+          "ok": true,
+          "desc": "N ≥ 3f+1 (Plane 1)"
+        },
+        {
+          "name": "HardwareValid",
+          "ok": true,
+          "desc": "RATS Attested (H_i)"
+        },
+        {
+          "name": "UncertaintyBounded",
+          "ok": true,
+          "desc": "κ_underbar = 2 (req ≥ 2)"
+        },
+        {
+          "name": "TemporalSafe",
+          "ok": true,
+          "desc": "Make-before-break"
+        },
+        {
+          "name": "RecoveryValid",
+          "ok": true,
+          "desc": "3-stage CP* + Eq. C.11a"
+        },
+        {
+          "name": "ExposureBounded",
+          "ok": true,
+          "desc": "J_3(π) ≤ J_max"
+        }
+      ]
+    }
+  },
+  "tab2": {
+    "estimator": "dissemination",
+    "config": {
+      "N": 4,
+      "qW": 3,
+      "qR": 3,
+      "formula": "CP_rest = argmax_{CP ∈ S_ver} seq(CP)   [Eq. C.2 Authenticated Dissemination, N=3f+1]"
+    },
+    "byzMode": "inflate",
+    "witOutage": false,
+    "domB": "honest",
+    "mem": "wiped",
+    "restored_nonce": 10,
+    "restored_spend_sats": 150000,
+    "rollback_safe": true,
+    "inflation_safe": true,
+    "next_tx_allowed": true
+  },
+  "tab3": {
+    "utxos_btc": {
+      "whale": 50,
+      "treas": 15,
+      "oper": 5
+    },
+    "whale_creds": 2,
+    "dwell_h": 24,
+    "k_target": 2,
+    "legacy_unmigrated": false,
+    "adaptive_adversary": true,
+    "trajectories": [
+      {
+        "name": "Drop-Before-Add",
+        "cuts": [
+          1,
+          0,
+          1,
+          2,
+          2
+        ],
+        "exps": [
+          70,
+          70,
+          70,
+          0,
+          0
+        ],
+        "j1": 0,
+        "j2Static": 72,
+        "j2Adapt": 96,
+        "j3BtcH": 5040,
+        "j3SatH": 504000000000,
+        "credIndex": 8640
+      },
+      {
+        "name": "Make-Before-Break",
+        "cuts": [
+          1,
+          2,
+          2,
+          3,
+          3
+        ],
+        "exps": [
+          70,
+          50,
+          0,
+          0,
+          0
+        ],
+        "j1": 2,
+        "j2Static": 24,
+        "j2Adapt": 48,
+        "j3BtcH": 2880,
+        "j3SatH": 288000000000,
+        "credIndex": 5280
+      },
+      {
+        "name": "MBB + Priority Sweep",
+        "cuts": [
+          1,
+          2,
+          2,
+          3,
+          3
+        ],
+        "exps": [
+          70,
+          5,
+          0,
+          0,
+          0
+        ],
+        "j1": 2,
+        "j2Static": 24,
+        "j2Adapt": 24,
+        "j3BtcH": 1800,
+        "j3SatH": 180000000000,
+        "credIndex": 3120
+      }
+    ],
+    "containment_release_permitted": true,
+    "exposure_Xa_h": 24
+  }
+}

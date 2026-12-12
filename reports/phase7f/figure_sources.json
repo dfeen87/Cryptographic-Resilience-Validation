@@ -1,0 +1,78 @@
+[
+  {
+    "command": "python -m experiments.phase7c_figures reports/phase7c",
+    "datasets": [
+      "reports/phase7c/structural.jsonl.gz",
+      "reports/phase7c/summary.json"
+    ],
+    "figure": "reports/phase7c/concentration.svg",
+    "panel": "whole figure",
+    "topic": "Structural concentration"
+  },
+  {
+    "command": "python -m experiments.phase7f_figures --output-dir reports/phase7f",
+    "datasets": [
+      "reports/phase7e/cuts.jsonl.gz"
+    ],
+    "figure": "reports/phase7f/evidence_overview.svg",
+    "panel": "A",
+    "topic": "Minimum-cut distribution"
+  },
+  {
+    "command": "python -m experiments.phase7f_figures --output-dir reports/phase7f",
+    "datasets": [
+      "reports/phase7c/architectures.jsonl.gz",
+      "reports/phase7c/summary.json"
+    ],
+    "figure": "reports/phase7f/evidence_overview.svg",
+    "panel": "B",
+    "topic": "Architecture and interactions"
+  },
+  {
+    "command": "python -m experiments.phase7c_figures reports/phase7c",
+    "datasets": [
+      "reports/phase7c/trajectories.jsonl.gz",
+      "reports/phase7c/summary.json"
+    ],
+    "figure": "reports/phase7c/trajectories.svg",
+    "panel": "whole figure",
+    "topic": "Mobile v. static"
+  },
+  {
+    "command": "python -m experiments.phase7f_figures --output-dir reports/phase7f",
+    "datasets": [
+      "reports/phase7c/migration.jsonl.gz",
+      "reports/phase7c/summary.json"
+    ],
+    "figure": "reports/phase7f/evidence_overview.svg",
+    "panel": "C",
+    "topic": "Migration strategy"
+  },
+  {
+    "command": "python -m experiments.phase7e_figures reports/phase7e --output-dir reports/phase7e",
+    "datasets": [
+      "reports/phase7e/cuts.jsonl.gz"
+    ],
+    "figure": "reports/phase7e/cut_scaling.svg",
+    "panel": "whole figure",
+    "topic": "Scaling and limits"
+  },
+  {
+    "command": "python -m experiments.phase7e_figures reports/phase7e --output-dir reports/phase7e",
+    "datasets": [
+      "reports/phase7e/cuts.jsonl.gz"
+    ],
+    "figure": "reports/phase7e/cut_bound_status.svg",
+    "panel": "whole figure",
+    "topic": "Scaling certificate outcomes"
+  },
+  {
+    "command": "python -m experiments.phase7f_figures --output-dir reports/phase7f",
+    "datasets": [
+      "reports/phase7d/solver_outcomes.jsonl.gz"
+    ],
+    "figure": "reports/phase7f/evidence_overview.svg",
+    "panel": "D",
+    "topic": "Formal evidence"
+  }
+]

@@ -1,0 +1,66 @@
+I-init unsat expected unsat
+I-init-feasible sat expected sat
+I-static unsat expected unsat
+I-mobile unsat expected unsat
+I-persistent unsat expected unsat
+I-math unsat expected unsat
+I-remediation unsat expected unsat
+I-rate unsat expected unsat
+I-mixed unsat expected unsat
+I-history unsat expected unsat
+I-commit unsat expected unsat
+I-restore unsat expected unsat
+I-crash unsat expected unsat
+I-release unsat expected unsat
+I-retired unsat expected unsat
+I-exposure unsat expected unsat
+I-settlement unsat expected unsat
+I-history-weak sat expected sat
+I-governance unsat expected unsat
+I-dual-boundary unsat expected unsat
+I-compromise-math unsat expected unsat
+R-spend sat expected sat
+R-availability sat expected sat
+R-commit sat expected sat
+R-restart-forward sat expected sat
+R-release sat expected sat
+R-confirm-rollback sat expected sat
+R-retry sat expected sat
+C-wallet-safe-layer1 sat expected sat
+C-unknown-dependency sat expected sat
+C-recovered-exposure sat expected sat
+M-omitted-path sat expected sat
+M-epoch unsat expected sat
+M-missing-acks sat expected sat
+M-nondurable-ack sat expected sat
+M-checkpoint-fields sat expected sat
+M-context sat expected sat
+M-stale-restore sat expected sat
+M-authorized-only sat expected sat
+M-stale-revocation sat expected sat
+M-compromised-recovery sat expected sat
+M-duplicated-lineage sat expected sat
+M-premature-settlement sat expected sat
+M-reset-exposure sat expected sat
+Q-static unsat expected unsat
+Q-mobile sat expected sat
+Q-crash sat expected sat
+Q-disjoint sat expected sat
+Q-joint unsat expected unsat
+Q-fenced unsat expected unsat
+Q-feasible sat expected sat
+F-projection pass expected pass
+F-horizon pass expected pass
+F-infinity pass expected pass
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "experiments/phase7d_verify.py", line 196, in <module>
+    main()
+    ~~~~^^
+  File "experiments/phase7d_verify.py", line 192, in main
+    verify(out)
+    ~~~~~~^^^^^
+  File "experiments/phase7d_verify.py", line 140, in verify
+    raise ValueError("Verification gate has unexpected outcomes; inspect the preserved report")
+ValueError: Verification gate has unexpected outcomes; inspect the preserved report

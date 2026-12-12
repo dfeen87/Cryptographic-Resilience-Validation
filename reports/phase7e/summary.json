@@ -1,0 +1,179 @@
+{
+  "cut_merged_certificates": {
+    "bounded": 5,
+    "exact": 175
+  },
+  "cut_table": [
+    {
+      "cut_exact": 36,
+      "max_wall_ms": 1.775415992597118,
+      "median_wall_ms": 0.13783299800707027,
+      "method": "enum",
+      "n": 36,
+      "peak_solver_child_rss_bytes": 0,
+      "peak_worker_rss_bytes": 21233664,
+      "roots": 16,
+      "status": {
+        "exact": 33,
+        "witness_count_bounded": 3
+      }
+    },
+    {
+      "cut_exact": 36,
+      "max_wall_ms": 43.01670899440069,
+      "median_wall_ms": 31.36537500540726,
+      "method": "smt",
+      "n": 36,
+      "peak_solver_child_rss_bytes": 34422784,
+      "peak_worker_rss_bytes": 21217280,
+      "roots": 16,
+      "status": {
+        "exact": 36
+      }
+    },
+    {
+      "cut_exact": 36,
+      "max_wall_ms": 10.26304200058803,
+      "median_wall_ms": 0.1750625015120022,
+      "method": "whole_set",
+      "n": 36,
+      "peak_solver_child_rss_bytes": 0,
+      "peak_worker_rss_bytes": 21184512,
+      "roots": 16,
+      "status": {
+        "exact": 36
+      }
+    },
+    {
+      "cut_exact": 30,
+      "max_wall_ms": 2.140707991202362,
+      "median_wall_ms": 0.7544999971287325,
+      "method": "enum",
+      "n": 36,
+      "peak_solver_child_rss_bytes": 0,
+      "peak_worker_rss_bytes": 21184512,
+      "roots": 64,
+      "status": {
+        "bounded": 6,
+        "exact": 25,
+        "witness_count_bounded": 5
+      }
+    },
+    {
+      "cut_exact": 36,
+      "max_wall_ms": 84.60166699660476,
+      "median_wall_ms": 53.96983349783113,
+      "method": "smt",
+      "n": 36,
+      "peak_solver_child_rss_bytes": 37208064,
+      "peak_worker_rss_bytes": 21315584,
+      "roots": 64,
+      "status": {
+        "exact": 36
+      }
+    },
+    {
+      "cut_exact": 20,
+      "max_wall_ms": 4.135209004743956,
+      "median_wall_ms": 2.6167289906879887,
+      "method": "enum",
+      "n": 36,
+      "peak_solver_child_rss_bytes": 0,
+      "peak_worker_rss_bytes": 21282816,
+      "roots": 128,
+      "status": {
+        "bounded": 16,
+        "exact": 12,
+        "witness_count_bounded": 8
+      }
+    },
+    {
+      "cut_exact": 36,
+      "max_wall_ms": 162.954625004204,
+      "median_wall_ms": 113.66087500937283,
+      "method": "smt",
+      "n": 36,
+      "peak_solver_child_rss_bytes": 43663360,
+      "peak_worker_rss_bytes": 21331968,
+      "roots": 128,
+      "status": {
+        "exact": 36
+      }
+    },
+    {
+      "cut_exact": 15,
+      "max_wall_ms": 7.0384169957833365,
+      "median_wall_ms": 4.6167499967850745,
+      "method": "enum",
+      "n": 36,
+      "peak_solver_child_rss_bytes": 0,
+      "peak_worker_rss_bytes": 21266432,
+      "roots": 256,
+      "status": {
+        "bounded": 21,
+        "exact": 8,
+        "witness_count_bounded": 7
+      }
+    },
+    {
+      "cut_exact": 36,
+      "max_wall_ms": 494.05787499563303,
+      "median_wall_ms": 289.89118699973915,
+      "method": "smt",
+      "n": 36,
+      "peak_solver_child_rss_bytes": 54804480,
+      "peak_worker_rss_bytes": 21495808,
+      "roots": 256,
+      "status": {
+        "exact": 36
+      }
+    },
+    {
+      "cut_exact": 7,
+      "max_wall_ms": 24.24225000140723,
+      "median_wall_ms": 12.190416506200563,
+      "method": "enum",
+      "n": 36,
+      "peak_solver_child_rss_bytes": 0,
+      "peak_worker_rss_bytes": 21463040,
+      "roots": 512,
+      "status": {
+        "bounded": 29,
+        "exact": 5,
+        "witness_count_bounded": 2
+      }
+    },
+    {
+      "cut_exact": 28,
+      "max_wall_ms": 1780.0412499927916,
+      "median_wall_ms": 859.2259580036625,
+      "method": "smt",
+      "n": 36,
+      "peak_solver_child_rss_bytes": 125583360,
+      "peak_worker_rss_bytes": 21921792,
+      "roots": 512,
+      "status": {
+        "bounded": 8,
+        "exact": 28
+      }
+    }
+  ],
+  "replay_classifications": {
+    "byte_identical": 7,
+    "executed_supplied_simulator_historical_parity_unavailable": 1,
+    "numerically_equivalent": 5,
+    "same_queries_and_statuses_allowing_alternative_models": 2,
+    "semantically_identical": 3,
+    "semantically_identical_excluding_timing": 3,
+    "solver_bounded_and_witness_variation": 1
+  },
+  "temporal_status": {
+    "migration": {
+      "exact": 12
+    },
+    "trajectories": {
+      "exact": 6,
+      "resource_limit": 6
+    }
+  }
+}

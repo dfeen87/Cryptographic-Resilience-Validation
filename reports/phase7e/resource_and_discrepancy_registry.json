@@ -1,0 +1,8794 @@
+{
+  "replay": [
+    {
+      "check": "Phase 7A corrected evidence",
+      "classification": "semantically_identical",
+      "keys": [
+        "historic_js",
+        "independent_references",
+        "modeled_results",
+        "z3_v4",
+        "z3_phase7a",
+        "sha256"
+      ]
+    },
+    {
+      "check": "Pre-7A baseline and defects",
+      "classification": "semantically_identical",
+      "keys": [
+        "engine_summary",
+        "legacy_counterexamples",
+        "pinned_commit",
+        "sha256",
+        "z3_v4"
+      ]
+    },
+    {
+      "check": "7B exploratory constructed case",
+      "classification": "semantically_identical"
+    },
+    {
+      "check": "7B architecture",
+      "classification": "byte_identical"
+    },
+    {
+      "check": "7B plane_contrasts",
+      "classification": "byte_identical"
+    },
+    {
+      "check": "7B trajectories",
+      "classification": "byte_identical"
+    },
+    {
+      "check": "7B migration",
+      "classification": "byte_identical"
+    },
+    {
+      "bounds_differences": [
+        {
+          "family": "dense",
+          "historical": [
+            "bounded",
+            2,
+            3
+          ],
+          "radius": "0",
+          "replay": [
+            "optimal",
+            2,
+            2
+          ],
+          "seed": 17351,
+          "size": 128
+        },
+        {
+          "family": "dense",
+          "historical": [
+            "bounded",
+            2,
+            3
+          ],
+          "radius": "0.5",
+          "replay": [
+            "optimal",
+            2,
+            2
+          ],
+          "seed": 17351,
+          "size": 128
+        }
+      ],
+      "check": "7B 600 graph/radius queries",
+      "classification": "solver_bounded_and_witness_variation",
+      "rows": 200
+    },
+    {
+      "check": "7B migration_summary",
+      "classification": "numerically_equivalent"
+    },
+    {
+      "check": "7B trajectory_summary",
+      "classification": "numerically_equivalent"
+    },
+    {
+      "check": "7B historical_and_reconstructed",
+      "classification": "numerically_equivalent"
+    },
+    {
+      "check": "7B H01_H06",
+      "classification": "numerically_equivalent"
+    },
+    {
+      "check": "7C adverse_registry",
+      "classification": "byte_identical"
+    },
+    {
+      "check": "7C architectures",
+      "classification": "semantically_identical_excluding_timing"
+    },
+    {
+      "check": "7C exploratory_limits",
+      "classification": "semantically_identical_excluding_timing"
+    },
+    {
+      "check": "7C migration",
+      "classification": "byte_identical"
+    },
+    {
+      "check": "7C structural",
+      "classification": "semantically_identical_excluding_timing"
+    },
+    {
+      "check": "7C trajectories",
+      "classification": "byte_identical"
+    },
+    {
+      "check": "7C paired statistics",
+      "classification": "numerically_equivalent"
+    },
+    {
+      "check": "original supplied simulator and JS fixtures",
+      "classification": "executed_supplied_simulator_historical_parity_unavailable",
+      "detail": "Original generated-report parameter and environment receipt is incomplete. JS fixture checker is a separate replay.",
+      "output_sha256": "24de5f244c56ed5fcf0f22fe4f5e059883656b83215867f0ab99b95da65f2e23"
+    },
+    {
+      "check": "7D corrected",
+      "classification": "same_queries_and_statuses_allowing_alternative_models",
+      "counts": {
+        "pass": 3,
+        "sat": 29,
+        "unsat": 22
+      },
+      "unexpected": []
+    },
+    {
+      "check": "7D first",
+      "classification": "same_queries_and_statuses_allowing_alternative_models",
+      "counts": {
+        "pass": 3,
+        "sat": 28,
+        "unsat": 23
+      },
+      "unexpected": [
+        "M-epoch"
+      ]
+    }
+  ],
+  "resource": [
+    {
+      "failures": [],
+      "family": "cover_blocks",
+      "kind": "cut",
+      "result": {
+        "build_s": 5.354099266696721e-05,
+        "count": null,
+        "examined": 6000,
+        "hi": 5,
+        "lo": 5,
+        "search_s": 0.0017079999999999999,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "witness_count_bounded",
+        "verification_s": 5.49999822396785e-06,
+        "wall_ms": 1.708,
+        "witness": [
+          "r0",
+          "r1",
+          "r11",
+          "r12",
+          "r13"
+        ],
+        "worker_cpu_s": 0.0017770000000000008,
+        "worker_elapsed_s": 0.04616704200452659,
+        "worker_peak_rss_bytes": 21135360,
+        "worker_wall_s": 0.001775415992597118
+      },
+      "seed": 79101,
+      "size": 16,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "cover_blocks",
+      "kind": "cut",
+      "result": {
+        "build_s": 5.299999611452222e-05,
+        "count": null,
+        "examined": 6000,
+        "hi": 5,
+        "lo": 5,
+        "search_s": 0.0016785,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "witness_count_bounded",
+        "verification_s": 5.583002348430455e-06,
+        "wall_ms": 1.6785,
+        "witness": [
+          "r0",
+          "r1",
+          "r11",
+          "r12",
+          "r13"
+        ],
+        "worker_cpu_s": 0.0017469999999999986,
+        "worker_elapsed_s": 0.04553566699905787,
+        "worker_peak_rss_bytes": 21069824,
+        "worker_wall_s": 0.0017448330036131665
+      },
+      "seed": 79111,
+      "size": 16,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "cover_blocks",
+      "kind": "cut",
+      "result": {
+        "build_s": 5.283299833536148e-05,
+        "count": null,
+        "examined": 6000,
+        "hi": 5,
+        "lo": 5,
+        "search_s": 0.0016988,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "witness_count_bounded",
+        "verification_s": 5.666006472893059e-06,
+        "wall_ms": 1.6988,
+        "witness": [
+          "r0",
+          "r1",
+          "r11",
+          "r12",
+          "r13"
+        ],
+        "worker_cpu_s": 0.0017729999999999968,
+        "worker_elapsed_s": 0.04526495799655095,
+        "worker_peak_rss_bytes": 21069824,
+        "worker_wall_s": 0.0017653749964665622
+      },
+      "seed": 79133,
+      "size": 16,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "sparse",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.00024066699552349746,
+        "count": null,
+        "examined": 6000,
+        "hi": 4,
+        "lo": 4,
+        "search_s": 0.0018859999999999999,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "witness_count_bounded",
+        "verification_s": 5.2910036174580455e-06,
+        "wall_ms": 1.886,
+        "witness": [
+          "r11",
+          "r15",
+          "r34",
+          "r49"
+        ],
+        "worker_cpu_s": 0.002144999999999994,
+        "worker_elapsed_s": 0.04612345900386572,
+        "worker_peak_rss_bytes": 21102592,
+        "worker_wall_s": 0.002140707991202362
+      },
+      "seed": 79101,
+      "size": 64,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "sparse",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.00021545799972955137,
+        "count": null,
+        "examined": 6000,
+        "hi": 4,
+        "lo": 4,
+        "search_s": 0.0018417,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "witness_count_bounded",
+        "verification_s": 5.875001079402864e-06,
+        "wall_ms": 1.8417,
+        "witness": [
+          "r11",
+          "r15",
+          "r34",
+          "r49"
+        ],
+        "worker_cpu_s": 0.0020750000000000005,
+        "worker_elapsed_s": 0.04607016600493807,
+        "worker_peak_rss_bytes": 21135360,
+        "worker_wall_s": 0.002072416988085024
+      },
+      "seed": 79101,
+      "size": 64,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "clustered",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.00029312499100342393,
+        "count": null,
+        "examined": 6000,
+        "hi": 3,
+        "lo": 3,
+        "search_s": 0.0016867000000000002,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "witness_count_bounded",
+        "verification_s": 5.250010872259736e-06,
+        "wall_ms": 1.6867,
+        "witness": [
+          "r1",
+          "r2",
+          "r28"
+        ],
+        "worker_cpu_s": 0.0019950000000000037,
+        "worker_elapsed_s": 0.04498591700394172,
+        "worker_peak_rss_bytes": 21118976,
+        "worker_wall_s": 0.0019937920005759224
+      },
+      "seed": 79101,
+      "size": 64,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "clustered",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.00029504198755603284,
+        "count": null,
+        "examined": 6000,
+        "hi": 3,
+        "lo": 3,
+        "search_s": 0.0017823,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "witness_count_bounded",
+        "verification_s": 6.333008059300482e-06,
+        "wall_ms": 1.7823,
+        "witness": [
+          "r1",
+          "r2",
+          "r28"
+        ],
+        "worker_cpu_s": 0.0020970000000000016,
+        "worker_elapsed_s": 0.04397899999457877,
+        "worker_peak_rss_bytes": 21102592,
+        "worker_wall_s": 0.002096750002237968
+      },
+      "seed": 79101,
+      "size": 64,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "clustered",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.00038279198633972555,
+        "count": null,
+        "examined": 6000,
+        "hi": 3,
+        "lo": 3,
+        "search_s": 0.0017314000000000001,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "witness_count_bounded",
+        "verification_s": 6.66698906570673e-06,
+        "wall_ms": 1.7314,
+        "witness": [
+          "r0",
+          "r1",
+          "r21"
+        ],
+        "worker_cpu_s": 0.002133999999999997,
+        "worker_elapsed_s": 0.04597525000281166,
+        "worker_peak_rss_bytes": 21102592,
+        "worker_wall_s": 0.0021295830083545297
+      },
+      "seed": 79133,
+      "size": 64,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "cover_blocks",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.00027387498994357884,
+        "count": null,
+        "examined": 6000,
+        "hi": 7,
+        "lo": 3,
+        "search_s": 0.0018111,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 8.709001122042537e-06,
+        "wall_ms": 1.8111,
+        "witness": [
+          "r0",
+          "r1",
+          "r14",
+          "r15",
+          "r16",
+          "r17",
+          "r18"
+        ],
+        "worker_cpu_s": 0.0021050000000000027,
+        "worker_elapsed_s": 0.04951387501205318,
+        "worker_peak_rss_bytes": 21118976,
+        "worker_wall_s": 0.0021045410103397444
+      },
+      "seed": 79101,
+      "size": 64,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "cover_blocks",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.000280332998954691,
+        "count": null,
+        "examined": 6000,
+        "hi": 6,
+        "lo": 3,
+        "search_s": 0.0018168,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 7.374997949227691e-06,
+        "wall_ms": 1.8168,
+        "witness": [
+          "r1",
+          "r14",
+          "r15",
+          "r16",
+          "r17",
+          "r18"
+        ],
+        "worker_cpu_s": 0.002122000000000006,
+        "worker_elapsed_s": 0.04958991600142326,
+        "worker_peak_rss_bytes": 21118976,
+        "worker_wall_s": 0.0021216249879216775
+      },
+      "seed": 79101,
+      "size": 64,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "cover_blocks",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.00022470900148618966,
+        "count": null,
+        "examined": 6000,
+        "hi": 7,
+        "lo": 3,
+        "search_s": 0.0016985,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 6.791000487282872e-06,
+        "wall_ms": 1.6985,
+        "witness": [
+          "r0",
+          "r1",
+          "r14",
+          "r15",
+          "r16",
+          "r17",
+          "r18"
+        ],
+        "worker_cpu_s": 0.0019430000000000003,
+        "worker_elapsed_s": 0.04477154200139921,
+        "worker_peak_rss_bytes": 21184512,
+        "worker_wall_s": 0.0019382499885978177
+      },
+      "seed": 79111,
+      "size": 64,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "cover_blocks",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0002437090006424114,
+        "count": null,
+        "examined": 6000,
+        "hi": 6,
+        "lo": 3,
+        "search_s": 0.001656,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 6.832997314631939e-06,
+        "wall_ms": 1.656,
+        "witness": [
+          "r1",
+          "r14",
+          "r15",
+          "r16",
+          "r17",
+          "r18"
+        ],
+        "worker_cpu_s": 0.001922,
+        "worker_elapsed_s": 0.04667629201139789,
+        "worker_peak_rss_bytes": 21135360,
+        "worker_wall_s": 0.0019153330067638308
+      },
+      "seed": 79111,
+      "size": 64,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "cover_blocks",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.00022929201077204198,
+        "count": null,
+        "examined": 6000,
+        "hi": 7,
+        "lo": 3,
+        "search_s": 0.0018107,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 8.208007784560323e-06,
+        "wall_ms": 1.8107,
+        "witness": [
+          "r0",
+          "r1",
+          "r14",
+          "r15",
+          "r16",
+          "r17",
+          "r18"
+        ],
+        "worker_cpu_s": 0.0020690000000000014,
+        "worker_elapsed_s": 0.05193637499178294,
+        "worker_peak_rss_bytes": 21151744,
+        "worker_wall_s": 0.0020675419946201146
+      },
+      "seed": 79133,
+      "size": 64,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "cover_blocks",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0002544999879319221,
+        "count": null,
+        "examined": 6000,
+        "hi": 6,
+        "lo": 3,
+        "search_s": 0.0016891,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 6.4159976318478584e-06,
+        "wall_ms": 1.6891,
+        "witness": [
+          "r1",
+          "r14",
+          "r15",
+          "r16",
+          "r17",
+          "r18"
+        ],
+        "worker_cpu_s": 0.0019609999999999975,
+        "worker_elapsed_s": 0.04643200000282377,
+        "worker_peak_rss_bytes": 21086208,
+        "worker_wall_s": 0.001963375005288981
+      },
+      "seed": 79133,
+      "size": 64,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "sparse",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0005750830023316666,
+        "count": null,
+        "examined": 6000,
+        "hi": 4,
+        "lo": 4,
+        "search_s": 0.0020361,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "witness_count_bounded",
+        "verification_s": 5.207999492995441e-06,
+        "wall_ms": 2.0361,
+        "witness": [
+          "r12",
+          "r13",
+          "r53",
+          "r86"
+        ],
+        "worker_cpu_s": 0.0026339999999999975,
+        "worker_elapsed_s": 0.05554162499902304,
+        "worker_peak_rss_bytes": 21282816,
+        "worker_wall_s": 0.0026300829922547564
+      },
+      "seed": 79101,
+      "size": 128,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "sparse",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0006171249988256022,
+        "count": null,
+        "examined": 6000,
+        "hi": 4,
+        "lo": 4,
+        "search_s": 0.0020118000000000002,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "witness_count_bounded",
+        "verification_s": 5.541005521081388e-06,
+        "wall_ms": 2.0118,
+        "witness": [
+          "r12",
+          "r13",
+          "r53",
+          "r86"
+        ],
+        "worker_cpu_s": 0.0026440000000000005,
+        "worker_elapsed_s": 0.04649691599479411,
+        "worker_peak_rss_bytes": 21118976,
+        "worker_wall_s": 0.0026426250115036964
+      },
+      "seed": 79101,
+      "size": 128,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "sparse",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0005747079994762316,
+        "count": null,
+        "examined": 6000,
+        "hi": 5,
+        "lo": 4,
+        "search_s": 0.0020807000000000004,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 5.6249991757795215e-06,
+        "wall_ms": 2.0807,
+        "witness": [
+          "r100",
+          "r121",
+          "r16",
+          "r24",
+          "r34"
+        ],
+        "worker_cpu_s": 0.0026709999999999998,
+        "worker_elapsed_s": 0.04610879199753981,
+        "worker_peak_rss_bytes": 21086208,
+        "worker_wall_s": 0.002668790999450721
+      },
+      "seed": 79111,
+      "size": 128,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "sparse",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0006039579893695191,
+        "count": null,
+        "examined": 6000,
+        "hi": 5,
+        "lo": 4,
+        "search_s": 0.0020849,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 6.08300615567714e-06,
+        "wall_ms": 2.0849,
+        "witness": [
+          "r100",
+          "r121",
+          "r16",
+          "r24",
+          "r34"
+        ],
+        "worker_cpu_s": 0.002704999999999999,
+        "worker_elapsed_s": 0.04627887500100769,
+        "worker_peak_rss_bytes": 21086208,
+        "worker_wall_s": 0.0027045829920098186
+      },
+      "seed": 79111,
+      "size": 128,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "sparse",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0005856659990968183,
+        "count": null,
+        "examined": 6000,
+        "hi": 5,
+        "lo": 4,
+        "search_s": 0.002002,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 5.708992830477655e-06,
+        "wall_ms": 2.002,
+        "witness": [
+          "r119",
+          "r18",
+          "r3",
+          "r46",
+          "r65"
+        ],
+        "worker_cpu_s": 0.002606000000000004,
+        "worker_elapsed_s": 0.04702254199946765,
+        "worker_peak_rss_bytes": 21135360,
+        "worker_wall_s": 0.0026017499912995845
+      },
+      "seed": 79133,
+      "size": 128,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "sparse",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0005857079959241673,
+        "count": null,
+        "examined": 6000,
+        "hi": 5,
+        "lo": 4,
+        "search_s": 0.0020697999999999997,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 6.333997589536011e-06,
+        "wall_ms": 2.0698,
+        "witness": [
+          "r119",
+          "r18",
+          "r3",
+          "r46",
+          "r65"
+        ],
+        "worker_cpu_s": 0.002676999999999999,
+        "worker_elapsed_s": 0.048185624997131526,
+        "worker_peak_rss_bytes": 21151744,
+        "worker_wall_s": 0.0026772090059239417
+      },
+      "seed": 79133,
+      "size": 128,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "dense",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0007617079972987995,
+        "count": null,
+        "examined": 6000,
+        "hi": 2,
+        "lo": 2,
+        "search_s": 0.0033309999999999998,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "witness_count_bounded",
+        "verification_s": 1.274999522138387e-05,
+        "wall_ms": 3.331,
+        "witness": [
+          "r106",
+          "r24"
+        ],
+        "worker_cpu_s": 0.003944000000000003,
+        "worker_elapsed_s": 0.05388541700085625,
+        "worker_peak_rss_bytes": 21135360,
+        "worker_wall_s": 0.004135209004743956
+      },
+      "seed": 79101,
+      "size": 128,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "dense",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0007360000017797574,
+        "count": null,
+        "examined": 6000,
+        "hi": 2,
+        "lo": 2,
+        "search_s": 0.0020755,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "witness_count_bounded",
+        "verification_s": 7.124996045604348e-06,
+        "wall_ms": 2.0755,
+        "witness": [
+          "r100",
+          "r9"
+        ],
+        "worker_cpu_s": 0.002835000000000004,
+        "worker_elapsed_s": 0.04870316700544208,
+        "worker_peak_rss_bytes": 21118976,
+        "worker_wall_s": 0.0028325419989414513
+      },
+      "seed": 79101,
+      "size": 128,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "dense",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0006945409986656159,
+        "count": null,
+        "examined": 6000,
+        "hi": 2,
+        "lo": 2,
+        "search_s": 0.0022019,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "witness_count_bounded",
+        "verification_s": 5.7910074247047305e-06,
+        "wall_ms": 2.2019,
+        "witness": [
+          "r10",
+          "r52"
+        ],
+        "worker_cpu_s": 0.002921999999999994,
+        "worker_elapsed_s": 0.05372900000656955,
+        "worker_peak_rss_bytes": 21168128,
+        "worker_wall_s": 0.0029203750018496066
+      },
+      "seed": 79111,
+      "size": 128,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "dense",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0007893750007497147,
+        "count": null,
+        "examined": 6000,
+        "hi": 2,
+        "lo": 2,
+        "search_s": 0.0021244999999999997,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "witness_count_bounded",
+        "verification_s": 7.791997632011771e-06,
+        "wall_ms": 2.1245,
+        "witness": [
+          "r10",
+          "r23"
+        ],
+        "worker_cpu_s": 0.002937000000000002,
+        "worker_elapsed_s": 0.050560500007122755,
+        "worker_peak_rss_bytes": 21184512,
+        "worker_wall_s": 0.0029365000082179904
+      },
+      "seed": 79111,
+      "size": 128,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "dense",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0007054589950712398,
+        "count": null,
+        "examined": 6000,
+        "hi": 2,
+        "lo": 2,
+        "search_s": 0.00218,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "witness_count_bounded",
+        "verification_s": 6.832997314631939e-06,
+        "wall_ms": 2.18,
+        "witness": [
+          "r10",
+          "r23"
+        ],
+        "worker_cpu_s": 0.002911999999999998,
+        "worker_elapsed_s": 0.051396750001003966,
+        "worker_peak_rss_bytes": 21118976,
+        "worker_wall_s": 0.002911082992795855
+      },
+      "seed": 79133,
+      "size": 128,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "dense",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0006975409924052656,
+        "count": null,
+        "examined": 6000,
+        "hi": 2,
+        "lo": 2,
+        "search_s": 0.0021206999999999997,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "witness_count_bounded",
+        "verification_s": 8.207993232645094e-06,
+        "wall_ms": 2.1207,
+        "witness": [
+          "r10",
+          "r23"
+        ],
+        "worker_cpu_s": 0.0028429999999999983,
+        "worker_elapsed_s": 0.05136095800844487,
+        "worker_peak_rss_bytes": 21135360,
+        "worker_wall_s": 0.0028390410006977618
+      },
+      "seed": 79133,
+      "size": 128,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "clustered",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0008517919923178852,
+        "count": null,
+        "examined": 6000,
+        "hi": 5,
+        "lo": 3,
+        "search_s": 0.0021821,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 2.0333012798801064e-05,
+        "wall_ms": 2.1821,
+        "witness": [
+          "r100",
+          "r105",
+          "r107",
+          "r115",
+          "r124"
+        ],
+        "worker_cpu_s": 0.003040000000000001,
+        "worker_elapsed_s": 0.05131633300334215,
+        "worker_peak_rss_bytes": 21102592,
+        "worker_wall_s": 0.003090208992944099
+      },
+      "seed": 79101,
+      "size": 128,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "clustered",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0007536670018453151,
+        "count": null,
+        "examined": 6000,
+        "hi": 5,
+        "lo": 3,
+        "search_s": 0.002181,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 1.1374999303370714e-05,
+        "wall_ms": 2.181,
+        "witness": [
+          "r100",
+          "r105",
+          "r107",
+          "r115",
+          "r124"
+        ],
+        "worker_cpu_s": 0.0029510000000000022,
+        "worker_elapsed_s": 0.051865166999050416,
+        "worker_peak_rss_bytes": 21086208,
+        "worker_wall_s": 0.002961042002425529
+      },
+      "seed": 79101,
+      "size": 128,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "clustered",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.000857624996569939,
+        "count": null,
+        "examined": 6000,
+        "hi": 5,
+        "lo": 3,
+        "search_s": 0.002146,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 1.0250005288980901e-05,
+        "wall_ms": 2.146,
+        "witness": [
+          "r105",
+          "r108",
+          "r110",
+          "r111",
+          "r127"
+        ],
+        "worker_cpu_s": 0.003028000000000003,
+        "worker_elapsed_s": 0.04973629199957941,
+        "worker_peak_rss_bytes": 21118976,
+        "worker_wall_s": 0.0030240000050980598
+      },
+      "seed": 79111,
+      "size": 128,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "clustered",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0008639580046292394,
+        "count": null,
+        "examined": 6000,
+        "hi": 5,
+        "lo": 3,
+        "search_s": 0.0020886,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 2.0207997295074165e-05,
+        "wall_ms": 2.0886,
+        "witness": [
+          "r10",
+          "r111",
+          "r12",
+          "r17",
+          "r55"
+        ],
+        "worker_cpu_s": 0.0029780000000000015,
+        "worker_elapsed_s": 0.05070150000392459,
+        "worker_peak_rss_bytes": 21184512,
+        "worker_wall_s": 0.0029957920050946996
+      },
+      "seed": 79111,
+      "size": 128,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "clustered",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.000778792003984563,
+        "count": null,
+        "examined": 6000,
+        "hi": 4,
+        "lo": 3,
+        "search_s": 0.0020135,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 8.582996088080108e-06,
+        "wall_ms": 2.0135,
+        "witness": [
+          "r1",
+          "r119",
+          "r122",
+          "r72"
+        ],
+        "worker_cpu_s": 0.002812999999999996,
+        "worker_elapsed_s": 0.04581516700272914,
+        "worker_peak_rss_bytes": 21184512,
+        "worker_wall_s": 0.00281054200604558
+      },
+      "seed": 79133,
+      "size": 128,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "clustered",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0008328339899890125,
+        "count": null,
+        "examined": 6000,
+        "hi": 4,
+        "lo": 3,
+        "search_s": 0.0021519,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 1.3042008504271507e-05,
+        "wall_ms": 2.1519,
+        "witness": [
+          "r1",
+          "r119",
+          "r122",
+          "r72"
+        ],
+        "worker_cpu_s": 0.003009999999999999,
+        "worker_elapsed_s": 0.05365783300658222,
+        "worker_peak_rss_bytes": 21168128,
+        "worker_wall_s": 0.0030110829975456
+      },
+      "seed": 79133,
+      "size": 128,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "cover_blocks",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0006351659976644441,
+        "count": null,
+        "examined": 6000,
+        "hi": 9,
+        "lo": 2,
+        "search_s": 0.0018703,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 7.582988473586738e-06,
+        "wall_ms": 1.8703,
+        "witness": [
+          "r0",
+          "r1",
+          "r100",
+          "r101",
+          "r102",
+          "r103",
+          "r104",
+          "r114",
+          "r115"
+        ],
+        "worker_cpu_s": 0.0025239999999999985,
+        "worker_elapsed_s": 0.04685649999009911,
+        "worker_peak_rss_bytes": 21118976,
+        "worker_wall_s": 0.0025253329949919134
+      },
+      "seed": 79101,
+      "size": 128,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "cover_blocks",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0006420420104404911,
+        "count": null,
+        "examined": 6000,
+        "hi": 8,
+        "lo": 2,
+        "search_s": 0.00183,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 7.291993824765086e-06,
+        "wall_ms": 1.83,
+        "witness": [
+          "r1",
+          "r100",
+          "r101",
+          "r102",
+          "r103",
+          "r104",
+          "r114",
+          "r115"
+        ],
+        "worker_cpu_s": 0.002489999999999999,
+        "worker_elapsed_s": 0.0471384999982547,
+        "worker_peak_rss_bytes": 21118976,
+        "worker_wall_s": 0.0024886250030249357
+      },
+      "seed": 79101,
+      "size": 128,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "cover_blocks",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0006322910048766062,
+        "count": null,
+        "examined": 6000,
+        "hi": 9,
+        "lo": 2,
+        "search_s": 0.0020164,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 7.624999852851033e-06,
+        "wall_ms": 2.0164,
+        "witness": [
+          "r0",
+          "r1",
+          "r100",
+          "r101",
+          "r102",
+          "r103",
+          "r104",
+          "r114",
+          "r115"
+        ],
+        "worker_cpu_s": 0.0026689999999999978,
+        "worker_elapsed_s": 0.04789091598649975,
+        "worker_peak_rss_bytes": 21086208,
+        "worker_wall_s": 0.0026672079984564334
+      },
+      "seed": 79111,
+      "size": 128,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "cover_blocks",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0006489170045824721,
+        "count": null,
+        "examined": 6000,
+        "hi": 8,
+        "lo": 2,
+        "search_s": 0.0018475999999999998,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 7.875001756474376e-06,
+        "wall_ms": 1.8476,
+        "witness": [
+          "r1",
+          "r100",
+          "r101",
+          "r102",
+          "r103",
+          "r104",
+          "r114",
+          "r115"
+        ],
+        "worker_cpu_s": 0.0025159999999999974,
+        "worker_elapsed_s": 0.047775958009879105,
+        "worker_peak_rss_bytes": 21184512,
+        "worker_wall_s": 0.002514000007067807
+      },
+      "seed": 79111,
+      "size": 128,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "cover_blocks",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0006459169962909073,
+        "count": null,
+        "examined": 6000,
+        "hi": 9,
+        "lo": 2,
+        "search_s": 0.0019388,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 7.790993549861014e-06,
+        "wall_ms": 1.9388,
+        "witness": [
+          "r0",
+          "r1",
+          "r100",
+          "r101",
+          "r102",
+          "r103",
+          "r104",
+          "r114",
+          "r115"
+        ],
+        "worker_cpu_s": 0.002607999999999999,
+        "worker_elapsed_s": 0.04692404098750558,
+        "worker_peak_rss_bytes": 21135360,
+        "worker_wall_s": 0.002603374989121221
+      },
+      "seed": 79133,
+      "size": 128,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "cover_blocks",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0006322919944068417,
+        "count": null,
+        "examined": 6000,
+        "hi": 8,
+        "lo": 2,
+        "search_s": 0.0018384,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 7.624999852851033e-06,
+        "wall_ms": 1.8384,
+        "witness": [
+          "r1",
+          "r100",
+          "r101",
+          "r102",
+          "r103",
+          "r104",
+          "r114",
+          "r115"
+        ],
+        "worker_cpu_s": 0.002489999999999999,
+        "worker_elapsed_s": 0.04537495800468605,
+        "worker_peak_rss_bytes": 21135360,
+        "worker_wall_s": 0.0024886250030249357
+      },
+      "seed": 79133,
+      "size": 128,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "sparse",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0017421660013496876,
+        "count": null,
+        "examined": 6000,
+        "hi": 6,
+        "lo": 3,
+        "search_s": 0.0024163,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 6.165995728224516e-06,
+        "wall_ms": 2.4163,
+        "witness": [
+          "r102",
+          "r11",
+          "r126",
+          "r137",
+          "r214",
+          "r48"
+        ],
+        "worker_cpu_s": 0.004174999999999998,
+        "worker_elapsed_s": 0.04665020799438935,
+        "worker_peak_rss_bytes": 21135360,
+        "worker_wall_s": 0.004173082998022437
+      },
+      "seed": 79101,
+      "size": 256,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "sparse",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0017915420030476525,
+        "count": null,
+        "examined": 6000,
+        "hi": 6,
+        "lo": 3,
+        "search_s": 0.0024436,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 6.665999535471201e-06,
+        "wall_ms": 2.4436,
+        "witness": [
+          "r102",
+          "r11",
+          "r126",
+          "r137",
+          "r214",
+          "r48"
+        ],
+        "worker_cpu_s": 0.004253,
+        "worker_elapsed_s": 0.04867275001015514,
+        "worker_peak_rss_bytes": 21102592,
+        "worker_wall_s": 0.004251249993103556
+      },
+      "seed": 79101,
+      "size": 256,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "sparse",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0017154170054709539,
+        "count": null,
+        "examined": 6000,
+        "hi": 7,
+        "lo": 3,
+        "search_s": 0.0024744000000000003,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 6.834001396782696e-06,
+        "wall_ms": 2.4744,
+        "witness": [
+          "r11",
+          "r118",
+          "r120",
+          "r171",
+          "r176",
+          "r202",
+          "r40"
+        ],
+        "worker_cpu_s": 0.0042120000000000005,
+        "worker_elapsed_s": 0.04969487500784453,
+        "worker_peak_rss_bytes": 21118976,
+        "worker_wall_s": 0.00420979100454133
+      },
+      "seed": 79111,
+      "size": 256,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "sparse",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0017290419928031042,
+        "count": null,
+        "examined": 6000,
+        "hi": 7,
+        "lo": 3,
+        "search_s": 0.0024644,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 6.749993190169334e-06,
+        "wall_ms": 2.4644,
+        "witness": [
+          "r11",
+          "r118",
+          "r120",
+          "r171",
+          "r176",
+          "r202",
+          "r40"
+        ],
+        "worker_cpu_s": 0.0042150000000000035,
+        "worker_elapsed_s": 0.04947354199248366,
+        "worker_peak_rss_bytes": 21168128,
+        "worker_wall_s": 0.004213083011563867
+      },
+      "seed": 79111,
+      "size": 256,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "sparse",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0017135419911937788,
+        "count": null,
+        "examined": 6000,
+        "hi": 6,
+        "lo": 3,
+        "search_s": 0.0024437,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 6.082991603761911e-06,
+        "wall_ms": 2.4437,
+        "witness": [
+          "r140",
+          "r15",
+          "r16",
+          "r199",
+          "r210",
+          "r46"
+        ],
+        "worker_cpu_s": 0.004175999999999999,
+        "worker_elapsed_s": 0.04937016699113883,
+        "worker_peak_rss_bytes": 21168128,
+        "worker_wall_s": 0.004177958995569497
+      },
+      "seed": 79133,
+      "size": 256,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "sparse",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0017751659906934947,
+        "count": null,
+        "examined": 6000,
+        "hi": 6,
+        "lo": 3,
+        "search_s": 0.0024763000000000003,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 6.207992555573583e-06,
+        "wall_ms": 2.4763,
+        "witness": [
+          "r140",
+          "r15",
+          "r16",
+          "r199",
+          "r210",
+          "r46"
+        ],
+        "worker_cpu_s": 0.004269000000000002,
+        "worker_elapsed_s": 0.049186500007635914,
+        "worker_peak_rss_bytes": 21151744,
+        "worker_wall_s": 0.004267915996024385
+      },
+      "seed": 79133,
+      "size": 256,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "dense",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0026571670023258775,
+        "count": null,
+        "examined": 6000,
+        "hi": 3,
+        "lo": 2,
+        "search_s": 0.0034300999999999997,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 8.000002708286047e-06,
+        "wall_ms": 3.4301,
+        "witness": [
+          "r102",
+          "r11",
+          "r117"
+        ],
+        "worker_cpu_s": 0.006111999999999999,
+        "worker_elapsed_s": 0.04940162500133738,
+        "worker_peak_rss_bytes": 21217280,
+        "worker_wall_s": 0.006108083005528897
+      },
+      "seed": 79101,
+      "size": 256,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "dense",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.002624083004775457,
+        "count": null,
+        "examined": 6000,
+        "hi": 2,
+        "lo": 2,
+        "search_s": 0.0035082,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "witness_count_bounded",
+        "verification_s": 1.087499549612403e-05,
+        "wall_ms": 3.5082,
+        "witness": [
+          "r233",
+          "r77"
+        ],
+        "worker_cpu_s": 0.006157999999999997,
+        "worker_elapsed_s": 0.05135816699475981,
+        "worker_peak_rss_bytes": 21217280,
+        "worker_wall_s": 0.006159124997793697
+      },
+      "seed": 79101,
+      "size": 256,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "dense",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0025983329978771508,
+        "count": null,
+        "examined": 6000,
+        "hi": 3,
+        "lo": 2,
+        "search_s": 0.0034188,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 8.207993232645094e-06,
+        "wall_ms": 3.4188,
+        "witness": [
+          "r0",
+          "r1",
+          "r167"
+        ],
+        "worker_cpu_s": 0.006039999999999997,
+        "worker_elapsed_s": 0.050756249998812564,
+        "worker_peak_rss_bytes": 21217280,
+        "worker_wall_s": 0.0060415839980123565
+      },
+      "seed": 79111,
+      "size": 256,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "dense",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.002823959002853371,
+        "count": null,
+        "examined": 6000,
+        "hi": 2,
+        "lo": 2,
+        "search_s": 0.0037118000000000003,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "witness_count_bounded",
+        "verification_s": 7.875001756474376e-06,
+        "wall_ms": 3.7118,
+        "witness": [
+          "r1",
+          "r167"
+        ],
+        "worker_cpu_s": 0.006557,
+        "worker_elapsed_s": 0.05314345800434239,
+        "worker_peak_rss_bytes": 21233664,
+        "worker_wall_s": 0.006555583007866517
+      },
+      "seed": 79111,
+      "size": 256,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "dense",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0025969580019591376,
+        "count": null,
+        "examined": 6000,
+        "hi": 3,
+        "lo": 2,
+        "search_s": 0.0034102,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 1.0750009096227586e-05,
+        "wall_ms": 3.4102,
+        "witness": [
+          "r0",
+          "r11",
+          "r128"
+        ],
+        "worker_cpu_s": 0.006036,
+        "worker_elapsed_s": 0.05105254199588671,
+        "worker_peak_rss_bytes": 21266432,
+        "worker_wall_s": 0.006032459001289681
+      },
+      "seed": 79133,
+      "size": 256,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "dense",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0025752500077942386,
+        "count": null,
+        "examined": 6000,
+        "hi": 2,
+        "lo": 2,
+        "search_s": 0.0034162,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "witness_count_bounded",
+        "verification_s": 1.0667004971764982e-05,
+        "wall_ms": 3.4162,
+        "witness": [
+          "r105",
+          "r128"
+        ],
+        "worker_cpu_s": 0.0060170000000000015,
+        "worker_elapsed_s": 0.05072020800434984,
+        "worker_peak_rss_bytes": 21233664,
+        "worker_wall_s": 0.006014667000272311
+      },
+      "seed": 79133,
+      "size": 256,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "clustered",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0022072499996284023,
+        "count": null,
+        "examined": 6000,
+        "hi": 6,
+        "lo": 3,
+        "search_s": 0.0024956,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 8.374991011805832e-06,
+        "wall_ms": 2.4956,
+        "witness": [
+          "r101",
+          "r107",
+          "r154",
+          "r170",
+          "r180",
+          "r19"
+        ],
+        "worker_cpu_s": 0.004724000000000006,
+        "worker_elapsed_s": 0.04973554199386854,
+        "worker_peak_rss_bytes": 21200896,
+        "worker_wall_s": 0.00472045800415799
+      },
+      "seed": 79101,
+      "size": 256,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "clustered",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.002265709001221694,
+        "count": null,
+        "examined": 6000,
+        "hi": 6,
+        "lo": 3,
+        "search_s": 0.0025041000000000004,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 8.957998943515122e-06,
+        "wall_ms": 2.5041,
+        "witness": [
+          "r101",
+          "r107",
+          "r154",
+          "r170",
+          "r180",
+          "r19"
+        ],
+        "worker_cpu_s": 0.004792999999999999,
+        "worker_elapsed_s": 0.05108479200862348,
+        "worker_peak_rss_bytes": 21250048,
+        "worker_wall_s": 0.004790624996530823
+      },
+      "seed": 79101,
+      "size": 256,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "clustered",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.003015583992237225,
+        "count": null,
+        "examined": 6000,
+        "hi": 5,
+        "lo": 3,
+        "search_s": 0.0025821999999999998,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 8.70799703989178e-06,
+        "wall_ms": 2.5822,
+        "witness": [
+          "r108",
+          "r122",
+          "r126",
+          "r151",
+          "r216"
+        ],
+        "worker_cpu_s": 0.00562,
+        "worker_elapsed_s": 0.05120995799370576,
+        "worker_peak_rss_bytes": 21168128,
+        "worker_wall_s": 0.0056170000025304034
+      },
+      "seed": 79111,
+      "size": 256,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "clustered",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0043329999898560345,
+        "count": null,
+        "examined": 6000,
+        "hi": 5,
+        "lo": 3,
+        "search_s": 0.0026662,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 1.4416989870369434e-05,
+        "wall_ms": 2.6662,
+        "witness": [
+          "r100",
+          "r108",
+          "r122",
+          "r126",
+          "r151"
+        ],
+        "worker_cpu_s": 0.0066840000000000024,
+        "worker_elapsed_s": 0.05774816700431984,
+        "worker_peak_rss_bytes": 21233664,
+        "worker_wall_s": 0.0070384169957833365
+      },
+      "seed": 79111,
+      "size": 256,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "clustered",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.003101583002717234,
+        "count": null,
+        "examined": 6000,
+        "hi": 5,
+        "lo": 3,
+        "search_s": 0.0025175,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 1.0791001841425896e-05,
+        "wall_ms": 2.5175,
+        "witness": [
+          "r102",
+          "r133",
+          "r142",
+          "r182",
+          "r204"
+        ],
+        "worker_cpu_s": 0.005642999999999995,
+        "worker_elapsed_s": 0.050789084009011276,
+        "worker_peak_rss_bytes": 21168128,
+        "worker_wall_s": 0.005640959003358148
+      },
+      "seed": 79133,
+      "size": 256,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "clustered",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.003119415996479802,
+        "count": null,
+        "examined": 6000,
+        "hi": 5,
+        "lo": 3,
+        "search_s": 0.0025076,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 1.3500000932253897e-05,
+        "wall_ms": 2.5076,
+        "witness": [
+          "r102",
+          "r133",
+          "r142",
+          "r182",
+          "r204"
+        ],
+        "worker_cpu_s": 0.005657000000000002,
+        "worker_elapsed_s": 0.05080654199991841,
+        "worker_peak_rss_bytes": 21135360,
+        "worker_wall_s": 0.005650541992508806
+      },
+      "seed": 79133,
+      "size": 256,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "overlap",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.002502000003005378,
+        "count": null,
+        "examined": 6000,
+        "hi": 4,
+        "lo": 4,
+        "search_s": 0.0026237,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "witness_count_bounded",
+        "verification_s": 9.875002433545887e-06,
+        "wall_ms": 2.6237,
+        "witness": [
+          "r10",
+          "r12",
+          "r17",
+          "r22"
+        ],
+        "worker_cpu_s": 0.005146999999999999,
+        "worker_elapsed_s": 0.05054983300215099,
+        "worker_peak_rss_bytes": 21168128,
+        "worker_wall_s": 0.005149874996277504
+      },
+      "seed": 79111,
+      "size": 256,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "overlap",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0025997500051744282,
+        "count": null,
+        "examined": 6000,
+        "hi": 4,
+        "lo": 4,
+        "search_s": 0.002594,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "witness_count_bounded",
+        "verification_s": 1.1333002476021647e-05,
+        "wall_ms": 2.594,
+        "witness": [
+          "r10",
+          "r12",
+          "r17",
+          "r22"
+        ],
+        "worker_cpu_s": 0.005219000000000001,
+        "worker_elapsed_s": 0.050442959007341415,
+        "worker_peak_rss_bytes": 21217280,
+        "worker_wall_s": 0.0052168749971315265
+      },
+      "seed": 79111,
+      "size": 256,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "overlap",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0032627500040689483,
+        "count": null,
+        "examined": 6000,
+        "hi": 4,
+        "lo": 4,
+        "search_s": 0.0025863,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "witness_count_bounded",
+        "verification_s": 1.0916992323473096e-05,
+        "wall_ms": 2.5863,
+        "witness": [
+          "r10",
+          "r12",
+          "r22",
+          "r25"
+        ],
+        "worker_cpu_s": 0.005871000000000001,
+        "worker_elapsed_s": 0.05087720800656825,
+        "worker_peak_rss_bytes": 21200896,
+        "worker_wall_s": 0.005871583998668939
+      },
+      "seed": 79133,
+      "size": 256,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "overlap",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0033408330054953694,
+        "count": null,
+        "examined": 6000,
+        "hi": 4,
+        "lo": 4,
+        "search_s": 0.0025115,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "witness_count_bounded",
+        "verification_s": 1.0375006240792572e-05,
+        "wall_ms": 2.5115,
+        "witness": [
+          "r10",
+          "r12",
+          "r13",
+          "r26"
+        ],
+        "worker_cpu_s": 0.005875000000000005,
+        "worker_elapsed_s": 0.05201879100059159,
+        "worker_peak_rss_bytes": 21151744,
+        "worker_wall_s": 0.005873667003470473
+      },
+      "seed": 79133,
+      "size": 256,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "cover_blocks",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0019201660034013912,
+        "count": null,
+        "examined": 6000,
+        "hi": 13,
+        "lo": 2,
+        "search_s": 0.0025366,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 9.374998626299202e-06,
+        "wall_ms": 2.5366,
+        "witness": [
+          "r0",
+          "r1",
+          "r10",
+          "r100",
+          "r101",
+          "r102",
+          "r103",
+          "r104",
+          "r105",
+          "r107",
+          "r108",
+          "r122",
+          "r123"
+        ],
+        "worker_cpu_s": 0.004478999999999997,
+        "worker_elapsed_s": 0.049973916000453755,
+        "worker_peak_rss_bytes": 21151744,
+        "worker_wall_s": 0.004477583002881147
+      },
+      "seed": 79101,
+      "size": 256,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "cover_blocks",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0019401669997023419,
+        "count": null,
+        "examined": 6000,
+        "hi": 12,
+        "lo": 2,
+        "search_s": 0.0025164,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 9.583003702573478e-06,
+        "wall_ms": 2.5164,
+        "witness": [
+          "r1",
+          "r10",
+          "r100",
+          "r101",
+          "r102",
+          "r103",
+          "r104",
+          "r105",
+          "r107",
+          "r108",
+          "r122",
+          "r123"
+        ],
+        "worker_cpu_s": 0.004479999999999998,
+        "worker_elapsed_s": 0.048595250002108514,
+        "worker_peak_rss_bytes": 21151744,
+        "worker_wall_s": 0.004477875001612119
+      },
+      "seed": 79101,
+      "size": 256,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "cover_blocks",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0020362080103950575,
+        "count": null,
+        "examined": 6000,
+        "hi": 13,
+        "lo": 2,
+        "search_s": 0.0025779,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 9.707990102469921e-06,
+        "wall_ms": 2.5779,
+        "witness": [
+          "r0",
+          "r1",
+          "r10",
+          "r100",
+          "r101",
+          "r102",
+          "r103",
+          "r104",
+          "r105",
+          "r107",
+          "r108",
+          "r122",
+          "r123"
+        ],
+        "worker_cpu_s": 0.004637000000000002,
+        "worker_elapsed_s": 0.04977166699245572,
+        "worker_peak_rss_bytes": 21217280,
+        "worker_wall_s": 0.004636082987417467
+      },
+      "seed": 79111,
+      "size": 256,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "cover_blocks",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.001975999999558553,
+        "count": null,
+        "examined": 6000,
+        "hi": 12,
+        "lo": 2,
+        "search_s": 0.0025893,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 9.583003702573478e-06,
+        "wall_ms": 2.5893,
+        "witness": [
+          "r1",
+          "r10",
+          "r100",
+          "r101",
+          "r102",
+          "r103",
+          "r104",
+          "r105",
+          "r107",
+          "r108",
+          "r122",
+          "r123"
+        ],
+        "worker_cpu_s": 0.004589000000000003,
+        "worker_elapsed_s": 0.054008999999496154,
+        "worker_peak_rss_bytes": 21168128,
+        "worker_wall_s": 0.004586916009429842
+      },
+      "seed": 79111,
+      "size": 256,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "cover_blocks",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0019404170016059652,
+        "count": null,
+        "examined": 6000,
+        "hi": 13,
+        "lo": 2,
+        "search_s": 0.0025449,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 9.12499672267586e-06,
+        "wall_ms": 2.5449,
+        "witness": [
+          "r0",
+          "r1",
+          "r10",
+          "r100",
+          "r101",
+          "r102",
+          "r103",
+          "r104",
+          "r105",
+          "r107",
+          "r108",
+          "r122",
+          "r123"
+        ],
+        "worker_cpu_s": 0.004510999999999994,
+        "worker_elapsed_s": 0.050518459000159055,
+        "worker_peak_rss_bytes": 21168128,
+        "worker_wall_s": 0.004509457998210564
+      },
+      "seed": 79133,
+      "size": 256,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "cover_blocks",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0020114999933866784,
+        "count": null,
+        "examined": 6000,
+        "hi": 12,
+        "lo": 2,
+        "search_s": 0.0025414,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 9.583003702573478e-06,
+        "wall_ms": 2.5414,
+        "witness": [
+          "r1",
+          "r10",
+          "r100",
+          "r101",
+          "r102",
+          "r103",
+          "r104",
+          "r105",
+          "r107",
+          "r108",
+          "r122",
+          "r123"
+        ],
+        "worker_cpu_s": 0.004575000000000003,
+        "worker_elapsed_s": 0.049600249985815026,
+        "worker_peak_rss_bytes": 21168128,
+        "worker_wall_s": 0.004574000005959533
+      },
+      "seed": 79133,
+      "size": 256,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "sparse",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.005761417007306591,
+        "count": null,
+        "examined": 6000,
+        "hi": 11,
+        "lo": 3,
+        "search_s": 0.0047561999999999995,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 8.749993867240846e-06,
+        "wall_ms": 4.7562,
+        "witness": [
+          "r103",
+          "r105",
+          "r115",
+          "r13",
+          "r181",
+          "r265",
+          "r288",
+          "r325",
+          "r351",
+          "r370",
+          "r459"
+        ],
+        "worker_cpu_s": 0.010542000000000003,
+        "worker_elapsed_s": 0.05567999999038875,
+        "worker_peak_rss_bytes": 21200896,
+        "worker_wall_s": 0.010539541995967738
+      },
+      "seed": 79101,
+      "size": 512,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "sparse",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.005663250005454756,
+        "count": null,
+        "examined": 6000,
+        "hi": 11,
+        "lo": 3,
+        "search_s": 0.0045582,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 7.499998901039362e-06,
+        "wall_ms": 4.5582,
+        "witness": [
+          "r103",
+          "r105",
+          "r115",
+          "r13",
+          "r181",
+          "r265",
+          "r288",
+          "r325",
+          "r351",
+          "r370",
+          "r459"
+        ],
+        "worker_cpu_s": 0.010244999999999997,
+        "worker_elapsed_s": 0.054817790995002724,
+        "worker_peak_rss_bytes": 21233664,
+        "worker_wall_s": 0.010239583003567532
+      },
+      "seed": 79101,
+      "size": 512,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "sparse",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.005603332989267074,
+        "count": null,
+        "examined": 6000,
+        "hi": 11,
+        "lo": 3,
+        "search_s": 0.0045888,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 8.000002708286047e-06,
+        "wall_ms": 4.5888,
+        "witness": [
+          "r108",
+          "r116",
+          "r154",
+          "r157",
+          "r189",
+          "r246",
+          "r308",
+          "r348",
+          "r400",
+          "r46",
+          "r508"
+        ],
+        "worker_cpu_s": 0.010215999999999996,
+        "worker_elapsed_s": 0.055245833995286375,
+        "worker_peak_rss_bytes": 21282816,
+        "worker_wall_s": 0.010214916997938417
+      },
+      "seed": 79111,
+      "size": 512,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "sparse",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0003947500081267208,
+        "hi": 512,
+        "lo": 0,
+        "queries": [
+          {
+            "bound": 256,
+            "diagnostics": [],
+            "outcome": "unknown",
+            "stderr": ""
+          }
+        ],
+        "search_s": 0.4390831659984542,
+        "solver_child_peak_rss_bytes": 118964224,
+        "status": "bounded",
+        "verification_s": 9.43340128287673e-05,
+        "witness": [
+          "r0",
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9",
+          "r10",
+          "r11",
+          "r12",
+          "r13",
+          "r14",
+          "r15",
+          "r16",
+          "r17",
+          "r18",
+          "r19",
+          "r20",
+          "r21",
+          "r22",
+          "r23",
+          "r24",
+          "r25",
+          "r26",
+          "r27",
+          "r28",
+          "r29",
+          "r30",
+          "r31",
+          "r32",
+          "r33",
+          "r34",
+          "r35",
+          "r36",
+          "r37",
+          "r38",
+          "r39",
+          "r40",
+          "r41",
+          "r42",
+          "r43",
+          "r44",
+          "r45",
+          "r46",
+          "r47",
+          "r48",
+          "r49",
+          "r50",
+          "r51",
+          "r52",
+          "r53",
+          "r54",
+          "r55",
+          "r56",
+          "r57",
+          "r58",
+          "r59",
+          "r60",
+          "r61",
+          "r62",
+          "r63",
+          "r64",
+          "r65",
+          "r66",
+          "r67",
+          "r68",
+          "r69",
+          "r70",
+          "r71",
+          "r72",
+          "r73",
+          "r74",
+          "r75",
+          "r76",
+          "r77",
+          "r78",
+          "r79",
+          "r80",
+          "r81",
+          "r82",
+          "r83",
+          "r84",
+          "r85",
+          "r86",
+          "r87",
+          "r88",
+          "r89",
+          "r90",
+          "r91",
+          "r92",
+          "r93",
+          "r94",
+          "r95",
+          "r96",
+          "r97",
+          "r98",
+          "r99",
+          "r100",
+          "r101",
+          "r102",
+          "r103",
+          "r104",
+          "r105",
+          "r106",
+          "r107",
+          "r108",
+          "r109",
+          "r110",
+          "r111",
+          "r112",
+          "r113",
+          "r114",
+          "r115",
+          "r116",
+          "r117",
+          "r118",
+          "r119",
+          "r120",
+          "r121",
+          "r122",
+          "r123",
+          "r124",
+          "r125",
+          "r126",
+          "r127",
+          "r128",
+          "r129",
+          "r130",
+          "r131",
+          "r132",
+          "r133",
+          "r134",
+          "r135",
+          "r136",
+          "r137",
+          "r138",
+          "r139",
+          "r140",
+          "r141",
+          "r142",
+          "r143",
+          "r144",
+          "r145",
+          "r146",
+          "r147",
+          "r148",
+          "r149",
+          "r150",
+          "r151",
+          "r152",
+          "r153",
+          "r154",
+          "r155",
+          "r156",
+          "r157",
+          "r158",
+          "r159",
+          "r160",
+          "r161",
+          "r162",
+          "r163",
+          "r164",
+          "r165",
+          "r166",
+          "r167",
+          "r168",
+          "r169",
+          "r170",
+          "r171",
+          "r172",
+          "r173",
+          "r174",
+          "r175",
+          "r176",
+          "r177",
+          "r178",
+          "r179",
+          "r180",
+          "r181",
+          "r182",
+          "r183",
+          "r184",
+          "r185",
+          "r186",
+          "r187",
+          "r188",
+          "r189",
+          "r190",
+          "r191",
+          "r192",
+          "r193",
+          "r194",
+          "r195",
+          "r196",
+          "r197",
+          "r198",
+          "r199",
+          "r200",
+          "r201",
+          "r202",
+          "r203",
+          "r204",
+          "r205",
+          "r206",
+          "r207",
+          "r208",
+          "r209",
+          "r210",
+          "r211",
+          "r212",
+          "r213",
+          "r214",
+          "r215",
+          "r216",
+          "r217",
+          "r218",
+          "r219",
+          "r220",
+          "r221",
+          "r222",
+          "r223",
+          "r224",
+          "r225",
+          "r226",
+          "r227",
+          "r228",
+          "r229",
+          "r230",
+          "r231",
+          "r232",
+          "r233",
+          "r234",
+          "r235",
+          "r236",
+          "r237",
+          "r238",
+          "r239",
+          "r240",
+          "r241",
+          "r242",
+          "r243",
+          "r244",
+          "r245",
+          "r246",
+          "r247",
+          "r248",
+          "r249",
+          "r250",
+          "r251",
+          "r252",
+          "r253",
+          "r254",
+          "r255",
+          "r256",
+          "r257",
+          "r258",
+          "r259",
+          "r260",
+          "r261",
+          "r262",
+          "r263",
+          "r264",
+          "r265",
+          "r266",
+          "r267",
+          "r268",
+          "r269",
+          "r270",
+          "r271",
+          "r272",
+          "r273",
+          "r274",
+          "r275",
+          "r276",
+          "r277",
+          "r278",
+          "r279",
+          "r280",
+          "r281",
+          "r282",
+          "r283",
+          "r284",
+          "r285",
+          "r286",
+          "r287",
+          "r288",
+          "r289",
+          "r290",
+          "r291",
+          "r292",
+          "r293",
+          "r294",
+          "r295",
+          "r296",
+          "r297",
+          "r298",
+          "r299",
+          "r300",
+          "r301",
+          "r302",
+          "r303",
+          "r304",
+          "r305",
+          "r306",
+          "r307",
+          "r308",
+          "r309",
+          "r310",
+          "r311",
+          "r312",
+          "r313",
+          "r314",
+          "r315",
+          "r316",
+          "r317",
+          "r318",
+          "r319",
+          "r320",
+          "r321",
+          "r322",
+          "r323",
+          "r324",
+          "r325",
+          "r326",
+          "r327",
+          "r328",
+          "r329",
+          "r330",
+          "r331",
+          "r332",
+          "r333",
+          "r334",
+          "r335",
+          "r336",
+          "r337",
+          "r338",
+          "r339",
+          "r340",
+          "r341",
+          "r342",
+          "r343",
+          "r344",
+          "r345",
+          "r346",
+          "r347",
+          "r348",
+          "r349",
+          "r350",
+          "r351",
+          "r352",
+          "r353",
+          "r354",
+          "r355",
+          "r356",
+          "r357",
+          "r358",
+          "r359",
+          "r360",
+          "r361",
+          "r362",
+          "r363",
+          "r364",
+          "r365",
+          "r366",
+          "r367",
+          "r368",
+          "r369",
+          "r370",
+          "r371",
+          "r372",
+          "r373",
+          "r374",
+          "r375",
+          "r376",
+          "r377",
+          "r378",
+          "r379",
+          "r380",
+          "r381",
+          "r382",
+          "r383",
+          "r384",
+          "r385",
+          "r386",
+          "r387",
+          "r388",
+          "r389",
+          "r390",
+          "r391",
+          "r392",
+          "r393",
+          "r394",
+          "r395",
+          "r396",
+          "r397",
+          "r398",
+          "r399",
+          "r400",
+          "r401",
+          "r402",
+          "r403",
+          "r404",
+          "r405",
+          "r406",
+          "r407",
+          "r408",
+          "r409",
+          "r410",
+          "r411",
+          "r412",
+          "r413",
+          "r414",
+          "r415",
+          "r416",
+          "r417",
+          "r418",
+          "r419",
+          "r420",
+          "r421",
+          "r422",
+          "r423",
+          "r424",
+          "r425",
+          "r426",
+          "r427",
+          "r428",
+          "r429",
+          "r430",
+          "r431",
+          "r432",
+          "r433",
+          "r434",
+          "r435",
+          "r436",
+          "r437",
+          "r438",
+          "r439",
+          "r440",
+          "r441",
+          "r442",
+          "r443",
+          "r444",
+          "r445",
+          "r446",
+          "r447",
+          "r448",
+          "r449",
+          "r450",
+          "r451",
+          "r452",
+          "r453",
+          "r454",
+          "r455",
+          "r456",
+          "r457",
+          "r458",
+          "r459",
+          "r460",
+          "r461",
+          "r462",
+          "r463",
+          "r464",
+          "r465",
+          "r466",
+          "r467",
+          "r468",
+          "r469",
+          "r470",
+          "r471",
+          "r472",
+          "r473",
+          "r474",
+          "r475",
+          "r476",
+          "r477",
+          "r478",
+          "r479",
+          "r480",
+          "r481",
+          "r482",
+          "r483",
+          "r484",
+          "r485",
+          "r486",
+          "r487",
+          "r488",
+          "r489",
+          "r490",
+          "r491",
+          "r492",
+          "r493",
+          "r494",
+          "r495",
+          "r496",
+          "r497",
+          "r498",
+          "r499",
+          "r500",
+          "r501",
+          "r502",
+          "r503",
+          "r504",
+          "r505",
+          "r506",
+          "r507",
+          "r508",
+          "r509",
+          "r510",
+          "r511"
+        ],
+        "worker_cpu_s": 0.0016670000000000018,
+        "worker_elapsed_s": 0.4848157919914229,
+        "worker_peak_rss_bytes": 21413888,
+        "worker_wall_s": 0.43969470899901353
+      },
+      "seed": 79111,
+      "size": 512,
+      "solver": "smt"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "sparse",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.005712041005608626,
+        "count": null,
+        "examined": 6000,
+        "hi": 11,
+        "lo": 3,
+        "search_s": 0.004548,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 7.749986252747476e-06,
+        "wall_ms": 4.548,
+        "witness": [
+          "r108",
+          "r116",
+          "r154",
+          "r157",
+          "r189",
+          "r246",
+          "r308",
+          "r348",
+          "r400",
+          "r46",
+          "r508"
+        ],
+        "worker_cpu_s": 0.010280999999999998,
+        "worker_elapsed_s": 0.055568083000252955,
+        "worker_peak_rss_bytes": 21233664,
+        "worker_wall_s": 0.010282500006724149
+      },
+      "seed": 79111,
+      "size": 512,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "sparse",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.005655791988829151,
+        "count": null,
+        "examined": 6000,
+        "hi": 10,
+        "lo": 3,
+        "search_s": 0.0045871,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 7.792012183927e-06,
+        "wall_ms": 4.5871,
+        "witness": [
+          "r100",
+          "r109",
+          "r138",
+          "r156",
+          "r168",
+          "r195",
+          "r239",
+          "r409",
+          "r470",
+          "r78"
+        ],
+        "worker_cpu_s": 0.010263000000000001,
+        "worker_elapsed_s": 0.05557145799684804,
+        "worker_peak_rss_bytes": 21184512,
+        "worker_wall_s": 0.010265250006341375
+      },
+      "seed": 79133,
+      "size": 512,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "sparse",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0058362499985378236,
+        "count": null,
+        "examined": 6000,
+        "hi": 10,
+        "lo": 3,
+        "search_s": 0.0046808,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 8.25000461190939e-06,
+        "wall_ms": 4.6808,
+        "witness": [
+          "r100",
+          "r109",
+          "r138",
+          "r156",
+          "r168",
+          "r195",
+          "r239",
+          "r409",
+          "r470",
+          "r78"
+        ],
+        "worker_cpu_s": 0.010542000000000003,
+        "worker_elapsed_s": 0.05613733299833257,
+        "worker_peak_rss_bytes": 21250048,
+        "worker_wall_s": 0.010541208001086488
+      },
+      "seed": 79133,
+      "size": 512,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "sparse",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0003935830027330667,
+        "hi": 511,
+        "lo": 0,
+        "queries": [
+          {
+            "bound": 255,
+            "diagnostics": [],
+            "outcome": "unknown",
+            "stderr": ""
+          }
+        ],
+        "search_s": 0.4406789159984328,
+        "solver_child_peak_rss_bytes": 117374976,
+        "status": "bounded",
+        "verification_s": 8.708301174920052e-05,
+        "witness": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9",
+          "r10",
+          "r11",
+          "r12",
+          "r13",
+          "r14",
+          "r15",
+          "r16",
+          "r17",
+          "r18",
+          "r19",
+          "r20",
+          "r21",
+          "r22",
+          "r23",
+          "r24",
+          "r25",
+          "r26",
+          "r27",
+          "r28",
+          "r29",
+          "r30",
+          "r31",
+          "r32",
+          "r33",
+          "r34",
+          "r35",
+          "r36",
+          "r37",
+          "r38",
+          "r39",
+          "r40",
+          "r41",
+          "r42",
+          "r43",
+          "r44",
+          "r45",
+          "r46",
+          "r47",
+          "r48",
+          "r49",
+          "r50",
+          "r51",
+          "r52",
+          "r53",
+          "r54",
+          "r55",
+          "r56",
+          "r57",
+          "r58",
+          "r59",
+          "r60",
+          "r61",
+          "r62",
+          "r63",
+          "r64",
+          "r65",
+          "r66",
+          "r67",
+          "r68",
+          "r69",
+          "r70",
+          "r71",
+          "r72",
+          "r73",
+          "r74",
+          "r75",
+          "r76",
+          "r77",
+          "r78",
+          "r79",
+          "r80",
+          "r81",
+          "r82",
+          "r83",
+          "r84",
+          "r85",
+          "r86",
+          "r87",
+          "r88",
+          "r89",
+          "r90",
+          "r91",
+          "r92",
+          "r93",
+          "r94",
+          "r95",
+          "r96",
+          "r97",
+          "r98",
+          "r99",
+          "r100",
+          "r101",
+          "r102",
+          "r103",
+          "r104",
+          "r105",
+          "r106",
+          "r107",
+          "r108",
+          "r109",
+          "r110",
+          "r111",
+          "r112",
+          "r113",
+          "r114",
+          "r115",
+          "r116",
+          "r117",
+          "r118",
+          "r119",
+          "r120",
+          "r121",
+          "r122",
+          "r123",
+          "r124",
+          "r125",
+          "r126",
+          "r127",
+          "r128",
+          "r129",
+          "r130",
+          "r131",
+          "r132",
+          "r133",
+          "r134",
+          "r135",
+          "r136",
+          "r137",
+          "r138",
+          "r139",
+          "r140",
+          "r141",
+          "r142",
+          "r143",
+          "r144",
+          "r145",
+          "r146",
+          "r147",
+          "r148",
+          "r149",
+          "r150",
+          "r151",
+          "r152",
+          "r153",
+          "r154",
+          "r155",
+          "r156",
+          "r157",
+          "r158",
+          "r159",
+          "r160",
+          "r161",
+          "r162",
+          "r163",
+          "r164",
+          "r165",
+          "r166",
+          "r167",
+          "r168",
+          "r169",
+          "r170",
+          "r171",
+          "r172",
+          "r173",
+          "r174",
+          "r175",
+          "r176",
+          "r177",
+          "r178",
+          "r179",
+          "r180",
+          "r181",
+          "r182",
+          "r183",
+          "r184",
+          "r185",
+          "r186",
+          "r187",
+          "r188",
+          "r189",
+          "r190",
+          "r191",
+          "r192",
+          "r193",
+          "r194",
+          "r195",
+          "r196",
+          "r197",
+          "r198",
+          "r199",
+          "r200",
+          "r201",
+          "r202",
+          "r203",
+          "r204",
+          "r205",
+          "r206",
+          "r207",
+          "r208",
+          "r209",
+          "r210",
+          "r211",
+          "r212",
+          "r213",
+          "r214",
+          "r215",
+          "r216",
+          "r217",
+          "r218",
+          "r219",
+          "r220",
+          "r221",
+          "r222",
+          "r223",
+          "r224",
+          "r225",
+          "r226",
+          "r227",
+          "r228",
+          "r229",
+          "r230",
+          "r231",
+          "r232",
+          "r233",
+          "r234",
+          "r235",
+          "r236",
+          "r237",
+          "r238",
+          "r239",
+          "r240",
+          "r241",
+          "r242",
+          "r243",
+          "r244",
+          "r245",
+          "r246",
+          "r247",
+          "r248",
+          "r249",
+          "r250",
+          "r251",
+          "r252",
+          "r253",
+          "r254",
+          "r255",
+          "r256",
+          "r257",
+          "r258",
+          "r259",
+          "r260",
+          "r261",
+          "r262",
+          "r263",
+          "r264",
+          "r265",
+          "r266",
+          "r267",
+          "r268",
+          "r269",
+          "r270",
+          "r271",
+          "r272",
+          "r273",
+          "r274",
+          "r275",
+          "r276",
+          "r277",
+          "r278",
+          "r279",
+          "r280",
+          "r281",
+          "r282",
+          "r283",
+          "r284",
+          "r285",
+          "r286",
+          "r287",
+          "r288",
+          "r289",
+          "r290",
+          "r291",
+          "r292",
+          "r293",
+          "r294",
+          "r295",
+          "r296",
+          "r297",
+          "r298",
+          "r299",
+          "r300",
+          "r301",
+          "r302",
+          "r303",
+          "r304",
+          "r305",
+          "r306",
+          "r307",
+          "r308",
+          "r309",
+          "r310",
+          "r311",
+          "r312",
+          "r313",
+          "r314",
+          "r315",
+          "r316",
+          "r317",
+          "r318",
+          "r319",
+          "r320",
+          "r321",
+          "r322",
+          "r323",
+          "r324",
+          "r325",
+          "r326",
+          "r327",
+          "r328",
+          "r329",
+          "r330",
+          "r331",
+          "r332",
+          "r333",
+          "r334",
+          "r335",
+          "r336",
+          "r337",
+          "r338",
+          "r339",
+          "r340",
+          "r341",
+          "r342",
+          "r343",
+          "r344",
+          "r345",
+          "r346",
+          "r347",
+          "r348",
+          "r349",
+          "r350",
+          "r351",
+          "r352",
+          "r353",
+          "r354",
+          "r355",
+          "r356",
+          "r357",
+          "r358",
+          "r359",
+          "r360",
+          "r361",
+          "r362",
+          "r363",
+          "r364",
+          "r365",
+          "r366",
+          "r367",
+          "r368",
+          "r369",
+          "r370",
+          "r371",
+          "r372",
+          "r373",
+          "r374",
+          "r375",
+          "r376",
+          "r377",
+          "r378",
+          "r379",
+          "r380",
+          "r381",
+          "r382",
+          "r383",
+          "r384",
+          "r385",
+          "r386",
+          "r387",
+          "r388",
+          "r389",
+          "r390",
+          "r391",
+          "r392",
+          "r393",
+          "r394",
+          "r395",
+          "r396",
+          "r397",
+          "r398",
+          "r399",
+          "r400",
+          "r401",
+          "r402",
+          "r403",
+          "r404",
+          "r405",
+          "r406",
+          "r407",
+          "r408",
+          "r409",
+          "r410",
+          "r411",
+          "r412",
+          "r413",
+          "r414",
+          "r415",
+          "r416",
+          "r417",
+          "r418",
+          "r419",
+          "r420",
+          "r421",
+          "r422",
+          "r423",
+          "r424",
+          "r425",
+          "r426",
+          "r427",
+          "r428",
+          "r429",
+          "r430",
+          "r431",
+          "r432",
+          "r433",
+          "r434",
+          "r435",
+          "r436",
+          "r437",
+          "r438",
+          "r439",
+          "r440",
+          "r441",
+          "r442",
+          "r443",
+          "r444",
+          "r445",
+          "r446",
+          "r447",
+          "r448",
+          "r449",
+          "r450",
+          "r451",
+          "r452",
+          "r453",
+          "r454",
+          "r455",
+          "r456",
+          "r457",
+          "r458",
+          "r459",
+          "r460",
+          "r461",
+          "r462",
+          "r463",
+          "r464",
+          "r465",
+          "r466",
+          "r467",
+          "r468",
+          "r469",
+          "r470",
+          "r471",
+          "r472",
+          "r473",
+          "r474",
+          "r475",
+          "r476",
+          "r477",
+          "r478",
+          "r479",
+          "r480",
+          "r481",
+          "r482",
+          "r483",
+          "r484",
+          "r485",
+          "r486",
+          "r487",
+          "r488",
+          "r489",
+          "r490",
+          "r491",
+          "r492",
+          "r493",
+          "r494",
+          "r495",
+          "r496",
+          "r497",
+          "r498",
+          "r499",
+          "r500",
+          "r501",
+          "r502",
+          "r503",
+          "r504",
+          "r505",
+          "r506",
+          "r507",
+          "r508",
+          "r509",
+          "r510",
+          "r511"
+        ],
+        "worker_cpu_s": 0.0016959999999999961,
+        "worker_elapsed_s": 0.4871489590004785,
+        "worker_peak_rss_bytes": 21463040,
+        "worker_wall_s": 0.44127224999829195
+      },
+      "seed": 79133,
+      "size": 512,
+      "solver": "smt"
+    },
+    {
+      "failures": [],
+      "family": "dense",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.011576000004424714,
+        "count": null,
+        "examined": 6000,
+        "hi": 3,
+        "lo": 2,
+        "search_s": 0.011538,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 2.254200808238238e-05,
+        "wall_ms": 11.538,
+        "witness": [
+          "r10",
+          "r34",
+          "r413"
+        ],
+        "worker_cpu_s": 0.023156999999999997,
+        "worker_elapsed_s": 0.06931820900354069,
+        "worker_peak_rss_bytes": 21463040,
+        "worker_wall_s": 0.023158334006438963
+      },
+      "seed": 79101,
+      "size": 512,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "dense",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0009015840041683987,
+        "hi": 5,
+        "lo": 3,
+        "queries": [
+          {
+            "bound": 256,
+            "diagnostics": [],
+            "outcome": "sat",
+            "stderr": ""
+          },
+          {
+            "bound": 128,
+            "diagnostics": [],
+            "outcome": "sat",
+            "stderr": ""
+          },
+          {
+            "bound": 2,
+            "diagnostics": [],
+            "outcome": "unsat",
+            "stderr": ""
+          },
+          {
+            "bound": 4,
+            "diagnostics": [],
+            "outcome": "unknown",
+            "stderr": ""
+          }
+        ],
+        "search_s": 1.3056557079980848,
+        "solver_child_peak_rss_bytes": 118702080,
+        "status": "bounded",
+        "verification_s": 3.208400448784232e-05,
+        "witness": [
+          "r36",
+          "r50",
+          "r154",
+          "r325",
+          "r336"
+        ],
+        "worker_cpu_s": 0.006619,
+        "worker_elapsed_s": 1.3525435000046855,
+        "worker_peak_rss_bytes": 21921792,
+        "worker_wall_s": 1.306733000004897
+      },
+      "seed": 79101,
+      "size": 512,
+      "solver": "smt"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "dense",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.011797874991316348,
+        "count": null,
+        "examined": 6000,
+        "hi": 3,
+        "lo": 2,
+        "search_s": 0.0115478,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 2.025000867433846e-05,
+        "wall_ms": 11.5478,
+        "witness": [
+          "r1",
+          "r254",
+          "r274"
+        ],
+        "worker_cpu_s": 0.02339,
+        "worker_elapsed_s": 0.06893633400613908,
+        "worker_peak_rss_bytes": 21430272,
+        "worker_wall_s": 0.023385167005471885
+      },
+      "seed": 79101,
+      "size": 512,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "dense",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0008764169906498864,
+        "hi": 511,
+        "lo": 0,
+        "queries": [
+          {
+            "bound": 255,
+            "diagnostics": [],
+            "outcome": "unknown",
+            "stderr": ""
+          }
+        ],
+        "search_s": 0.44412787500186823,
+        "solver_child_peak_rss_bytes": 120061952,
+        "status": "bounded",
+        "verification_s": 0.00010683298751246184,
+        "witness": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9",
+          "r10",
+          "r11",
+          "r12",
+          "r13",
+          "r14",
+          "r15",
+          "r16",
+          "r17",
+          "r18",
+          "r19",
+          "r20",
+          "r21",
+          "r22",
+          "r23",
+          "r24",
+          "r25",
+          "r26",
+          "r27",
+          "r28",
+          "r29",
+          "r30",
+          "r31",
+          "r32",
+          "r33",
+          "r34",
+          "r35",
+          "r36",
+          "r37",
+          "r38",
+          "r39",
+          "r40",
+          "r41",
+          "r42",
+          "r43",
+          "r44",
+          "r45",
+          "r46",
+          "r47",
+          "r48",
+          "r49",
+          "r50",
+          "r51",
+          "r52",
+          "r53",
+          "r54",
+          "r55",
+          "r56",
+          "r57",
+          "r58",
+          "r59",
+          "r60",
+          "r61",
+          "r62",
+          "r63",
+          "r64",
+          "r65",
+          "r66",
+          "r67",
+          "r68",
+          "r69",
+          "r70",
+          "r71",
+          "r72",
+          "r73",
+          "r74",
+          "r75",
+          "r76",
+          "r77",
+          "r78",
+          "r79",
+          "r80",
+          "r81",
+          "r82",
+          "r83",
+          "r84",
+          "r85",
+          "r86",
+          "r87",
+          "r88",
+          "r89",
+          "r90",
+          "r91",
+          "r92",
+          "r93",
+          "r94",
+          "r95",
+          "r96",
+          "r97",
+          "r98",
+          "r99",
+          "r100",
+          "r101",
+          "r102",
+          "r103",
+          "r104",
+          "r105",
+          "r106",
+          "r107",
+          "r108",
+          "r109",
+          "r110",
+          "r111",
+          "r112",
+          "r113",
+          "r114",
+          "r115",
+          "r116",
+          "r117",
+          "r118",
+          "r119",
+          "r120",
+          "r121",
+          "r122",
+          "r123",
+          "r124",
+          "r125",
+          "r126",
+          "r127",
+          "r128",
+          "r129",
+          "r130",
+          "r131",
+          "r132",
+          "r133",
+          "r134",
+          "r135",
+          "r136",
+          "r137",
+          "r138",
+          "r139",
+          "r140",
+          "r141",
+          "r142",
+          "r143",
+          "r144",
+          "r145",
+          "r146",
+          "r147",
+          "r148",
+          "r149",
+          "r150",
+          "r151",
+          "r152",
+          "r153",
+          "r154",
+          "r155",
+          "r156",
+          "r157",
+          "r158",
+          "r159",
+          "r160",
+          "r161",
+          "r162",
+          "r163",
+          "r164",
+          "r165",
+          "r166",
+          "r167",
+          "r168",
+          "r169",
+          "r170",
+          "r171",
+          "r172",
+          "r173",
+          "r174",
+          "r175",
+          "r176",
+          "r177",
+          "r178",
+          "r179",
+          "r180",
+          "r181",
+          "r182",
+          "r183",
+          "r184",
+          "r185",
+          "r186",
+          "r187",
+          "r188",
+          "r189",
+          "r190",
+          "r191",
+          "r192",
+          "r193",
+          "r194",
+          "r195",
+          "r196",
+          "r197",
+          "r198",
+          "r199",
+          "r200",
+          "r201",
+          "r202",
+          "r203",
+          "r204",
+          "r205",
+          "r206",
+          "r207",
+          "r208",
+          "r209",
+          "r210",
+          "r211",
+          "r212",
+          "r213",
+          "r214",
+          "r215",
+          "r216",
+          "r217",
+          "r218",
+          "r219",
+          "r220",
+          "r221",
+          "r222",
+          "r223",
+          "r224",
+          "r225",
+          "r226",
+          "r227",
+          "r228",
+          "r229",
+          "r230",
+          "r231",
+          "r232",
+          "r233",
+          "r234",
+          "r235",
+          "r236",
+          "r237",
+          "r238",
+          "r239",
+          "r240",
+          "r241",
+          "r242",
+          "r243",
+          "r244",
+          "r245",
+          "r246",
+          "r247",
+          "r248",
+          "r249",
+          "r250",
+          "r251",
+          "r252",
+          "r253",
+          "r254",
+          "r255",
+          "r256",
+          "r257",
+          "r258",
+          "r259",
+          "r260",
+          "r261",
+          "r262",
+          "r263",
+          "r264",
+          "r265",
+          "r266",
+          "r267",
+          "r268",
+          "r269",
+          "r270",
+          "r271",
+          "r272",
+          "r273",
+          "r274",
+          "r275",
+          "r276",
+          "r277",
+          "r278",
+          "r279",
+          "r280",
+          "r281",
+          "r282",
+          "r283",
+          "r284",
+          "r285",
+          "r286",
+          "r287",
+          "r288",
+          "r289",
+          "r290",
+          "r291",
+          "r292",
+          "r293",
+          "r294",
+          "r295",
+          "r296",
+          "r297",
+          "r298",
+          "r299",
+          "r300",
+          "r301",
+          "r302",
+          "r303",
+          "r304",
+          "r305",
+          "r306",
+          "r307",
+          "r308",
+          "r309",
+          "r310",
+          "r311",
+          "r312",
+          "r313",
+          "r314",
+          "r315",
+          "r316",
+          "r317",
+          "r318",
+          "r319",
+          "r320",
+          "r321",
+          "r322",
+          "r323",
+          "r324",
+          "r325",
+          "r326",
+          "r327",
+          "r328",
+          "r329",
+          "r330",
+          "r331",
+          "r332",
+          "r333",
+          "r334",
+          "r335",
+          "r336",
+          "r337",
+          "r338",
+          "r339",
+          "r340",
+          "r341",
+          "r342",
+          "r343",
+          "r344",
+          "r345",
+          "r346",
+          "r347",
+          "r348",
+          "r349",
+          "r350",
+          "r351",
+          "r352",
+          "r353",
+          "r354",
+          "r355",
+          "r356",
+          "r357",
+          "r358",
+          "r359",
+          "r360",
+          "r361",
+          "r362",
+          "r363",
+          "r364",
+          "r365",
+          "r366",
+          "r367",
+          "r368",
+          "r369",
+          "r370",
+          "r371",
+          "r372",
+          "r373",
+          "r374",
+          "r375",
+          "r376",
+          "r377",
+          "r378",
+          "r379",
+          "r380",
+          "r381",
+          "r382",
+          "r383",
+          "r384",
+          "r385",
+          "r386",
+          "r387",
+          "r388",
+          "r389",
+          "r390",
+          "r391",
+          "r392",
+          "r393",
+          "r394",
+          "r395",
+          "r396",
+          "r397",
+          "r398",
+          "r399",
+          "r400",
+          "r401",
+          "r402",
+          "r403",
+          "r404",
+          "r405",
+          "r406",
+          "r407",
+          "r408",
+          "r409",
+          "r410",
+          "r411",
+          "r412",
+          "r413",
+          "r414",
+          "r415",
+          "r416",
+          "r417",
+          "r418",
+          "r419",
+          "r420",
+          "r421",
+          "r422",
+          "r423",
+          "r424",
+          "r425",
+          "r426",
+          "r427",
+          "r428",
+          "r429",
+          "r430",
+          "r431",
+          "r432",
+          "r433",
+          "r434",
+          "r435",
+          "r436",
+          "r437",
+          "r438",
+          "r439",
+          "r440",
+          "r441",
+          "r442",
+          "r443",
+          "r444",
+          "r445",
+          "r446",
+          "r447",
+          "r448",
+          "r449",
+          "r450",
+          "r451",
+          "r452",
+          "r453",
+          "r454",
+          "r455",
+          "r456",
+          "r457",
+          "r458",
+          "r459",
+          "r460",
+          "r461",
+          "r462",
+          "r463",
+          "r464",
+          "r465",
+          "r466",
+          "r467",
+          "r468",
+          "r469",
+          "r470",
+          "r471",
+          "r472",
+          "r473",
+          "r474",
+          "r475",
+          "r476",
+          "r477",
+          "r478",
+          "r479",
+          "r480",
+          "r481",
+          "r482",
+          "r483",
+          "r484",
+          "r485",
+          "r486",
+          "r487",
+          "r488",
+          "r489",
+          "r490",
+          "r491",
+          "r492",
+          "r493",
+          "r494",
+          "r495",
+          "r496",
+          "r497",
+          "r498",
+          "r499",
+          "r500",
+          "r501",
+          "r502",
+          "r503",
+          "r504",
+          "r505",
+          "r506",
+          "r507",
+          "r508",
+          "r509",
+          "r510",
+          "r511"
+        ],
+        "worker_cpu_s": 0.002363000000000004,
+        "worker_elapsed_s": 0.4907302080100635,
+        "worker_peak_rss_bytes": 21594112,
+        "worker_wall_s": 0.44527129200287163
+      },
+      "seed": 79101,
+      "size": 512,
+      "solver": "smt"
+    },
+    {
+      "failures": [],
+      "family": "dense",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.011601457998040132,
+        "count": null,
+        "examined": 6000,
+        "hi": 3,
+        "lo": 2,
+        "search_s": 0.0116692,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 1.5249999705702066e-05,
+        "wall_ms": 11.6692,
+        "witness": [
+          "r10",
+          "r176",
+          "r374"
+        ],
+        "worker_cpu_s": 0.023307,
+        "worker_elapsed_s": 0.0684372079995228,
+        "worker_peak_rss_bytes": 21381120,
+        "worker_wall_s": 0.023309750002226792
+      },
+      "seed": 79111,
+      "size": 512,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "dense",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0009091669926419854,
+        "hi": 5,
+        "lo": 3,
+        "queries": [
+          {
+            "bound": 256,
+            "diagnostics": [],
+            "outcome": "sat",
+            "stderr": ""
+          },
+          {
+            "bound": 127,
+            "diagnostics": [],
+            "outcome": "sat",
+            "stderr": ""
+          },
+          {
+            "bound": 51,
+            "diagnostics": [],
+            "outcome": "sat",
+            "stderr": ""
+          },
+          {
+            "bound": 25,
+            "diagnostics": [],
+            "outcome": "sat",
+            "stderr": ""
+          },
+          {
+            "bound": 12,
+            "diagnostics": [],
+            "outcome": "sat",
+            "stderr": ""
+          },
+          {
+            "bound": 5,
+            "diagnostics": [],
+            "outcome": "sat",
+            "stderr": ""
+          },
+          {
+            "bound": 2,
+            "diagnostics": [],
+            "outcome": "unsat",
+            "stderr": ""
+          },
+          {
+            "bound": 4,
+            "diagnostics": [],
+            "outcome": "unknown",
+            "stderr": ""
+          }
+        ],
+        "search_s": 1.6915978750039358,
+        "solver_child_peak_rss_bytes": 118800384,
+        "status": "bounded",
+        "verification_s": 3.0625000363215804e-05,
+        "witness": [
+          "r104",
+          "r115",
+          "r237",
+          "r318",
+          "r417"
+        ],
+        "worker_cpu_s": 0.012437999999999998,
+        "worker_elapsed_s": 1.7371435829991242,
+        "worker_peak_rss_bytes": 21856256,
+        "worker_wall_s": 1.6926903750136262
+      },
+      "seed": 79111,
+      "size": 512,
+      "solver": "smt"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "dense",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.01182824998977594,
+        "count": null,
+        "examined": 6000,
+        "hi": 2,
+        "lo": 2,
+        "search_s": 0.0116724,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "witness_count_bounded",
+        "verification_s": 1.8874998204410076e-05,
+        "wall_ms": 11.6724,
+        "witness": [
+          "r124",
+          "r270"
+        ],
+        "worker_cpu_s": 0.023545999999999997,
+        "worker_elapsed_s": 0.06969079200644046,
+        "worker_peak_rss_bytes": 21463040,
+        "worker_wall_s": 0.02354491599544417
+      },
+      "seed": 79111,
+      "size": 512,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "dense",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.011784792004618794,
+        "count": null,
+        "examined": 6000,
+        "hi": 3,
+        "lo": 2,
+        "search_s": 0.0117642,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 1.5416997484862804e-05,
+        "wall_ms": 11.7642,
+        "witness": [
+          "r101",
+          "r2",
+          "r231"
+        ],
+        "worker_cpu_s": 0.023593999999999997,
+        "worker_elapsed_s": 0.06860966699605342,
+        "worker_peak_rss_bytes": 21397504,
+        "worker_wall_s": 0.023593374993652105
+      },
+      "seed": 79133,
+      "size": 512,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "dense",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0009257090132450685,
+        "hi": 512,
+        "lo": 0,
+        "queries": [
+          {
+            "bound": 256,
+            "diagnostics": [],
+            "outcome": "unknown",
+            "stderr": ""
+          }
+        ],
+        "search_s": 0.4539287079969654,
+        "solver_child_peak_rss_bytes": 125583360,
+        "status": "bounded",
+        "verification_s": 0.00011033299961127341,
+        "witness": [
+          "r0",
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9",
+          "r10",
+          "r11",
+          "r12",
+          "r13",
+          "r14",
+          "r15",
+          "r16",
+          "r17",
+          "r18",
+          "r19",
+          "r20",
+          "r21",
+          "r22",
+          "r23",
+          "r24",
+          "r25",
+          "r26",
+          "r27",
+          "r28",
+          "r29",
+          "r30",
+          "r31",
+          "r32",
+          "r33",
+          "r34",
+          "r35",
+          "r36",
+          "r37",
+          "r38",
+          "r39",
+          "r40",
+          "r41",
+          "r42",
+          "r43",
+          "r44",
+          "r45",
+          "r46",
+          "r47",
+          "r48",
+          "r49",
+          "r50",
+          "r51",
+          "r52",
+          "r53",
+          "r54",
+          "r55",
+          "r56",
+          "r57",
+          "r58",
+          "r59",
+          "r60",
+          "r61",
+          "r62",
+          "r63",
+          "r64",
+          "r65",
+          "r66",
+          "r67",
+          "r68",
+          "r69",
+          "r70",
+          "r71",
+          "r72",
+          "r73",
+          "r74",
+          "r75",
+          "r76",
+          "r77",
+          "r78",
+          "r79",
+          "r80",
+          "r81",
+          "r82",
+          "r83",
+          "r84",
+          "r85",
+          "r86",
+          "r87",
+          "r88",
+          "r89",
+          "r90",
+          "r91",
+          "r92",
+          "r93",
+          "r94",
+          "r95",
+          "r96",
+          "r97",
+          "r98",
+          "r99",
+          "r100",
+          "r101",
+          "r102",
+          "r103",
+          "r104",
+          "r105",
+          "r106",
+          "r107",
+          "r108",
+          "r109",
+          "r110",
+          "r111",
+          "r112",
+          "r113",
+          "r114",
+          "r115",
+          "r116",
+          "r117",
+          "r118",
+          "r119",
+          "r120",
+          "r121",
+          "r122",
+          "r123",
+          "r124",
+          "r125",
+          "r126",
+          "r127",
+          "r128",
+          "r129",
+          "r130",
+          "r131",
+          "r132",
+          "r133",
+          "r134",
+          "r135",
+          "r136",
+          "r137",
+          "r138",
+          "r139",
+          "r140",
+          "r141",
+          "r142",
+          "r143",
+          "r144",
+          "r145",
+          "r146",
+          "r147",
+          "r148",
+          "r149",
+          "r150",
+          "r151",
+          "r152",
+          "r153",
+          "r154",
+          "r155",
+          "r156",
+          "r157",
+          "r158",
+          "r159",
+          "r160",
+          "r161",
+          "r162",
+          "r163",
+          "r164",
+          "r165",
+          "r166",
+          "r167",
+          "r168",
+          "r169",
+          "r170",
+          "r171",
+          "r172",
+          "r173",
+          "r174",
+          "r175",
+          "r176",
+          "r177",
+          "r178",
+          "r179",
+          "r180",
+          "r181",
+          "r182",
+          "r183",
+          "r184",
+          "r185",
+          "r186",
+          "r187",
+          "r188",
+          "r189",
+          "r190",
+          "r191",
+          "r192",
+          "r193",
+          "r194",
+          "r195",
+          "r196",
+          "r197",
+          "r198",
+          "r199",
+          "r200",
+          "r201",
+          "r202",
+          "r203",
+          "r204",
+          "r205",
+          "r206",
+          "r207",
+          "r208",
+          "r209",
+          "r210",
+          "r211",
+          "r212",
+          "r213",
+          "r214",
+          "r215",
+          "r216",
+          "r217",
+          "r218",
+          "r219",
+          "r220",
+          "r221",
+          "r222",
+          "r223",
+          "r224",
+          "r225",
+          "r226",
+          "r227",
+          "r228",
+          "r229",
+          "r230",
+          "r231",
+          "r232",
+          "r233",
+          "r234",
+          "r235",
+          "r236",
+          "r237",
+          "r238",
+          "r239",
+          "r240",
+          "r241",
+          "r242",
+          "r243",
+          "r244",
+          "r245",
+          "r246",
+          "r247",
+          "r248",
+          "r249",
+          "r250",
+          "r251",
+          "r252",
+          "r253",
+          "r254",
+          "r255",
+          "r256",
+          "r257",
+          "r258",
+          "r259",
+          "r260",
+          "r261",
+          "r262",
+          "r263",
+          "r264",
+          "r265",
+          "r266",
+          "r267",
+          "r268",
+          "r269",
+          "r270",
+          "r271",
+          "r272",
+          "r273",
+          "r274",
+          "r275",
+          "r276",
+          "r277",
+          "r278",
+          "r279",
+          "r280",
+          "r281",
+          "r282",
+          "r283",
+          "r284",
+          "r285",
+          "r286",
+          "r287",
+          "r288",
+          "r289",
+          "r290",
+          "r291",
+          "r292",
+          "r293",
+          "r294",
+          "r295",
+          "r296",
+          "r297",
+          "r298",
+          "r299",
+          "r300",
+          "r301",
+          "r302",
+          "r303",
+          "r304",
+          "r305",
+          "r306",
+          "r307",
+          "r308",
+          "r309",
+          "r310",
+          "r311",
+          "r312",
+          "r313",
+          "r314",
+          "r315",
+          "r316",
+          "r317",
+          "r318",
+          "r319",
+          "r320",
+          "r321",
+          "r322",
+          "r323",
+          "r324",
+          "r325",
+          "r326",
+          "r327",
+          "r328",
+          "r329",
+          "r330",
+          "r331",
+          "r332",
+          "r333",
+          "r334",
+          "r335",
+          "r336",
+          "r337",
+          "r338",
+          "r339",
+          "r340",
+          "r341",
+          "r342",
+          "r343",
+          "r344",
+          "r345",
+          "r346",
+          "r347",
+          "r348",
+          "r349",
+          "r350",
+          "r351",
+          "r352",
+          "r353",
+          "r354",
+          "r355",
+          "r356",
+          "r357",
+          "r358",
+          "r359",
+          "r360",
+          "r361",
+          "r362",
+          "r363",
+          "r364",
+          "r365",
+          "r366",
+          "r367",
+          "r368",
+          "r369",
+          "r370",
+          "r371",
+          "r372",
+          "r373",
+          "r374",
+          "r375",
+          "r376",
+          "r377",
+          "r378",
+          "r379",
+          "r380",
+          "r381",
+          "r382",
+          "r383",
+          "r384",
+          "r385",
+          "r386",
+          "r387",
+          "r388",
+          "r389",
+          "r390",
+          "r391",
+          "r392",
+          "r393",
+          "r394",
+          "r395",
+          "r396",
+          "r397",
+          "r398",
+          "r399",
+          "r400",
+          "r401",
+          "r402",
+          "r403",
+          "r404",
+          "r405",
+          "r406",
+          "r407",
+          "r408",
+          "r409",
+          "r410",
+          "r411",
+          "r412",
+          "r413",
+          "r414",
+          "r415",
+          "r416",
+          "r417",
+          "r418",
+          "r419",
+          "r420",
+          "r421",
+          "r422",
+          "r423",
+          "r424",
+          "r425",
+          "r426",
+          "r427",
+          "r428",
+          "r429",
+          "r430",
+          "r431",
+          "r432",
+          "r433",
+          "r434",
+          "r435",
+          "r436",
+          "r437",
+          "r438",
+          "r439",
+          "r440",
+          "r441",
+          "r442",
+          "r443",
+          "r444",
+          "r445",
+          "r446",
+          "r447",
+          "r448",
+          "r449",
+          "r450",
+          "r451",
+          "r452",
+          "r453",
+          "r454",
+          "r455",
+          "r456",
+          "r457",
+          "r458",
+          "r459",
+          "r460",
+          "r461",
+          "r462",
+          "r463",
+          "r464",
+          "r465",
+          "r466",
+          "r467",
+          "r468",
+          "r469",
+          "r470",
+          "r471",
+          "r472",
+          "r473",
+          "r474",
+          "r475",
+          "r476",
+          "r477",
+          "r478",
+          "r479",
+          "r480",
+          "r481",
+          "r482",
+          "r483",
+          "r484",
+          "r485",
+          "r486",
+          "r487",
+          "r488",
+          "r489",
+          "r490",
+          "r491",
+          "r492",
+          "r493",
+          "r494",
+          "r495",
+          "r496",
+          "r497",
+          "r498",
+          "r499",
+          "r500",
+          "r501",
+          "r502",
+          "r503",
+          "r504",
+          "r505",
+          "r506",
+          "r507",
+          "r508",
+          "r509",
+          "r510",
+          "r511"
+        ],
+        "worker_cpu_s": 0.0024400000000000047,
+        "worker_elapsed_s": 0.5007109160069376,
+        "worker_peak_rss_bytes": 21610496,
+        "worker_wall_s": 0.4551319589954801
+      },
+      "seed": 79133,
+      "size": 512,
+      "solver": "smt"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "dense",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.012284374999580905,
+        "count": null,
+        "examined": 6000,
+        "hi": 3,
+        "lo": 2,
+        "search_s": 0.0118956,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 2.9333998099900782e-05,
+        "wall_ms": 11.8956,
+        "witness": [
+          "r100",
+          "r116",
+          "r117"
+        ],
+        "worker_cpu_s": 0.024195000000000008,
+        "worker_elapsed_s": 0.07543029099178966,
+        "worker_peak_rss_bytes": 21446656,
+        "worker_wall_s": 0.02424225000140723
+      },
+      "seed": 79133,
+      "size": 512,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "clustered",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.008210375002818182,
+        "count": null,
+        "examined": 6000,
+        "hi": 10,
+        "lo": 2,
+        "search_s": 0.0051036,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 9.916999260894954e-06,
+        "wall_ms": 5.1036,
+        "witness": [
+          "r107",
+          "r112",
+          "r124",
+          "r163",
+          "r165",
+          "r210",
+          "r256",
+          "r26",
+          "r317",
+          "r466"
+        ],
+        "worker_cpu_s": 0.013340999999999999,
+        "worker_elapsed_s": 0.057540041001630016,
+        "worker_peak_rss_bytes": 21299200,
+        "worker_wall_s": 0.013340624995180406
+      },
+      "seed": 79101,
+      "size": 512,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "clustered",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.00838595800451003,
+        "count": null,
+        "examined": 6000,
+        "hi": 10,
+        "lo": 2,
+        "search_s": 0.0052060000000000006,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 2.2374995751306415e-05,
+        "wall_ms": 5.206,
+        "witness": [
+          "r107",
+          "r112",
+          "r124",
+          "r163",
+          "r165",
+          "r210",
+          "r256",
+          "r26",
+          "r317",
+          "r466"
+        ],
+        "worker_cpu_s": 0.013614000000000001,
+        "worker_elapsed_s": 0.06426354199356865,
+        "worker_peak_rss_bytes": 21282816,
+        "worker_wall_s": 0.013632124988362193
+      },
+      "seed": 79101,
+      "size": 512,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "clustered",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.008675042001414113,
+        "count": null,
+        "examined": 6000,
+        "hi": 10,
+        "lo": 2,
+        "search_s": 0.0053188,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 1.708300260361284e-05,
+        "wall_ms": 5.3188,
+        "witness": [
+          "r125",
+          "r134",
+          "r185",
+          "r199",
+          "r223",
+          "r241",
+          "r283",
+          "r296",
+          "r350",
+          "r99"
+        ],
+        "worker_cpu_s": 0.014006999999999999,
+        "worker_elapsed_s": 0.06294512499880511,
+        "worker_peak_rss_bytes": 21200896,
+        "worker_wall_s": 0.014027166995219886
+      },
+      "seed": 79111,
+      "size": 512,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "clustered",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.00865404200158082,
+        "count": null,
+        "examined": 6000,
+        "hi": 10,
+        "lo": 2,
+        "search_s": 0.0051833,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 1.783299376256764e-05,
+        "wall_ms": 5.1833,
+        "witness": [
+          "r125",
+          "r134",
+          "r185",
+          "r199",
+          "r223",
+          "r241",
+          "r283",
+          "r296",
+          "r350",
+          "r99"
+        ],
+        "worker_cpu_s": 0.013872000000000002,
+        "worker_elapsed_s": 0.06259145900548901,
+        "worker_peak_rss_bytes": 21331968,
+        "worker_wall_s": 0.013870291993953288
+      },
+      "seed": 79111,
+      "size": 512,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "clustered",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.009303041995735839,
+        "count": null,
+        "examined": 6000,
+        "hi": 8,
+        "lo": 2,
+        "search_s": 0.0054340000000000005,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 1.1708005331456661e-05,
+        "wall_ms": 5.434,
+        "witness": [
+          "r103",
+          "r11",
+          "r147",
+          "r225",
+          "r229",
+          "r25",
+          "r314",
+          "r498"
+        ],
+        "worker_cpu_s": 0.014768999999999997,
+        "worker_elapsed_s": 0.06741012498969212,
+        "worker_peak_rss_bytes": 21299200,
+        "worker_wall_s": 0.014773667004192248
+      },
+      "seed": 79133,
+      "size": 512,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "clustered",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0005029169988119975,
+        "hi": 512,
+        "lo": 0,
+        "queries": [
+          {
+            "bound": 256,
+            "diagnostics": [],
+            "outcome": "unknown",
+            "stderr": ""
+          }
+        ],
+        "search_s": 0.4420895419898443,
+        "solver_child_peak_rss_bytes": 118636544,
+        "status": "bounded",
+        "verification_s": 0.00010112499876413494,
+        "witness": [
+          "r0",
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9",
+          "r10",
+          "r11",
+          "r12",
+          "r13",
+          "r14",
+          "r15",
+          "r16",
+          "r17",
+          "r18",
+          "r19",
+          "r20",
+          "r21",
+          "r22",
+          "r23",
+          "r24",
+          "r25",
+          "r26",
+          "r27",
+          "r28",
+          "r29",
+          "r30",
+          "r31",
+          "r32",
+          "r33",
+          "r34",
+          "r35",
+          "r36",
+          "r37",
+          "r38",
+          "r39",
+          "r40",
+          "r41",
+          "r42",
+          "r43",
+          "r44",
+          "r45",
+          "r46",
+          "r47",
+          "r48",
+          "r49",
+          "r50",
+          "r51",
+          "r52",
+          "r53",
+          "r54",
+          "r55",
+          "r56",
+          "r57",
+          "r58",
+          "r59",
+          "r60",
+          "r61",
+          "r62",
+          "r63",
+          "r64",
+          "r65",
+          "r66",
+          "r67",
+          "r68",
+          "r69",
+          "r70",
+          "r71",
+          "r72",
+          "r73",
+          "r74",
+          "r75",
+          "r76",
+          "r77",
+          "r78",
+          "r79",
+          "r80",
+          "r81",
+          "r82",
+          "r83",
+          "r84",
+          "r85",
+          "r86",
+          "r87",
+          "r88",
+          "r89",
+          "r90",
+          "r91",
+          "r92",
+          "r93",
+          "r94",
+          "r95",
+          "r96",
+          "r97",
+          "r98",
+          "r99",
+          "r100",
+          "r101",
+          "r102",
+          "r103",
+          "r104",
+          "r105",
+          "r106",
+          "r107",
+          "r108",
+          "r109",
+          "r110",
+          "r111",
+          "r112",
+          "r113",
+          "r114",
+          "r115",
+          "r116",
+          "r117",
+          "r118",
+          "r119",
+          "r120",
+          "r121",
+          "r122",
+          "r123",
+          "r124",
+          "r125",
+          "r126",
+          "r127",
+          "r128",
+          "r129",
+          "r130",
+          "r131",
+          "r132",
+          "r133",
+          "r134",
+          "r135",
+          "r136",
+          "r137",
+          "r138",
+          "r139",
+          "r140",
+          "r141",
+          "r142",
+          "r143",
+          "r144",
+          "r145",
+          "r146",
+          "r147",
+          "r148",
+          "r149",
+          "r150",
+          "r151",
+          "r152",
+          "r153",
+          "r154",
+          "r155",
+          "r156",
+          "r157",
+          "r158",
+          "r159",
+          "r160",
+          "r161",
+          "r162",
+          "r163",
+          "r164",
+          "r165",
+          "r166",
+          "r167",
+          "r168",
+          "r169",
+          "r170",
+          "r171",
+          "r172",
+          "r173",
+          "r174",
+          "r175",
+          "r176",
+          "r177",
+          "r178",
+          "r179",
+          "r180",
+          "r181",
+          "r182",
+          "r183",
+          "r184",
+          "r185",
+          "r186",
+          "r187",
+          "r188",
+          "r189",
+          "r190",
+          "r191",
+          "r192",
+          "r193",
+          "r194",
+          "r195",
+          "r196",
+          "r197",
+          "r198",
+          "r199",
+          "r200",
+          "r201",
+          "r202",
+          "r203",
+          "r204",
+          "r205",
+          "r206",
+          "r207",
+          "r208",
+          "r209",
+          "r210",
+          "r211",
+          "r212",
+          "r213",
+          "r214",
+          "r215",
+          "r216",
+          "r217",
+          "r218",
+          "r219",
+          "r220",
+          "r221",
+          "r222",
+          "r223",
+          "r224",
+          "r225",
+          "r226",
+          "r227",
+          "r228",
+          "r229",
+          "r230",
+          "r231",
+          "r232",
+          "r233",
+          "r234",
+          "r235",
+          "r236",
+          "r237",
+          "r238",
+          "r239",
+          "r240",
+          "r241",
+          "r242",
+          "r243",
+          "r244",
+          "r245",
+          "r246",
+          "r247",
+          "r248",
+          "r249",
+          "r250",
+          "r251",
+          "r252",
+          "r253",
+          "r254",
+          "r255",
+          "r256",
+          "r257",
+          "r258",
+          "r259",
+          "r260",
+          "r261",
+          "r262",
+          "r263",
+          "r264",
+          "r265",
+          "r266",
+          "r267",
+          "r268",
+          "r269",
+          "r270",
+          "r271",
+          "r272",
+          "r273",
+          "r274",
+          "r275",
+          "r276",
+          "r277",
+          "r278",
+          "r279",
+          "r280",
+          "r281",
+          "r282",
+          "r283",
+          "r284",
+          "r285",
+          "r286",
+          "r287",
+          "r288",
+          "r289",
+          "r290",
+          "r291",
+          "r292",
+          "r293",
+          "r294",
+          "r295",
+          "r296",
+          "r297",
+          "r298",
+          "r299",
+          "r300",
+          "r301",
+          "r302",
+          "r303",
+          "r304",
+          "r305",
+          "r306",
+          "r307",
+          "r308",
+          "r309",
+          "r310",
+          "r311",
+          "r312",
+          "r313",
+          "r314",
+          "r315",
+          "r316",
+          "r317",
+          "r318",
+          "r319",
+          "r320",
+          "r321",
+          "r322",
+          "r323",
+          "r324",
+          "r325",
+          "r326",
+          "r327",
+          "r328",
+          "r329",
+          "r330",
+          "r331",
+          "r332",
+          "r333",
+          "r334",
+          "r335",
+          "r336",
+          "r337",
+          "r338",
+          "r339",
+          "r340",
+          "r341",
+          "r342",
+          "r343",
+          "r344",
+          "r345",
+          "r346",
+          "r347",
+          "r348",
+          "r349",
+          "r350",
+          "r351",
+          "r352",
+          "r353",
+          "r354",
+          "r355",
+          "r356",
+          "r357",
+          "r358",
+          "r359",
+          "r360",
+          "r361",
+          "r362",
+          "r363",
+          "r364",
+          "r365",
+          "r366",
+          "r367",
+          "r368",
+          "r369",
+          "r370",
+          "r371",
+          "r372",
+          "r373",
+          "r374",
+          "r375",
+          "r376",
+          "r377",
+          "r378",
+          "r379",
+          "r380",
+          "r381",
+          "r382",
+          "r383",
+          "r384",
+          "r385",
+          "r386",
+          "r387",
+          "r388",
+          "r389",
+          "r390",
+          "r391",
+          "r392",
+          "r393",
+          "r394",
+          "r395",
+          "r396",
+          "r397",
+          "r398",
+          "r399",
+          "r400",
+          "r401",
+          "r402",
+          "r403",
+          "r404",
+          "r405",
+          "r406",
+          "r407",
+          "r408",
+          "r409",
+          "r410",
+          "r411",
+          "r412",
+          "r413",
+          "r414",
+          "r415",
+          "r416",
+          "r417",
+          "r418",
+          "r419",
+          "r420",
+          "r421",
+          "r422",
+          "r423",
+          "r424",
+          "r425",
+          "r426",
+          "r427",
+          "r428",
+          "r429",
+          "r430",
+          "r431",
+          "r432",
+          "r433",
+          "r434",
+          "r435",
+          "r436",
+          "r437",
+          "r438",
+          "r439",
+          "r440",
+          "r441",
+          "r442",
+          "r443",
+          "r444",
+          "r445",
+          "r446",
+          "r447",
+          "r448",
+          "r449",
+          "r450",
+          "r451",
+          "r452",
+          "r453",
+          "r454",
+          "r455",
+          "r456",
+          "r457",
+          "r458",
+          "r459",
+          "r460",
+          "r461",
+          "r462",
+          "r463",
+          "r464",
+          "r465",
+          "r466",
+          "r467",
+          "r468",
+          "r469",
+          "r470",
+          "r471",
+          "r472",
+          "r473",
+          "r474",
+          "r475",
+          "r476",
+          "r477",
+          "r478",
+          "r479",
+          "r480",
+          "r481",
+          "r482",
+          "r483",
+          "r484",
+          "r485",
+          "r486",
+          "r487",
+          "r488",
+          "r489",
+          "r490",
+          "r491",
+          "r492",
+          "r493",
+          "r494",
+          "r495",
+          "r496",
+          "r497",
+          "r498",
+          "r499",
+          "r500",
+          "r501",
+          "r502",
+          "r503",
+          "r504",
+          "r505",
+          "r506",
+          "r507",
+          "r508",
+          "r509",
+          "r510",
+          "r511"
+        ],
+        "worker_cpu_s": 0.002155999999999998,
+        "worker_elapsed_s": 0.4911135839938652,
+        "worker_peak_rss_bytes": 21512192,
+        "worker_wall_s": 0.4428284169989638
+      },
+      "seed": 79133,
+      "size": 512,
+      "solver": "smt"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "clustered",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.009177166997687891,
+        "count": null,
+        "examined": 6000,
+        "hi": 8,
+        "lo": 2,
+        "search_s": 0.0051949,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 8.125003660097718e-06,
+        "wall_ms": 5.1949,
+        "witness": [
+          "r103",
+          "r11",
+          "r147",
+          "r225",
+          "r229",
+          "r25",
+          "r314",
+          "r498"
+        ],
+        "worker_cpu_s": 0.014395999999999999,
+        "worker_elapsed_s": 0.059501583004021086,
+        "worker_peak_rss_bytes": 21299200,
+        "worker_wall_s": 0.014394584010005929
+      },
+      "seed": 79133,
+      "size": 512,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "hierarchical",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.0003490419912850484,
+        "hi": 511,
+        "lo": 0,
+        "queries": [
+          {
+            "bound": 255,
+            "diagnostics": [],
+            "outcome": "unknown",
+            "stderr": ""
+          }
+        ],
+        "search_s": 0.44248920799873304,
+        "solver_child_peak_rss_bytes": 123109376,
+        "status": "bounded",
+        "verification_s": 0.00010612499318085611,
+        "witness": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9",
+          "r10",
+          "r11",
+          "r12",
+          "r13",
+          "r14",
+          "r15",
+          "r16",
+          "r17",
+          "r18",
+          "r19",
+          "r20",
+          "r21",
+          "r22",
+          "r23",
+          "r24",
+          "r25",
+          "r26",
+          "r27",
+          "r28",
+          "r29",
+          "r30",
+          "r31",
+          "r32",
+          "r33",
+          "r34",
+          "r35",
+          "r36",
+          "r37",
+          "r38",
+          "r39",
+          "r40",
+          "r41",
+          "r42",
+          "r43",
+          "r44",
+          "r45",
+          "r46",
+          "r47",
+          "r48",
+          "r49",
+          "r50",
+          "r51",
+          "r52",
+          "r53",
+          "r54",
+          "r55",
+          "r56",
+          "r57",
+          "r58",
+          "r59",
+          "r60",
+          "r61",
+          "r62",
+          "r63",
+          "r64",
+          "r65",
+          "r66",
+          "r67",
+          "r68",
+          "r69",
+          "r70",
+          "r71",
+          "r72",
+          "r73",
+          "r74",
+          "r75",
+          "r76",
+          "r77",
+          "r78",
+          "r79",
+          "r80",
+          "r81",
+          "r82",
+          "r83",
+          "r84",
+          "r85",
+          "r86",
+          "r87",
+          "r88",
+          "r89",
+          "r90",
+          "r91",
+          "r92",
+          "r93",
+          "r94",
+          "r95",
+          "r96",
+          "r97",
+          "r98",
+          "r99",
+          "r100",
+          "r101",
+          "r102",
+          "r103",
+          "r104",
+          "r105",
+          "r106",
+          "r107",
+          "r108",
+          "r109",
+          "r110",
+          "r111",
+          "r112",
+          "r113",
+          "r114",
+          "r115",
+          "r116",
+          "r117",
+          "r118",
+          "r119",
+          "r120",
+          "r121",
+          "r122",
+          "r123",
+          "r124",
+          "r125",
+          "r126",
+          "r127",
+          "r128",
+          "r129",
+          "r130",
+          "r131",
+          "r132",
+          "r133",
+          "r134",
+          "r135",
+          "r136",
+          "r137",
+          "r138",
+          "r139",
+          "r140",
+          "r141",
+          "r142",
+          "r143",
+          "r144",
+          "r145",
+          "r146",
+          "r147",
+          "r148",
+          "r149",
+          "r150",
+          "r151",
+          "r152",
+          "r153",
+          "r154",
+          "r155",
+          "r156",
+          "r157",
+          "r158",
+          "r159",
+          "r160",
+          "r161",
+          "r162",
+          "r163",
+          "r164",
+          "r165",
+          "r166",
+          "r167",
+          "r168",
+          "r169",
+          "r170",
+          "r171",
+          "r172",
+          "r173",
+          "r174",
+          "r175",
+          "r176",
+          "r177",
+          "r178",
+          "r179",
+          "r180",
+          "r181",
+          "r182",
+          "r183",
+          "r184",
+          "r185",
+          "r186",
+          "r187",
+          "r188",
+          "r189",
+          "r190",
+          "r191",
+          "r192",
+          "r193",
+          "r194",
+          "r195",
+          "r196",
+          "r197",
+          "r198",
+          "r199",
+          "r200",
+          "r201",
+          "r202",
+          "r203",
+          "r204",
+          "r205",
+          "r206",
+          "r207",
+          "r208",
+          "r209",
+          "r210",
+          "r211",
+          "r212",
+          "r213",
+          "r214",
+          "r215",
+          "r216",
+          "r217",
+          "r218",
+          "r219",
+          "r220",
+          "r221",
+          "r222",
+          "r223",
+          "r224",
+          "r225",
+          "r226",
+          "r227",
+          "r228",
+          "r229",
+          "r230",
+          "r231",
+          "r232",
+          "r233",
+          "r234",
+          "r235",
+          "r236",
+          "r237",
+          "r238",
+          "r239",
+          "r240",
+          "r241",
+          "r242",
+          "r243",
+          "r244",
+          "r245",
+          "r246",
+          "r247",
+          "r248",
+          "r249",
+          "r250",
+          "r251",
+          "r252",
+          "r253",
+          "r254",
+          "r255",
+          "r256",
+          "r257",
+          "r258",
+          "r259",
+          "r260",
+          "r261",
+          "r262",
+          "r263",
+          "r264",
+          "r265",
+          "r266",
+          "r267",
+          "r268",
+          "r269",
+          "r270",
+          "r271",
+          "r272",
+          "r273",
+          "r274",
+          "r275",
+          "r276",
+          "r277",
+          "r278",
+          "r279",
+          "r280",
+          "r281",
+          "r282",
+          "r283",
+          "r284",
+          "r285",
+          "r286",
+          "r287",
+          "r288",
+          "r289",
+          "r290",
+          "r291",
+          "r292",
+          "r293",
+          "r294",
+          "r295",
+          "r296",
+          "r297",
+          "r298",
+          "r299",
+          "r300",
+          "r301",
+          "r302",
+          "r303",
+          "r304",
+          "r305",
+          "r306",
+          "r307",
+          "r308",
+          "r309",
+          "r310",
+          "r311",
+          "r312",
+          "r313",
+          "r314",
+          "r315",
+          "r316",
+          "r317",
+          "r318",
+          "r319",
+          "r320",
+          "r321",
+          "r322",
+          "r323",
+          "r324",
+          "r325",
+          "r326",
+          "r327",
+          "r328",
+          "r329",
+          "r330",
+          "r331",
+          "r332",
+          "r333",
+          "r334",
+          "r335",
+          "r336",
+          "r337",
+          "r338",
+          "r339",
+          "r340",
+          "r341",
+          "r342",
+          "r343",
+          "r344",
+          "r345",
+          "r346",
+          "r347",
+          "r348",
+          "r349",
+          "r350",
+          "r351",
+          "r352",
+          "r353",
+          "r354",
+          "r355",
+          "r356",
+          "r357",
+          "r358",
+          "r359",
+          "r360",
+          "r361",
+          "r362",
+          "r363",
+          "r364",
+          "r365",
+          "r366",
+          "r367",
+          "r368",
+          "r369",
+          "r370",
+          "r371",
+          "r372",
+          "r373",
+          "r374",
+          "r375",
+          "r376",
+          "r377",
+          "r378",
+          "r379",
+          "r380",
+          "r381",
+          "r382",
+          "r383",
+          "r384",
+          "r385",
+          "r386",
+          "r387",
+          "r388",
+          "r389",
+          "r390",
+          "r391",
+          "r392",
+          "r393",
+          "r394",
+          "r395",
+          "r396",
+          "r397",
+          "r398",
+          "r399",
+          "r400",
+          "r401",
+          "r402",
+          "r403",
+          "r404",
+          "r405",
+          "r406",
+          "r407",
+          "r408",
+          "r409",
+          "r410",
+          "r411",
+          "r412",
+          "r413",
+          "r414",
+          "r415",
+          "r416",
+          "r417",
+          "r418",
+          "r419",
+          "r420",
+          "r421",
+          "r422",
+          "r423",
+          "r424",
+          "r425",
+          "r426",
+          "r427",
+          "r428",
+          "r429",
+          "r430",
+          "r431",
+          "r432",
+          "r433",
+          "r434",
+          "r435",
+          "r436",
+          "r437",
+          "r438",
+          "r439",
+          "r440",
+          "r441",
+          "r442",
+          "r443",
+          "r444",
+          "r445",
+          "r446",
+          "r447",
+          "r448",
+          "r449",
+          "r450",
+          "r451",
+          "r452",
+          "r453",
+          "r454",
+          "r455",
+          "r456",
+          "r457",
+          "r458",
+          "r459",
+          "r460",
+          "r461",
+          "r462",
+          "r463",
+          "r464",
+          "r465",
+          "r466",
+          "r467",
+          "r468",
+          "r469",
+          "r470",
+          "r471",
+          "r472",
+          "r473",
+          "r474",
+          "r475",
+          "r476",
+          "r477",
+          "r478",
+          "r479",
+          "r480",
+          "r481",
+          "r482",
+          "r483",
+          "r484",
+          "r485",
+          "r486",
+          "r487",
+          "r488",
+          "r489",
+          "r490",
+          "r491",
+          "r492",
+          "r493",
+          "r494",
+          "r495",
+          "r496",
+          "r497",
+          "r498",
+          "r499",
+          "r500",
+          "r501",
+          "r502",
+          "r503",
+          "r504",
+          "r505",
+          "r506",
+          "r507",
+          "r508",
+          "r509",
+          "r510",
+          "r511"
+        ],
+        "worker_cpu_s": 0.0018849999999999978,
+        "worker_elapsed_s": 0.4886238330072956,
+        "worker_peak_rss_bytes": 21430272,
+        "worker_wall_s": 0.4431232920032926
+      },
+      "seed": 79101,
+      "size": 512,
+      "solver": "smt"
+    },
+    {
+      "failures": [],
+      "family": "hierarchical",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.007754666992696002,
+        "count": null,
+        "examined": 6000,
+        "hi": 3,
+        "lo": 3,
+        "search_s": 0.0046427,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "witness_count_bounded",
+        "verification_s": 9.374998626299202e-06,
+        "wall_ms": 4.6427,
+        "witness": [
+          "r0",
+          "r1",
+          "r3"
+        ],
+        "worker_cpu_s": 0.012423000000000003,
+        "worker_elapsed_s": 0.058593207999365404,
+        "worker_peak_rss_bytes": 21250048,
+        "worker_wall_s": 0.012419791004504077
+      },
+      "seed": 79111,
+      "size": 512,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "overlap",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.007334249996347353,
+        "count": null,
+        "examined": 6000,
+        "hi": 7,
+        "lo": 3,
+        "search_s": 0.0048027,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 1.4000004739500582e-05,
+        "wall_ms": 4.8027,
+        "witness": [
+          "r0",
+          "r11",
+          "r20",
+          "r28",
+          "r31",
+          "r34",
+          "r44"
+        ],
+        "worker_cpu_s": 0.012164999999999995,
+        "worker_elapsed_s": 0.057669999994686805,
+        "worker_peak_rss_bytes": 21168128,
+        "worker_wall_s": 0.0121608329936862
+      },
+      "seed": 79101,
+      "size": 512,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "overlap",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.007402834002277814,
+        "count": null,
+        "examined": 6000,
+        "hi": 6,
+        "lo": 3,
+        "search_s": 0.0046670999999999995,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 1.3625001884065568e-05,
+        "wall_ms": 4.6671,
+        "witness": [
+          "r11",
+          "r20",
+          "r28",
+          "r31",
+          "r34",
+          "r44"
+        ],
+        "worker_cpu_s": 0.012093,
+        "worker_elapsed_s": 0.057764208992011845,
+        "worker_peak_rss_bytes": 21266432,
+        "worker_wall_s": 0.012095999991288409
+      },
+      "seed": 79101,
+      "size": 512,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "overlap",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.01110620801046025,
+        "count": null,
+        "examined": 6000,
+        "hi": 4,
+        "lo": 3,
+        "search_s": 0.0049204999999999995,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 1.5958998119458556e-05,
+        "wall_ms": 4.9205,
+        "witness": [
+          "r22",
+          "r40",
+          "r41",
+          "r8"
+        ],
+        "worker_cpu_s": 0.016048,
+        "worker_elapsed_s": 0.06116737499542069,
+        "worker_peak_rss_bytes": 21250048,
+        "worker_wall_s": 0.01605962499161251
+      },
+      "seed": 79111,
+      "size": 512,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "overlap",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.01101050000579562,
+        "count": null,
+        "examined": 6000,
+        "hi": 4,
+        "lo": 3,
+        "search_s": 0.0047908,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 1.650000922381878e-05,
+        "wall_ms": 4.7908,
+        "witness": [
+          "r22",
+          "r40",
+          "r41",
+          "r8"
+        ],
+        "worker_cpu_s": 0.015832,
+        "worker_elapsed_s": 0.06147879100171849,
+        "worker_peak_rss_bytes": 21299200,
+        "worker_wall_s": 0.015831667013117112
+      },
+      "seed": 79111,
+      "size": 512,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "overlap",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.008038041996769607,
+        "count": null,
+        "examined": 6000,
+        "hi": 6,
+        "lo": 3,
+        "search_s": 0.0048418,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 1.5083001926541328e-05,
+        "wall_ms": 4.8418,
+        "witness": [
+          "r14",
+          "r29",
+          "r32",
+          "r42",
+          "r48",
+          "r8"
+        ],
+        "worker_cpu_s": 0.012910999999999999,
+        "worker_elapsed_s": 0.05858845899638254,
+        "worker_peak_rss_bytes": 21250048,
+        "worker_wall_s": 0.012912749996758066
+      },
+      "seed": 79133,
+      "size": 512,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "overlap",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.008117584002320655,
+        "count": null,
+        "examined": 6000,
+        "hi": 6,
+        "lo": 3,
+        "search_s": 0.0047523,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 1.5874989912845194e-05,
+        "wall_ms": 4.7523,
+        "witness": [
+          "r14",
+          "r29",
+          "r32",
+          "r42",
+          "r48",
+          "r8"
+        ],
+        "worker_cpu_s": 0.012896999999999999,
+        "worker_elapsed_s": 0.05825320900476072,
+        "worker_peak_rss_bytes": 21217280,
+        "worker_wall_s": 0.012896415995783173
+      },
+      "seed": 79133,
+      "size": 512,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "cover_blocks",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.006488750004791655,
+        "count": null,
+        "examined": 6000,
+        "hi": 21,
+        "lo": 2,
+        "search_s": 0.005392699999999999,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 1.2500007869675756e-05,
+        "wall_ms": 5.3927,
+        "witness": [
+          "r0",
+          "r1",
+          "r10",
+          "r100",
+          "r11",
+          "r12",
+          "r122",
+          "r123",
+          "r124",
+          "r125",
+          "r126",
+          "r127",
+          "r128",
+          "r129",
+          "r13",
+          "r134",
+          "r135",
+          "r136",
+          "r137",
+          "r138",
+          "r139"
+        ],
+        "worker_cpu_s": 0.011899,
+        "worker_elapsed_s": 0.06133279101049993,
+        "worker_peak_rss_bytes": 21331968,
+        "worker_wall_s": 0.011911542009329423
+      },
+      "seed": 79101,
+      "size": 512,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "cover_blocks",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.006580000001122244,
+        "count": null,
+        "examined": 6000,
+        "hi": 20,
+        "lo": 2,
+        "search_s": 0.0052125,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 1.2667005648836493e-05,
+        "wall_ms": 5.2125,
+        "witness": [
+          "r1",
+          "r10",
+          "r100",
+          "r11",
+          "r12",
+          "r122",
+          "r123",
+          "r124",
+          "r125",
+          "r126",
+          "r127",
+          "r128",
+          "r129",
+          "r13",
+          "r134",
+          "r135",
+          "r136",
+          "r137",
+          "r138",
+          "r139"
+        ],
+        "worker_cpu_s": 0.011825999999999996,
+        "worker_elapsed_s": 0.05660008400445804,
+        "worker_peak_rss_bytes": 21315584,
+        "worker_wall_s": 0.011821291991509497
+      },
+      "seed": 79101,
+      "size": 512,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "cover_blocks",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.006489959007012658,
+        "count": null,
+        "examined": 6000,
+        "hi": 21,
+        "lo": 2,
+        "search_s": 0.005378999999999999,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 1.3374999980442226e-05,
+        "wall_ms": 5.379,
+        "witness": [
+          "r0",
+          "r1",
+          "r10",
+          "r100",
+          "r11",
+          "r12",
+          "r122",
+          "r123",
+          "r124",
+          "r125",
+          "r126",
+          "r127",
+          "r128",
+          "r129",
+          "r13",
+          "r134",
+          "r135",
+          "r136",
+          "r137",
+          "r138",
+          "r139"
+        ],
+        "worker_cpu_s": 0.011902000000000003,
+        "worker_elapsed_s": 0.05801137498929165,
+        "worker_peak_rss_bytes": 21299200,
+        "worker_wall_s": 0.011899999997694977
+      },
+      "seed": 79111,
+      "size": 512,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "cover_blocks",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.006522583003970794,
+        "count": null,
+        "examined": 6000,
+        "hi": 20,
+        "lo": 2,
+        "search_s": 0.0052377000000000005,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 1.2666001566685736e-05,
+        "wall_ms": 5.2377,
+        "witness": [
+          "r1",
+          "r10",
+          "r100",
+          "r11",
+          "r12",
+          "r122",
+          "r123",
+          "r124",
+          "r125",
+          "r126",
+          "r127",
+          "r128",
+          "r129",
+          "r13",
+          "r134",
+          "r135",
+          "r136",
+          "r137",
+          "r138",
+          "r139"
+        ],
+        "worker_cpu_s": 0.011792000000000004,
+        "worker_elapsed_s": 0.056669375000637956,
+        "worker_peak_rss_bytes": 21266432,
+        "worker_wall_s": 0.011793083001975901
+      },
+      "seed": 79111,
+      "size": 512,
+      "solver": "enum"
+    },
+    {
+      "failures": [],
+      "family": "cover_blocks",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.006462290999479592,
+        "count": null,
+        "examined": 6000,
+        "hi": 21,
+        "lo": 2,
+        "search_s": 0.005237,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 1.2250005966052413e-05,
+        "wall_ms": 5.237,
+        "witness": [
+          "r0",
+          "r1",
+          "r10",
+          "r100",
+          "r11",
+          "r12",
+          "r122",
+          "r123",
+          "r124",
+          "r125",
+          "r126",
+          "r127",
+          "r128",
+          "r129",
+          "r13",
+          "r134",
+          "r135",
+          "r136",
+          "r137",
+          "r138",
+          "r139"
+        ],
+        "worker_cpu_s": 0.011732,
+        "worker_elapsed_s": 0.056340082999668084,
+        "worker_peak_rss_bytes": 21331968,
+        "worker_wall_s": 0.0117340409924509
+      },
+      "seed": 79133,
+      "size": 512,
+      "solver": "enum"
+    },
+    {
+      "failures": [
+        "r0"
+      ],
+      "family": "cover_blocks",
+      "kind": "cut",
+      "result": {
+        "build_s": 0.006445249993703328,
+        "count": null,
+        "examined": 6000,
+        "hi": 20,
+        "lo": 2,
+        "search_s": 0.0051756,
+        "solver_child_peak_rss_bytes": 0,
+        "status": "bounded",
+        "verification_s": 1.2666001566685736e-05,
+        "wall_ms": 5.1756,
+        "witness": [
+          "r1",
+          "r10",
+          "r100",
+          "r11",
+          "r12",
+          "r122",
+          "r123",
+          "r124",
+          "r125",
+          "r126",
+          "r127",
+          "r128",
+          "r129",
+          "r13",
+          "r134",
+          "r135",
+          "r136",
+          "r137",
+          "r138",
+          "r139"
+        ],
+        "worker_cpu_s": 0.011654000000000005,
+        "worker_elapsed_s": 0.05715787499502767,
+        "worker_peak_rss_bytes": 21282816,
+        "worker_wall_s": 0.011652542001684196
+      },
+      "seed": 79133,
+      "size": 512,
+      "solver": "enum"
+    },
+    {
+      "budget": 2,
+      "horizon": 5,
+      "kind": "trajectories",
+      "result": {
+        "admissible_count": 1657,
+        "candidate_count": 24000,
+        "cartesian_count": 5153632,
+        "dynamic": {
+          "J1": 1,
+          "J2": 8,
+          "J3": 4050,
+          "optimizer_overlap": true,
+          "witnesses": [
+            [
+              [],
+              [
+                "r1"
+              ],
+              [
+                "r1",
+                "r2"
+              ],
+              [],
+              []
+            ],
+            [
+              [
+                "r0",
+                "r4"
+              ],
+              [
+                "r0"
+              ],
+              [
+                "r0",
+                "r1"
+              ],
+              [
+                "r0"
+              ],
+              [
+                "r0",
+                "r2"
+              ]
+            ],
+            [
+              [
+                "r0",
+                "r4"
+              ],
+              [
+                "r0"
+              ],
+              [
+                "r0",
+                "r2"
+              ],
+              [
+                "r0"
+              ],
+              [
+                "r0",
+                "r2"
+              ]
+            ],
+            [
+              [
+                "r0",
+                "r4"
+              ],
+              [
+                "r0"
+              ],
+              [
+                "r0",
+                "r2"
+              ],
+              [
+                "r0"
+              ],
+              [
+                "r0",
+                "r2"
+              ]
+            ]
+          ]
+        },
+        "dynamic_s": 0.002428874999168329,
+        "enumeration_bounds": [
+          [
+            0,
+            1
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            3394,
+            10891
+          ]
+        ],
+        "enumeration_s": 0.027363291999790817,
+        "solver_child_peak_rss_bytes": 0,
+        "stages": [
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r5",
+                    "r0",
+                    "r4"
+                  ]
+                ],
+                "id": "0-0",
+                "sats": 164
+              }
+            ],
+            "governance": [
+              [
+                "r2",
+                "r5",
+                "r1"
+              ]
+            ],
+            "hours": 4
+          },
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r0",
+                    "r1",
+                    "r2",
+                    "r3"
+                  ]
+                ],
+                "id": "1-0",
+                "sats": 788
+              },
+              {
+                "cuts": [
+                  [
+                    "r3",
+                    "r2",
+                    "r1",
+                    "r5"
+                  ]
+                ],
+                "id": "1-1",
+                "sats": 757
+              }
+            ],
+            "governance": [
+              [
+                "r0",
+                "r3",
+                "r5",
+                "r4"
+              ]
+            ],
+            "hours": 3
+          },
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r2",
+                    "r0",
+                    "r3"
+                  ]
+                ],
+                "id": "2-0",
+                "sats": 720
+              },
+              {
+                "cuts": [
+                  [
+                    "r0",
+                    "r1",
+                    "r2"
+                  ]
+                ],
+                "id": "2-1",
+                "sats": 556
+              },
+              {
+                "cuts": [
+                  [
+                    "r0",
+                    "r5",
+                    "r4"
+                  ]
+                ],
+                "id": "2-2",
+                "sats": 429
+              }
+            ],
+            "governance": [
+              [
+                "r5",
+                "r1",
+                "r2"
+              ]
+            ],
+            "hours": 2
+          },
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r3",
+                    "r4",
+                    "r1",
+                    "r2"
+                  ]
+                ],
+                "id": "3-0",
+                "sats": 136
+              }
+            ],
+            "governance": [
+              [
+                "r5",
+                "r3",
+                "r0",
+                "r4"
+              ]
+            ],
+            "hours": 1
+          },
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r2",
+                    "r5",
+                    "r3"
+                  ]
+                ],
+                "id": "4-0",
+                "sats": 606
+              },
+              {
+                "cuts": [
+                  [
+                    "r4",
+                    "r2",
+                    "r0"
+                  ]
+                ],
+                "id": "4-1",
+                "sats": 421
+              }
+            ],
+            "governance": [
+              [
+                "r2",
+                "r1",
+                "r5"
+              ]
+            ],
+            "hours": 2
+          }
+        ],
+        "status": "resource_limit",
+        "worker_cpu_s": 0.029887000000000004,
+        "worker_elapsed_s": 0.07409720899886452,
+        "worker_peak_rss_bytes": 21184512,
+        "worker_wall_s": 0.029882000002544373
+      },
+      "roots": 6,
+      "seed": 79101
+    },
+    {
+      "budget": 2,
+      "horizon": 5,
+      "kind": "trajectories",
+      "result": {
+        "admissible_count": 1657,
+        "candidate_count": 24000,
+        "cartesian_count": 5153632,
+        "dynamic": {
+          "J1": 1,
+          "J2": 4,
+          "J3": 2041,
+          "optimizer_overlap": true,
+          "witnesses": [
+            [
+              [],
+              [
+                "r1"
+              ],
+              [
+                "r1",
+                "r2"
+              ],
+              [],
+              []
+            ],
+            [
+              [
+                "r1",
+                "r4"
+              ],
+              [
+                "r1"
+              ],
+              [
+                "r1",
+                "r2"
+              ],
+              [
+                "r1"
+              ],
+              [
+                "r1",
+                "r2"
+              ]
+            ],
+            [
+              [
+                "r3",
+                "r4"
+              ],
+              [
+                "r1"
+              ],
+              [
+                "r1",
+                "r2"
+              ],
+              [
+                "r1"
+              ],
+              [
+                "r1",
+                "r2"
+              ]
+            ],
+            [
+              [
+                "r3",
+                "r4"
+              ],
+              [
+                "r1"
+              ],
+              [
+                "r1",
+                "r2"
+              ],
+              [
+                "r1"
+              ],
+              [
+                "r1",
+                "r2"
+              ]
+            ]
+          ]
+        },
+        "dynamic_s": 0.002404333994491026,
+        "enumeration_bounds": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            847,
+            5819
+          ]
+        ],
+        "enumeration_s": 0.027186125007574446,
+        "solver_child_peak_rss_bytes": 0,
+        "stages": [
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r3",
+                    "r5",
+                    "r4"
+                  ]
+                ],
+                "id": "0-0",
+                "sats": 84
+              }
+            ],
+            "governance": [
+              [
+                "r1",
+                "r4",
+                "r0"
+              ]
+            ],
+            "hours": 1
+          },
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r4",
+                    "r3",
+                    "r0",
+                    "r1"
+                  ]
+                ],
+                "id": "1-0",
+                "sats": 615
+              },
+              {
+                "cuts": [
+                  [
+                    "r0",
+                    "r1",
+                    "r5",
+                    "r2"
+                  ]
+                ],
+                "id": "1-1",
+                "sats": 453
+              }
+            ],
+            "governance": [
+              [
+                "r1",
+                "r0",
+                "r3",
+                "r4"
+              ]
+            ],
+            "hours": 1
+          },
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r4",
+                    "r5",
+                    "r0"
+                  ]
+                ],
+                "id": "2-0",
+                "sats": 369
+              },
+              {
+                "cuts": [
+                  [
+                    "r5",
+                    "r2",
+                    "r1"
+                  ]
+                ],
+                "id": "2-1",
+                "sats": 555
+              },
+              {
+                "cuts": [
+                  [
+                    "r5",
+                    "r4",
+                    "r3"
+                  ]
+                ],
+                "id": "2-2",
+                "sats": 23
+              }
+            ],
+            "governance": [
+              [
+                "r4",
+                "r1",
+                "r0"
+              ]
+            ],
+            "hours": 2
+          },
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r0",
+                    "r3",
+                    "r4",
+                    "r1"
+                  ]
+                ],
+                "id": "3-0",
+                "sats": 563
+              }
+            ],
+            "governance": [
+              [
+                "r5",
+                "r3",
+                "r1",
+                "r4"
+              ]
+            ],
+            "hours": 3
+          },
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r2",
+                    "r4",
+                    "r1"
+                  ]
+                ],
+                "id": "4-0",
+                "sats": 847
+              },
+              {
+                "cuts": [
+                  [
+                    "r2",
+                    "r5",
+                    "r3"
+                  ]
+                ],
+                "id": "4-1",
+                "sats": 237
+              }
+            ],
+            "governance": [
+              [
+                "r5",
+                "r2",
+                "r1"
+              ]
+            ],
+            "hours": 1
+          }
+        ],
+        "status": "resource_limit",
+        "worker_cpu_s": 0.029685000000000003,
+        "worker_elapsed_s": 0.07391416598693468,
+        "worker_peak_rss_bytes": 21184512,
+        "worker_wall_s": 0.029679792001843452
+      },
+      "roots": 6,
+      "seed": 79111
+    },
+    {
+      "budget": 2,
+      "horizon": 5,
+      "kind": "trajectories",
+      "result": {
+        "admissible_count": 1657,
+        "candidate_count": 24000,
+        "cartesian_count": 5153632,
+        "dynamic": {
+          "J1": 1,
+          "J2": 6,
+          "J3": 3951,
+          "optimizer_overlap": true,
+          "witnesses": [
+            [
+              [],
+              [
+                "r2"
+              ],
+              [
+                "r2",
+                "r3"
+              ],
+              [],
+              []
+            ],
+            [
+              [
+                "r0",
+                "r4"
+              ],
+              [
+                "r0"
+              ],
+              [
+                "r0",
+                "r2"
+              ],
+              [
+                "r0"
+              ],
+              [
+                "r0",
+                "r2"
+              ]
+            ],
+            [
+              [
+                "r4",
+                "r5"
+              ],
+              [
+                "r3"
+              ],
+              [
+                "r3",
+                "r5"
+              ],
+              [
+                "r1"
+              ],
+              [
+                "r1",
+                "r2"
+              ]
+            ],
+            [
+              [
+                "r4",
+                "r5"
+              ],
+              [
+                "r3"
+              ],
+              [
+                "r3",
+                "r5"
+              ],
+              [
+                "r1"
+              ],
+              [
+                "r1",
+                "r2"
+              ]
+            ]
+          ]
+        },
+        "dynamic_s": 0.002391417001490481,
+        "enumeration_bounds": [
+          [
+            0,
+            1
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            2280,
+            13864
+          ]
+        ],
+        "enumeration_s": 0.026938916998915374,
+        "solver_child_peak_rss_bytes": 0,
+        "stages": [
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r5",
+                    "r4",
+                    "r0"
+                  ]
+                ],
+                "id": "0-0",
+                "sats": 88
+              }
+            ],
+            "governance": [
+              [
+                "r1",
+                "r5",
+                "r3"
+              ]
+            ],
+            "hours": 1
+          },
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r4",
+                    "r2",
+                    "r0",
+                    "r3"
+                  ]
+                ],
+                "id": "1-0",
+                "sats": 970
+              },
+              {
+                "cuts": [
+                  [
+                    "r3",
+                    "r0",
+                    "r5",
+                    "r1"
+                  ]
+                ],
+                "id": "1-1",
+                "sats": 625
+              }
+            ],
+            "governance": [
+              [
+                "r3",
+                "r5",
+                "r1",
+                "r2"
+              ]
+            ],
+            "hours": 3
+          },
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r3",
+                    "r2",
+                    "r5"
+                  ]
+                ],
+                "id": "2-0",
+                "sats": 232
+              },
+              {
+                "cuts": [
+                  [
+                    "r5",
+                    "r3",
+                    "r4"
+                  ]
+                ],
+                "id": "2-1",
+                "sats": 916
+              },
+              {
+                "cuts": [
+                  [
+                    "r0",
+                    "r3",
+                    "r5"
+                  ]
+                ],
+                "id": "2-2",
+                "sats": 435
+              }
+            ],
+            "governance": [
+              [
+                "r2",
+                "r4",
+                "r0"
+              ]
+            ],
+            "hours": 1
+          },
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r1",
+                    "r5",
+                    "r3",
+                    "r4"
+                  ]
+                ],
+                "id": "3-0",
+                "sats": 883
+              }
+            ],
+            "governance": [
+              [
+                "r4",
+                "r3",
+                "r2",
+                "r0"
+              ]
+            ],
+            "hours": 4
+          },
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r1",
+                    "r2",
+                    "r4"
+                  ]
+                ],
+                "id": "4-0",
+                "sats": 570
+              },
+              {
+                "cuts": [
+                  [
+                    "r2",
+                    "r5",
+                    "r0"
+                  ]
+                ],
+                "id": "4-1",
+                "sats": 399
+              }
+            ],
+            "governance": [
+              [
+                "r3",
+                "r2",
+                "r4"
+              ]
+            ],
+            "hours": 4
+          }
+        ],
+        "status": "resource_limit",
+        "worker_cpu_s": 0.029425999999999994,
+        "worker_elapsed_s": 0.07407558399427217,
+        "worker_peak_rss_bytes": 21118976,
+        "worker_wall_s": 0.029421625004033558
+      },
+      "roots": 6,
+      "seed": 79133
+    },
+    {
+      "budget": 2,
+      "horizon": 7,
+      "kind": "trajectories",
+      "result": {
+        "admissible_count": 1354,
+        "candidate_count": 24000,
+        "cartesian_count": 17249876309,
+        "dynamic": {
+          "J1": 1,
+          "J2": 13,
+          "J3": 7215,
+          "optimizer_overlap": true,
+          "witnesses": [
+            [
+              [],
+              [
+                "r1"
+              ],
+              [
+                "r1",
+                "r4"
+              ],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [
+                "r1",
+                "r2"
+              ],
+              [
+                "r1"
+              ],
+              [
+                "r1",
+                "r4"
+              ],
+              [
+                "r1"
+              ],
+              [
+                "r1",
+                "r2"
+              ],
+              [
+                "r1"
+              ],
+              [
+                "r1",
+                "r3"
+              ]
+            ],
+            [
+              [
+                "r5",
+                "r6"
+              ],
+              [
+                "r1"
+              ],
+              [
+                "r1",
+                "r4"
+              ],
+              [
+                "r2"
+              ],
+              [
+                "r2",
+                "r6"
+              ],
+              [
+                "r1"
+              ],
+              [
+                "r1",
+                "r3"
+              ]
+            ],
+            [
+              [
+                "r5",
+                "r6"
+              ],
+              [
+                "r1"
+              ],
+              [
+                "r1",
+                "r4"
+              ],
+              [
+                "r2"
+              ],
+              [
+                "r2",
+                "r6"
+              ],
+              [
+                "r1"
+              ],
+              [
+                "r1",
+                "r3"
+              ]
+            ]
+          ]
+        },
+        "dynamic_s": 0.005854916991665959,
+        "enumeration_bounds": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            16
+          ],
+          [
+            2517,
+            11262
+          ]
+        ],
+        "enumeration_s": 0.03410779200203251,
+        "solver_child_peak_rss_bytes": 0,
+        "stages": [
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r5",
+                    "r6",
+                    "r0"
+                  ]
+                ],
+                "id": "0-0",
+                "sats": 164
+              }
+            ],
+            "governance": [
+              [
+                "r2",
+                "r6",
+                "r1"
+              ]
+            ],
+            "hours": 4
+          },
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r6",
+                    "r0",
+                    "r1",
+                    "r2"
+                  ]
+                ],
+                "id": "1-0",
+                "sats": 161
+              },
+              {
+                "cuts": [
+                  [
+                    "r5",
+                    "r3",
+                    "r2",
+                    "r1"
+                  ]
+                ],
+                "id": "1-1",
+                "sats": 527
+              }
+            ],
+            "governance": [
+              [
+                "r2",
+                "r0",
+                "r3",
+                "r5"
+              ]
+            ],
+            "hours": 1
+          },
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r5",
+                    "r2",
+                    "r0"
+                  ]
+                ],
+                "id": "2-0",
+                "sats": 266
+              },
+              {
+                "cuts": [
+                  [
+                    "r4",
+                    "r0",
+                    "r1"
+                  ]
+                ],
+                "id": "2-1",
+                "sats": 497
+              },
+              {
+                "cuts": [
+                  [
+                    "r3",
+                    "r0",
+                    "r5"
+                  ]
+                ],
+                "id": "2-2",
+                "sats": 265
+              }
+            ],
+            "governance": [
+              [
+                "r1",
+                "r5",
+                "r6"
+              ]
+            ],
+            "hours": 4
+          },
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r0",
+                    "r1",
+                    "r3",
+                    "r5"
+                  ]
+                ],
+                "id": "3-0",
+                "sats": 803
+              }
+            ],
+            "governance": [
+              [
+                "r0",
+                "r5",
+                "r3",
+                "r6"
+              ]
+            ],
+            "hours": 1
+          },
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r2",
+                    "r6",
+                    "r3"
+                  ]
+                ],
+                "id": "4-0",
+                "sats": 606
+              },
+              {
+                "cuts": [
+                  [
+                    "r4",
+                    "r2",
+                    "r6"
+                  ]
+                ],
+                "id": "4-1",
+                "sats": 421
+              }
+            ],
+            "governance": [
+              [
+                "r2",
+                "r1",
+                "r6"
+              ]
+            ],
+            "hours": 2
+          },
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r2",
+                    "r5",
+                    "r6",
+                    "r0"
+                  ]
+                ],
+                "id": "5-0",
+                "sats": 4
+              },
+              {
+                "cuts": [
+                  [
+                    "r3",
+                    "r2",
+                    "r4",
+                    "r5"
+                  ]
+                ],
+                "id": "5-1",
+                "sats": 370
+              },
+              {
+                "cuts": [
+                  [
+                    "r1",
+                    "r5",
+                    "r4",
+                    "r2"
+                  ]
+                ],
+                "id": "5-2",
+                "sats": 58
+              }
+            ],
+            "governance": [
+              [
+                "r4",
+                "r2",
+                "r5",
+                "r3"
+              ]
+            ],
+            "hours": 1
+          },
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r1",
+                    "r4",
+                    "r3"
+                  ]
+                ],
+                "id": "6-0",
+                "sats": 839
+              }
+            ],
+            "governance": [
+              [
+                "r4",
+                "r5",
+                "r3"
+              ]
+            ],
+            "hours": 3
+          }
+        ],
+        "status": "resource_limit",
+        "worker_cpu_s": 0.040082,
+        "worker_elapsed_s": 0.08487241699185688,
+        "worker_peak_rss_bytes": 21135360,
+        "worker_wall_s": 0.04008083300141152
+      },
+      "roots": 7,
+      "seed": 79101
+    },
+    {
+      "budget": 2,
+      "horizon": 7,
+      "kind": "trajectories",
+      "result": {
+        "admissible_count": 1354,
+        "candidate_count": 24000,
+        "cartesian_count": 17249876309,
+        "dynamic": {
+          "J1": 1,
+          "J2": 10,
+          "J3": 8102,
+          "optimizer_overlap": true,
+          "witnesses": [
+            [
+              [],
+              [
+                "r1"
+              ],
+              [
+                "r1",
+                "r4"
+              ],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [
+                "r1",
+                "r4"
+              ],
+              [
+                "r1"
+              ],
+              [
+                "r1",
+                "r4"
+              ],
+              [
+                "r1"
+              ],
+              [
+                "r1",
+                "r2"
+              ],
+              [
+                "r2"
+              ],
+              [
+                "r2",
+                "r3"
+              ]
+            ],
+            [
+              [
+                "r3",
+                "r5"
+              ],
+              [
+                "r4"
+              ],
+              [
+                "r4",
+                "r5"
+              ],
+              [
+                "r1"
+              ],
+              [
+                "r1",
+                "r2"
+              ],
+              [
+                "r2"
+              ],
+              [
+                "r2",
+                "r5"
+              ]
+            ],
+            [
+              [
+                "r3",
+                "r5"
+              ],
+              [
+                "r4"
+              ],
+              [
+                "r4",
+                "r5"
+              ],
+              [
+                "r1"
+              ],
+              [
+                "r1",
+                "r2"
+              ],
+              [
+                "r2"
+              ],
+              [
+                "r2",
+                "r5"
+              ]
+            ]
+          ]
+        },
+        "dynamic_s": 0.00583958400238771,
+        "enumeration_bounds": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            21
+          ],
+          [
+            1770,
+            19635
+          ]
+        ],
+        "enumeration_s": 0.034197874992969446,
+        "solver_child_peak_rss_bytes": 0,
+        "stages": [
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r3",
+                    "r5",
+                    "r6"
+                  ]
+                ],
+                "id": "0-0",
+                "sats": 84
+              }
+            ],
+            "governance": [
+              [
+                "r1",
+                "r4",
+                "r0"
+              ]
+            ],
+            "hours": 1
+          },
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r4",
+                    "r6",
+                    "r3",
+                    "r0"
+                  ]
+                ],
+                "id": "1-0",
+                "sats": 236
+              },
+              {
+                "cuts": [
+                  [
+                    "r3",
+                    "r0",
+                    "r1",
+                    "r5"
+                  ]
+                ],
+                "id": "1-1",
+                "sats": 482
+              }
+            ],
+            "governance": [
+              [
+                "r0",
+                "r1",
+                "r6",
+                "r3"
+              ]
+            ],
+            "hours": 4
+          },
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r4",
+                    "r5",
+                    "r6"
+                  ]
+                ],
+                "id": "2-0",
+                "sats": 369
+              },
+              {
+                "cuts": [
+                  [
+                    "r4",
+                    "r5",
+                    "r2"
+                  ]
+                ],
+                "id": "2-1",
+                "sats": 107
+              },
+              {
+                "cuts": [
+                  [
+                    "r0",
+                    "r5",
+                    "r4"
+                  ]
+                ],
+                "id": "2-2",
+                "sats": 218
+              }
+            ],
+            "governance": [
+              [
+                "r4",
+                "r1",
+                "r0"
+              ]
+            ],
+            "hours": 2
+          },
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r3",
+                    "r1",
+                    "r2",
+                    "r0"
+                  ]
+                ],
+                "id": "3-0",
+                "sats": 699
+              }
+            ],
+            "governance": [
+              [
+                "r4",
+                "r6",
+                "r5",
+                "r2"
+              ]
+            ],
+            "hours": 4
+          },
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r2",
+                    "r1",
+                    "r6"
+                  ]
+                ],
+                "id": "4-0",
+                "sats": 665
+              },
+              {
+                "cuts": [
+                  [
+                    "r1",
+                    "r6",
+                    "r2"
+                  ]
+                ],
+                "id": "4-1",
+                "sats": 550
+              }
+            ],
+            "governance": [
+              [
+                "r3",
+                "r6",
+                "r0"
+              ]
+            ],
+            "hours": 4
+          },
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r3",
+                    "r5",
+                    "r4",
+                    "r0"
+                  ]
+                ],
+                "id": "5-0",
+                "sats": 862
+              },
+              {
+                "cuts": [
+                  [
+                    "r2",
+                    "r6",
+                    "r0",
+                    "r4"
+                  ]
+                ],
+                "id": "5-1",
+                "sats": 509
+              },
+              {
+                "cuts": [
+                  [
+                    "r2",
+                    "r4",
+                    "r5",
+                    "r0"
+                  ]
+                ],
+                "id": "5-2",
+                "sats": 584
+              }
+            ],
+            "governance": [
+              [
+                "r3",
+                "r5",
+                "r2",
+                "r6"
+              ]
+            ],
+            "hours": 3
+          },
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r2",
+                    "r5",
+                    "r6"
+                  ]
+                ],
+                "id": "6-0",
+                "sats": 590
+              }
+            ],
+            "governance": [
+              [
+                "r2",
+                "r3",
+                "r6"
+              ]
+            ],
+            "hours": 3
+          }
+        ],
+        "status": "resource_limit",
+        "worker_cpu_s": 0.04015200000000001,
+        "worker_elapsed_s": 0.08479858300415799,
+        "worker_peak_rss_bytes": 21168128,
+        "worker_wall_s": 0.04014808400825132
+      },
+      "roots": 7,
+      "seed": 79111
+    },
+    {
+      "budget": 2,
+      "horizon": 7,
+      "kind": "trajectories",
+      "result": {
+        "admissible_count": 1354,
+        "candidate_count": 24000,
+        "cartesian_count": 17249876309,
+        "dynamic": {
+          "J1": 1,
+          "J2": 11,
+          "J3": 11205,
+          "optimizer_overlap": true,
+          "witnesses": [
+            [
+              [],
+              [
+                "r1"
+              ],
+              [
+                "r1",
+                "r3"
+              ],
+              [],
+              [],
+              [],
+              []
+            ],
+            [
+              [
+                "r1",
+                "r5"
+              ],
+              [
+                "r1"
+              ],
+              [
+                "r1",
+                "r3"
+              ],
+              [
+                "r1"
+              ],
+              [
+                "r1",
+                "r5"
+              ],
+              [
+                "r0"
+              ],
+              [
+                "r0",
+                "r2"
+              ]
+            ],
+            [
+              [
+                "r3",
+                "r4"
+              ],
+              [
+                "r4"
+              ],
+              [
+                "r4",
+                "r5"
+              ],
+              [
+                "r2"
+              ],
+              [
+                "r2",
+                "r3"
+              ],
+              [
+                "r2"
+              ],
+              [
+                "r2",
+                "r4"
+              ]
+            ],
+            [
+              [
+                "r3",
+                "r4"
+              ],
+              [
+                "r4"
+              ],
+              [
+                "r4",
+                "r5"
+              ],
+              [
+                "r2"
+              ],
+              [
+                "r2",
+                "r3"
+              ],
+              [
+                "r2"
+              ],
+              [
+                "r2",
+                "r4"
+              ]
+            ]
+          ]
+        },
+        "dynamic_s": 0.005791125004179776,
+        "enumeration_bounds": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            19
+          ],
+          [
+            1134,
+            19523
+          ]
+        ],
+        "enumeration_s": 0.0339584589964943,
+        "solver_child_peak_rss_bytes": 0,
+        "stages": [
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r3",
+                    "r0",
+                    "r4"
+                  ]
+                ],
+                "id": "0-0",
+                "sats": 836
+              }
+            ],
+            "governance": [
+              [
+                "r6",
+                "r1",
+                "r5"
+              ]
+            ],
+            "hours": 1
+          },
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r4",
+                    "r1",
+                    "r6",
+                    "r2"
+                  ]
+                ],
+                "id": "1-0",
+                "sats": 620
+              },
+              {
+                "cuts": [
+                  [
+                    "r1",
+                    "r4",
+                    "r3",
+                    "r0"
+                  ]
+                ],
+                "id": "1-1",
+                "sats": 16
+              }
+            ],
+            "governance": [
+              [
+                "r4",
+                "r2",
+                "r3",
+                "r6"
+              ]
+            ],
+            "hours": 1
+          },
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r0",
+                    "r1",
+                    "r3"
+                  ]
+                ],
+                "id": "2-0",
+                "sats": 612
+              },
+              {
+                "cuts": [
+                  [
+                    "r5",
+                    "r2",
+                    "r4"
+                  ]
+                ],
+                "id": "2-1",
+                "sats": 675
+              },
+              {
+                "cuts": [
+                  [
+                    "r4",
+                    "r5",
+                    "r3"
+                  ]
+                ],
+                "id": "2-2",
+                "sats": 589
+              }
+            ],
+            "governance": [
+              [
+                "r2",
+                "r0",
+                "r6"
+              ]
+            ],
+            "hours": 4
+          },
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r0",
+                    "r3",
+                    "r4",
+                    "r5"
+                  ]
+                ],
+                "id": "3-0",
+                "sats": 500
+              }
+            ],
+            "governance": [
+              [
+                "r5",
+                "r3",
+                "r6",
+                "r0"
+              ]
+            ],
+            "hours": 4
+          },
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r2",
+                    "r5",
+                    "r3"
+                  ]
+                ],
+                "id": "4-0",
+                "sats": 484
+              },
+              {
+                "cuts": [
+                  [
+                    "r6",
+                    "r3",
+                    "r2"
+                  ]
+                ],
+                "id": "4-1",
+                "sats": 909
+              }
+            ],
+            "governance": [
+              [
+                "r1",
+                "r6",
+                "r5"
+              ]
+            ],
+            "hours": 3
+          },
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r2",
+                    "r6",
+                    "r0",
+                    "r5"
+                  ]
+                ],
+                "id": "5-0",
+                "sats": 399
+              },
+              {
+                "cuts": [
+                  [
+                    "r4",
+                    "r5",
+                    "r3",
+                    "r2"
+                  ]
+                ],
+                "id": "5-1",
+                "sats": 641
+              },
+              {
+                "cuts": [
+                  [
+                    "r1",
+                    "r6",
+                    "r2",
+                    "r5"
+                  ]
+                ],
+                "id": "5-2",
+                "sats": 38
+              }
+            ],
+            "governance": [
+              [
+                "r4",
+                "r1",
+                "r2",
+                "r6"
+              ]
+            ],
+            "hours": 3
+          },
+          {
+            "assets": [
+              {
+                "cuts": [
+                  [
+                    "r2",
+                    "r4",
+                    "r5"
+                  ]
+                ],
+                "id": "6-0",
+                "sats": 378
+              }
+            ],
+            "governance": [
+              [
+                "r4",
+                "r0",
+                "r2"
+              ]
+            ],
+            "hours": 3
+          }
+        ],
+        "status": "resource_limit",
+        "worker_cpu_s": 0.03986100000000001,
+        "worker_elapsed_s": 0.08642487500037532,
+        "worker_peak_rss_bytes": 21168128,
+        "worker_wall_s": 0.039859875003458
+      },
+      "roots": 7,
+      "seed": 79133
+    }
+  ]
+}

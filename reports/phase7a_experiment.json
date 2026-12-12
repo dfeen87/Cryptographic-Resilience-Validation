@@ -1,0 +1,342 @@
+{
+  "baseline": {
+    "engine_summary": {
+      "D0_D7_kappa_total": {
+        "D0": 1,
+        "D1": 1,
+        "D2": 1,
+        "D3": 1,
+        "D4": 1,
+        "D5": 1,
+        "D6": 2,
+        "D7": 3
+      },
+      "D6_rotation_bottleneck_kappa": 2,
+      "D7_C_unk_2_counterexample_kappa": 2,
+      "eq_D12_modeled_D7": "NOT_ESTABLISHED",
+      "eq_D12_realistic_D7": "REJECTED",
+      "null_hypotheses": {
+        "H01": "NOT_FALSIFIED_ON_KAPPA_TOTAL_NEGATIVE_RESULT_PRESERVED",
+        "H02": "NOT_ESTABLISHED_DETERMINISTIC_CONTROL_ONLY",
+        "H03": "FALSIFIED_DETERMINISTIC_MODEL_ONLY",
+        "H04": "NOT_ESTABLISHED_REQUIRES_MULTI_RUNTIME_PARSER_EXECUTION",
+        "H05": "FALSIFIED_DETERMINISTIC_MODEL_ONLY",
+        "H06": "NOT_ESTABLISHED_UNMATCHED_SCENARIOS"
+      },
+      "solver_cross_validation": {
+        "exact_agreements": 150,
+        "num_hypergraphs": 50,
+        "total_queries_cross_checked": 150
+      },
+      "source_sha256": "628122aec6b869751cd50850216dfb40a135050b823bc357680ff835f73c0913"
+    },
+    "fixture_run": {
+      "stderr": "",
+      "stdout": "7/7 original JS baseline safety fixtures match every root, component and target."
+    },
+    "legacy_counterexamples": {
+      "C10a_floor_one": [
+        false,
+        "SATISFIED"
+      ],
+      "all_caller_assertions_true": "ACCEPTED_MODELED_ONLY",
+      "checkpoint_tie_selects_by_order": [
+        3,
+        4
+      ],
+      "duplicate_hsm_envelope_predicate": "SATISFIED",
+      "governance_only_takeover_J3": 14,
+      "infinite_J1_and_J2": [
+        999999,
+        2
+      ],
+      "l1_release_and_exposure_ticks_after_3": [
+        true,
+        0
+      ],
+      "mathematical_failure_is_outage": true,
+      "negative_J3_envelope_predicate": "SATISFIED",
+      "no_post_initial_stage": 999999,
+      "null_hypotheses": {
+        "H01": "NOT_FALSIFIED_ON_KAPPA_TOTAL_NEGATIVE_RESULT_PRESERVED",
+        "H02": "NOT_ESTABLISHED_DETERMINISTIC_CONTROL_ONLY",
+        "H03": "FALSIFIED_DETERMINISTIC_MODEL_ONLY",
+        "H04": "NOT_ESTABLISHED_REQUIRES_MULTI_RUNTIME_PARSER_EXECUTION",
+        "H05": "FALSIFIED_DETERMINISTIC_MODEL_ONLY",
+        "H06": "NOT_ESTABLISHED_UNMATCHED_SCENARIOS"
+      },
+      "open_world_collision": {
+        "ValueError": "Hypergraph 'collision::augmented_C_unk': reduction source 'd_unk' must lie in R_math (Sec. B.1)."
+      },
+      "reconstructed_topology_cuts": {
+        "D0": 1,
+        "D1": 1,
+        "D2": 1,
+        "D3": 1,
+        "D4": 1,
+        "D5": 1,
+        "D6": 2,
+        "D7": 3
+      },
+      "source_sha256": "628122aec6b869751cd50850216dfb40a135050b823bc357680ff835f73c0913",
+      "unknown_roots_results": [
+        null,
+        null
+      ],
+      "unverified_remediation_J2": 2,
+      "zero_dwell_schedule": 0
+    },
+    "pinned_commit": "51b9a206631f5dc2d6128eb4f4afeb6d4ad6efcc",
+    "sha256": {
+      ".github/workflows/validation.yml": "f4973f1ab126cba59ad29bad3e07599618d435739287167f55572c29e40f0161",
+      "appendix_bcd_validation_engine.py": "628122aec6b869751cd50850216dfb40a135050b823bc357680ff835f73c0913",
+      "fixtures/original_js_safety.json": "b89814d25dfb8ee77d65068fbda7210180a58469799506e1bc7fdaeb0cf0a463",
+      "scripts/check_original_js_fixtures.cjs": "582830777e67c0a5020f59c815ba74cf0bb4248848092b367237b8ef0ed3be8b",
+      "test_appendix_bcd_validation.py": "82ca5ee09dda2cd8901148414c331f9ef5ae64d1a221129df8d38b196fd08e94",
+      "test_formal_verification.py": "1f3c2168933f1057502faf7d600a6fa77d0532a5eb182bc0f01c0f5e1f5232b1",
+      "verification/phase7_appendix_cd_prospective_v4.smt2": "4a01d39a95756bc4471505c47f65ecedc90d9f61eb31d543eb4aebae1b7b06b4"
+    },
+    "test_run": {
+      "stderr": "test_leave_one_plane_out_and_common_mode_collapse (test_appendix_bcd_validation.TestCorrection1And11ProvenanceAndAblation.test_leave_one_plane_out_and_common_mode_collapse) ... ok\ntest_reconstructed_d6_rotation_bottleneck_kappa2 (test_appendix_bcd_validation.TestCorrection1And11ProvenanceAndAblation.test_reconstructed_d6_rotation_bottleneck_kappa2) ... ok\ntest_revised_d7_achieves_kappa3_on_all_paths (test_appendix_bcd_validation.TestCorrection1And11ProvenanceAndAblation.test_revised_d7_achieves_kappa3_on_all_paths) ... ok\ntest_table_D1_weak_recovery_collapses_total_cut_to_1 (test_appendix_bcd_validation.TestCorrection1And11ProvenanceAndAblation.test_table_D1_weak_recovery_collapses_total_cut_to_1) ... ok\ntest_cyclic_reduction_closure_and_empty_clutter_infinity (test_appendix_bcd_validation.TestCorrection3IndependentSolversAndMalformedInputs.test_cyclic_reduction_closure_and_empty_clutter_infinity) ... ok\ntest_malformed_inputs_rejected_fail_closed (test_appendix_bcd_validation.TestCorrection3IndependentSolversAndMalformedInputs.test_malformed_inputs_rejected_fail_closed) ... ok\ntest_proposition_B2_non_submodular_and_non_supermodular_counterexamples (test_appendix_bcd_validation.TestCorrection3IndependentSolversAndMalformedInputs.test_proposition_B2_non_submodular_and_non_supermodular_counterexamples) ... ok\ntest_randomized_50_hypergraphs_dual_solver_exact_agreement (test_appendix_bcd_validation.TestCorrection3IndependentSolversAndMalformedInputs.test_randomized_50_hypergraphs_dual_solver_exact_agreement) ... ok\ntest_example_C1_and_table_B1_and_utxo_sweep_regimes (test_appendix_bcd_validation.TestCorrection4And5AdaptiveMigrationAndUTXO.test_example_C1_and_table_B1_and_utxo_sweep_regimes) ... ok\ntest_c_unk_size2_preserves_eq_C10a_yet_collapses_kappa_to_2 (test_appendix_bcd_validation.TestCorrection6OpenWorldCounterexample.test_c_unk_size2_preserves_eq_C10a_yet_collapses_kappa_to_2) ... ok\ntest_exhaustive_quorum_thresholds_and_assumption_violations (test_appendix_bcd_validation.TestCorrection7ByzantineCheckpoints.test_exhaustive_quorum_thresholds_and_assumption_violations) ... ok\ntest_conjunctive_pre_migration_roots_not_disjunctive (test_appendix_bcd_validation.TestHistoricalAndEvidence.test_conjunctive_pre_migration_roots_not_disjunctive) ... ok\ntest_containment_controls_and_compromised_replacement (test_appendix_bcd_validation.TestHistoricalAndEvidence.test_containment_controls_and_compromised_replacement) ... ok\ntest_d7_missing_evidence_cannot_accept_and_unknown_component_rejected (test_appendix_bcd_validation.TestHistoricalAndEvidence.test_d7_missing_evidence_cannot_accept_and_unknown_component_rejected) ... ok\ntest_original_safety_fixture_paths_and_mathematical_rotation (test_appendix_bcd_validation.TestHistoricalAndEvidence.test_original_safety_fixture_paths_and_mathematical_rotation) ... ok\ntest_randomized_queries_export_inputs (test_appendix_bcd_validation.TestHistoricalAndEvidence.test_randomized_queries_export_inputs) ... ok\ntest_expected_queries (test_formal_verification.TestFormalVerification.test_expected_queries) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 1.023s\n\nOK",
+      "stdout": ""
+    },
+    "z3_v4": [
+      "unsat",
+      "unsat",
+      "sat",
+      "sat",
+      "unsat",
+      "sat",
+      "sat",
+      "unsat",
+      "unsat",
+      "sat",
+      "sat",
+      "sat"
+    ]
+  },
+  "classification": "Proposed / Modeled",
+  "environment": {
+    "node": "v24.3.0",
+    "platform": "macOS-26.7.4-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]",
+    "z3": "Z3 version 4.16.0 - 64 bit"
+  },
+  "phase7a": {
+    "historic_js": {
+      "stderr": "",
+      "stdout": "7/7 original JS baseline safety fixtures match every root, component and target."
+    },
+    "independent_references": {
+      "admissible_trajectories_scored": 1669,
+      "completion_queries": 1168,
+      "cut_and_witness_queries": 62720,
+      "f2_honest_overlap_minima_N6_to_N9": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "graphs": 1568,
+      "path_disjunction_queries": 320,
+      "quorum_grid_rows": 79,
+      "random_migration_scenarios": 72,
+      "seeded_cut_queries": 150,
+      "worst_case_budget_queries": 6272
+    },
+    "modeled_results": {
+      "D7_envelopes": {
+        "modeled_axioms_assumed_only": {
+          "C10a_under_budget": true,
+          "predicates": {
+            "AvailabilityValid": "UNKNOWN_OR_NOT_ESTABLISHED",
+            "ExposureBounded": "UNKNOWN_OR_NOT_ESTABLISHED",
+            "HardwareValid": "UNKNOWN_OR_NOT_ESTABLISHED",
+            "QuorumValid": "UNKNOWN_OR_NOT_ESTABLISHED",
+            "RecoveryValid": "UNKNOWN_OR_NOT_ESTABLISHED",
+            "StructuralSafe": "SATISFIED",
+            "TemporalSafe": "UNKNOWN_OR_NOT_ESTABLISHED",
+            "UncertaintyBounded": "UNKNOWN_OR_NOT_ESTABLISHED"
+          },
+          "uncertainty_lower": 3,
+          "verdict": "NOT_ESTABLISHED"
+        },
+        "realistic_unverified_external_gates": {
+          "C10a_under_budget": false,
+          "predicates": {
+            "AvailabilityValid": "UNKNOWN_OR_NOT_ESTABLISHED",
+            "ExposureBounded": "UNKNOWN_OR_NOT_ESTABLISHED",
+            "HardwareValid": "UNKNOWN_OR_NOT_ESTABLISHED",
+            "QuorumValid": "UNKNOWN_OR_NOT_ESTABLISHED",
+            "RecoveryValid": "UNKNOWN_OR_NOT_ESTABLISHED",
+            "StructuralSafe": "SATISFIED",
+            "TemporalSafe": "UNKNOWN_OR_NOT_ESTABLISHED",
+            "UncertaintyBounded": "VIOLATED"
+          },
+          "uncertainty_lower": 2,
+          "verdict": "REJECTED"
+        }
+      },
+      "dual_solver_agreements": 150,
+      "dual_solver_comparisons": 150,
+      "null_hypotheses": {
+        "H01": {
+          "criterion": "Adding Plane 1 does not raise the measured baseline cut over D0 (deterministic exact cut).",
+          "evidence": {
+            "D0_infra_cut": 1,
+            "D0_kappa_total": 1,
+            "D1_infra_cut": 1,
+            "D1_kappa_total": 1,
+            "infra_stratum_raised": false,
+            "note": "Compare the actual reported cuts; shared HSM/parser/L1 roots can retain kappa_total=1.",
+            "total_cut_raised": false
+          },
+          "verdict": "NOT_FALSIFIED_ON_KAPPA_TOTAL_NEGATIVE_RESULT_PRESERVED"
+        },
+        "H02": {
+          "criterion": "Plane 2 does not reduce restore-rollback failures.",
+          "evidence": {
+            "deterministic_rollback_and_inflation_eliminated_under_A1_A8": true,
+            "stochastic_fault_injection_executed": false
+          },
+          "verdict": "NOT_ESTABLISHED_DETERMINISTIC_CONTROL_ONLY"
+        },
+        "H03": {
+          "criterion": "Plane 3 does not change the common-mode collapse set (D2 vs D3, deterministic).",
+          "evidence": {
+            "D2_size1_collapse_set": [
+              [
+                "a_ECC"
+              ],
+              [
+                "d_attest_shared"
+              ],
+              [
+                "d_hsm_shared"
+              ],
+              [
+                "d_parser_shared"
+              ],
+              [
+                "d_prim_ecc"
+              ]
+            ],
+            "D3_size1_collapse_set": [
+              [
+                "a_ECC"
+              ],
+              [
+                "d_parser_shared"
+              ],
+              [
+                "d_prim_ecc"
+              ]
+            ],
+            "note": "Removes d_hsm_shared and d_attest_shared from the size-1 collapse set, while kappa_total remains 1 due to d_parser_shared and a_ECC.",
+            "reconstructed_singleton_collapse_changed": true,
+            "removed_roots": [
+              [
+                "d_attest_shared"
+              ],
+              [
+                "d_hsm_shared"
+              ]
+            ]
+          },
+          "verdict": "NOT_ESTABLISHED_RECONSTRUCTED_ABLATION_ONLY"
+        },
+        "H04": {
+          "criterion": "Plane 4 does not reduce cross-parser disagreement.",
+          "evidence": {
+            "D3_impl_cut": 1,
+            "D4_impl_cut": 3,
+            "note": "Standalone Python harness cannot measure live Python/Rust/Node.js parser disagreement; Plane 4 removes modeled d_parser_shared and d_canon_drift roots only."
+          },
+          "verdict": "NOT_ESTABLISHED_REQUIRES_MULTI_RUNTIME_PARSER_EXECUTION"
+        },
+        "H05": {
+          "criterion": "Plane 5 does not raise the per-family residual cut above that of D4 (deterministic).",
+          "evidence": {
+            "D4_math_cut_under_ECC_failure": 0,
+            "D5_math_cut_under_ECC_failure": 2,
+            "note": "Applies to governance paths with 3-family diversity; Layer-1 dominance (Prop. B.6) still caps D5 kappa_total({a_ECC}) at 0.",
+            "restricted_governance_cut_raised": true
+          },
+          "verdict": "NOT_ESTABLISHED_SINGLE_FAMILY_SUBSET_CONTROL"
+        },
+        "H06": {
+          "criterion": "D6 does not reduce J3 relative to D5.",
+          "evidence": {
+            "D5_classical_L1_unmigrated_50BTC_J3_sats_h": 600000000000,
+            "StageIII_confirmed_50BTC_J3_sats_h": 240000000000,
+            "stochastic_congestion_reorg_simulation_executed": false
+          },
+          "verdict": "NOT_ESTABLISHED_UNMATCHED_SCENARIOS"
+        }
+      },
+      "reconstructed_D0_D7_cuts": {
+        "D0": 1,
+        "D1": 1,
+        "D2": 1,
+        "D3": 1,
+        "D4": 1,
+        "D5": 1,
+        "D6": 2,
+        "D7": 3
+      }
+    },
+    "sha256": {
+      ".github/workflows/validation.yml": "0f94058c3b4bbabba4e85e6339480ecea68b04a5010396bd74ca82bf6e06e40d",
+      "appendix_bcd_validation_engine.py": "97e9908c71db5d3e314f36c2ea69d25e73730bfa050770c7d03db47bbe5bc1af",
+      "fixtures/original_js_safety.json": "b89814d25dfb8ee77d65068fbda7210180a58469799506e1bc7fdaeb0cf0a463",
+      "scripts/phase7a_legacy_repro.py": "fc27cfd22b7c3e62112129ce07575b51b89951e6a46c2e14e7b7882d50693b7e",
+      "scripts/phase7a_report.py": "b647f123a04162e0907e66c5a78bca58f0882899c5d7eb4988139eacaa773fbd",
+      "test_appendix_bcd_validation.py": "82ca5ee09dda2cd8901148414c331f9ef5ae64d1a221129df8d38b196fd08e94",
+      "test_formal_verification.py": "8e106a0d791c027a2960eda93c87cd43613173b42ba12e51fd74f60f375373fa",
+      "test_phase7a_audit.py": "7064aa0bfe0754c693e2b6e4848741ce712a3c8cae4885be3040363dcf813096",
+      "verification/phase7_appendix_cd_prospective_v4.smt2": "4a01d39a95756bc4471505c47f65ecedc90d9f61eb31d543eb4aebae1b7b06b4",
+      "verification/phase7a_transition_obligations.smt2": "45b2f207bbfb90247159158ab52e84ce7ea9dc284b57dbec759fde8b89b6cdbe"
+    },
+    "test_run": {
+      "stderr": "test_leave_one_plane_out_and_common_mode_collapse (test_appendix_bcd_validation.TestCorrection1And11ProvenanceAndAblation.test_leave_one_plane_out_and_common_mode_collapse) ... ok\ntest_reconstructed_d6_rotation_bottleneck_kappa2 (test_appendix_bcd_validation.TestCorrection1And11ProvenanceAndAblation.test_reconstructed_d6_rotation_bottleneck_kappa2) ... ok\ntest_revised_d7_achieves_kappa3_on_all_paths (test_appendix_bcd_validation.TestCorrection1And11ProvenanceAndAblation.test_revised_d7_achieves_kappa3_on_all_paths) ... ok\ntest_table_D1_weak_recovery_collapses_total_cut_to_1 (test_appendix_bcd_validation.TestCorrection1And11ProvenanceAndAblation.test_table_D1_weak_recovery_collapses_total_cut_to_1) ... ok\ntest_cyclic_reduction_closure_and_empty_clutter_infinity (test_appendix_bcd_validation.TestCorrection3IndependentSolversAndMalformedInputs.test_cyclic_reduction_closure_and_empty_clutter_infinity) ... ok\ntest_malformed_inputs_rejected_fail_closed (test_appendix_bcd_validation.TestCorrection3IndependentSolversAndMalformedInputs.test_malformed_inputs_rejected_fail_closed) ... ok\ntest_proposition_B2_non_submodular_and_non_supermodular_counterexamples (test_appendix_bcd_validation.TestCorrection3IndependentSolversAndMalformedInputs.test_proposition_B2_non_submodular_and_non_supermodular_counterexamples) ... ok\ntest_randomized_50_hypergraphs_dual_solver_exact_agreement (test_appendix_bcd_validation.TestCorrection3IndependentSolversAndMalformedInputs.test_randomized_50_hypergraphs_dual_solver_exact_agreement) ... ok\ntest_example_C1_and_table_B1_and_utxo_sweep_regimes (test_appendix_bcd_validation.TestCorrection4And5AdaptiveMigrationAndUTXO.test_example_C1_and_table_B1_and_utxo_sweep_regimes) ... ok\ntest_c_unk_size2_preserves_eq_C10a_yet_collapses_kappa_to_2 (test_appendix_bcd_validation.TestCorrection6OpenWorldCounterexample.test_c_unk_size2_preserves_eq_C10a_yet_collapses_kappa_to_2) ... ok\ntest_exhaustive_quorum_thresholds_and_assumption_violations (test_appendix_bcd_validation.TestCorrection7ByzantineCheckpoints.test_exhaustive_quorum_thresholds_and_assumption_violations) ... ok\ntest_conjunctive_pre_migration_roots_not_disjunctive (test_appendix_bcd_validation.TestHistoricalAndEvidence.test_conjunctive_pre_migration_roots_not_disjunctive) ... ok\ntest_containment_controls_and_compromised_replacement (test_appendix_bcd_validation.TestHistoricalAndEvidence.test_containment_controls_and_compromised_replacement) ... ok\ntest_d7_missing_evidence_cannot_accept_and_unknown_component_rejected (test_appendix_bcd_validation.TestHistoricalAndEvidence.test_d7_missing_evidence_cannot_accept_and_unknown_component_rejected) ... ok\ntest_original_safety_fixture_paths_and_mathematical_rotation (test_appendix_bcd_validation.TestHistoricalAndEvidence.test_original_safety_fixture_paths_and_mathematical_rotation) ... ok\ntest_randomized_queries_export_inputs (test_appendix_bcd_validation.TestHistoricalAndEvidence.test_randomized_queries_export_inputs) ... ok\ntest_expected_queries (test_formal_verification.TestFormalVerification.test_expected_queries) ... ok\ntest_phase7a_obligations_and_mutations (test_formal_verification.TestFormalVerification.test_phase7a_obligations_and_mutations) ... ok\ntest_checkpoint_selection_requires_distinct_ids_and_unique_tuples (test_phase7a_audit.TestCounterexamples.test_checkpoint_selection_requires_distinct_ids_and_unique_tuples) ... ok\ntest_empty_clutter_is_infinite_throughout_migration (test_phase7a_audit.TestCounterexamples.test_empty_clutter_is_infinite_throughout_migration) ... ok\ntest_end_to_end_keeps_unmatched_nulls_unresolved (test_phase7a_audit.TestCounterexamples.test_end_to_end_keeps_unmatched_nulls_unresolved) ... ok\ntest_envelope_recomputes_cuts_and_fails_closed_on_evidence (test_phase7a_audit.TestCounterexamples.test_envelope_recomputes_cuts_and_fails_closed_on_evidence) ... ok\ntest_envelope_requires_c10a_even_at_floor_one (test_phase7a_audit.TestCounterexamples.test_envelope_requires_c10a_even_at_floor_one) ... ok\ntest_mathematical_compromise_does_not_imply_replica_outage (test_phase7a_audit.TestCounterexamples.test_mathematical_compromise_does_not_imply_replica_outage) ... ok\ntest_open_world_unknown_root_is_fresh (test_phase7a_audit.TestCounterexamples.test_open_world_unknown_root_is_fresh) ... ok\ntest_release_uses_restored_cut_and_retains_l1_exposure (test_phase7a_audit.TestCounterexamples.test_release_uses_restored_cut_and_retains_l1_exposure) ... ok\ntest_remediation_requires_declared_incoming_transition (test_phase7a_audit.TestCounterexamples.test_remediation_requires_declared_incoming_transition) ... ok\ntest_uncertainty_condition_under_budget_not_only_empty_failure (test_phase7a_audit.TestCounterexamples.test_uncertainty_condition_under_budget_not_only_empty_failure) ... ok\ntest_unique_utxo_exposure_can_exclude_unrelated_takeover_path (test_phase7a_audit.TestCounterexamples.test_unique_utxo_exposure_can_exclude_unrelated_takeover_path) ... ok\ntest_unknown_cut_query_rejected_before_early_returns (test_phase7a_audit.TestCounterexamples.test_unknown_cut_query_rejected_before_early_returns) ... ok\ntest_exhaustive_cut_witnesses_and_worst_case (test_phase7a_audit.TestIndependentReference.test_exhaustive_cut_witnesses_and_worst_case) ... ok\ntest_migration_trajectory_oracle_and_optimizer_witnesses (test_phase7a_audit.TestIndependentReference.test_migration_trajectory_oracle_and_optimizer_witnesses) ... ok\ntest_path_disjunction_and_open_world_completions (test_phase7a_audit.TestIndependentReference.test_path_disjunction_and_open_world_completions) ... ok\ntest_quorum_model_against_identity_intersections (test_phase7a_audit.TestIndependentReference.test_quorum_model_against_identity_intersections) ... ok\ntest_reference_detects_a_shared_closure_mutation (test_phase7a_audit.TestIndependentReference.test_reference_detects_a_shared_closure_mutation) ... ok\n\n----------------------------------------------------------------------\nRan 35 tests in 3.534s\n\nOK",
+      "stdout": ""
+    },
+    "z3_phase7a": {
+      "bounded-d1-equivalence": "unsat",
+      "bounded-d1-nonvacuity": "sat",
+      "bounded-d1-omitted-path-mutation": "sat",
+      "bounded-d1-weakest-path": "unsat",
+      "commit-binding-mutation": "sat",
+      "commit-matching-durable-acks": "unsat",
+      "commit-reachable": "sat",
+      "modeled-restart-preserves-lock": "unsat",
+      "release-epoch-mutation": "sat",
+      "release-reachable-with-residual-l1-exposure": "sat",
+      "release-revocation-state-mutation": "sat",
+      "release-state-safety": "unsat",
+      "restart-durability-mutation": "sat",
+      "restore-forward-reachable": "sat",
+      "restore-history-mutation": "sat",
+      "restore-monotonic-and-digest": "unsat",
+      "wallet-release-cannot-clear-l1": "unsat"
+    },
+    "z3_v4": [
+      "unsat",
+      "unsat",
+      "sat",
+      "sat",
+      "unsat",
+      "sat",
+      "sat",
+      "unsat",
+      "unsat",
+      "sat",
+      "sat",
+      "sat"
+    ]
+  },
+  "seeds": {
+    "historical_cross_solver": 20261211,
+    "phase7a_random_controls": 20261212
+  }
+}

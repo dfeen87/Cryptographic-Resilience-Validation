@@ -1,0 +1,95 @@
+Python 3.14.6
+v24.3.0
+Z3 version 4.16.0 - 64 bit
+7/7 original JS baseline safety fixtures match every root, component and target.
+test_leave_one_plane_out_and_common_mode_collapse (test_appendix_bcd_validation.TestCorrection1And11ProvenanceAndAblation.test_leave_one_plane_out_and_common_mode_collapse) ... ok
+test_reconstructed_d6_rotation_bottleneck_kappa2 (test_appendix_bcd_validation.TestCorrection1And11ProvenanceAndAblation.test_reconstructed_d6_rotation_bottleneck_kappa2) ... ok
+test_revised_d7_achieves_kappa3_on_all_paths (test_appendix_bcd_validation.TestCorrection1And11ProvenanceAndAblation.test_revised_d7_achieves_kappa3_on_all_paths) ... ok
+test_table_D1_weak_recovery_collapses_total_cut_to_1 (test_appendix_bcd_validation.TestCorrection1And11ProvenanceAndAblation.test_table_D1_weak_recovery_collapses_total_cut_to_1) ... ok
+test_cyclic_reduction_closure_and_empty_clutter_infinity (test_appendix_bcd_validation.TestCorrection3IndependentSolversAndMalformedInputs.test_cyclic_reduction_closure_and_empty_clutter_infinity) ... ok
+test_malformed_inputs_rejected_fail_closed (test_appendix_bcd_validation.TestCorrection3IndependentSolversAndMalformedInputs.test_malformed_inputs_rejected_fail_closed) ... ok
+test_proposition_B2_non_submodular_and_non_supermodular_counterexamples (test_appendix_bcd_validation.TestCorrection3IndependentSolversAndMalformedInputs.test_proposition_B2_non_submodular_and_non_supermodular_counterexamples) ... ok
+test_randomized_50_hypergraphs_dual_solver_exact_agreement (test_appendix_bcd_validation.TestCorrection3IndependentSolversAndMalformedInputs.test_randomized_50_hypergraphs_dual_solver_exact_agreement) ... ok
+test_example_C1_and_table_B1_and_utxo_sweep_regimes (test_appendix_bcd_validation.TestCorrection4And5AdaptiveMigrationAndUTXO.test_example_C1_and_table_B1_and_utxo_sweep_regimes) ... ok
+test_c_unk_size2_preserves_eq_C10a_yet_collapses_kappa_to_2 (test_appendix_bcd_validation.TestCorrection6OpenWorldCounterexample.test_c_unk_size2_preserves_eq_C10a_yet_collapses_kappa_to_2) ... ok
+test_exhaustive_quorum_thresholds_and_assumption_violations (test_appendix_bcd_validation.TestCorrection7ByzantineCheckpoints.test_exhaustive_quorum_thresholds_and_assumption_violations) ... ok
+test_conjunctive_pre_migration_roots_not_disjunctive (test_appendix_bcd_validation.TestHistoricalAndEvidence.test_conjunctive_pre_migration_roots_not_disjunctive) ... ok
+test_containment_controls_and_compromised_replacement (test_appendix_bcd_validation.TestHistoricalAndEvidence.test_containment_controls_and_compromised_replacement) ... ok
+test_d7_missing_evidence_cannot_accept_and_unknown_component_rejected (test_appendix_bcd_validation.TestHistoricalAndEvidence.test_d7_missing_evidence_cannot_accept_and_unknown_component_rejected) ... ok
+test_original_safety_fixture_paths_and_mathematical_rotation (test_appendix_bcd_validation.TestHistoricalAndEvidence.test_original_safety_fixture_paths_and_mathematical_rotation) ... ok
+test_randomized_queries_export_inputs (test_appendix_bcd_validation.TestHistoricalAndEvidence.test_randomized_queries_export_inputs) ... ok
+test_expected_queries (test_formal_verification.TestFormalVerification.test_expected_queries) ... ok
+test_phase7a_obligations_and_mutations (test_formal_verification.TestFormalVerification.test_phase7a_obligations_and_mutations) ... ok
+test_checkpoint_selection_requires_distinct_ids_and_unique_tuples (test_phase7a_audit.TestCounterexamples.test_checkpoint_selection_requires_distinct_ids_and_unique_tuples) ... ok
+test_empty_clutter_is_infinite_throughout_migration (test_phase7a_audit.TestCounterexamples.test_empty_clutter_is_infinite_throughout_migration) ... ok
+test_end_to_end_keeps_unmatched_nulls_unresolved (test_phase7a_audit.TestCounterexamples.test_end_to_end_keeps_unmatched_nulls_unresolved) ... ok
+test_envelope_recomputes_cuts_and_fails_closed_on_evidence (test_phase7a_audit.TestCounterexamples.test_envelope_recomputes_cuts_and_fails_closed_on_evidence) ... ok
+test_envelope_requires_c10a_even_at_floor_one (test_phase7a_audit.TestCounterexamples.test_envelope_requires_c10a_even_at_floor_one) ... ok
+test_mathematical_compromise_does_not_imply_replica_outage (test_phase7a_audit.TestCounterexamples.test_mathematical_compromise_does_not_imply_replica_outage) ... ok
+test_open_world_unknown_root_is_fresh (test_phase7a_audit.TestCounterexamples.test_open_world_unknown_root_is_fresh) ... ok
+test_release_uses_restored_cut_and_retains_l1_exposure (test_phase7a_audit.TestCounterexamples.test_release_uses_restored_cut_and_retains_l1_exposure) ... ok
+test_remediation_requires_declared_incoming_transition (test_phase7a_audit.TestCounterexamples.test_remediation_requires_declared_incoming_transition) ... ok
+test_uncertainty_condition_under_budget_not_only_empty_failure (test_phase7a_audit.TestCounterexamples.test_uncertainty_condition_under_budget_not_only_empty_failure) ... ok
+test_unique_utxo_exposure_can_exclude_unrelated_takeover_path (test_phase7a_audit.TestCounterexamples.test_unique_utxo_exposure_can_exclude_unrelated_takeover_path) ... ok
+test_unknown_cut_query_rejected_before_early_returns (test_phase7a_audit.TestCounterexamples.test_unknown_cut_query_rejected_before_early_returns) ... ok
+test_exhaustive_cut_witnesses_and_worst_case (test_phase7a_audit.TestIndependentReference.test_exhaustive_cut_witnesses_and_worst_case) ... ok
+test_migration_trajectory_oracle_and_optimizer_witnesses (test_phase7a_audit.TestIndependentReference.test_migration_trajectory_oracle_and_optimizer_witnesses) ... ok
+test_path_disjunction_and_open_world_completions (test_phase7a_audit.TestIndependentReference.test_path_disjunction_and_open_world_completions) ... ok
+test_quorum_model_against_identity_intersections (test_phase7a_audit.TestIndependentReference.test_quorum_model_against_identity_intersections) ... ok
+test_reference_detects_a_shared_closure_mutation (test_phase7a_audit.TestIndependentReference.test_reference_detects_a_shared_closure_mutation) ... ok
+test_empty_zero_and_typed_terms (test_phase7b.TestMathematics.test_empty_zero_and_typed_terms) ... ok
+test_generalized_threshold_and_partial_overlap (test_phase7b.TestMathematics.test_generalized_threshold_and_partial_overlap) ... ok
+test_new_path_can_make_hardening_worse (test_phase7b.TestMathematics.test_new_path_can_make_hardening_worse) ... ok
+test_smt_mathematical_controls (test_phase7b.TestMathematics.test_smt_mathematical_controls) ... ok
+test_three_independent_cut_formulations (test_phase7b.TestMathematics.test_three_independent_cut_formulations) ... ok
+test_constant_trace_floor_and_inclusion (test_phase7b.TestTemporal.test_constant_trace_floor_and_inclusion) ... ok
+test_settlement_and_exact_front (test_phase7b.TestTemporal.test_settlement_and_exact_front) ... ok
+test_cut_bounds_and_witness_count (test_phase7c.TestPhase7C.test_cut_bounds_and_witness_count) ... ok
+test_disjoint_optimizer_by_full_enumeration (test_phase7c.TestPhase7C.test_disjoint_optimizer_by_full_enumeration) ... ok
+test_interval_pair_cluster_weights (test_phase7c.TestPhase7C.test_interval_pair_cluster_weights) ... ok
+test_online_eligibility_offline_delay (test_phase7c.TestPhase7C.test_online_eligibility_offline_delay) ... ok
+test_certification_controls (test_phase7d.TestPhase7D.test_certification_controls) ... ok
+test_epoch_mutation_does_not_block_initial_recovery (test_phase7d.TestPhase7D.test_epoch_mutation_does_not_block_initial_recovery) ... ok
+test_frozen_registry_integrity (test_phase7d.TestPhase7D.test_frozen_registry_integrity) ... ok
+test_infinity_and_different_optimization_goals (test_phase7d.TestPhase7D.test_infinity_and_different_optimization_goals) ... ok
+test_pending_edge_requires_confirmation_and_has_no_duplicate_identity (test_phase7d.TestPhase7D.test_pending_edge_requires_confirmation_and_has_no_duplicate_identity) ... ok
+test_reference_journal_and_mutations (test_phase7d.TestPhase7D.test_reference_journal_and_mutations) ... ok
+test_right_boundary (test_phase7d.TestPhase7D.test_right_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 53 tests in 3.377s
+
+OK
+{'architecture': 84, 'hypergraphs': 200, 'migration': 32, 'plane_contrasts': 62, 'trajectories': 8}
+Verified Phase 7C dataset and source hashes
+Verified 54 registered outcomes and all archived hashes
+{
+  "source_sha256": "97e9908c71db5d3e314f36c2ea69d25e73730bfa050770c7d03db47bbe5bc1af",
+  "solver_cross_validation": {
+    "num_hypergraphs": 50,
+    "total_queries_cross_checked": 150,
+    "exact_agreements": 150
+  },
+  "D0_D7_kappa_total": {
+    "D0": 1,
+    "D1": 1,
+    "D2": 1,
+    "D3": 1,
+    "D4": 1,
+    "D5": 1,
+    "D6": 2,
+    "D7": 3
+  },
+  "D6_rotation_bottleneck_kappa": 2,
+  "D7_C_unk_2_counterexample_kappa": 2,
+  "eq_D12_realistic_D7": "REJECTED",
+  "eq_D12_modeled_D7": "NOT_ESTABLISHED",
+  "null_hypotheses": {
+    "H01": "NOT_FALSIFIED_ON_KAPPA_TOTAL_NEGATIVE_RESULT_PRESERVED",
+    "H02": "NOT_ESTABLISHED_DETERMINISTIC_CONTROL_ONLY",
+    "H03": "NOT_ESTABLISHED_RECONSTRUCTED_ABLATION_ONLY",
+    "H04": "NOT_ESTABLISHED_REQUIRES_MULTI_RUNTIME_PARSER_EXECUTION",
+    "H05": "NOT_ESTABLISHED_SINGLE_FAMILY_SUBSET_CONTROL",
+    "H06": "NOT_ESTABLISHED_UNMATCHED_SCENARIOS"
+  }
+}

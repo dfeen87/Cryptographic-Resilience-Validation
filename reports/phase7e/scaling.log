@@ -1,0 +1,3 @@
+experiments/phase7e_scale.py:350: FutureWarning: GzipFile was opened for writing, but this will change in future Python releases.  Specify the mode argument for opening it for writing.
+  with (output/f"{name}.jsonl.gz").open("wb") as raw,gzip.GzipFile(filename="",fileobj=raw,mtime=0) as f:
+Scaling complete {'cuts': 180, 'trajectories': 12, 'migration': 12}

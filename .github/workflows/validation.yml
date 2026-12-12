@@ -1,0 +1,76 @@
+name: Prospective computational validation
+on:
+  pull_request:
+  push:
+    branches: [main, "research/**"]
+permissions:
+  contents: read
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify historical JS fixtures
+        run: node scripts/check_original_js_fixtures.cjs
+      - name: Run modeled regression suite
+        run: |
+          set -o pipefail
+          python -m unittest -v test_appendix_bcd_validation test_phase7a_audit 2>&1 | tee regression.log
+      - name: Generate reproducible report
+        run: python appendix_bcd_validation_engine.py --seed 20261211 --summary-only --json-out validation_report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: modeled-validation
+          path: |
+            validation_report.json
+            regression.log
+          if-no-files-found: warn
+  formal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install mandatory Z3 CLI
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y z3
+          z3 --version
+      - name: Run formal verification
+        run: |
+          set -o pipefail
+          python -m unittest -v test_formal_verification test_phase7b test_phase7c test_phase7d test_phase7e 2>&1 | tee formal.log
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Generate Phase 7A audit report
+        run: python scripts/phase7a_report.py --output phase7a_report.json
+      - name: Verify archived Phase 7B dataset manifests
+        if: ${{ hashFiles('reports/phase7b/phase7b_run.json') != '' }}
+        run: python -m experiments.phase7b_run --verify --output-dir reports/phase7b
+      - name: Verify archived Phase 7C dataset manifests
+        if: ${{ hashFiles('reports/phase7c/manifest.json') != '' }}
+        run: python -m experiments.phase7c_run --verify --output-dir reports/phase7c
+      - name: Verify archived Phase 7D outcomes and source hashes
+        if: ${{ hashFiles('reports/phase7d/manifest.json') != '' }}
+        run: python -m experiments.phase7d_verify --verify --output-dir reports/phase7d
+      - name: Verify consolidated research artifact index
+        if: ${{ hashFiles('reports/phase7f/provenance.json') != '' }}
+        run: python -m experiments.phase7f_package verify
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: formal-verification
+          path: |
+            formal.log
+            phase7a_report.json

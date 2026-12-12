@@ -1,0 +1,16 @@
+{
+  "version": "7E.1",
+  "classification": "Proposed / Modeled",
+  "baseline": "94c78eab6bd2753024fd88c4d6dd7e0aa123a7ab",
+  "seeds": [79101, 79111, 79133],
+  "cut_sizes": [16, 64, 128, 256, 512],
+  "cut_families": ["sparse", "dense", "clustered", "hierarchical", "overlap", "cover_blocks"],
+  "cut_candidate_cap": 6000,
+  "smt_query_ms": 420,
+  "solver_process_seconds": 4,
+  "worker_seconds": 15,
+  "trajectory_regimes": [[4, 1, 3], [6, 1, 5], [6, 2, 5], [7, 2, 7]],
+  "trajectory_cap": 24000,
+  "migration_regimes": [[3, 4], [4, 5], [5, 6], [6, 6]],
+  "migration_cap": 16000
+}

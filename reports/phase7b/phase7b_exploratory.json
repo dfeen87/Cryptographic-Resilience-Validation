@@ -1,0 +1,306 @@
+{
+  "addendum": "7B.E1",
+  "classification": "Exploratory / Proposed / Modeled",
+  "declared_remediations": {
+    "2": [
+      "a",
+      "b"
+    ]
+  },
+  "results": {
+    "persistent": {
+      "J1_J2_J3": [
+        1,
+        2,
+        1000
+      ],
+      "J2_J3_optimizer_overlap": 0,
+      "admissible": 25,
+      "optimizers": [
+        [
+          [],
+          [],
+          [
+            "e"
+          ],
+          [
+            "e"
+          ]
+        ],
+        [
+          [
+            "a"
+          ],
+          [
+            "a"
+          ],
+          [
+            "a"
+          ],
+          [
+            "a"
+          ]
+        ],
+        [
+          [],
+          [],
+          [
+            "e"
+          ],
+          [
+            "e"
+          ]
+        ]
+      ]
+    },
+    "rate_limited": {
+      "J1_J2_J3": [
+        1,
+        2,
+        1000
+      ],
+      "J2_J3_optimizer_overlap": 0,
+      "admissible": 9,
+      "optimizers": [
+        [
+          [
+            "a"
+          ],
+          [
+            "a"
+          ],
+          [],
+          []
+        ],
+        [
+          [
+            "a"
+          ],
+          [
+            "a"
+          ],
+          [],
+          []
+        ],
+        [
+          [
+            "e"
+          ],
+          [
+            "e"
+          ],
+          [
+            "e"
+          ],
+          [
+            "e"
+          ]
+        ]
+      ]
+    },
+    "remediated": {
+      "J1_J2_J3": [
+        1,
+        3,
+        1000
+      ],
+      "J2_J3_optimizer_overlap": 4,
+      "admissible": 73,
+      "optimizers": [
+        [
+          [],
+          [],
+          [
+            "e"
+          ],
+          [
+            "e"
+          ]
+        ],
+        [
+          [
+            "a"
+          ],
+          [
+            "a"
+          ],
+          [
+            "e"
+          ],
+          [
+            "e"
+          ]
+        ],
+        [
+          [],
+          [],
+          [
+            "e"
+          ],
+          [
+            "e"
+          ]
+        ]
+      ]
+    },
+    "static_full": {
+      "J1_J2_J3": [
+        1,
+        2,
+        1000
+      ],
+      "J2_J3_optimizer_overlap": 0,
+      "admissible": 7,
+      "optimizers": [
+        [
+          [
+            "a"
+          ],
+          [
+            "a"
+          ],
+          [
+            "a"
+          ],
+          [
+            "a"
+          ]
+        ],
+        [
+          [
+            "a"
+          ],
+          [
+            "a"
+          ],
+          [
+            "a"
+          ],
+          [
+            "a"
+          ]
+        ],
+        [
+          [
+            "e"
+          ],
+          [
+            "e"
+          ],
+          [
+            "e"
+          ],
+          [
+            "e"
+          ]
+        ]
+      ]
+    },
+    "unrestricted_mobile": {
+      "J1_J2_J3": [
+        1,
+        3,
+        1000
+      ],
+      "J2_J3_optimizer_overlap": 56,
+      "admissible": 2401,
+      "optimizers": [
+        [
+          [],
+          [],
+          [
+            "e"
+          ],
+          []
+        ],
+        [
+          [
+            "a"
+          ],
+          [
+            "a"
+          ],
+          [
+            "e"
+          ],
+          []
+        ],
+        [
+          [],
+          [],
+          [
+            "e"
+          ],
+          []
+        ]
+      ]
+    }
+  },
+  "stages": [
+    {
+      "assets": [],
+      "governance": [
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "hours": 1
+    },
+    {
+      "assets": [],
+      "governance": [
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "hours": 1
+    },
+    {
+      "assets": [
+        {
+          "cuts": [
+            [
+              "e",
+              "f"
+            ]
+          ],
+          "id": "incoming",
+          "sats": 1000
+        }
+      ],
+      "governance": [
+        [
+          "c",
+          "d",
+          "e"
+        ]
+      ],
+      "hours": 1
+    },
+    {
+      "assets": [
+        {
+          "cuts": [
+            [
+              "a",
+              "c",
+              "e"
+            ]
+          ],
+          "id": "successor",
+          "sats": 1000
+        }
+      ],
+      "governance": [
+        [
+          "c",
+          "d",
+          "e"
+        ]
+      ],
+      "hours": 1
+    }
+  ]
+}

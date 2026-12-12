@@ -1,0 +1,319 @@
+[
+  {
+    "obligation": {
+      "id": "I-history-weak",
+      "method": "unstrengthened_induction_attempt",
+      "expected": "sat",
+      "case": "weak_history"
+    },
+    "status": "sat",
+    "row": 18
+  },
+  {
+    "obligation": {
+      "id": "C-wallet-safe-layer1",
+      "method": "counterexample",
+      "expected": "sat",
+      "case": "layer1_gap",
+      "path": [
+        "fault"
+      ]
+    },
+    "status": "sat",
+    "row": 29
+  },
+  {
+    "obligation": {
+      "id": "C-unknown-dependency",
+      "method": "counterexample",
+      "expected": "sat",
+      "case": "gov_break",
+      "path": [
+        "fault",
+        "reveal",
+        "execute"
+      ],
+      "family": "mobile",
+      "budget": 2
+    },
+    "status": "sat",
+    "row": 30
+  },
+  {
+    "obligation": {
+      "id": "C-recovered-exposure",
+      "method": "counterexample",
+      "expected": "sat",
+      "case": "exposed_live",
+      "path": [
+        "fault",
+        "latch",
+        "sync0",
+        "sync1",
+        "release",
+        "tick"
+      ]
+    },
+    "status": "sat",
+    "row": 31
+  },
+  {
+    "obligation": {
+      "id": "M-omitted-path",
+      "method": "mutation",
+      "expected": "sat",
+      "case": "omitted",
+      "path": [
+        "idle"
+      ],
+      "mutation": "omitted"
+    },
+    "status": "sat",
+    "row": 32
+  },
+  {
+    "obligation": {
+      "id": "M-epoch",
+      "method": "mutation",
+      "expected": "sat",
+      "case": "bad_epoch",
+      "path": [
+        "latch",
+        "sync0",
+        "sync1",
+        "release",
+        "latch",
+        "sync0",
+        "sync1",
+        "release"
+      ],
+      "mutation": "epoch"
+    },
+    "status": "sat",
+    "row": 33
+  },
+  {
+    "obligation": {
+      "id": "M-missing-acks",
+      "method": "mutation",
+      "expected": "sat",
+      "case": "bad_commit",
+      "path": [
+        "prepare",
+        "authorize",
+        "commit"
+      ],
+      "mutation": "acks"
+    },
+    "status": "sat",
+    "row": 34
+  },
+  {
+    "obligation": {
+      "id": "M-nondurable-ack",
+      "method": "mutation",
+      "expected": "sat",
+      "case": "bad_durable",
+      "path": [
+        "prepare",
+        "authorize",
+        "ack"
+      ],
+      "mutation": "durability"
+    },
+    "status": "sat",
+    "row": 35
+  },
+  {
+    "obligation": {
+      "id": "M-checkpoint-fields",
+      "method": "mutation",
+      "expected": "sat",
+      "case": "bad_restore",
+      "path": [
+        "prepare",
+        "authorize",
+        "ack",
+        "ack",
+        "ack",
+        "commit",
+        "restore"
+      ],
+      "mutation": "fields"
+    },
+    "status": "sat",
+    "row": 36
+  },
+  {
+    "obligation": {
+      "id": "M-context",
+      "method": "mutation",
+      "expected": "sat",
+      "case": "bad_context",
+      "path": [
+        "prepare",
+        "authorize",
+        "ack",
+        "ack",
+        "ack",
+        "commit",
+        "restore"
+      ],
+      "mutation": "context"
+    },
+    "status": "sat",
+    "row": 37
+  },
+  {
+    "obligation": {
+      "id": "M-stale-restore",
+      "method": "mutation",
+      "expected": "sat",
+      "case": "bad_restore",
+      "path": [
+        "prepare",
+        "authorize",
+        "ack",
+        "ack",
+        "ack",
+        "commit",
+        "restore"
+      ],
+      "mutation": "stale"
+    },
+    "status": "sat",
+    "row": 38
+  },
+  {
+    "obligation": {
+      "id": "M-authorized-only",
+      "method": "mutation",
+      "expected": "sat",
+      "case": "bad_restore",
+      "path": [
+        "prepare",
+        "authorize",
+        "restore"
+      ],
+      "mutation": "auth_receipt"
+    },
+    "status": "sat",
+    "row": 39
+  },
+  {
+    "obligation": {
+      "id": "M-stale-revocation",
+      "method": "mutation",
+      "expected": "sat",
+      "case": "bad_release",
+      "path": [
+        "latch",
+        "sync0",
+        "release"
+      ],
+      "mutation": "revocation"
+    },
+    "status": "sat",
+    "row": 40
+  },
+  {
+    "obligation": {
+      "id": "M-compromised-recovery",
+      "method": "mutation",
+      "expected": "sat",
+      "case": "bad_recovery",
+      "path": [
+        "fault",
+        "latch",
+        "sync0",
+        "sync1",
+        "release"
+      ],
+      "mutation": "recovery"
+    },
+    "status": "sat",
+    "row": 41
+  },
+  {
+    "obligation": {
+      "id": "M-duplicated-lineage",
+      "method": "mutation",
+      "expected": "sat",
+      "case": "bad_lineage",
+      "path": [
+        "policy",
+        "txprepare",
+        "submit",
+        "confirm"
+      ],
+      "mutation": "duplicate"
+    },
+    "status": "sat",
+    "row": 42
+  },
+  {
+    "obligation": {
+      "id": "M-premature-settlement",
+      "method": "mutation",
+      "expected": "sat",
+      "case": "bad_lineage",
+      "path": [
+        "policy",
+        "txprepare",
+        "submit"
+      ],
+      "mutation": "premature"
+    },
+    "status": "sat",
+    "row": 43
+  },
+  {
+    "obligation": {
+      "id": "M-reset-exposure",
+      "method": "mutation",
+      "expected": "sat",
+      "case": "bad_exposure",
+      "path": [
+        "fault",
+        "tick",
+        "latch",
+        "sync0",
+        "sync1",
+        "release"
+      ],
+      "mutation": "reset_exposure"
+    },
+    "status": "sat",
+    "row": 44
+  },
+  {
+    "obligation": {
+      "id": "Q-mobile",
+      "method": "quorum_finite",
+      "expected": "sat",
+      "case": "mobile"
+    },
+    "status": "sat",
+    "row": 46
+  },
+  {
+    "obligation": {
+      "id": "Q-crash",
+      "method": "quorum_finite",
+      "expected": "sat",
+      "case": "crash"
+    },
+    "status": "sat",
+    "row": 47
+  },
+  {
+    "obligation": {
+      "id": "Q-disjoint",
+      "method": "quorum_finite",
+      "expected": "sat",
+      "case": "disjoint"
+    },
+    "status": "sat",
+    "row": 48
+  }
+]

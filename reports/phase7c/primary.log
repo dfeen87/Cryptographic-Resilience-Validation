@@ -1,0 +1,4 @@
+Structural inputs: 96
+Architecture cells: 2048
+Trajectory schedules and migration pairs: 32 64
+Verified {'structural': 96, 'architectures': 32, 'trajectories': 32, 'migration': 32, 'exploratory_limits': 96, 'adverse_registry': 138}

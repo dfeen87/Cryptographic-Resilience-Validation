@@ -1,0 +1,374 @@
+{
+  "classification": "Modeled / Prospective (Appendices B-D)",
+  "ablation_D0_D6": [
+    {
+      "config": "D0",
+      "stratum_vector_gov": {
+        "math": 1,
+        "prim": 1,
+        "impl": 1,
+        "infra": 1,
+        "auth": 1
+      },
+      "kappa_gov": 1,
+      "kappa_L1": 1,
+      "kappa_total": 1,
+      "kappa_total_under_ECC_fail": 0,
+      "kappa_L_remediation": 1,
+      "accept_eq_D12": false,
+      "sample_witnesses": [
+        [
+          "a_ECC"
+        ],
+        [
+          "d_admin_shared"
+        ],
+        [
+          "d_py_shared"
+        ]
+      ]
+    },
+    {
+      "config": "D1",
+      "stratum_vector_gov": {
+        "math": 1,
+        "prim": 1,
+        "impl": 1,
+        "infra": 3,
+        "auth": 3
+      },
+      "kappa_gov": 1,
+      "kappa_L1": 1,
+      "kappa_total": 1,
+      "kappa_total_under_ECC_fail": 0,
+      "kappa_L_remediation": 1,
+      "accept_eq_D12": false,
+      "sample_witnesses": [
+        [
+          "a_ECC"
+        ],
+        [
+          "d_hsm_shared"
+        ],
+        [
+          "d_parser_shared"
+        ]
+      ]
+    },
+    {
+      "config": "D2",
+      "stratum_vector_gov": {
+        "math": 1,
+        "prim": 1,
+        "impl": 1,
+        "infra": 3,
+        "auth": 3
+      },
+      "kappa_gov": 1,
+      "kappa_L1": 1,
+      "kappa_total": 1,
+      "kappa_total_under_ECC_fail": 0,
+      "kappa_L_remediation": 2,
+      "accept_eq_D12": false,
+      "sample_witnesses": [
+        [
+          "a_ECC"
+        ],
+        [
+          "d_hsm_shared"
+        ],
+        [
+          "d_parser_shared"
+        ]
+      ]
+    },
+    {
+      "config": "D3",
+      "stratum_vector_gov": {
+        "math": 1,
+        "prim": 1,
+        "impl": 1,
+        "infra": 3,
+        "auth": 3
+      },
+      "kappa_gov": 1,
+      "kappa_L1": 1,
+      "kappa_total": 1,
+      "kappa_total_under_ECC_fail": 0,
+      "kappa_L_remediation": 2,
+      "accept_eq_D12": false,
+      "sample_witnesses": [
+        [
+          "a_ECC"
+        ],
+        [
+          "d_parser_shared"
+        ],
+        [
+          "d_prim_ecc"
+        ]
+      ]
+    },
+    {
+      "config": "D4",
+      "stratum_vector_gov": {
+        "math": 1,
+        "prim": 1,
+        "impl": 3,
+        "infra": 3,
+        "auth": 3
+      },
+      "kappa_gov": 1,
+      "kappa_L1": 1,
+      "kappa_total": 1,
+      "kappa_total_under_ECC_fail": 0,
+      "kappa_L_remediation": 2,
+      "accept_eq_D12": false,
+      "sample_witnesses": [
+        [
+          "a_ECC"
+        ],
+        [
+          "d_prim_ecc"
+        ]
+      ]
+    },
+    {
+      "config": "D5",
+      "stratum_vector_gov": {
+        "math": 3,
+        "prim": 3,
+        "impl": 3,
+        "infra": 3,
+        "auth": 3
+      },
+      "kappa_gov": 3,
+      "kappa_L1": 1,
+      "kappa_total": 1,
+      "kappa_total_under_ECC_fail": 0,
+      "kappa_L_remediation": 2,
+      "accept_eq_D12": false,
+      "sample_witnesses": [
+        [
+          "a_ECC"
+        ]
+      ]
+    },
+    {
+      "config": "D6",
+      "stratum_vector_gov": {
+        "math": 3,
+        "prim": 3,
+        "impl": 3,
+        "infra": 3,
+        "auth": 3
+      },
+      "kappa_gov": 3,
+      "kappa_L1": 3,
+      "kappa_total": 3,
+      "kappa_total_under_ECC_fail": 2,
+      "kappa_L_remediation": 2,
+      "accept_eq_D12": true,
+      "sample_witnesses": [
+        [
+          "a_ECC",
+          "a_MLDSA",
+          "a_SLHDSA"
+        ],
+        [
+          "a_ECC",
+          "a_MLDSA",
+          "d_prim_SLHDSA"
+        ],
+        [
+          "a_ECC",
+          "a_SLHDSA",
+          "d_prim_MLDSA"
+        ]
+      ]
+    }
+  ],
+  "D6_common_mode_injections": {
+    "d_cloud_IAM": {
+      "kappa_total": 1,
+      "witnesses": [
+        [
+          "d_cloud_IAM"
+        ]
+      ]
+    },
+    "d_attest_shared": {
+      "kappa_total": 1,
+      "witnesses": [
+        [
+          "d_attest_shared"
+        ]
+      ]
+    },
+    "d_hsm_shared": {
+      "kappa_total": 1,
+      "witnesses": [
+        [
+          "d_hsm_shared"
+        ]
+      ]
+    },
+    "d_supply_chain": {
+      "kappa_total": 1,
+      "witnesses": [
+        [
+          "d_supply_chain"
+        ]
+      ]
+    }
+  },
+  "byzantine_witness_matrix": [
+    {
+      "scenario": "Nominal (f=0)",
+      "true_nonce": 42,
+      "unfiltered_max_N3": 42,
+      "hybrid_ord2_N3": 42,
+      "authenticated_dissemination_N4": 42,
+      "unauthenticated_masking_N5": 42
+    },
+    {
+      "scenario": "Single Byzantine inflation (honest Dom B)",
+      "true_nonce": 42,
+      "unfiltered_max_N3": 999999,
+      "hybrid_ord2_N3": 42,
+      "authenticated_dissemination_N4": 42,
+      "unauthenticated_masking_N5": 42
+    },
+    {
+      "scenario": "Compromised Dom B (floor=0) + 1 honest outage",
+      "true_nonce": 42,
+      "unfiltered_max_N3": 42,
+      "hybrid_ord2_N3": 41,
+      "authenticated_dissemination_N4": 42,
+      "unauthenticated_masking_N5": 42
+    },
+    {
+      "scenario": "Compromised Dom B (floor=999999) + 1 Byzantine witness",
+      "true_nonce": 42,
+      "unfiltered_max_N3": 999999,
+      "hybrid_ord2_N3": 999999,
+      "authenticated_dissemination_N4": 42,
+      "unauthenticated_masking_N5": 42
+    }
+  ],
+  "adaptive_migration": {
+    "trajectories": [
+      {
+        "strategy": "A. Drop-Before-Add (Table B1; sweep at t=3)",
+        "J1_snapshot": 0,
+        "J1_state_augmented": 0,
+        "J2_hours": 72.0,
+        "J3_BTC_hours": 7200.0,
+        "stage_cuts": [
+          1,
+          0,
+          1,
+          2,
+          2
+        ],
+        "stage_V_exp_BTC": [
+          100.0,
+          100.0,
+          100.0,
+          0,
+          0
+        ]
+      },
+      {
+        "strategy": "B. Make-Before-Break + Legacy u1 Unswept (Prop. B.4)",
+        "J1_snapshot": 2,
+        "J1_state_augmented": 0,
+        "J2_hours": 120.0,
+        "J3_BTC_hours": 7200.0,
+        "stage_cuts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_V_exp_BTC": [
+          100.0,
+          50.0,
+          50.0,
+          50.0,
+          50.0
+        ]
+      },
+      {
+        "strategy": "C. Make-Before-Break + Smallest-First Sweep",
+        "J1_snapshot": 2,
+        "J1_state_augmented": 1,
+        "J2_hours": 96.0,
+        "J3_BTC_hours": 7800.0,
+        "stage_cuts": [
+          1,
+          1,
+          1,
+          1,
+          3
+        ],
+        "stage_V_exp_BTC": [
+          100.0,
+          95.0,
+          80.0,
+          50.0,
+          0
+        ]
+      },
+      {
+        "strategy": "D. Make-Before-Break + Largest-First Sweep",
+        "J1_snapshot": 2,
+        "J1_state_augmented": 1,
+        "J2_hours": 96.0,
+        "J3_BTC_hours": 4200.0,
+        "stage_cuts": [
+          1,
+          1,
+          1,
+          1,
+          3
+        ],
+        "stage_V_exp_BTC": [
+          100.0,
+          50.0,
+          20.0,
+          5.0,
+          0
+        ]
+      },
+      {
+        "strategy": "E. Make-Before-Break + Stage-1 Batch Sweep",
+        "J1_snapshot": 2,
+        "J1_state_augmented": 2,
+        "J2_hours": 24.0,
+        "J3_BTC_hours": 2400.0,
+        "stage_cuts": [
+          1,
+          2,
+          2,
+          3,
+          3
+        ],
+        "stage_V_exp_BTC": [
+          100.0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "example_C1": {
+      "J1_static": 1,
+      "J1_adapt": 1,
+      "J2_static": 1,
+      "J2_adapt": 3
+    }
+  }
+}

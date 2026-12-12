@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dual-Boundary Cryptographic Resilience Simulator (Appendices B–D)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bg: '#0b0f17',
+            panel: '#131a26',
+            panel2: '#182130',
+            border: '#1f2937',
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0b0f17;
+      color: #e2e8f0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .panel {
+      background-color: #131a26;
+      border: 1px solid #1f2937;
+      border-radius: 0.75rem;
+    }
+    .panel-inner {
+      background-color: #0f1520;
+      border: 1px solid #1e293b;
+      border-radius: 0.5rem;
+    }
+    /* Custom range slider */
+    input[type="range"] {
+      accent-color: #38bdf8;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f17;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    .tab-btn {
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background-color: #1e293b;
+      color: #38bdf8;
+      border-color: #38bdf8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- CRITICAL EPISTEMIC STATUS BANNER -->
+  <div class="bg-amber-950/50 border-b border-amber-500/30 px-4 py-2 text-xs text-amber-200/90 flex items-center gap-2.5">
+    <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold tracking-wider uppercase bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0 mono">
+      Modeled / Proposed
+    </span>
+    <p class="leading-relaxed">
+      <strong class="text-amber-200">MODELED / PROPOSED SIMULATION SANDBOX</strong> — Implements formal models from Appendices B–D (exact hitting-set solver, Byzantine quorum estimators, adaptive migration metrics <em>J</em><sub>1</sub>/<em>J</em><sub>2</sub>/<em>J</em><sub>3</sub>, and Eq. (D.12) acceptance envelope). Illustrative modeled evaluation; does not establish observed prototype results or operational deployment resilience (<span class="mono">κ<sub>deploy</sub></span> remains <em>unknown</em>).
+    </p>
+  </div>
+
+  <!-- HEADER -->
+  <header class="border-b border-slate-800 bg-[#0e1420]/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div>
+        <h1 class="text-lg sm:text-xl font-semibold tracking-tight text-slate-100 flex items-center gap-2">
+          <svg class="w-5 h-5 text-sky-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+          Dual-Boundary Cryptographic Resilience Simulator <span class="text-slate-400 font-normal text-sm hidden sm:inline">(Appendices B–D)</span>
+        </h1>
+        <p class="text-xs text-slate-400 mt-0.5">
+          Post-Quantum Hybrid Bitcoin Wallet Governance • Exact Minimum Hitting Set, Byzantine Quorums &amp; Adaptive Migration Workbench
+        </p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btnExportJson" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-500/15 text-sky-300 border border-sky-500/40 hover:bg-sky-500/25 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          Export JSON Report
+        </button>
+      </div>
+    </div>
+
+    <!-- 3-TAB NAVIGATION -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex gap-2 overflow-x-auto pb-2.5">
+      <button data-tab="tab1" class="tab-btn active px-3.5 py-2 rounded-lg text-xs font-medium border border-slate-700/80 text-slate-300 hover:text-slate-100 whitespace-nowrap cursor-pointer">
+        1. Dual-Boundary Hypergraph &amp; D0–D6 Ablation
+      </button>
+      <button data-tab="tab2" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-medium border border-slate-700/80 text-slate-300 hover:text-slate-100 whitespace-nowrap cursor-pointer">
+        2. Byzantine Witness Watermark Aggregation
+      </button>
+      <button data-tab="tab3" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-medium border border-slate-700/80 text-slate-300 hover:text-slate-100 whitespace-nowrap cursor-pointer">
+        3. Adaptive Migration &amp; Asset-Weighted Exposure
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: DUAL-BOUNDARY HYPERGRAPH & D0–D6 ABLATION                      -->
+    <!-- ===================================================================== -->
+    <section id="tab1" class="tab-panel space-y-5">
+      <!-- KPI STRIP -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="panel p-3.5">
+          <div class="text-[11px] text-slate-400">Baseline Cut <span class="mono">κ<sub>S</sub><sup>total</sup>(∅)</span></div>
+          <div id="kpiBaseCut" class="text-2xl font-bold mono mt-1 text-slate-100">—</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">Exact min over 𝒫</div>
+        </div>
+        <div class="panel p-3.5">
+          <div class="text-[11px] text-slate-400">Residual Cut <span class="mono">κ<sub>S</sub><sup>total</sup>(F)</span></div>
+          <div id="kpiResCut" class="text-2xl font-bold mono mt-1 text-slate-100">—</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">Conditional on F</div>
+        </div>
+        <div class="panel p-3.5">
+          <div class="text-[11px] text-slate-400">Open-World <span class="mono"><u>κ</u><sub>S</sub>(F; C<sub>unk</sub>)</span></div>
+          <div id="kpiOpenCut" class="text-2xl font-bold mono mt-1 text-slate-100">—</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">Eqs. (C.10)–(C.10a)</div>
+        </div>
+        <div class="panel p-3.5">
+          <div class="text-[11px] text-slate-400">Availability <span class="mono">κ<sub>L</sub>(U)</span></div>
+          <div id="kpiAvailCut" class="text-2xl font-bold mono mt-1 text-slate-100">—</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">Eq. (B.6) / Prop. B.3</div>
+        </div>
+        <div class="panel p-3.5">
+          <div class="text-[11px] text-slate-400">Theorem D.1 Check</div>
+          <div id="kpiThmD1" class="text-sm font-bold mono mt-1.5">—</div>
+          <div id="kpiThmD1Sub" class="text-[10px] text-slate-500 mt-1 mono">k<sub>base</sub> ≥ k<sub>min</sub> + b</div>
+        </div>
+        <div class="panel p-3.5">
+          <div class="text-[11px] text-slate-400">Exact Solver Runtime</div>
+          <div id="kpiRuntime" class="text-2xl font-bold mono mt-1 text-sky-400">—</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">Iterative-deepening MHS</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- LEFT CONTROLS -->
+        <div class="lg:col-span-4 space-y-4">
+          <!-- Preset Architecture Selector -->
+          <div class="panel p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-semibold text-slate-100">Architecture Preset (D0–D6)</h2>
+              <span class="text-[10px] mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">Table D4</span>
+            </div>
+            <select id="archPreset" class="w-full bg-[#0f1520] border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-sky-500">
+              <option value="D0">D0: Baseline Shared-Host (v10.5.0 / v10.8.0 localhost)</option>
+              <option value="D1">D1: Separated Domains + Plane 1 (3-of-4 BFT Quorum)</option>
+              <option value="D2">D2: D1 + Plane 2 (Replicated State &amp; 3-Stage Checkpoints)</option>
+              <option value="D3">D3: D2 + Plane 3 (Heterogeneous RATS HSMs, RFC 9334)</option>
+              <option value="D4">D4: D3 + Plane 4 (Hybrid TLS RFC 10024 + Rust/Node PSBT)</option>
+              <option value="D5">D5: D4 + Plane 5 (ECC+ML-DSA+SLH-DSA + UTXO Sweep)</option>
+              <option value="D6" selected>D6: D5 + Stage III Layer-1 Hybrid PQ Consensus Scripts</option>
+            </select>
+            <p id="archDesc" class="text-xs text-slate-400 leading-relaxed"></p>
+          </div>
+
+          <!-- Budget & Threshold Sliders -->
+          <div class="panel p-4 space-y-3.5">
+            <h2 class="text-sm font-semibold text-slate-100">Theorem D.1 Parameters</h2>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-300">Root Compromise Budget <span class="mono text-sky-400">b</span></span>
+                <span id="valBudgetB" class="mono font-semibold text-sky-300">1</span>
+              </div>
+              <input id="sliderB" type="range" min="0" max="2" step="1" value="1" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-300">Required Residual Cut <span class="mono text-sky-400">k<sub>min</sub></span></span>
+                <span id="valKMin" class="mono font-semibold text-sky-300">2</span>
+              </div>
+              <input id="sliderKMin" type="range" min="1" max="3" step="1" value="2" class="w-full" />
+            </div>
+          </div>
+
+          <!-- Assumed Failure Set F -->
+          <div class="panel p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-semibold text-slate-100">Assumed Failure Set <span class="mono text-sky-400">F</span></h2>
+              <span class="text-[10px] mono text-slate-400">ℛ<sub>math</sub></span>
+            </div>
+            <label class="flex items-center gap-2.5 text-xs text-slate-300 cursor-pointer">
+              <input type="checkbox" id="chkEcc" class="rounded bg-slate-800 border-slate-600 text-rose-500 focus:ring-rose-500" />
+              <span><span class="mono text-rose-300">a<sub>ECC</sub></span> — Classical secp256k1 / ECDSA break</span>
+            </label>
+            <label class="flex items-center gap-2.5 text-xs text-slate-300 cursor-pointer">
+              <input type="checkbox" id="chkMldsa" class="rounded bg-slate-800 border-slate-600 text-rose-500 focus:ring-rose-500" />
+              <span><span class="mono text-amber-300">a<sub>ML-DSA</sub></span> — Module-lattice (FIPS 204) break</span>
+            </label>
+            <label class="flex items-center gap-2.5 text-xs text-slate-300 cursor-pointer">
+              <input type="checkbox" id="chkSlhdsa" class="rounded bg-slate-800 border-slate-600 text-rose-500 focus:ring-rose-500" />
+              <span><span class="mono text-amber-300">a<sub>SLH-DSA</sub></span> — Hash-based (FIPS 205) break</span>
+            </label>
+          </div>
+
+          <!-- Common-Mode Root Injection -->
+          <div class="panel p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-semibold text-slate-100">Common-Mode Root Injection</h2>
+              <span class="text-[10px] mono text-slate-400">Table A3</span>
+            </div>
+            <div class="space-y-2 text-xs text-slate-300">
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" id="injWs" class="rounded bg-slate-800 border-slate-600" />
+                <span><span class="mono text-rose-300">d<sub>ws</sub></span> — Shared Workstation / OS Kernel</span>
+              </label>
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" id="injIam" class="rounded bg-slate-800 border-slate-600" />
+                <span><span class="mono text-rose-300">d<sub>cloud_IAM</sub></span> — Shared Cloud IAM Control Plane</span>
+              </label>
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" id="injSupply" class="rounded bg-slate-800 border-slate-600" />
+                <span><span class="mono text-rose-300">d<sub>supply_chain</sub></span> — Shared Software Supply Chain</span>
+              </label>
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" id="injAdmin" class="rounded bg-slate-800 border-slate-600" />
+                <span><span class="mono text-rose-300">d<sub>admin_shared</sub></span> — Shared Administrator / Operator</span>
+              </label>
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" id="injHsm" class="rounded bg-slate-800 border-slate-600" />
+                <span><span class="mono text-rose-300">d<sub>hsm_shared</sub></span> — Shared HSM Vendor / RATS Root</span>
+              </label>
+              <label class="flex items-center gap-2.5 cursor-pointer pt-1 border-t border-slate-800">
+                <input type="checkbox" id="injCanon" class="rounded bg-slate-800 border-slate-600" />
+                <span><span class="mono text-amber-300">d<sub>canon</sub></span> — Cross-Runtime Serialization Drift (<span class="mono">κ<sub>L</sub> ≤ 1</span>)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Open-World Unaudited Set C_unk -->
+          <div class="panel p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-semibold text-slate-100">Open-World Unaudited Set <span class="mono text-sky-400">C<sub>unk</sub></span></h2>
+              <span class="text-[10px] mono text-slate-400">Eq. (C.10)</span>
+            </div>
+            <select id="selCunk" class="w-full bg-[#0f1520] border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-sky-500">
+              <option value="none">None (C_unk = ∅ — fully audited inventory)</option>
+              <option value="partial">Partial Single-Domain (C_unk covers Domain A only)</option>
+              <option value="cross">Cross-Domain Spanning M_bad (unverified isolation)</option>
+            </select>
+            <p class="text-[11px] text-slate-400">
+              Adds unknown root <span class="mono">d<sub>unk</sub></span> with blast radius <span class="mono">Φ(d<sub>unk</sub>) = C<sub>unk</sub></span> to compute conservative lower bound <span class="mono"><u>κ</u><sub>S</sub>(F; C<sub>unk</sub>)</span>.
+            </p>
+          </div>
+        </div>
+
+        <!-- RIGHT LIVE OUTPUTS -->
+        <div class="lg:col-span-8 space-y-4">
+          <!-- 8-CONJUNCT MULTIDIMENSIONAL ACCEPTANCE ENVELOPE (EQ. D.12) -->
+          <div class="panel p-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+              <div>
+                <h2 class="text-sm font-semibold text-slate-100">Multidimensional Acceptance Envelope — Eq. (D.12)</h2>
+                <p class="text-[11px] text-slate-400">Strict conjunctive evaluation: any single failed conjunct rejects the architecture.</p>
+              </div>
+              <div id="acceptVerdictBadge" class="inline-flex items-center px-3 py-1 rounded-lg text-xs font-bold mono border">
+                —
+              </div>
+            </div>
+            <div id="envelopeGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- AUTHORIZATION-PATH TABLE -->
+          <div class="panel p-4">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="text-sm font-semibold text-slate-100">Complete Authorization-Path Cut Table (<span class="mono">𝒫</span>)</h2>
+                <p class="text-[11px] text-slate-400">Theorem D.1: <span class="mono">κ<sub>S</sub><sup>total</sup>(F) = min<sub>p ∈ 𝒫</sub> κ<sub>S,p</sub>(F)</span>. Bottleneck path(s) highlighted.</p>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-slate-800 text-slate-400">
+                    <th class="py-2 pr-3 font-medium">Path <span class="mono">p ∈ 𝒫</span></th>
+                    <th class="py-2 px-3 font-medium text-center">Baseline <span class="mono">κ<sub>S,p</sub>(∅)</span></th>
+                    <th class="py-2 px-3 font-medium text-center">Residual <span class="mono">κ<sub>S,p</sub>(F)</span></th>
+                    <th class="py-2 pl-3 font-medium">Exact Minimum-Cardinality Witness Cut <span class="mono">D'</span></th>
+                  </tr>
+                </thead>
+                <tbody id="pathTableBody" class="divide-y divide-slate-800/70">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- STRATUM RESILIENCE VECTOR -->
+          <div class="panel p-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+              <div>
+                <h2 class="text-sm font-semibold text-slate-100">Typed Stratum Resilience Vector <span class="mono">κ⃗<sub>S</sub>(F)</span> — Eqs. (C.8)–(C.9)</h2>
+                <p class="text-[11px] text-slate-400">Stratum-restricted cuts <span class="mono">κ<sub>S</sub><sup>(τ)</sup>(F)</span> over <span class="mono">ℛ<sub>math</sub> ⊔ ℛ<sub>prim</sub> ⊔ ℛ<sub>impl</sub> ⊔ ℛ<sub>infra</sub> ⊔ ℛ<sub>auth</sub></span>.</p>
+              </div>
+              <div id="crossStratumFlag" class="text-[11px] mono px-2.5 py-1 rounded border"></div>
+            </div>
+            <div id="stratumBars" class="space-y-2.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: BYZANTINE WITNESS WATERMARK AGGREGATION                        -->
+    <!-- ===================================================================== -->
+    <section id="tab2" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- LEFT CONTROLS -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="panel p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-semibold text-slate-100">Remediation Estimator</h2>
+              <span class="text-[10px] mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">Table C1a</span>
+            </div>
+            <select id="selEstimator" class="w-full bg-[#0f1520] border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-sky-500">
+              <option value="unfiltered">1. Unfiltered Maximum (Eq. 7: N=3, qW=2, qR=2)</option>
+              <option value="hybrid">2. Hybrid Order-Statistic (Eq. C.3: ord₂ + Domain B, N=3)</option>
+              <option value="dissemination" selected>3. Standalone Authenticated Dissemination (Eq. C.2: N=4, q=3)</option>
+              <option value="masking">4. Standalone Unauthenticated Masking (Eq. C.1: N=5, q=4)</option>
+            </select>
+            <div id="estFormulaBox" class="panel-inner p-2.5 text-[11px] mono text-sky-300"></div>
+          </div>
+
+          <div class="panel p-4 space-y-3">
+            <h2 class="text-sm font-semibold text-slate-100">Committed State &amp; Next Request</h2>
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="panel-inner p-2.5">
+                <div class="text-slate-400 text-[10px]">True Nonce <span class="mono">n*</span></div>
+                <div class="mono font-bold text-slate-100 mt-0.5">10</div>
+              </div>
+              <div class="panel-inner p-2.5">
+                <div class="text-slate-400 text-[10px]">True Spend <span class="mono">v*</span></div>
+                <div class="mono font-bold text-slate-100 mt-0.5">150,000 sats</div>
+              </div>
+              <div class="panel-inner p-2.5">
+                <div class="text-slate-400 text-[10px]">Next Legit Tx</div>
+                <div class="mono font-bold text-emerald-300 mt-0.5">n=11, +50k sats</div>
+              </div>
+              <div class="panel-inner p-2.5">
+                <div class="text-slate-400 text-[10px]">Daily Cap <span class="mono">V<sub>cap</sub></span></div>
+                <div class="mono font-bold text-slate-100 mt-0.5">500,000 sats</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel p-4 space-y-3">
+            <h2 class="text-sm font-semibold text-slate-100">Adversarial Fault Injection</h2>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">1 Byzantine Witness (<span class="mono">W<sub>1</sub></span>) Mode</label>
+              <select id="selByzMode" class="w-full bg-[#0f1520] border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200">
+                <option value="honest">Honest (reports n=10, v=150,000)</option>
+                <option value="inflate" selected>Inflation Attack (reports n=999,999, v=500,000)</option>
+                <option value="rollback">Rollback Attack (reports n=0, v=0)</option>
+              </select>
+            </div>
+            <label class="flex items-center gap-2.5 text-xs text-slate-300 cursor-pointer">
+              <input type="checkbox" id="chkWitOutage" class="rounded bg-slate-800 border-slate-600" />
+              <span>Witness Outage / Lag (<span class="mono">W<sub>N</sub></span> offline or lagging at <span class="mono">n=8</span>)</span>
+            </label>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Domain B Floor (<span class="mono">w<sub>floor,B</sub></span>)</label>
+              <select id="selDomB" class="w-full bg-[#0f1520] border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200">
+                <option value="honest">Honest (n=10, v=150,000)</option>
+                <option value="understate">Compromised — Understate (n=0, v=0)</option>
+                <option value="inflate">Compromised — Inflate (n=999,999, v=500,000)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Primary Memory (<span class="mono">w<sub>mem</sub></span>)</label>
+              <select id="selMem" class="w-full bg-[#0f1520] border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200">
+                <option value="wiped">Wiped by T_int = 1 fault (n=0, v=0)</option>
+                <option value="honest">Honest in-memory (n=10, v=150,000)</option>
+                <option value="inflated">Untrusted / Inflated (n=888,888, v=500,000)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT VISUAL SIMULATION -->
+        <div class="lg:col-span-8 space-y-4">
+          <!-- Witness Grid -->
+          <div class="panel p-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+              <div>
+                <h2 class="text-sm font-semibold text-slate-100">Continuity Witness Mesh (<span id="witMeshTitle" class="mono text-sky-400">N = 4</span>)</h2>
+                <p class="text-[11px] text-slate-400">Quorum intersection check &amp; commit-certificate verification (Propositions C.1–C.2).</p>
+              </div>
+              <div id="quorumIntersectBadge" class="text-xs mono px-2.5 py-1 rounded border"></div>
+            </div>
+            <div id="witnessGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Status Badges -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div id="badgeRollback" class="panel p-3.5"></div>
+            <div id="badgeInflation" class="panel p-3.5"></div>
+            <div id="badgeNextTx" class="panel p-3.5"></div>
+          </div>
+
+          <!-- Step-by-Step Computation Trace -->
+          <div class="panel p-4 space-y-3">
+            <h2 class="text-sm font-semibold text-slate-100">Step-by-Step Estimator Computation Trace</h2>
+            <div id="estTrace" class="panel-inner p-3.5 text-xs mono space-y-1.5 text-slate-300 leading-relaxed"></div>
+            <div id="eq10Note" class="p-3 rounded-lg border text-xs leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: ADAPTIVE MIGRATION & ASSET-WEIGHTED EXPOSURE                   -->
+    <!-- ===================================================================== -->
+    <section id="tab3" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- LEFT CONTROLS -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="panel p-4 space-y-3.5">
+            <h2 class="text-sm font-semibold text-slate-100">UTXO Inventory &amp; Migration Parameters</h2>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-300">Whale UTXO (BTC)</span>
+                <span id="valWhale" class="mono font-semibold text-sky-300">50 BTC</span>
+              </div>
+              <input id="slWhale" type="range" min="10" max="200" step="5" value="50" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-300">Treasury UTXO (BTC)</span>
+                <span id="valTreas" class="mono font-semibold text-sky-300">15 BTC</span>
+              </div>
+              <input id="slTreas" type="range" min="5" max="100" step="5" value="15" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-300">Operational UTXO (BTC)</span>
+                <span id="valOper" class="mono font-semibold text-sky-300">5 BTC</span>
+              </div>
+              <input id="slOper" type="range" min="1" max="50" step="1" value="5" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-300">Credentials Controlling Whale UTXO</span>
+                <span id="valCreds" class="mono font-semibold text-amber-300">2 creds</span>
+              </div>
+              <input id="slCreds" type="range" min="1" max="3" step="1" value="2" class="w-full" />
+              <p class="text-[10px] text-slate-500 mt-0.5">Demonstrates Eq. (D.14) unique UTXO accounting vs. credential-weighted double-counting.</p>
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-800">
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">Dwell <span class="mono">Δ<sub>t</sub></span> (h)</label>
+                <input id="inpDwell" type="number" min="1" max="168" value="24" class="w-full bg-[#0f1520] border border-slate-700 rounded px-2 py-1 text-xs mono text-slate-200" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1"><span class="mono">k<sub>target</sub></span></label>
+                <input id="inpKTarget" type="number" min="1" max="3" value="2" class="w-full bg-[#0f1520] border border-slate-700 rounded px-2 py-1 text-xs mono text-slate-200" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">Budget <span class="mono">b</span></label>
+                <input id="inpMigB" type="number" min="0" max="2" value="1" class="w-full bg-[#0f1520] border border-slate-700 rounded px-2 py-1 text-xs mono text-slate-200" />
+              </div>
+            </div>
+            <div class="space-y-2 pt-2 border-t border-slate-800 text-xs text-slate-300">
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" id="chkLegacyUtxo" class="rounded bg-slate-800 border-slate-600" />
+                <span>Leave Legacy UTXO Unmigrated (<span class="mono text-rose-300">Prop. B.4</span>)</span>
+              </label>
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" id="chkAdaptiveAdv" checked class="rounded bg-slate-800 border-slate-600" />
+                <span>Adaptive Adversary (<span class="mono text-amber-300">Example C.1</span>)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Persistent Exposure & Containment Release Simulator (Eq. C.11 / C.11a) -->
+          <div class="panel p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-semibold text-slate-100">Containment Release Gate</h2>
+              <span class="text-[10px] mono text-slate-400">Eq. (C.11a)</span>
+            </div>
+            <p class="text-[11px] text-slate-400">
+              <span class="mono">□(Release<sub>t</sub> ⇒ RecoveryValid<sub>t+1</sub>)</span> — all 6 conjuncts required to unlock <span class="mono">K<sub>t</sub> = 1 → 0</span>.
+            </p>
+            <div class="space-y-1.5 text-xs text-slate-300">
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="relTrusted" checked class="rounded bg-slate-800 border-slate-600" /> <span class="mono">TrustedRecovery</span></label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="relEpoch" checked class="rounded bg-slate-800 border-slate-600" /> <span class="mono">e<sub>t+1</sub> &gt; e<sub>lock</sub></span> (Epoch Advanced)</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="relRevoke" checked class="rounded bg-slate-800 border-slate-600" /> <span class="mono">RevocationComplete</span></label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="relReplace" checked class="rounded bg-slate-800 border-slate-600" /> <span class="mono">ReplacementValid</span> (Eq. 8)</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="relCont" checked class="rounded bg-slate-800 border-slate-600" /> <span class="mono">ContinuityValid</span> (CP*)</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="relCut" checked class="rounded bg-slate-800 border-slate-600" /> <span class="mono">κ<sub>S</sub><sup>gov</sup>(F<sub>act</sub>) ≥ k<sub>min</sub></span></label>
+            </div>
+            <div id="releaseVerdict" class="mt-2 p-2.5 rounded-lg border text-xs mono"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT CHARTS & TABLE -->
+        <div class="lg:col-span-8 space-y-4">
+          <!-- SVG Chart 1: Residual Cut over Stages -->
+          <div class="panel p-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+              <div>
+                <h2 class="text-sm font-semibold text-slate-100">State-Augmented Residual Cut <span class="mono">κ<sub>S</sub>(σ̂<sub>t</sub>; F(t))</span> Across Stages <span class="mono">t = 0..4</span></h2>
+                <p class="text-[11px] text-slate-400">Under <span class="mono">F = {a<sub>ECC</sub>}</span> (Table B1). Dashed line indicates <span class="mono">k<sub>target</sub></span>.</p>
+              </div>
+              <div class="flex items-center gap-3 text-[11px]">
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-400 inline-block"></span> Drop-Before-Add</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span> Make-Before-Break</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> MBB + Priority Sweep</span>
+              </div>
+            </div>
+            <div id="chartCutContainer" class="w-full overflow-x-auto"></div>
+            <div id="snapshotWarning" class="hidden mt-2 p-2.5 rounded-lg bg-rose-950/50 border border-rose-500/40 text-xs text-rose-200"></div>
+          </div>
+
+          <!-- SVG Chart 2: Exposed Value V_exp & J3 -->
+          <div class="panel p-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+              <div>
+                <h2 class="text-sm font-semibold text-slate-100">Instantaneous Exposed Value <span class="mono">V<sub>exp</sub>(t, F(t))</span> &amp; Cumulative <span class="mono">J<sub>3</sub></span></h2>
+                <p class="text-[11px] text-slate-400">Bitcoin's 2.1×10<sup>15</sup> satoshi cap fits exactly within IEEE 754 safe integer <span class="mono">2<sup>53</sup> − 1</span> (9.007×10<sup>15</sup>).</p>
+              </div>
+            </div>
+            <div id="chartExpContainer" class="w-full overflow-x-auto"></div>
+          </div>
+
+          <!-- Comparison Table -->
+          <div class="panel p-4">
+            <h2 class="text-sm font-semibold text-slate-100 mb-3">Trajectory Comparison — <span class="mono">J<sub>1</sub><sup>adapt</sup>, J<sub>2</sub><sup>static</sup>, J<sub>2</sub><sup>adapt</sup>, J<sub>3</sub></span></h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-slate-800 text-slate-400">
+                    <th class="py-2 pr-3 font-medium">Trajectory</th>
+                    <th class="py-2 px-2 font-medium text-center"><span class="mono">J<sub>1</sub><sup>adapt</sup></span></th>
+                    <th class="py-2 px-2 font-medium text-center"><span class="mono">J<sub>2</sub><sup>static</sup></span> (h)</th>
+                    <th class="py-2 px-2 font-medium text-center"><span class="mono">J<sub>2</sub><sup>adapt</sup></span> (h)</th>
+                    <th class="py-2 px-2 font-medium text-right"><span class="mono">J<sub>3</sub></span> (BTC-h)</th>
+                    <th class="py-2 px-2 font-medium text-right"><span class="mono">J<sub>3</sub></span> (sat-h)</th>
+                    <th class="py-2 pl-2 font-medium text-right text-amber-300">Cred-Weighted Index</th>
+                  </tr>
+                </thead>
+                <tbody id="migTableBody" class="divide-y divide-slate-800/70 mono">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-800/80 py-3 px-4 text-center text-[11px] text-slate-500">
+    Dual-Boundary Cryptographic Resilience Simulator • Modeled / Proposed Sandbox (Appendices B–D) • All solver cuts computed live in-browser via exact iterative-deepening Minimum Hitting Set.
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- SIMULATION ENGINE (PURE VANILLA JS)                                     -->
+  <!-- ======================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================================
+      // 1. EXACT ITERATIVE-DEEPENING MINIMUM HITTING SET SOLVER
+      // =====================================================================
+      /**
+       * Given a family of minimal compromise sets M_bad (each an array of component IDs),
+       * component dependency map S: comp -> Set(rootIds),
+       * assumed failure set F: Set(rootIds),
+       * and optional allowedRoots: Set(rootIds) (for stratum-restricted cuts),
+       * computes exact minimum residual cut cardinality and representative witness D'.
+       */
+      function solveExactMinCut(M_bad, S, F, allowedRoots = null) {
+        if (!M_bad || M_bad.length === 0) {
+          return { cut: Infinity, witness: [] };
+        }
+
+        // Check if F already covers any M in M_bad (cut = 0)
+        for (const M of M_bad) {
+          let allCoveredByF = true;
+          for (const c of M) {
+            const deps = S[c] || new Set();
+            let hit = false;
+            for (const d of deps) {
+              if (F.has(d)) { hit = true; break; }
+            }
+            if (!hit) { allCoveredByF = false; break; }
+          }
+          if (allCoveredByF) {
+            return { cut: 0, witness: [] };
+          }
+        }
+
+        // Collect all candidate roots not in F (and in allowedRoots if provided)
+        const candSet = new Set();
+        const uncoveredLists = []; // For each M, array of Sets of candidate roots for uncovered components
+
+        for (const M of M_bad) {
+          const reqSets = [];
+          let possible = true;
+          for (const c of M) {
+            const deps = S[c] || new Set();
+            let coveredByF = false;
+            for (const d of deps) {
+              if (F.has(d)) { coveredByF = true; break; }
+            }
+            if (!coveredByF) {
+              const filtered = [];
+              for (const d of deps) {
+                if (!F.has(d) && (!allowedRoots || allowedRoots.has(d))) {
+                  filtered.push(d);
+                  candSet.add(d);
+                }
+              }
+              if (filtered.length === 0) {
+                possible = false;
+                break;
+              }
+              reqSets.push(filtered);
+            }
+          }
+          if (possible) {
+            uncoveredLists.push(reqSets);
+          }
+        }
+
+        if (uncoveredLists.length === 0) {
+          return { cut: Infinity, witness: [] };
+        }
+
+        // Exact iterative-deepening search over each M in uncoveredLists
+        let bestCut = Infinity;
+        let bestWitness = [];
+
+        for (const reqSets of uncoveredLists) {
+          // Unique candidate roots relevant to this M
+          const localCands = Array.from(new Set(reqSets.flat()));
+          const maxK = Math.min(bestCut - 1, reqSets.length, localCands.length);
+          if (maxK < 1) continue;
+
+          // Iterative deepening k = 1 .. maxK
+          for (let k = 1; k <= maxK; k++) {
+            const chosen = [];
+            const found = searchK(reqSets, localCands, 0, k, chosen);
+            if (found) {
+              bestCut = k;
+              bestWitness = chosen.slice();
+              break;
+            }
+          }
+        }
+
+        return { cut: bestCut, witness: bestWitness };
+      }
+
+      function searchK(reqSets, cands, startIdx, kRemaining, chosen) {
+        if (kRemaining === 0) {
+          // Verify all reqSets are hit by chosen
+          for (let i = 0; i < reqSets.length; i++) {
+            const arr = reqSets[i];
+            let hit = false;
+            for (let j = 0; j < chosen.length; j++) {
+              if (arr.indexOf(chosen[j]) !== -1) { hit = true; break; }
+            }
+            if (!hit) return false;
+          }
+          return true;
+        }
+        for (let i = startIdx; i <= cands.length - kRemaining; i++) {
+          chosen.push(cands[i]);
+          if (searchK(reqSets, cands, i + 1, kRemaining - 1, chosen)) {
+            return true;
+          }
+          chosen.pop();
+        }
+        return false;
+      }
+
+      // =====================================================================
+      // 2. ARCHITECTURE MODELS (D0–D6) & STRATA DEFINITIONS
+      // =====================================================================
+      const STRATA_INFO = [
+        { id: 'R_math',  label: 'ℛ_math (Hardness Assumptions)', color: '#38bdf8' },
+        { id: 'R_prim',  label: 'ℛ_prim (Schemes & Combiners)',  color: '#818cf8' },
+        { id: 'R_impl',  label: 'ℛ_impl (Parsers & Libraries)',  color: '#a78bfa' },
+        { id: 'R_infra', label: 'ℛ_infra (Hosts, OS & HSMs)',    color: '#34d399' },
+        { id: 'R_auth',  label: 'ℛ_auth (Human & Org Admins)',   color: '#fbbf24' },
+      ];
+
+      const PATH_META = [
+        { id: 'p_spend',     name: 'p_spend (Nominal Spending)' },
+        { id: 'p_rotate',    name: 'p_rotate (Policy & Key Rotation)' },
+        { id: 'p_recover',   name: 'p_recover (Credential Recovery)' },
+        { id: 'p_migrate',   name: 'p_migrate (Cryptographic Migration)' },
+        { id: 'p_emergency', name: 'p_emergency (Containment & Release)' },
+        { id: 'p_L1',        name: 'p_L1 (Direct Layer-1 Consensus)' },
+      ];
+
+      const ARCH_DESCRIPTIONS = {
+        D0: 'Shared-host localhost baseline (v10.5.0 / v10.8.0). Shared workstation root d_ws covers wallet components, collapsing κ_host = 1 despite hybrid PQ signatures.',
+        D1: 'Physically separated governance domains + Plane 1 (3-of-4 BFT quorum authorization, N ≥ 3f+1). Eliminates shared workstation collapse; recovery & L1 still classical.',
+        D2: 'D1 + Plane 2 (replicated state machine & 3-stage committed checkpoints). Closes T_int = 1 watermark rollback and strengthens recovery/emergency paths.',
+        D3: 'D2 + Plane 3 (heterogeneous multi-vendor RATS-attested HSMs, RFC 9334, threshold signing). Separates hardware & attestation roots across domains.',
+        D4: 'D3 + Plane 4 (hybrid PQ transport RFC 10024 + independent Rust & Node.js binary PSBT parsers + RFC 8785 safe-int canonicalization). Removes parser monoculture.',
+        D5: 'D4 + Plane 5 (three-family diversity ECC + ML-DSA + SLH-DSA + make-before-break UTXO sweep). Achieves baseline cut ≥ 3 on all paths, but p_L1 still collapses to 0 under a_ECC.',
+        D6: 'D5 + Stage III Layer-1 consensus-verified hybrid PQ scripts. Lifts p_L1 above classical ECC break so baseline ≥ 3 and residual ≥ 2 even when a_ECC ∈ F.'
+      };
+
+      function buildModel(preset, injections, cUnkMode) {
+        // Root-to-stratum registry
+        const rootStratum = {};
+        const reg = (root, stratum) => { rootStratum[root] = stratum; return root; };
+
+        // Core mathematical roots
+        reg('a_ECC', 'R_math');
+        reg('a_MLDSA', 'R_math');
+        reg('a_SLHDSA', 'R_math');
+
+        // Common-mode roots
+        reg('d_ws', 'R_infra');
+        reg('d_cloud_IAM', 'R_infra');
+        reg('d_supply_chain', 'R_impl');
+        reg('d_admin_shared', 'R_auth');
+        reg('d_hsm_shared', 'R_infra');
+        reg('d_unk', 'R_infra');
+
+        // Helper to create distinct domain roots
+        const mkDomainRoots = (tag, mathRoot, primRoot, implRoot, infraRoot, authRoot) => {
+          const s = new Set();
+          if (mathRoot) s.add(reg(mathRoot, 'R_math'));
+          if (primRoot) s.add(reg(primRoot, 'R_prim'));
+          if (implRoot) s.add(reg(implRoot, 'R_impl'));
+          if (infraRoot) s.add(reg(infraRoot, 'R_infra'));
+          if (authRoot) s.add(reg(authRoot, 'R_auth'));
+          return s;
+        };
+
+        // Components:
+        // c_A (Domain A Governor/Signer), c_B (Domain B Approver/Parser), c_C (Domain C 3rd Independent Quorum/SLH-DSA),
+        // c_R (Recovery Quorum), c_W (Witness Quorum), c_L1_A, c_L1_B, c_L1_C (Layer-1 script signers)
+        const S = {};
+
+        if (preset === 'D0') {
+          S.c_A = mkDomainRoots('A', 'a_ECC', 'p_ecdsa_A', 'i_py_stack', 'd_ws', 'u_admin_A');
+          S.c_B = mkDomainRoots('B', 'a_MLDSA', 'p_mldsa_B', 'i_py_stack', 'd_ws', 'u_admin_A');
+          S.c_R = mkDomainRoots('R', 'a_MLDSA', 'p_rec_R', 'i_py_stack', 'd_ws', 'u_admin_R');
+          S.c_W = mkDomainRoots('W', null, 'p_hmac_W', 'i_py_stack', 'd_ws', 'u_admin_A');
+          S.c_L1_A = mkDomainRoots('L1A', 'a_ECC', 'p_l1_A', 'i_btc_core', 'd_ws', 'u_admin_A');
+          S.c_L1_B = mkDomainRoots('L1B', 'a_ECC', 'p_l1_B', 'i_btc_core', 'd_ws', 'u_admin_A');
+        } else {
+          // D1..D6 progressively harden domains
+          const hasP2 = ['D2','D3','D4','D5','D6'].includes(preset);
+          const hasP3 = ['D3','D4','D5','D6'].includes(preset);
+          const hasP4 = ['D4','D5','D6'].includes(preset);
+          const hasP5 = ['D5','D6'].includes(preset);
+          const hasP6 = (preset === 'D6');
+
+          S.c_A = mkDomainRoots('A', 'a_ECC', 'p_ecdsa_A', hasP4 ? 'i_rust_A' : 'i_py_shared', hasP3 ? 'h_hsm_A' : 'h_host_A', 'u_admin_A');
+          S.c_B = mkDomainRoots('B', 'a_MLDSA', 'p_mldsa_B', hasP4 ? 'i_node_B' : 'i_py_shared', hasP3 ? 'h_hsm_B' : 'h_host_B', 'u_admin_B');
+          S.c_C = mkDomainRoots('C', 'a_SLHDSA', 'p_slhdsa_C', hasP4 ? 'i_go_C' : 'i_py_shared', hasP3 ? 'h_hsm_C' : 'h_host_C', 'u_admin_C');
+          S.c_R = mkDomainRoots('R', hasP5 ? 'a_SLHDSA' : 'a_MLDSA', 'p_rec_R', 'i_airgap_R', hasP3 ? 'h_hsm_R' : 'h_host_R', 'u_admin_R');
+          S.c_W = mkDomainRoots('W', null, hasP2 ? 'p_qc_W' : 'p_hmac_W', 'i_wit_W', 'h_mesh_W', 'u_admin_W');
+
+          // Layer-1 signers
+          if (!hasP6) {
+            // Classical Layer-1 multisig: all L1 signers share a_ECC
+            S.c_L1_A = mkDomainRoots('L1A', 'a_ECC', 'p_l1_eccA', 'i_l1_A', hasP3 ? 'h_hsm_A' : 'h_host_A', 'u_admin_A');
+            S.c_L1_B = mkDomainRoots('L1B', 'a_ECC', 'p_l1_eccB', 'i_l1_B', hasP3 ? 'h_hsm_B' : 'h_host_B', 'u_admin_B');
+            S.c_L1_C = mkDomainRoots('L1C', 'a_ECC', 'p_l1_eccC', 'i_l1_C', hasP3 ? 'h_hsm_C' : 'h_host_C', 'u_admin_C');
+          } else {
+            // Stage III: Hybrid PQ L1 script (ECC + ML-DSA + SLH-DSA across 3 disjoint domains)
+            S.c_L1_A = mkDomainRoots('L1A', 'a_ECC', 'p_l1_eccA', 'i_l1_A', 'h_hsm_A', 'u_admin_A');
+            S.c_L1_B = mkDomainRoots('L1B', 'a_MLDSA', 'p_l1_pqB', 'i_l1_B', 'h_hsm_B', 'u_admin_B');
+            S.c_L1_C = mkDomainRoots('L1C', 'a_SLHDSA', 'p_l1_pqC', 'i_l1_C', 'h_hsm_C', 'u_admin_C');
+          }
+        }
+
+        // Minimal compromise sets M_bad for each path in P
+        let M_paths = {};
+        if (preset === 'D0') {
+          M_paths = {
+            p_spend:     [['c_A']],
+            p_rotate:    [['c_R']],
+            p_recover:   [['c_R']],
+            p_migrate:   [['c_A']],
+            p_emergency: [['c_A']],
+            p_L1:        [['c_L1_A', 'c_L1_B']],
+          };
+        } else if (['D1', 'D2', 'D3', 'D4'].includes(preset)) {
+          const hasP2 = ['D2','D3','D4'].includes(preset);
+          M_paths = {
+            p_spend:     [['c_A', 'c_B']],
+            p_rotate:    [['c_R', 'c_B']],
+            p_recover:   hasP2 ? [['c_R', 'c_B', 'c_W']] : [['c_R', 'c_B']],
+            p_migrate:   [['c_A', 'c_B']],
+            p_emergency: hasP2 ? [['c_R', 'c_W']] : [['c_A', 'c_R']],
+            p_L1:        [['c_L1_A', 'c_L1_B']],
+          };
+        } else {
+          // D5 and D6: 3-domain / 3-family threshold baseline cut >= 3 across every path
+          M_paths = {
+            p_spend:     [['c_A', 'c_B', 'c_C']],
+            p_rotate:    [['c_R', 'c_B', 'c_C']],
+            p_recover:   [['c_R', 'c_B', 'c_W']],
+            p_migrate:   [['c_A', 'c_B', 'c_C']],
+            p_emergency: [['c_A', 'c_R', 'c_W']],
+            p_L1:        [['c_L1_A', 'c_L1_B', 'c_L1_C']],
+          };
+        }
+
+        // Apply Common-Mode Root Injections
+        const allWalletComps = Object.keys(S).filter(k => !k.startsWith('c_L1_'));
+        const allComps = Object.keys(S);
+
+        if (injections.ws) {
+          allComps.forEach(c => S[c].add('d_ws'));
+        }
+        if (injections.iam) {
+          allWalletComps.forEach(c => S[c].add('d_cloud_IAM'));
+        }
+        if (injections.supply) {
+          allComps.forEach(c => S[c].add('d_supply_chain'));
+        }
+        if (injections.admin) {
+          allComps.forEach(c => S[c].add('d_admin_shared'));
+        }
+        if (injections.hsm) {
+          ['c_A', 'c_B', 'c_C', 'c_R', 'c_L1_A', 'c_L1_B', 'c_L1_C'].forEach(c => {
+            if (S[c]) S[c].add('d_hsm_shared');
+          });
+        }
+
+        // Build Open-World augmented S_unk for C_unk
+        const S_unk = {};
+        for (const c of allComps) {
+          S_unk[c] = new Set(S[c]);
+        }
+        if (cUnkMode === 'partial') {
+          if (S_unk.c_A) S_unk.c_A.add('d_unk');
+        } else if (cUnkMode === 'cross') {
+          allWalletComps.forEach(c => S_unk[c].add('d_unk'));
+        }
+
+        return { S, S_unk, M_paths, rootStratum };
+      }
+
+      // =====================================================================
+      // 3. TAB 1 CONTROLLER & RENDERER
+      // =====================================================================
+      let lastReport = {};
+
+      function runTab1() {
+        const t0 = performance.now();
+        const preset = document.getElementById('archPreset').value;
+        const b = parseInt(document.getElementById('sliderB').value, 10);
+        const kMin = parseInt(document.getElementById('sliderKMin').value, 10);
+
+        document.getElementById('valBudgetB').textContent = b;
+        document.getElementById('valKMin').textContent = kMin;
+        document.getElementById('archDesc').textContent = ARCH_DESCRIPTIONS[preset];
+
+        const F = new Set();
+        if (document.getElementById('chkEcc').checked) F.add('a_ECC');
+        if (document.getElementById('chkMldsa').checked) F.add('a_MLDSA');
+        if (document.getElementById('chkSlhdsa').checked) F.add('a_SLHDSA');
+
+        const injections = {
+          ws: document.getElementById('injWs').checked,
+          iam: document.getElementById('injIam').checked,
+          supply: document.getElementById('injSupply').checked,
+          admin: document.getElementById('injAdmin').checked,
+          hsm: document.getElementById('injHsm').checked,
+          canon: document.getElementById('injCanon').checked,
+        };
+        const cUnkMode = document.getElementById('selCunk').value;
+
+        const { S, S_unk, M_paths, rootStratum } = buildModel(preset, injections, cUnkMode);
+        const emptyF = new Set();
+
+        // Solve exact cuts per path
+        const pathResults = [];
+        let baseTotal = Infinity;
+        let resTotal = Infinity;
+        let openTotal = Infinity;
+
+        for (const pm of PATH_META) {
+          const M_bad = M_paths[pm.id];
+          const baseSol = solveExactMinCut(M_bad, S, emptyF);
+          const resSol = solveExactMinCut(M_bad, S, F);
+          const openSol = solveExactMinCut(M_bad, S_unk, F);
+
+          if (baseSol.cut < baseTotal) baseTotal = baseSol.cut;
+          if (resSol.cut < resTotal) resTotal = resSol.cut;
+          if (openSol.cut < openTotal) openTotal = openSol.cut;
+
+          pathResults.push({
+            id: pm.id,
+            name: pm.name,
+            baseCut: baseSol.cut,
+            resCut: resSol.cut,
+            openCut: openSol.cut,
+            witness: resSol.witness,
+          });
+        }
+
+        // Solve stratum-restricted cuts κ_S^(τ)(F) across union of all M_bad
+        const allM = Object.values(M_paths).flat();
+        const stratumCuts = {};
+        let minStratumCut = Infinity;
+        for (const st of STRATA_INFO) {
+          const allowed = new Set(Object.keys(rootStratum).filter(r => rootStratum[r] === st.id));
+          const sol = solveExactMinCut(allM, S, F, allowed);
+          stratumCuts[st.id] = sol;
+          if (sol.cut < minStratumCut) minStratumCut = sol.cut;
+        }
+
+        const elapsedMs = (performance.now() - t0).toFixed(2);
+
+        // Availability cut κ_L
+        let availCut = (preset === 'D0') ? 1 : 2;
+        if (injections.canon) availCut = 1;
+        if (injections.ws) availCut = 1;
+
+        // Theorem D.1 Check: k_baseline >= k_min + b
+        const reqBase = kMin + b;
+        const thmPass = baseTotal >= reqBase;
+
+        // Render KPIs
+        const fmtCut = v => (v === Infinity ? '∞' : String(v));
+        const colorCut = (v, thr) => v >= thr ? 'text-emerald-400' : (v >= 1 ? 'text-amber-400' : 'text-rose-400');
+
+        const elBase = document.getElementById('kpiBaseCut');
+        elBase.textContent = fmtCut(baseTotal);
+        elBase.className = `text-2xl font-bold mono mt-1 ${colorCut(baseTotal, reqBase)}`;
+
+        const elRes = document.getElementById('kpiResCut');
+        elRes.textContent = fmtCut(resTotal);
+        elRes.className = `text-2xl font-bold mono mt-1 ${colorCut(resTotal, kMin)}`;
+
+        const elOpen = document.getElementById('kpiOpenCut');
+        elOpen.textContent = fmtCut(openTotal);
+        elOpen.className = `text-2xl font-bold mono mt-1 ${colorCut(openTotal, kMin)}`;
+
+        const elAvail = document.getElementById('kpiAvailCut');
+        elAvail.textContent = String(availCut);
+        elAvail.className = `text-2xl font-bold mono mt-1 ${availCut >= 2 ? 'text-emerald-400' : 'text-amber-400'}`;
+
+        const elThm = document.getElementById('kpiThmD1');
+        elThm.textContent = thmPass ? 'PASS' : 'FAIL';
+        elThm.className = `text-lg font-bold mono mt-1 ${thmPass ? 'text-emerald-400' : 'text-rose-400'}`;
+        document.getElementById('kpiThmD1Sub').innerHTML = `${fmtCut(baseTotal)} ${thmPass ? '≥' : '<'} ${kMin} + ${b} (${reqBase})`;
+
+        document.getElementById('kpiRuntime').textContent = `${elapsedMs} ms`;
+
+        // Render Path Table
+        const tbody = document.getElementById('pathTableBody');
+        tbody.innerHTML = '';
+        for (const pr of pathResults) {
+          const isBottleneck = pr.resCut === resTotal;
+          const rowCls = isBottleneck && pr.resCut < kMin
+            ? 'bg-rose-950/35'
+            : (isBottleneck ? 'bg-amber-950/20' : '');
+          const witStr = pr.resCut === 0
+            ? '<span class="text-rose-400">∅ (already covered by F)</span>'
+            : `{ ${pr.witness.join(', ')} }`;
+
+          tbody.innerHTML += `
+            <tr class="${rowCls}">
+              <td class="py-2 pr-3 font-medium text-slate-200 mono">${pr.name} ${isBottleneck ? '<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">min</span>' : ''}</td>
+              <td class="py-2 px-3 text-center mono font-semibold ${colorCut(pr.baseCut, reqBase)}">${fmtCut(pr.baseCut)}</td>
+              <td class="py-2 px-3 text-center mono font-semibold ${colorCut(pr.resCut, kMin)}">${fmtCut(pr.resCut)}</td>
+              <td class="py-2 pl-3 mono text-slate-300">${witStr}</td>
+            </tr>
+          `;
+        }
+
+        // Render Stratum Vector Bars
+        const isHybrid = resTotal < minStratumCut && resTotal > 0 && resTotal < Infinity;
+        const flagEl = document.getElementById('crossStratumFlag');
+        if (isHybrid) {
+          flagEl.textContent = `Cross-Stratum Hybrid Cut: κ_S (${resTotal}) < min_τ κ_S^(τ) (${fmtCut(minStratumCut)})`;
+          flagEl.className = 'text-[11px] mono px-2.5 py-1 rounded border bg-indigo-950/60 border-indigo-500/40 text-indigo-300';
+        } else {
+          flagEl.textContent = `Pure-Stratum Bottleneck: κ_S (${fmtCut(resTotal)}) = min_τ κ_S^(τ)`;
+          flagEl.className = 'text-[11px] mono px-2.5 py-1 rounded border bg-slate-800/80 border-slate-700 text-slate-300';
+        }
+
+        const barsEl = document.getElementById('stratumBars');
+        barsEl.innerHTML = '';
+        for (const st of STRATA_INFO) {
+          const val = stratumCuts[st.id].cut;
+          const pct = val === Infinity ? 100 : Math.min(100, (val / 4) * 100);
+          const disp = val === Infinity ? '∞ (no pure-stratum cut)' : String(val);
+          barsEl.innerHTML += `
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-300">${st.label}</span>
+                <span class="mono font-semibold text-slate-200">${disp}</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-800/90 rounded-full overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%; background-color:${val === 0 ? '#f43f5e' : st.color};"></div>
+              </div>
+            </div>
+          `;
+        }
+
+        // Render 8-Conjunct Multidimensional Acceptance Envelope (Eq. D.12)
+        const envChecks = [
+          { name: 'StructuralSafe',     ok: thmPass && resTotal >= kMin, desc: `κ_base ≥ ${reqBase} ∧ κ_res ≥ ${kMin}` },
+          { name: 'AvailabilityValid',  ok: availCut >= 2, desc: `κ_L = ${availCut} (req ≥ 2)` },
+          { name: 'QuorumValid',        ok: preset !== 'D0', desc: preset !== 'D0' ? 'N ≥ 3f+1 (Plane 1)' : 'Single-host / 2-of-3' },
+          { name: 'HardwareValid',      ok: ['D3','D4','D5','D6'].includes(preset) && !injections.hsm, desc: ['D3','D4','D5','D6'].includes(preset) && !injections.hsm ? 'RATS Attested (H_i)' : 'Unattested / Shared HSM' },
+          { name: 'UncertaintyBounded', ok: openTotal >= kMin, desc: `κ_underbar = ${fmtCut(openTotal)} (req ≥ ${kMin})` },
+          { name: 'TemporalSafe',       ok: ['D5','D6'].includes(preset), desc: ['D5','D6'].includes(preset) ? 'Make-before-break' : 'No Plane 5 migration' },
+          { name: 'RecoveryValid',      ok: ['D2','D3','D4','D5','D6'].includes(preset), desc: ['D2','D3','D4','D5','D6'].includes(preset) ? '3-stage CP* + Eq. C.11a' : 'Unbounded T=1 restore' },
+          { name: 'ExposureBounded',    ok: ['D5','D6'].includes(preset) && resTotal >= kMin, desc: 'J_3(π) ≤ J_max' },
+        ];
+
+        const allAccepted = envChecks.every(c => c.ok);
+        const badge = document.getElementById('acceptVerdictBadge');
+        badge.textContent = allAccepted ? 'Accept(π) = ACCEPTED' : 'Accept(π) = REJECTED';
+        badge.className = allAccepted
+          ? 'inline-flex items-center px-3 py-1 rounded-lg text-xs font-bold mono border bg-emerald-500/15 text-emerald-300 border-emerald-500/40'
+          : 'inline-flex items-center px-3 py-1 rounded-lg text-xs font-bold mono border bg-rose-500/15 text-rose-300 border-rose-500/40';
+
+        const envGrid = document.getElementById('envelopeGrid');
+        envGrid.innerHTML = '';
+        for (const c of envChecks) {
+          envGrid.innerHTML += `
+            <div class="p-2.5 rounded-lg border ${c.ok ? 'bg-emerald-950/30 border-emerald-500/30' : 'bg-rose-950/30 border-rose-500/30'}">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[11px] font-semibold mono ${c.ok ? 'text-emerald-300' : 'text-rose-300'}">${c.name}</span>
+                <span class="text-[10px] font-bold mono ${c.ok ? 'text-emerald-400' : 'text-rose-400'}">${c.ok ? 'PASS' : 'FAIL'}</span>
+              </div>
+              <div class="text-[10px] text-slate-400 mt-1 mono truncate" title="${c.desc}">${c.desc}</div>
+            </div>
+          `;
+        }
+
+        // Save snapshot for JSON export
+        lastReport.tab1 = {
+          preset, budget_b: b, k_min: kMin,
+          assumed_failures_F: Array.from(F),
+          common_mode_injections: injections,
+          C_unk_mode: cUnkMode,
+          kappa_total_baseline: baseTotal,
+          kappa_total_residual: resTotal,
+          kappa_open_world_lower_bound: openTotal,
+          kappa_L_availability: availCut,
+          theorem_D1_pass: thmPass,
+          solver_runtime_ms: Number(elapsedMs),
+          paths: pathResults,
+          stratum_cuts: Object.fromEntries(Object.entries(stratumCuts).map(([k, v]) => [k, v.cut])),
+          acceptance_envelope_D12: { verdict: allAccepted ? 'ACCEPTED' : 'REJECTED', predicates: envChecks },
+        };
+      }
+
+      // =====================================================================
+      // 4. TAB 2: BYZANTINE WITNESS WATERMARK AGGREGATION
+      // =====================================================================
+      function runTab2() {
+        const est = document.getElementById('selEstimator').value;
+        const byzMode = document.getElementById('selByzMode').value;
+        const witOutage = document.getElementById('chkWitOutage').checked;
+        const domB = document.getElementById('selDomB').value;
+        const mem = document.getElementById('selMem').value;
+
+        const nStar = 10, vStar = 150000, vCap = 500000, nextN = 11, nextAmt = 50000;
+
+        const configs = {
+          unfiltered:    { N: 3, qW: 2, qR: 2, formula: 'w_rest = max({ w_mem, w_floor,B } ∪ S)   [Eq. 7 hypothetical unfiltered]' },
+          hybrid:        { N: 3, qW: 2, qR: 2, formula: 'w_rest = max(w_mem, w_floor,B, ord₂(S))   [Eq. C.3 Hybrid]' },
+          dissemination: { N: 4, qW: 3, qR: 3, formula: 'CP_rest = argmax_{CP ∈ S_ver} seq(CP)   [Eq. C.2 Authenticated Dissemination, N=3f+1]' },
+          masking:       { N: 5, qW: 4, qR: 4, formula: 'w_rest = ord_{f+1}(S) = ord₂(S)   [Eq. C.1 Unauthenticated Masking, N=4f+1]' },
+        };
+        const cfg = configs[est];
+        document.getElementById('estFormulaBox').textContent = cfg.formula;
+        document.getElementById('witMeshTitle').textContent = `N = ${cfg.N}, q_W = ${cfg.qW}, q_R = ${cfg.qR}`;
+
+        // Build witness nodes
+        const witnesses = [];
+        for (let i = 1; i <= cfg.N; i++) {
+          let role = 'Honest';
+          let n = nStar, v = vStar, certValid = true, responding = true;
+          if (i === 1 && byzMode !== 'honest') {
+            role = byzMode === 'inflate' ? 'Byzantine (Inflate)' : 'Byzantine (Rollback)';
+            n = byzMode === 'inflate' ? 999999 : 0;
+            v = byzMode === 'inflate' ? 500000 : 0;
+            // Under authenticated dissemination, Byzantine witness cannot forge a commit-sound QC for inflated/uncommitted state
+            certValid = (byzMode === 'rollback'); // old/genesis cert might verify, inflated never verifies
+          } else if (i === cfg.N && witOutage) {
+            role = 'Offline / Lagging';
+            n = 8; v = 100000;
+            responding = false;
+          }
+          witnesses.push({ id: `W${i}`, role, n, v, certValid, responding });
+        }
+
+        // Quorum intersection |Q_W ∩ Q_R| >= q_W + q_R - N
+        const minIntersect = cfg.qW + cfg.qR - cfg.N;
+        const reqIntersect = est === 'masking' ? 3 : (est === 'dissemination' ? 2 : 1);
+        const qBadge = document.getElementById('quorumIntersectBadge');
+        qBadge.textContent = `|Q_W ∩ Q_R| ≥ ${minIntersect} (req ≥ ${reqIntersect})`;
+        qBadge.className = minIntersect >= reqIntersect
+          ? 'text-xs mono px-2.5 py-1 rounded border bg-emerald-500/15 text-emerald-300 border-emerald-500/40'
+          : 'text-xs mono px-2.5 py-1 rounded border bg-amber-500/15 text-amber-300 border-amber-500/40';
+
+        // Render Witness Grid
+        const wGrid = document.getElementById('witnessGrid');
+        wGrid.innerHTML = '';
+        for (const w of witnesses) {
+          const isByz = w.role.startsWith('Byzantine');
+          const isOff = !w.responding;
+          const borderCls = isByz ? 'border-rose-500/50 bg-rose-950/25' : (isOff ? 'border-slate-700 bg-slate-900/50 opacity-70' : 'border-emerald-500/30 bg-emerald-950/15');
+          wGrid.innerHTML += `
+            <div class="p-3 rounded-lg border ${borderCls}">
+              <div class="flex items-center justify-between">
+                <span class="font-bold mono text-xs text-slate-100">${w.id}</span>
+                <span class="text-[10px] mono px-1.5 py-0.5 rounded ${isByz ? 'bg-rose-500/20 text-rose-300' : (isOff ? 'bg-slate-800 text-slate-400' : 'bg-emerald-500/20 text-emerald-300')}">${w.role}</span>
+              </div>
+              <div class="mt-2 text-[11px] mono text-slate-300 space-y-0.5">
+                <div>nonce: <span class="text-slate-100">${w.n.toLocaleString()}</span></div>
+                <div>spent: <span class="text-slate-100">${w.v.toLocaleString()} sats</span></div>
+                ${est === 'dissemination' ? `<div>QC verify: <span class="${w.certValid ? 'text-emerald-400' : 'text-rose-400'}">${w.certValid ? 'VALID' : 'REJECTED (uncommitted)'}</span></div>` : ''}
+              </div>
+            </div>
+          `;
+        }
+
+        // Compute Domain B & Memory values
+        const bN = domB === 'honest' ? nStar : (domB === 'inflate' ? 999999 : 0);
+        const bV = domB === 'honest' ? vStar : (domB === 'inflate' ? 500000 : 0);
+        const mN = mem === 'honest' ? nStar : (mem === 'inflated' ? 888888 : 0);
+        const mV = mem === 'honest' ? vStar : (mem === 'inflated' ? 500000 : 0);
+
+        const resp = witnesses.filter(w => w.responding);
+        const nList = resp.map(w => w.n).sort((a, b) => b - a);
+        const vList = resp.map(w => w.v).sort((a, b) => b - a);
+
+        let restN = 0, restV = 0;
+        const trace = [];
+        trace.push(`Responding witnesses (${resp.length}/${cfg.N}): nonces S_n = [${nList.join(', ')}]`);
+
+        if (est === 'unfiltered') {
+          restN = Math.max(mN, bN, ...nList);
+          restV = Math.max(mV, bV, ...vList);
+          trace.push(`w_mem = (${mN}, ${mV}), w_floor,B = (${bN}, ${bV})`);
+          trace.push(`Unfiltered max ⇒ n_rest = ${restN.toLocaleString()}, v_rest = ${restV.toLocaleString()} sats`);
+        } else if (est === 'hybrid') {
+          const ord2N = nList.length >= 2 ? nList[1] : (nList[0] || 0);
+          const ord2V = vList.length >= 2 ? vList[1] : (vList[0] || 0);
+          restN = Math.max(mN, bN, ord2N);
+          restV = Math.max(mV, bV, ord2V);
+          trace.push(`ord₂(S_n) = ${ord2N.toLocaleString()}, ord₂(S_v) = ${ord2V.toLocaleString()}`);
+          trace.push(`max(w_mem=${mN}, w_floor,B=${bN}, ord₂=${ord2N}) ⇒ n_rest = ${restN.toLocaleString()}, v_rest = ${restV.toLocaleString()} sats`);
+        } else if (est === 'dissemination') {
+          const ver = resp.filter(w => w.certValid);
+          ver.sort((a, b) => b.n - a.n);
+          const best = ver[0] || { n: 0, v: 0, id: 'none' };
+          restN = best.n; restV = best.v;
+          trace.push(`Verified commit-sound checkpoints S_ver (${ver.length}): [${ver.map(x => `${x.id}:seq=${x.n}`).join(', ')}]`);
+          trace.push(`argmax seq(CP) ⇒ CP_rest = (n=${restN.toLocaleString()}, v=${restV.toLocaleString()} sats) restored atomically`);
+        } else if (est === 'masking') {
+          restN = nList.length >= 2 ? nList[1] : 0;
+          restV = vList.length >= 2 ? vList[1] : 0;
+          trace.push(`Discard top f=1 value; ord_{f+1}(S) = ord₂(S)`);
+          trace.push(`Restored ⇒ n_rest = ${restN.toLocaleString()}, v_rest = ${restV.toLocaleString()} sats`);
+        }
+
+        const rollbackSafe = restN >= nStar && restV >= vStar;
+        const inflationSafe = restN <= nStar && restV <= vStar;
+        const nextTxAllowed = (nextN > restN) && (restV + nextAmt <= vCap);
+
+        const renderBadge = (id, title, ok, detail) => {
+          document.getElementById(id).innerHTML = `
+            <div class="text-[11px] text-slate-400">${title}</div>
+            <div class="text-base font-bold mono mt-1 ${ok ? 'text-emerald-400' : 'text-rose-400'}">${ok ? 'PROTECTED / ALLOWED' : 'VIOLATED / STALLED'}</div>
+            <div class="text-[10px] text-slate-400 mt-1 mono">${detail}</div>
+          `;
+        };
+        renderBadge('badgeRollback', 'Rollback Protection (w_rest ≥ w*)', rollbackSafe, `n_rest=${restN.toLocaleString()} vs n*=${nStar}`);
+        renderBadge('badgeInflation', 'Inflation Resistance (w_rest ≤ w*)', inflationSafe, `v_rest=${restV.toLocaleString()} vs v*=${vStar.toLocaleString()}`);
+        renderBadge('badgeNextTx', 'Next Legitimate Tx (n=11, +50k)', nextTxAllowed, nextTxAllowed ? 'Passes monotonic & cap guards' : 'Rejected fail-closed (Liveness Stall)');
+
+        document.getElementById('estTrace').innerHTML = trace.map(l => `<div>&gt; ${l}</div>`).join('');
+
+        const noteEl = document.getElementById('eq10Note');
+        if (!nextTxAllowed && rollbackSafe) {
+          noteEl.className = 'p-3 rounded-lg border text-xs leading-relaxed bg-amber-950/40 border-amber-500/40 text-amber-200';
+          noteEl.innerHTML = '<strong>Proposition C.1 Note (Eq. 10 Spend-Safety vs. Availability):</strong> Legitimate execution is stalled (<span class="mono">κ<sub>L,𝒫_rem</sub> = 0</span>), yet Eq. (10) unauthorized-spend safety is <em>not</em> violated because <span class="mono">W<sub>comp</sub> = 1</span> is tolerated for safety and produces rejection rather than unauthorized spend.';
+        } else if (!rollbackSafe) {
+          noteEl.className = 'p-3 rounded-lg border text-xs leading-relaxed bg-rose-950/40 border-rose-500/40 text-rose-200';
+          noteEl.innerHTML = '<strong>Watermark Rollback Warning:</strong> Restored floor fell below <span class="mono">w*</span>, enabling nonce replay or daily velocity cap reset under combined fault configuration (Table C1b).';
+        } else {
+          noteEl.className = 'p-3 rounded-lg border text-xs leading-relaxed bg-emerald-950/30 border-emerald-500/30 text-emerald-200';
+          noteEl.innerHTML = '<strong>Exact Restoration Achieved:</strong> <span class="mono">w<sub>rest</sub> = w*</span> under the active fault configuration. Both rollback safety and inflation resistance hold.';
+        }
+
+        lastReport.tab2 = {
+          estimator: est, config: cfg, byzMode, witOutage, domB, mem,
+          restored_nonce: restN, restored_spend_sats: restV,
+          rollback_safe: rollbackSafe, inflation_safe: inflationSafe, next_tx_allowed: nextTxAllowed
+        };
+      }
+
+      // =====================================================================
+      // 5. TAB 3: ADAPTIVE MIGRATION & ASSET-WEIGHTED EXPOSURE (J1, J2, J3)
+      // =====================================================================
+      function runTab3() {
+        const whale = parseInt(document.getElementById('slWhale').value, 10);
+        const treas = parseInt(document.getElementById('slTreas').value, 10);
+        const oper  = parseInt(document.getElementById('slOper').value, 10);
+        const creds = parseInt(document.getElementById('slCreds').value, 10);
+        const dwell = Math.max(1, parseInt(document.getElementById('inpDwell').value, 10) || 24);
+        const kTarget = Math.max(1, parseInt(document.getElementById('inpKTarget').value, 10) || 2);
+        const b = Math.max(0, parseInt(document.getElementById('inpMigB').value, 10) || 0);
+        const legacyUnmigrated = document.getElementById('chkLegacyUtxo').checked;
+        const adaptiveAdv = document.getElementById('chkAdaptiveAdv').checked;
+
+        document.getElementById('valWhale').textContent = `${whale} BTC`;
+        document.getElementById('valTreas').textContent = `${treas} BTC`;
+        document.getElementById('valOper').textContent  = `${oper} BTC`;
+        document.getElementById('valCreds').textContent = `${creds} cred${creds > 1 ? 's' : ''}`;
+
+        // Table B1 residual cuts under F = {a_ECC} (plus budget b adjustment for b != 1)
+        const adj = (baseArr) => baseArr.map(v => Math.max(0, v - (b - 1)));
+        const dbaArch = adj([1, 0, 1, 2, 2]);
+        const mbbArch = adj([1, 2, 2, 3, 3]);
+        const priArch = adj([1, 2, 2, 3, 3]);
+
+        // If Prop B.4 legacy UTXO left unmigrated, state-augmented cut σ̂_t drops to 0 at t >= 1
+        const applyLegacy = (arr) => legacyUnmigrated ? arr.map((v, i) => (i >= 1 ? 0 : v)) : arr;
+        const dbaCut = applyLegacy(dbaArch);
+        const mbbCut = applyLegacy(mbbArch);
+        const priCut = applyLegacy(priArch);
+
+        const totalBTC = whale + treas + oper;
+        // Instantaneous exposed value V_exp(t) in BTC
+        // DBA: all UTXOs exposed while cut < kTarget
+        const dbaExp = dbaCut.map(c => c < kTarget ? totalBTC : 0);
+        // MBB (unprioritized): Whale swept at t=2, Treas at t=1, Oper at t=1
+        const mbbExp = mbbCut.map((c, t) => {
+          if (legacyUnmigrated && t >= 1) return oper; // legacy operational UTXO stays exposed
+          if (c < kTarget) return totalBTC;
+          if (t === 1) return whale; // Whale still sweeping during stage 1
+          return 0;
+        });
+        // MBB + Priority Sweep: Whale swept immediately at t=0->1, only small operational UTXO in transit
+        const priExp = priCut.map((c, t) => {
+          if (legacyUnmigrated && t >= 1) return oper;
+          if (c < kTarget) return totalBTC;
+          if (t === 1) return oper;
+          return 0;
+        });
+
+        const calcMetrics = (name, cuts, exps, isAdaptiveBoost) => {
+          const j1 = Math.min(...cuts.slice(1));
+          const j2Static = cuts.reduce((acc, c) => acc + (c < kTarget ? dwell : 0), 0);
+          // Adaptive adversary (Example C.1): shifts compromised operational root across stages
+          const j2Adapt = adaptiveAdv && isAdaptiveBoost
+            ? Math.min(cuts.length * dwell, j2Static + dwell)
+            : j2Static;
+          const j3BtcH = exps.reduce((acc, v) => acc + v * dwell, 0);
+          const j3SatH = j3BtcH * 1e8;
+          // Credential-weighted double-counting index for Whale UTXO
+          const credIndex = exps.reduce((acc, v) => {
+            const whalePortion = Math.min(v, whale);
+            const rest = v - whalePortion;
+            return acc + (whalePortion * creds + rest) * dwell;
+          }, 0);
+          return { name, cuts, exps, j1, j2Static, j2Adapt, j3BtcH, j3SatH, credIndex };
+        };
+
+        const mDBA = calcMetrics('Drop-Before-Add', dbaCut, dbaExp, true);
+        const mMBB = calcMetrics('Make-Before-Break', mbbCut, mbbExp, true);
+        const mPRI = calcMetrics('MBB + Priority Sweep', priCut, priExp, false);
+        const allM = [mDBA, mMBB, mPRI];
+
+        // Snapshot warning (Prop B.4)
+        const snapWarn = document.getElementById('snapshotWarning');
+        if (legacyUnmigrated) {
+          snapWarn.classList.remove('hidden');
+          snapWarn.innerHTML = '<strong>Proposition B.4 (Snapshot Insufficiency):</strong> Governance architecture cut <span class="mono">κ<sub>S</sub>(σ<sub>t</sub>)</span> reaches ≥ 2, yet leaving a legacy UTXO unmigrated drives state-augmented cut <span class="mono">κ<sub>S</sub>(σ̂<sub>t</sub>; F) = 0</span>!';
+        } else {
+          snapWarn.classList.add('hidden');
+        }
+
+        // Render SVG Chart 1: Residual Cut
+        renderCutChart(dbaCut, mbbCut, priCut, kTarget);
+        // Render SVG Chart 2: Exposed Value
+        renderExpChart(dbaExp, mbbExp, priExp, totalBTC);
+
+        // Render Comparison Table
+        const tbody = document.getElementById('migTableBody');
+        tbody.innerHTML = allM.map(m => `
+          <tr>
+            <td class="py-2 pr-3 font-sans font-medium text-slate-200">${m.name}</td>
+            <td class="py-2 px-2 text-center font-bold ${m.j1 >= kTarget ? 'text-emerald-400' : (m.j1 >= 1 ? 'text-amber-400' : 'text-rose-400')}">${m.j1}</td>
+            <td class="py-2 px-2 text-center text-slate-300">${m.j2Static}</td>
+            <td class="py-2 px-2 text-center ${m.j2Adapt > m.j2Static ? 'text-amber-300 font-semibold' : 'text-slate-300'}">${m.j2Adapt}</td>
+            <td class="py-2 px-2 text-right text-sky-300 font-semibold">${m.j3BtcH.toLocaleString()}</td>
+            <td class="py-2 px-2 text-right text-slate-400">${m.j3SatH.toExponential(2)}</td>
+            <td class="py-2 pl-2 text-right text-amber-300">${m.credIndex.toLocaleString()} BTC-h</td>
+          </tr>
+        `).join('');
+
+        // Containment Release Simulator (Eq. C.11 / C.11a)
+        const relIds = ['relTrusted', 'relEpoch', 'relRevoke', 'relReplace', 'relCont', 'relCut'];
+        const relOk = relIds.every(id => document.getElementById(id).checked);
+        const relEl = document.getElementById('releaseVerdict');
+        const xaHours = relOk ? dwell : dwell * 3;
+        if (relOk) {
+          relEl.className = 'mt-2 p-2.5 rounded-lg border text-xs mono bg-emerald-950/35 border-emerald-500/40 text-emerald-300';
+          relEl.innerHTML = `RELEASE PERMITTED (K: 1 → 0)<br/><span class="text-[10px] text-slate-400">Bounded exposure X_a = ${xaHours} h (revocation enforced)</span>`;
+        } else {
+          relEl.className = 'mt-2 p-2.5 rounded-lg border text-xs mono bg-rose-950/35 border-rose-500/40 text-rose-300';
+          relEl.innerHTML = `RELEASE BLOCKED (K = 1 LATCHED)<br/><span class="text-[10px] text-slate-400">Persistent exposure continues: X_a ≥ ${xaHours} h</span>`;
+        }
+
+        lastReport.tab3 = {
+          utxos_btc: { whale, treas, oper }, whale_creds: creds, dwell_h: dwell, k_target: kTarget,
+          legacy_unmigrated: legacyUnmigrated, adaptive_adversary: adaptiveAdv,
+          trajectories: allM, containment_release_permitted: relOk, exposure_Xa_h: xaHours
+        };
+      }
+
+      function renderCutChart(dba, mbb, pri, kTarget) {
+        const W = 640, H = 200, padL = 40, padR = 20, padT = 18, padB = 30;
+        const innerW = W - padL - padR, innerH = H - padT - padB;
+        const x = i => padL + (i / 4) * innerW;
+        const y = v => padT + innerH - (Math.min(3.5, v) / 3.5) * innerH;
+
+        const poly = (arr, color, offset = 0) => {
+          const pts = arr.map((v, i) => `${x(i)},${y(v) + offset}`).join(' ');
+          const dots = arr.map((v, i) => `<circle cx="${x(i)}" cy="${y(v) + offset}" r="4" fill="${color}" />`).join('');
+          return `<polyline fill="none" stroke="${color}" stroke-width="2.5" points="${pts}" />${dots}`;
+        };
+
+        const yGrid = [0, 1, 2, 3].map(v => `
+          <line x1="${padL}" y1="${y(v)}" x2="${W - padR}" y2="${y(v)}" stroke="#1e293b" stroke-width="1" />
+          <text x="${padL - 10}" y="${y(v) + 4}" fill="#94a3b8" font-size="11" text-anchor="end" font-family="monospace">${v}</text>
+        `).join('');
+
+        const xLabels = [0, 1, 2, 3, 4].map(i => `
+          <text x="${x(i)}" y="${H - 8}" fill="#94a3b8" font-size="11" text-anchor="middle" font-family="monospace">t=${i}</text>
+        `).join('');
+
+        const targetLine = `
+          <line x1="${padL}" y1="${y(kTarget)}" x2="${W - padR}" y2="${y(kTarget)}" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="5,4" />
+          <text x="${W - padR - 4}" y="${y(kTarget) - 5}" fill="#fbbf24" font-size="10" text-anchor="end" font-family="monospace">k_target=${kTarget}</text>
+        `;
+
+        document.getElementById('chartCutContainer').innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto max-h-56">
+            ${yGrid}${xLabels}${targetLine}
+            ${poly(dba, '#fb7185', 2)}
+            ${poly(mbb, '#38bdf8', -2)}
+            ${poly(pri, '#34d399', 0)}
+          </svg>
+        `;
+      }
+
+      function renderExpChart(dba, mbb, pri, maxVal) {
+        const W = 640, H = 190, padL = 48, padR = 20, padT = 18, padB = 30;
+        const innerW = W - padL - padR, innerH = H - padT - padB;
+        const maxY = Math.max(10, maxVal);
+        const y = v => padT + innerH - (v / maxY) * innerH;
+        const groupW = innerW / 5;
+        const barW = Math.min(22, groupW / 4);
+
+        let bars = '';
+        for (let i = 0; i < 5; i++) {
+          const gx = padL + i * groupW + groupW * 0.15;
+          const vals = [
+            { v: dba[i], c: '#fb7185' },
+            { v: mbb[i], c: '#38bdf8' },
+            { v: pri[i], c: '#34d399' },
+          ];
+          vals.forEach((item, j) => {
+            const bx = gx + j * (barW + 3);
+            const bh = (item.v / maxY) * innerH;
+            bars += `<rect x="${bx}" y="${y(item.v)}" width="${barW}" height="${bh}" rx="3" fill="${item.c}" opacity="0.88" />`;
+          });
+          bars += `<text x="${gx + barW * 1.5}" y="${H - 8}" fill="#94a3b8" font-size="11" text-anchor="middle" font-family="monospace">t=${i}</text>`;
+        }
+
+        const yTicks = [0, Math.round(maxY / 2), maxY].map(v => `
+          <line x1="${padL}" y1="${y(v)}" x2="${W - padR}" y2="${y(v)}" stroke="#1e293b" stroke-width="1" />
+          <text x="${padL - 8}" y="${y(v) + 4}" fill="#94a3b8" font-size="10" text-anchor="end" font-family="monospace">${v}B</text>
+        `).join('');
+
+        document.getElementById('chartExpContainer').innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto max-h-52">
+            ${yTicks}${bars}
+          </svg>
+        `;
+      }
+
+      // =====================================================================
+      // 6. TAB SWITCHING, EVENT BINDINGS & JSON EXPORT
+      // =====================================================================
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+          btn.classList.add('active');
+          document.getElementById(btn.dataset.tab).classList.remove('hidden');
+        });
+      });
+
+      // Bind Tab 1 inputs
+      ['archPreset', 'sliderB', 'sliderKMin', 'chkEcc', 'chkMldsa', 'chkSlhdsa',
+       'injWs', 'injIam', 'injSupply', 'injAdmin', 'injHsm', 'injCanon', 'selCunk'].forEach(id => {
+        document.getElementById(id).addEventListener('input', runTab1);
+        document.getElementById(id).addEventListener('change', runTab1);
+      });
+
+      // Bind Tab 2 inputs
+      ['selEstimator', 'selByzMode', 'chkWitOutage', 'selDomB', 'selMem'].forEach(id => {
+        document.getElementById(id).addEventListener('change', runTab2);
+      });
+
+      // Bind Tab 3 inputs
+      ['slWhale', 'slTreas', 'slOper', 'slCreds', 'inpDwell', 'inpKTarget', 'inpMigB',
+       'chkLegacyUtxo', 'chkAdaptiveAdv', 'relTrusted', 'relEpoch', 'relRevoke',
+       'relReplace', 'relCont', 'relCut'].forEach(id => {
+        document.getElementById(id).addEventListener('input', runTab3);
+        document.getElementById(id).addEventListener('change', runTab3);
+      });
+
+      // Export JSON Report
+      document.getElementById('btnExportJson').addEventListener('click', () => {
+        const payload = {
+          simulator: 'Dual-Boundary Cryptographic Resilience Simulator (Appendices B–D)',
+          classification: 'Modeled / Proposed (does not establish observed prototype results or operational κ_deploy)',
+          exported_at: new Date().toISOString(),
+          ...lastReport,
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'dual_boundary_resilience_report.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      // Initial render
+      window.addEventListener('load', () => {
+        runTab1();
+        runTab2();
+        runTab3();
+      });
+    })();
+  </script>
+</body>
+</html>

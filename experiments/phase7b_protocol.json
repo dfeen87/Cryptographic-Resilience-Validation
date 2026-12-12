@@ -1,0 +1,46 @@
+{
+  "version": "7B.1",
+  "classification": "Proposed / Modeled",
+  "phase7a_baseline": "5e3689552015e17634c66ffd1bc1f207a5bcab47",
+  "manuscript_doi": "10.5281/zenodo.25109083",
+  "seeds": [17321, 17333, 17341, 17351, 17359, 17377, 17383, 17389],
+  "bootstrap_seed": 70179,
+  "bootstrap_replicates": 2048,
+  "architecture": {
+    "planes": ["quorum", "continuity", "hardware", "parsers", "family_diversity"],
+    "layer1": ["classical", "three_family_hypothetical"],
+    "rotations": ["matched", "rotation_single", "recovery_single", "emergency_single"],
+    "injections": ["none", "host_partial", "admin_partial", "disjoint_combined", "overlapping_combined", "host_global", "admin_global", "global_combined"],
+    "budget": 1,
+    "threshold": 2
+  },
+  "graphs": {
+    "sizes": [8, 16, 32, 64, 128],
+    "families": ["sparse", "dense", "clustered", "hierarchical", "adversarial"],
+    "exact_oracle_max_roots": 16,
+    "smt_timeout_ms_per_query": 1500,
+    "process_timeout_seconds": 5,
+    "budgets": [0, 1, 2],
+    "uncertainty_fractions": [0, 0.25, 0.5]
+  },
+  "trajectory": {
+    "horizon": 4,
+    "budget": 1,
+    "threshold": 2,
+    "acquisition_rate": 0,
+    "max_candidates": 100000
+  },
+  "migration": {
+    "asset_count": 4,
+    "horizon": 6,
+    "budget": 1,
+    "threshold": 2,
+    "fee_budget": 12,
+    "capacities": [2, 3],
+    "confirm_delay_min": 1,
+    "confirm_delay_max": 3,
+    "max_exact_assignments": 2500,
+    "strategies": ["smallest_first", "largest_first", "exposure_risk", "value_per_resource", "batch", "dependency_aware", "exact_lexicographic"],
+    "governance": ["drop_before_add", "make_before_break"]
+  }
+}
