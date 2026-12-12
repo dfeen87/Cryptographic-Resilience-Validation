@@ -28,7 +28,7 @@ A result may have several labels. CI success cannot promote a registered theorem
 | 9C | Migration conservation and recurrence correctness | Registered |
 | 9D | Adversarial monotonicity, invariance and Pareto correctness | Registered |
 | 9E | Machine-checked formalization | Planned |
-| 9F | Unified theorem and proof boundary | Registered |
+| 9F | Unified theorem, mathematical laws and proof boundary | Registered; initial proved-law register established |
 
 ## 9A — Definitions and hypotheses
 
@@ -375,6 +375,60 @@ Reserved. Select theorem statements from the proved deductive sections; formaliz
 **Proposed statement, not proved.** For every finite model satisfying the applicable H1–H7, with nonempty feasible trajectory family and exact completed residual-cut queries, the abstract cut-and-recurrence algorithm returns the specified residual minima and the three independent migration extrema with attaining witnesses when finite (and an attaining trajectory for infinite J1). The associated finite-family comparison algorithm returns the nondominated identities on its evaluable domain; a robust envelope is computed only for strategies with known metrics under every declared scenario. The specified lineage, monotonicity and invariance properties follow under their respective additional hypotheses. A bounded structural result is certified only as an interval, not an exact cut unless the endpoints coincide.
 
 Proof structure: THM-001–002 supply exact cuts; THM-006 supplies stage accounting; THM-007 supplies dynamic-programming correspondence; THM-008–013 supply scoped corollaries; THM-005 supplies bounded reporting separately. No implication to physical security or complete Python refinement is included. Later proof review must check that the unified statement actually follows from the proved lemmas, narrowing it explicitly if necessary.
+
+## Mathematical Laws of the Declared CRV Model
+
+This section is the cumulative, theorem-backed summary of the mathematical relationships established in Phase 9. "Law" denotes a conditional mathematical identity, inequality or invariant in this document's explicitly defined model. It does not denote a new empirical law of nature, a universally valid security principle, a priority claim, or a guarantee about deployed systems. The underlying mathematics may be established in earlier literature; nomenclature here organizes this research programme, not ownership of mathematical ideas.
+
+A law is admitted to the proved register only when its exact statement follows from a complete written proof identified below. Machine-checking and external review are separate evidence statuses. A candidate is not an established law. Stable law and theorem identifiers, hypotheses and excluded cases must be retained across revisions. If a result is narrowed or refuted, record the original statement and reason rather than silently deleting it.
+
+### CRV-LAW-001 — Reduction and blast-radius superposition
+
+**Status:** Deductively proved; machine verification pending.
+
+For the binary reduction and OR-incidence model, any family of initiating sets $(F_j)_{j\in J}$ satisfies
+
+$
+\operatorname{cl}_D\left(\bigcup_{j\in J} F_j\right)
+=\bigcup_{j\in J}\operatorname{cl}_D(F_j),
+\qquad
+B\left(\bigcup_{j\in J} F_j\right)
+=\bigcup_{j\in J}B(F_j).
+$
+
+**Foundation:** [CRV-LEM-001](#crv-lem-001--union-preserving-reduction-closure-and-blast-radius), DEF-001, H1. Valid for directed cycles and empty unions. Joint-trigger reductions and non-OR component failure predicates are not covered. This is set-union superposition, not linear additivity of cardinality or physical independence.
+
+### CRV-LAW-002 — Residual-cut equivalence
+
+**Status:** Deductively proved; machine verification pending.
+
+$
+\boxed{\kappa_{\mathcal T}(F;A)=\min_{T\in\mathcal T}m_T(F;A).}
+$
+
+**Foundation:** [CRV-THM-001](#crv-thm-001--residual-minimum-cut--minimum-hitting-set-equivalence), CRV-LEM-001–002, DEF-001–004, H1. The two formulations have identical feasible initiating sets across the alternative targets and therefore identical finite minimum witnesses. Zero and positive infinity are included under the stated conventions. Unknown coverage is not infinity. The joint-trigger countermodel in 9A.1 demonstrates the boundary of the claim. The result does not establish correctness of every solver implementation.
+
+### Candidate law register — not established by this section
+
+The following labels reserve a place for later mathematical consolidation. The precise statements, hypotheses, and any revisions must follow the cited theorem proofs before promotion into the proved register.
+
+| Stable ID | Candidate relationship | Required theorem(s) | Status |
+|---|---|---|---|
+| CRV-LAW-003 | Dependency and residual-cut monotonicity | THM-003 | Registered |
+| CRV-LAW-004 | Disjunctive boundary minimum and settlement invariance | THM-004 | Registered |
+| CRV-LAW-005 | Modeled lineage value conservation | LEM-003, THM-006 | Registered |
+| CRV-LAW-006 | Exact structural-temporal recurrence | LEM-004, THM-007 | Registered |
+| CRV-LAW-007 | Adversarial feasible-family monotonicity | THM-008, THM-009 | Registered |
+| CRV-LAW-008 | Value/time scaling and identity invariance | THM-010 | Registered |
+| CRV-LAW-009 | Conditional confirmation-timing dominance | THM-011 | Registered |
+| CRV-LAW-010 | Finite-family Pareto and robust-envelope characterization | THM-012 | Registered |
+| CRV-LAW-011 | Conditional completion-family refinement | THM-013 | Registered |
+
+Algorithm-correctness and bounded-search guarantees (THM-002, THM-005), though necessary to the overall theorem, are not automatically separate laws. The unified CSTRAT statement (THM-014) remains the culminating theorem, not a proved law at this stage.
+
+### Phase 9 closure criteria
+
+Develop 9A–9F on a single review branch and PR #27, preserving incremental commits. Do not merge any intermediate phase. At final closure, reconcile all proof and law statuses; verify theorem dependencies, boundary cases, counterexamples, computational provenance, formal statements and machine-checking results; disclose any unresolved obligations and deviations from the initial scope. Only then request final review and explicit merge approval. A completed PR or a green software workflow alone is not a proof certificate.
 
 ## Source correspondence and computational baseline
 
