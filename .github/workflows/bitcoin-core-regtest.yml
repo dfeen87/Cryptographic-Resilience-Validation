@@ -50,6 +50,12 @@ jobs:
           path: ${{ runner.temp }}/crv-phase8d3-regtest.json
           if-no-files-found: error
 
+      - name: Validate Phase 10 inventory and controlled protocol correspondence
+        run: |
+          python -m pip install cryptography==45.0.5
+          python -I -m unittest discover -s experiments/phase10 -v
+          python experiments/phase10/regtest.py "$RUNNER_TEMP/bitcoin-30.2/bin/bitcoind"
+
   archival-mainnet:
     if: github.head_ref != 'feat/phase10-deployment-assurance'
     name: Registered archival mainnet census
