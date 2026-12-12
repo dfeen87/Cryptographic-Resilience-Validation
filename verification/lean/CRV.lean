@@ -174,7 +174,7 @@ theorem exact_cut_antitone {X : Type u} (P Q : X → Prop)
     (sub : ∀ x, P x → Q x)
     (ha : ExactCut P cost a) (hb : ExactCut Q cost b) : CutLE b a := by
   cases a with
-  | none => exact True.intro
+  | none => cases b <;> exact True.intro
   | some m =>
     rcases ha.1 with ⟨x, hx, hxm⟩
     cases b with
