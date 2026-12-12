@@ -1,3 +1,3 @@
-include docs/PHASE8A_SDK.md docs/PHASE8B_BITCOIN_CORE_ADAPTER.md docs/PHASE8C_UTXO_EXPOSURE_INVENTORY.md
-include examples/structural_boundaries.py examples/value_time.py examples/bitcoin_core_readonly.py examples/utxo_exposure.py examples/bitcoin_exposure_regtest.py
+include docs/PHASE8A_SDK.md docs/PHASE8B_BITCOIN_CORE_ADAPTER.md docs/PHASE8C_UTXO_EXPOSURE_INVENTORY.md docs/PHASE8C1_EMPIRICAL_PROTOCOL.md docs/PHASE8C1_CONSENSUS_ELIGIBILITY.md
+include examples/structural_boundaries.py examples/value_time.py examples/bitcoin_core_readonly.py examples/utxo_exposure.py examples/bitcoin_exposure_regtest.py examples/authorized_mainnet_wallet.py
 prune tests

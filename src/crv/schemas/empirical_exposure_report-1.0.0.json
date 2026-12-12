@@ -1,0 +1,1049 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dfeen87.github.io/crv/schemas/empirical_exposure_report-1.0.0.json",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "contract",
+    "profile",
+    "sdk_version",
+    "context",
+    "threat_model",
+    "provenance",
+    "limitations",
+    "analysis",
+    "content_digest"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "contract": {
+      "type": "string",
+      "const": "empirical_exposure_report"
+    },
+    "profile": {
+      "type": "string",
+      "enum": [
+        "authorized_wallet",
+        "aggregate_archival_census",
+        "controlled_regtest"
+      ]
+    },
+    "sdk_version": {
+      "type": "string",
+      "pattern": "^[0-9]+[.][0-9]+[.][0-9]+$"
+    },
+    "context": {
+      "$ref": "#/$defs/context"
+    },
+    "threat_model": {
+      "type": "string",
+      "enum": [
+        "conventional",
+        "hypothetical_secp256k1_dlp_break"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "coverage": {
+          "type": "string",
+          "const": "partial_wallet_rpc"
+        },
+        "observation_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "evidence_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "median_time_source": {
+          "type": "string",
+          "enum": [
+            "cross_checked_core_tip",
+            "caller_supplied_at_observed_tip"
+          ]
+        },
+        "acquired_on_utc": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "acquisition": {
+          "type": "string",
+          "enum": [
+            "public_https_two_anchor_checks",
+            "local_replay"
+          ]
+        },
+        "dataset_id": {
+          "type": "string",
+          "const": "bitcoin-mainnet-prefix-1-100-v1"
+        },
+        "dataset_sha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "bytes_verified": {
+          "type": "integer",
+          "maximum": 409600,
+          "minimum": 81
+        },
+        "blocks_verified": {
+          "type": "integer",
+          "maximum": 100,
+          "minimum": 100
+        },
+        "first_height": {
+          "type": "integer",
+          "maximum": 1,
+          "minimum": 1
+        },
+        "validation": {
+          "type": "string",
+          "const": "pinned_anchor_pow_linkage_and_coinbase_merkle"
+        },
+        "inclusion": {
+          "type": "string",
+          "const": "non_op_return_coinbase_outputs_confirmed_by_height_100"
+        },
+        "sampling": {
+          "type": "string",
+          "const": "registered_cohort_census"
+        },
+        "sampling_intervals": {
+          "type": "string",
+          "const": "not_applicable"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "acquired_on_utc",
+            "acquisition",
+            "dataset_id",
+            "dataset_sha256",
+            "bytes_verified",
+            "blocks_verified",
+            "first_height",
+            "validation",
+            "inclusion",
+            "sampling",
+            "sampling_intervals"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "coverage"
+                ]
+              },
+              {
+                "required": [
+                  "observation_digest"
+                ]
+              },
+              {
+                "required": [
+                  "evidence_digest"
+                ]
+              },
+              {
+                "required": [
+                  "median_time_source"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "coverage",
+            "observation_digest",
+            "evidence_digest",
+            "median_time_source"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "acquired_on_utc"
+                ]
+              },
+              {
+                "required": [
+                  "acquisition"
+                ]
+              },
+              {
+                "required": [
+                  "dataset_id"
+                ]
+              },
+              {
+                "required": [
+                  "dataset_sha256"
+                ]
+              },
+              {
+                "required": [
+                  "bytes_verified"
+                ]
+              },
+              {
+                "required": [
+                  "blocks_verified"
+                ]
+              },
+              {
+                "required": [
+                  "first_height"
+                ]
+              },
+              {
+                "required": [
+                  "validation"
+                ]
+              },
+              {
+                "required": [
+                  "inclusion"
+                ]
+              },
+              {
+                "required": [
+                  "sampling"
+                ]
+              },
+              {
+                "required": [
+                  "sampling_intervals"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z_]{1,64}$"
+      },
+      "minItems": 1,
+      "maxItems": 12,
+      "uniqueItems": true
+    },
+    "analysis": {
+      "$ref": "#/$defs/analysis"
+    },
+    "content_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/output"
+      },
+      "minItems": 0,
+      "maxItems": 64,
+      "uniqueItems": true
+    },
+    "sensitivity": {
+      "type": "object",
+      "required": [
+        "profile",
+        "analysis"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "profile": {
+          "type": "string",
+          "const": "conventional"
+        },
+        "analysis": {
+          "$ref": "#/$defs/analysis"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "aggregate_archival_census"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "sensitivity"
+        ],
+        "not": {
+          "required": [
+            "outputs"
+          ]
+        }
+      },
+      "else": {
+        "required": [
+          "outputs"
+        ],
+        "not": {
+          "required": [
+            "sensitivity"
+          ]
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "context": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "contract",
+        "network",
+        "tip_height",
+        "tip_hash",
+        "median_time_past",
+        "candidate_height",
+        "ruleset"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "1.0.0"
+        },
+        "contract": {
+          "type": "string",
+          "const": "utxo_temporal_eligibility"
+        },
+        "network": {
+          "type": "string",
+          "enum": [
+            "main",
+            "regtest"
+          ]
+        },
+        "tip_height": {
+          "type": "integer",
+          "maximum": 2147483646,
+          "minimum": 0
+        },
+        "tip_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "median_time_past": {
+          "type": "integer",
+          "maximum": 4294967295,
+          "minimum": 0
+        },
+        "candidate_height": {
+          "type": "integer",
+          "maximum": 2147483647,
+          "minimum": 1
+        },
+        "ruleset": {
+          "type": "string",
+          "enum": [
+            "modern",
+            "archival_pre_cltv"
+          ]
+        }
+      }
+    },
+    "analysis": {
+      "type": "object",
+      "required": [
+        "denominators",
+        "distributions",
+        "joint"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "denominators": {
+          "type": "object",
+          "required": [
+            "observed_outputs",
+            "observed_sats"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "observed_outputs": {
+              "type": "integer",
+              "maximum": 1600,
+              "minimum": 0
+            },
+            "observed_sats": {
+              "type": "integer",
+              "maximum": 2100000000000000,
+              "minimum": 0
+            }
+          }
+        },
+        "distributions": {
+          "type": "object",
+          "required": [
+            "script_family",
+            "disclosure",
+            "exposure",
+            "eligibility",
+            "coinbase_state"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "script_family": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "category",
+                  "outputs",
+                  "sats"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "p2pk",
+                      "p2pkh",
+                      "p2sh",
+                      "p2wpkh",
+                      "p2wsh",
+                      "p2tr",
+                      "bare_multisig",
+                      "unknown"
+                    ]
+                  },
+                  "outputs": {
+                    "type": "integer",
+                    "maximum": 1600,
+                    "minimum": 0
+                  },
+                  "sats": {
+                    "type": "integer",
+                    "maximum": 2100000000000000,
+                    "minimum": 0
+                  }
+                }
+              },
+              "minItems": 0,
+              "maxItems": 8,
+              "uniqueItems": true
+            },
+            "disclosure": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "category",
+                  "outputs",
+                  "sats"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "confirmed_chain_material",
+                      "confirmed_tip_history",
+                      "node_local_material",
+                      "local_policy_only",
+                      "unanchored_history",
+                      "not_established"
+                    ]
+                  },
+                  "outputs": {
+                    "type": "integer",
+                    "maximum": 1600,
+                    "minimum": 0
+                  },
+                  "sats": {
+                    "type": "integer",
+                    "maximum": 2100000000000000,
+                    "minimum": 0
+                  }
+                }
+              },
+              "minItems": 0,
+              "maxItems": 6,
+              "uniqueItems": true
+            },
+            "exposure": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "category",
+                  "outputs",
+                  "sats"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "conditional_exposed",
+                      "unresolved_exposure",
+                      "unsupported_predicate",
+                      "exposure_not_established"
+                    ]
+                  },
+                  "outputs": {
+                    "type": "integer",
+                    "maximum": 1600,
+                    "minimum": 0
+                  },
+                  "sats": {
+                    "type": "integer",
+                    "maximum": 2100000000000000,
+                    "minimum": 0
+                  }
+                }
+              },
+              "minItems": 0,
+              "maxItems": 4,
+              "uniqueItems": true
+            },
+            "eligibility": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "category",
+                  "outputs",
+                  "sats"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "known_temporal_conditions_satisfied",
+                      "known_temporal_condition_unsatisfied",
+                      "coinbase_maturity_pending",
+                      "unconfirmed_dependency",
+                      "eligibility_unresolved",
+                      "unsupported_predicate"
+                    ]
+                  },
+                  "outputs": {
+                    "type": "integer",
+                    "maximum": 1600,
+                    "minimum": 0
+                  },
+                  "sats": {
+                    "type": "integer",
+                    "maximum": 2100000000000000,
+                    "minimum": 0
+                  }
+                }
+              },
+              "minItems": 0,
+              "maxItems": 6,
+              "uniqueItems": true
+            },
+            "coinbase_state": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "category",
+                  "outputs",
+                  "sats"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "ordinary",
+                      "maturity_pending",
+                      "maturity_satisfied"
+                    ]
+                  },
+                  "outputs": {
+                    "type": "integer",
+                    "maximum": 1600,
+                    "minimum": 0
+                  },
+                  "sats": {
+                    "type": "integer",
+                    "maximum": 2100000000000000,
+                    "minimum": 0
+                  }
+                }
+              },
+              "minItems": 0,
+              "maxItems": 3,
+              "uniqueItems": true
+            }
+          }
+        },
+        "joint": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "exposure",
+              "eligibility",
+              "outputs",
+              "sats"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "exposure": {
+                "type": "string",
+                "enum": [
+                  "conditional_exposed",
+                  "unresolved_exposure",
+                  "unsupported_predicate",
+                  "exposure_not_established"
+                ]
+              },
+              "eligibility": {
+                "type": "string",
+                "enum": [
+                  "known_temporal_conditions_satisfied",
+                  "known_temporal_condition_unsatisfied",
+                  "coinbase_maturity_pending",
+                  "unconfirmed_dependency",
+                  "eligibility_unresolved",
+                  "unsupported_predicate"
+                ]
+              },
+              "outputs": {
+                "type": "integer",
+                "maximum": 1600,
+                "minimum": 0
+              },
+              "sats": {
+                "type": "integer",
+                "maximum": 2100000000000000,
+                "minimum": 0
+              }
+            }
+          },
+          "minItems": 0,
+          "maxItems": 24,
+          "uniqueItems": true
+        },
+        "conditional": {
+          "type": "object",
+          "required": [
+            "lower_sats",
+            "upper_sats",
+            "unresolved_additional_sats",
+            "same_route_known_temporal_sats",
+            "established_exposure_unknown_eligibility_sats"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "lower_sats": {
+              "type": "integer",
+              "maximum": 2100000000000000,
+              "minimum": 0
+            },
+            "upper_sats": {
+              "type": "integer",
+              "maximum": 2100000000000000,
+              "minimum": 0
+            },
+            "unresolved_additional_sats": {
+              "type": "integer",
+              "maximum": 2100000000000000,
+              "minimum": 0
+            },
+            "same_route_known_temporal_sats": {
+              "type": "integer",
+              "maximum": 2100000000000000,
+              "minimum": 0
+            },
+            "established_exposure_unknown_eligibility_sats": {
+              "type": "integer",
+              "maximum": 2100000000000000,
+              "minimum": 0
+            },
+            "output_weighted": {
+              "type": "object",
+              "required": [
+                "numerator",
+                "denominator"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "numerator": {
+                  "type": "integer",
+                  "maximum": 1600,
+                  "minimum": 0
+                },
+                "denominator": {
+                  "type": "integer",
+                  "maximum": 1600,
+                  "minimum": 1
+                }
+              }
+            },
+            "value_weighted": {
+              "type": "object",
+              "required": [
+                "numerator",
+                "denominator"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "numerator": {
+                  "type": "integer",
+                  "maximum": 2100000000000000,
+                  "minimum": 0
+                },
+                "denominator": {
+                  "type": "integer",
+                  "maximum": 2100000000000000,
+                  "minimum": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "route": {
+      "type": "object",
+      "properties": {
+        "route": {
+          "type": "string",
+          "enum": [
+            "output",
+            "redeem",
+            "witness",
+            "taproot_key",
+            "taproot_leaf"
+          ]
+        },
+        "predicate": {
+          "type": "string",
+          "enum": [
+            "single_signature",
+            "threshold_multisig",
+            "timelocked_single_signature",
+            "unsupported"
+          ]
+        },
+        "signature": {
+          "type": "string",
+          "enum": [
+            "ecdsa",
+            "schnorr",
+            "unresolved"
+          ]
+        },
+        "threshold": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "valid_key_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "public_key_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "output_script_public",
+            "observed_tip_txid_inclusion",
+            "local_policy_key",
+            "local_committed_script_key",
+            "historical_publication_unverified",
+            "not_established"
+          ]
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "secp256k1_dlp",
+              "hash160",
+              "sha256",
+              "taproot_tagged_hash"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 4,
+          "uniqueItems": true
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,39}$"
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "locktime": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "publication": {
+          "type": "string",
+          "enum": [
+            "confirmed_chain_material",
+            "confirmed_tip_history",
+            "node_local_material",
+            "local_policy_only",
+            "unanchored_history",
+            "not_established"
+          ]
+        },
+        "conditional_crypto_exposure": {
+          "type": "boolean"
+        },
+        "observable_temporal_gate": {
+          "type": "string",
+          "enum": [
+            "satisfied",
+            "unsatisfied",
+            "unresolved",
+            "unsupported",
+            "not_evaluated"
+          ]
+        }
+      },
+      "required": [
+        "route",
+        "predicate",
+        "signature",
+        "threshold",
+        "valid_key_count",
+        "public_key_count",
+        "visibility",
+        "requirements",
+        "evidence_ids",
+        "publication",
+        "conditional_crypto_exposure",
+        "observable_temporal_gate"
+      ],
+      "additionalProperties": false
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "txid": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "vout": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "value_sats": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2100000000000000
+        },
+        "confirmations": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "unconfirmed",
+            "immature_coinbase"
+          ]
+        },
+        "script_family": {
+          "type": "string",
+          "enum": [
+            "p2pk",
+            "p2pkh",
+            "p2sh",
+            "p2wpkh",
+            "p2wsh",
+            "p2tr",
+            "bare_multisig",
+            "unknown"
+          ]
+        },
+        "alternative_paths": {
+          "type": "string",
+          "enum": [
+            "supported_template",
+            "unresolved"
+          ]
+        },
+        "routes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/route"
+          },
+          "minItems": 0,
+          "maxItems": 17,
+          "uniqueItems": true
+        },
+        "exposure": {
+          "type": "string",
+          "enum": [
+            "conditional_exposed",
+            "unresolved_exposure",
+            "unsupported_predicate",
+            "exposure_not_established"
+          ]
+        },
+        "history": {
+          "type": "string",
+          "enum": [
+            "incomplete"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_ref"
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "output_script_unavailable",
+              "committed_script_unavailable",
+              "predicate_unsupported",
+              "alternative_paths_unresolved",
+              "timelock_not_evaluated",
+              "historical_coverage_incomplete"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 6,
+          "uniqueItems": true
+        },
+        "eligibility": {
+          "type": "string",
+          "enum": [
+            "known_temporal_conditions_satisfied",
+            "known_temporal_condition_unsatisfied",
+            "coinbase_maturity_pending",
+            "unconfirmed_dependency",
+            "eligibility_unresolved",
+            "unsupported_predicate"
+          ]
+        },
+        "disclosure": {
+          "type": "string",
+          "enum": [
+            "confirmed_chain_material",
+            "confirmed_tip_history",
+            "node_local_material",
+            "local_policy_only",
+            "unanchored_history",
+            "not_established"
+          ]
+        },
+        "coinbase": {
+          "type": "boolean"
+        },
+        "eligible_exposed_route": {
+          "type": "boolean"
+        },
+        "wallet_safe": {
+          "type": "boolean"
+        },
+        "wallet_solvable": {
+          "type": "boolean"
+        },
+        "creation_height": {
+          "type": "integer",
+          "maximum": 2147483647,
+          "minimum": 0
+        }
+      },
+      "required": [
+        "txid",
+        "vout",
+        "value_sats",
+        "confirmations",
+        "state",
+        "script_family",
+        "alternative_paths",
+        "routes",
+        "exposure",
+        "history",
+        "evidence_refs",
+        "limitations",
+        "eligibility",
+        "disclosure",
+        "coinbase",
+        "eligible_exposed_route",
+        "wallet_safe",
+        "wallet_solvable"
+      ],
+      "additionalProperties": false
+    },
+    "evidence_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,39}$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "output_script",
+            "redeem_script",
+            "witness_script",
+            "taproot_leaf",
+            "local_key",
+            "historical_transaction"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "observed_fingerprint",
+            "commitment_verified",
+            "local_commitment_match",
+            "observed_tip_txid_inclusion",
+            "historical_publication_unverified"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "status"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

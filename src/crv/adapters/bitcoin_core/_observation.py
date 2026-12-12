@@ -35,6 +35,32 @@ def _state(coinbase: bool, confirmations: int) -> str:
     return "confirmed"
 
 
+def _validate_observation(document: dict) -> None:
+    try:
+        datetime.strptime(document["collected_at"], "%Y-%m-%dT%H:%M:%SZ")
+    except ValueError:
+        raise ValidationError("Invalid Bitcoin Core observation timestamp") from None
+    content = document["content"]
+    node, wallet = content["node"], content["wallet"]
+    if (node["height"] != node["headers"] or wallet["last_processed_height"] != node["height"]
+            or wallet["last_processed_hash"] != node["best_block_hash"]):
+        raise ValidationError("Bitcoin Core observation contains inconsistent chain markers")
+    outputs = content["outputs"]
+    outpoints = [(output["txid"], output["vout"]) for output in outputs]
+    if len(outpoints) != len(set(outpoints)) or outpoints != sorted(outpoints):
+        raise ValidationError("Bitcoin Core observation outpoints must be unique and sorted")
+    for item in outputs:
+        confirmations = item["confirmations"]
+        if (item["state"] != _state(item["coinbase"], confirmations)
+                or confirmations > node["height"] + 1 or (item["coinbase"] and not confirmations)):
+            raise ValidationError("Bitcoin Core observation output state is inconsistent")
+    total = sum(output["value_sats"] for output in outputs)
+    if total != content["observed_total_sats"] or total > MAX_MONEY:
+        raise ValidationError("Bitcoin Core observation total disagrees with its outputs")
+    if content["limitations"] != list(LIMITATIONS) or document["content_digest"] != _digest(document):
+        raise ValidationError("Bitcoin Core observation digest or limitations did not match")
+
+
 @dataclass(frozen=True, init=False)
 class WalletObservation:
     """Locally sensitive observation. Use redacted_summary for minimized sharing."""
@@ -43,29 +69,7 @@ class WalletObservation:
 
     def __init__(self, source: Input):
         document = read_document(source, "bitcoin_core_observation")
-        try:
-            datetime.strptime(document["collected_at"], "%Y-%m-%dT%H:%M:%SZ")
-        except ValueError:
-            raise ValidationError("Invalid Bitcoin Core observation timestamp") from None
-        content = document["content"]
-        node, wallet = content["node"], content["wallet"]
-        if (node["height"] != node["headers"] or wallet["last_processed_height"] != node["height"]
-                or wallet["last_processed_hash"] != node["best_block_hash"]):
-            raise ValidationError("Bitcoin Core observation contains inconsistent chain markers")
-        outputs = content["outputs"]
-        outpoints = [(output["txid"], output["vout"]) for output in outputs]
-        if len(outpoints) != len(set(outpoints)) or outpoints != sorted(outpoints):
-            raise ValidationError("Bitcoin Core observation outpoints must be unique and sorted")
-        for item in outputs:
-            confirmations = item["confirmations"]
-            if (item["state"] != _state(item["coinbase"], confirmations)
-                    or confirmations > node["height"] + 1 or (item["coinbase"] and not confirmations)):
-                raise ValidationError("Bitcoin Core observation output state is inconsistent")
-        total = sum(output["value_sats"] for output in outputs)
-        if total != content["observed_total_sats"] or total > MAX_MONEY:
-            raise ValidationError("Bitcoin Core observation total disagrees with its outputs")
-        if content["limitations"] != list(LIMITATIONS) or document["content_digest"] != _digest(document):
-            raise ValidationError("Bitcoin Core observation digest or limitations did not match")
+        _validate_observation(document)
         object.__setattr__(self, "_json", canonical(document))
 
     @classmethod

@@ -110,6 +110,8 @@ class _RpcClient:
             identity = credentials()
             if type(identity) is not RpcCredentials:
                 raise TypeError
+            if config.network == "main" and identity.username == "__cookie__":
+                raise TypeError
             value = f"{identity.username}:{identity.password}".encode("ascii")
         except Exception:
             raise AuthenticationError("Bitcoin Core RPC credential provider failed") from None

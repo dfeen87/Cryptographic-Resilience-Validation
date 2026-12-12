@@ -21,7 +21,8 @@ Input: TypeAlias = Document | str | bytes
 SCHEMAS = frozenset({
     "dependency_inventory", "adversarial_trajectory", "asset_migration", "assessment_result",
     "bitcoin_core_observation", "cryptographic_evidence", "cryptographic_threat_model",
-    "utxo_exposure_inventory",
+    "utxo_exposure_inventory", "empirical_wallet_evidence", "mainnet_wallet_observation",
+    "utxo_temporal_eligibility", "empirical_exposure_report",
 })
 
 
@@ -154,7 +155,7 @@ def _check(value: JsonValue, rule: Document, defs: Document, loc: str) -> None:
 def read_document(value: Input, name: str) -> Document:
     if type(value) in (str, bytes):
         value = _decode(value)
-    string_limit = 32_768 if name == "cryptographic_evidence" else 128
+    string_limit = 32_768 if name in ("cryptographic_evidence", "empirical_wallet_evidence") else 128
     document = _copy_json(value, [MAX_JSON_NODES, MAX_JSON_BYTES], string_limit=string_limit)
     if type(document) is not dict:
         raise ValidationError("Expected a JSON object")
