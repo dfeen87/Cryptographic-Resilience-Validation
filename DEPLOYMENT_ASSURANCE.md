@@ -1,0 +1,41 @@
+# Conditional Structural-Temporal Deployment Assurance: Architectural Evidence, Protocol Correspondence and Operational Validation
+
+Don Michael Feeney Jr. · Member of Information Physics Institute  
+Phase 10 research protocol v1 · 2026-12-12 · Standalone Phase 9 DOI pending publication
+
+## Question and qualification
+
+When do a declared dependency graph, adverse event and value-preserving schedule correspond to an observed migration? A signed graph may omit a common administrator. A governance failure may leave a script unspendable. A confirmed transfer may reverse. Each would defeat a different inference from a mathematically correct calculation.
+
+The author-designated normative source is [the audited Phase 9 revision](https://github.com/dfeen87/Cryptographic-Resilience-Validation/blob/cdf6b81e38df2cc4d8bb69e5c73441ccfc36c2c9/CRYPTOGRAPHIC_MIGRATION_RESILIENCE.md), Git blob `62832675561631446aad5867a02a1177e8161277`, SHA-256 `bce765f56895bd09919100b4ff9d9399060830dd3d91acc28e9b8a8429fd4da2`. PR #27 stays separate. The audit in §§9.1–9.9 corrects the horizon, initial lineage, ties and comparison domains. Timing dominance needs inclusion on augmented sets. The originality assessment supports a conditional integration of existing methods. External peer review, independent deployment replication and priority remain open. The historical 9F register predates these revisions.
+
+The written ledger has nine definitions, H1–H7, four lemmas, fourteen theorems including CSTRAT and eleven supported laws. [Lean scope](verification/lean/proof_manifest.json) and [per-declaration axioms](reports/phase9e/verified_axioms.json) govern every formal claim. Replaying audit.py on the 25 reports from [job 150760442910](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49014232638/job/150760442910) reproduced the archive byte for byte. Lean 4.19.0, 14 without axioms and 11 with only listed standard axioms. No local kernel rerun implied. CSTRAT composition, exact enumeration, bounded search, lineage bijection, full horizon induction and Python refinement remain outside this kernel evidence.
+
+The Phase 9 head had successful computational, SDK, Lean and Regtest runs 49014232612, 49014232619, 49014232638 and 49014232959. Local CPython 3.12.8 passed 130 installed SDK tests. The independent Phase 9 replay matched six intervals and SHA-256 `3e9e4bf7779666e4032b0e353091496e7fd93de39a3946985309a9537c907b90` across 640 cells with 221,368 trace occurrences. These checks qualify reuse only.
+
+## Proposed assurance argument
+
+For one fixed claim, architecture digest, policy, time window, software build, event and cohort, require A = M ∧ E ∧ P ∧ I ∧ O. This is a reporting criterion. Each condition takes one of satisfied within scope, violated, unknown, out of scope. A witnessed contradiction takes precedence. Any missing, expired or unevaluated requirement prevents satisfaction. An excluded required domain prevents an integrated claim. Only five supported satisfactions for that same claim would suffice. No numeric confidence, automatic promotion or transaction permission follows.
+
+| Condition | Necessary evidence and procedure | Defeater or unresolved premise |
+|---|---|---|
+| M | Match the pinned proof ledger, verify applicable hypotheses and check the specific theorem conclusion | Wrong quantifier, unmatched domain or absent hypothesis |
+| E | Authenticate current inventories against external anchors, reconcile with independent observations and validate membership or bound explicit completions | Conflict, replay, missing dependency or unverified membership |
+| P | Bind actual script, chain context and modeled predicate, test both decisions on Core | Additional route, counterexample or untested equivalence direction |
+| I | Trace each operation to a specification, check state and witness against independent semantics within stated bounds | Truncation, invalid witness, unexplained deviation or unproved coverage |
+| O | Match isolated event logs to a fixed schedule, verify restart, availability, confirmation and independent accounting | Rollback, lost state, unresolved value or missing fault evidence |
+
+## Prospective protocol and stopping rules
+
+Use a census of the following fixed cases. No statistical sampling, RNG seed or independent repeats. Ephemeral keys and chain IDs vary. Compare decisions and integer amounts, never randomized identifiers. Retain discrepant cases and rerun after fixes as paired checks. A missing result is unknown. Commit corrections separately from the frozen mathematics.
+
+1. **10A** Cross-check every hypothesis, definition, lemma, theorem and law against the pinned ledger. Require a closed dependency graph, evidence source, procedure, scope and limitation per entry. Reject missing, altered and circular references.
+2. **10B** Reuse 8D validation, record checks, bounded completions and reference witnesses. Compare the eight fixed 8D.3 architectures. Test valid and altered signatures, unknown or retired keys, time boundaries, replay, scope substitution, contradictory, incomplete and authentically false records. Independently compare inventory edges and software digests. An unsupported elevation of truth, physical independence or completeness falsifies the design.
+3. **10C** Reuse the disconnected 8B node and 8C.1 eligibility controls. Compare unsigned and signed native witness spends, pre/post maturity and absolute lock boundaries, zero-fee policy versus block acceptance, external governance denied versus permitted. Require expected rejection reasons, accepted block observations and explicit limits on the OR interpretation. Run the four existing regression workflows excluding the unrelated archival acquisition. Stop before II unless I passes.
+4. **10D** Before any deployment trial, enumerate finite assurance states and transitions, compare an independent reference and record uncovered refinement obligations. Reject an approval with any unsatisfied premise, broken witness, unhandled resource limit or invalid temporal transition.
+5. **10E** Compare shared and separate process dependencies on the same host where available. Control one signer outage, common outage, interrupted channel, clock lapse and recovery. Require predicted quorum, persistence and authentication decisions. Record unavailable host and hardware boundaries as unknown.
+6. **10F** Compare confirmed, interrupted, restarted, duplicate, stale, rolled back and reorganized transfers against the initial cohort. Require independent replay and exact one-to-one accounting before objective comparison. Reject mismatched fees, lineage or reorgs from theorem scope and log new proof obligations. Require all applicable workflows before closing II.
+
+Campaign III and scientific closure are reserved for independent review. No live mainnet observation, production credentials, distribution release or execution path in the SDK. Test only disposable disconnected Regtest nodes and synthetic evidence. Hardware attestation is unsupported.
+
+Design Top-Down. Verify Bottom-Up. Iterate Across.

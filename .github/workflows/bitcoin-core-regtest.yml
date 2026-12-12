@@ -51,6 +51,7 @@ jobs:
           if-no-files-found: error
 
   archival-mainnet:
+    if: github.head_ref != 'feat/phase10-deployment-assurance'
     name: Registered archival mainnet census
     needs: bitcoin-core
     runs-on: ubuntu-latest
