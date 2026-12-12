@@ -26,6 +26,7 @@ SCHEMAS = frozenset({
     "authorization_architecture", "dependency_evidence",
     "dependency_completion_policy", "evidence_conditioned_assessment",
     "migration_report", "migration_comparison",
+    "migration_strategy_family", "migration_strategy_assessment",
 })
 
 

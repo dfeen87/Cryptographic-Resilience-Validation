@@ -4,4 +4,5 @@ include CITATION.cff CHANGELOG.md
 include docs/PHASE8D_DEPENDENCY_EVIDENCE.md docs/PHASE8D_EVIDENCE_SEMANTICS.md docs/PHASE8D_MODEL_COMPLETIONS.md docs/PHASE8D_IMPLEMENTATION.md docs/PHASE8D_VALIDATION.md docs/PHASE8D_RESULTS.md
 include examples/dependency_evidence.py
 include docs/PHASE8E_MIGRATION_REPORTING.md examples/migration_reporting.py
+include docs/PHASE8E_STRATEGY_COMPARISON.md examples/migration_strategies.py
 prune tests
