@@ -2,7 +2,7 @@
 
 **Author:** Don Michael Feeney Jr.  
 **Affiliation:** Member of Information Physics Institute  
-**Status:** Phase 9C — foundational, structural and temporal deductive proofs complete (CRV-LEM-001–004, CRV-THM-001–007); optimization and unified-theorem obligations remain registered.  
+**Status:** Phase 9D — supporting deductive proofs complete (CRV-LEM-001–004, CRV-THM-001–013, with the explicit strengthened hypothesis of THM-011); machine verification and unified theorem remain pending.  
 **Computational baseline:** SDK v1.2.0 development source, Phase 8F closure commit d294012ce12edea48a73002c1ad43a965d4c0af3. The published v1.2.0 tag predates Phase 8F.
 
 ## Research purpose and proof discipline
@@ -26,9 +26,9 @@ A result may have several labels. CI success cannot promote a registered theorem
 | 9A | Definitions, axioms, theorem specification and foundational proofs | Defined / three results deductively proved |
 | 9B | Structural resilience laws and proofs | Four additional theorems deductively proved |
 | 9C | Temporal dynamics and conservation | Four additional results deductively proved |
-| 9D | Adversarial monotonicity, invariance and Pareto correctness | Registered |
+| 9D | Adversarial optimization laws | Six additional theorems deductively proved; THM-011 hypothesis strengthened |
 | 9E | Machine-checked formalization | Planned |
-| 9F | Unified theorem, mathematical laws and proof boundary | Registered; six proved laws, five candidates |
+| 9F | Unified theorem, mathematical laws and proof boundary | Registered; eleven laws with written proofs |
 
 ## 9A — Definitions and hypotheses
 
@@ -640,20 +640,202 @@ The objective vector is $(J_1,J_2,J_3)=(0,3,100)$, but neither admissible trajec
 | CRV-LEM-004 | Proved above | Sufficient Markov state, fixed stage-local rewards |
 | CRV-THM-007 | Proved above | Nonempty complete trace family, exact cuts and valid arithmetic |
 
-The four written proofs complete the registered 9C obligations. LAW-005 and LAW-006 are promoted in the cumulative register. The pending ledger identity and exposure envelope are derived corollaries of the proved results, not separately counted theorem obligations. No new algorithms, contract fields, schema changes or execution capabilities are introduced. External review and machine verification remain pending; CSTRAT is still registered, awaiting the optimization proofs and final synthesis.
+The four written proofs complete the registered 9C obligations. LAW-005 and LAW-006 are promoted in the cumulative register. The pending ledger identity and exposure envelope are derived corollaries of the proved results, not separately counted theorem obligations. No new algorithms, contract fields, schema changes or execution capabilities are introduced. The optimization proofs follow in 9D; external review, machine verification and CSTRAT final synthesis remain pending.
 
-## 9D — Registered adversarial and optimization proof obligations
+## 9D — Adversarial optimization laws
 
-| Permanent ID | Statement to prove | Hypotheses / dependencies |
+**Status:** CRV-THM-008–013 are deductively proved below, with a necessary explicit strengthening of THM-011's predicate-comparison hypothesis. This completes the supporting written proof obligations, not the final unified theorem or machine verification. All numerical comparisons are conditional on the declared evaluable model.
+
+### CRV-THM-008 — Monotonicity under nested admissible trajectory families
+
+**Hypotheses.** DEF-007, H1–H7 as applicable; fix graph, schedule, target families, threshold, residual-root universe and reward functions. Let two finite nonempty feasible trajectory families on the same horizon satisfy $\mathscr A\subseteq\mathscr B$.
+
+**Statement.**
+
+$$
+\boxed{
+J_1(\mathscr B)\le J_1(\mathscr A),\qquad
+J_2(\mathscr B)\ge J_2(\mathscr A),\qquad
+J_3(\mathscr B)\ge J_3(\mathscr A).
+}
+$$
+
+**Proof.** Define the trace payoff functions $l(\alpha)=\min_{1\le t<N}k_t(F_t)$, $h(\alpha)=\sum_t d_t(F_t)$ and $w(\alpha)=\sum_t w_t(F_t)$. By the fixed-model hypothesis the payoff of a common trace is unchanged. Each extremum over $\mathscr A$ is attained by finiteness and nonemptiness, including an infinite minimum of l. Every attaining trace of $\mathscr A$ is also in $\mathscr B$. The minimum over $\mathscr B$ cannot exceed the value at the old minimum witness, and each maximum cannot be less than its value at the respective old maximum witness. This proves all three inequalities, without requiring common witnesses. $\square$
+
+Equality is permitted even for strict inclusion: new traces may not improve any adversarial payoff. For equal trajectory families the objective vectors are identical, although witness tie-breaking may differ.
+
+**Boundary and counterexample to budget-only ordering.** Let independent roots a,b,c have no reductions; a component depends on a, and the sole live 100-satoshi output has that singleton settlement target at both stages. Governance targets are empty, threshold one, dwell (0,1). Static profile A has budget one and the explicit singleton state family containing only $\{a\}$. Static profile B has budget two and the explicit singleton state family containing only $\{b,c\}$. With unrestricted residual queries A=R, the objective vectors are respectively $(0,1,100)$ and $(1,0,0)$. The higher-budget profile is less adverse in this example because the actual trace families are disjoint. The budget alone does not order profiles with different admissibility restrictions. An empty family is unresolved under DEF-006, not a numerically best or worst profile.
+
+### CRV-THM-009 — Exact trace-family inclusion from states and stage edges
+
+**Hypotheses.** DEF-006 and H4. Two profiles P,Q have the same horizon $N\ge2$, state identities drawn from a common universe, finite nonempty state sets $S_P,S_Q$, and stage-indexed relations $E^P_t,E^Q_t$ on their respective states. Every state is initially available and each relation contains all self-loops on its state set.
+
+**Statement.**
+
+$$
+\boxed{
+\mathscr A_P\subseteq\mathscr A_Q
+\iff
+S_P\subseteq S_Q\ \land\
+\bigl(\forall\,1\le t<N,\ E^P_t\subseteq E^Q_t\bigr).
+}
+$$
+
+**Proof.** For sufficiency, every P trace uses P states and P edges only. The stated inclusions ensure all its states and all its consecutive edges are allowed in Q, so it is a Q trace.
+
+For necessity, assume trace inclusion. For each $f\in S_P$, the constant trace $(f,\ldots,f)$ belongs to P by initial availability and self-loops. It belongs to Q by inclusion, so $f\in S_Q$. For any $(f,g)\in E^P_t$, form the complete trace that stays at f at stages 0 through $t-1$, takes the specified edge into g at stage t, and stays at g thereafter. Initial availability and the self-loops certify every other step. The trace is in P and hence Q, so that edge is in $E^Q_t$. These constructions establish both required inclusions. $\square$
+
+Applying the theorem in both directions distinguishes equality, proper inclusion in either direction, and nonnested families. With THM-008 it justifies the objective-order check for a nested pair. Under otherwise identical states and constraints, the unrestricted static transitions are a subset of persistent transitions, which are a subset of unrestricted mobile transitions; equality may occur. Remediation, rate limits and allowed-root restrictions must be compared explicitly.
+
+**Why the hypotheses matter.** On a three-stage horizon with states a,b, let both profiles have only edge $(a,a)$ into stage one. Let P's second relation contain $(a,a),(b,b)$ and Q's second relation contain only $(a,a)$. Both have exactly the constant a trace, so trace inclusion holds both ways, but P's second edge set is not contained in Q's. The b edge cannot occur on a complete trace because the stage-one b self-loop is absent. Likewise, if some states are not initially available and never reachable, they can exist in a state catalog without occurring on any trace. State and edge inclusion are still sufficient with matched initial sets, but the necessity direction needs an extension/reachability argument; H4 supplies it here.
+
+**Source correspondence.** [Trace profiling and inclusion](src/crv/migration_sensitivity.py) construct the declared state set, verify every self-loop, compare corresponding incoming-stage edge sets, and handle empty families separately. All scenarios in a matched study share a horizon. The proof is for these stated conditions, not a general result for arbitrary transition systems with hidden history or terminal acceptance constraints.
+
+### CRV-THM-010 — Value scaling, clock scaling and typed identity invariance
+
+**Hypotheses.** DEF-001–007, H1–H7 as applicable. Changes preserve the same feasible trajectory family (up to bijection), stage ordering, threshold, target semantics, lineage, complete coverage and valid arithmetic domain. Scale factors are positive integers.
+
+**Statement.** Let $v'=a v$ for $a\in\mathbb N_{>0}$, or $h'_t=b h_t$ for $b\in\mathbb N_{>0}$. Then
+
+$$
+\boxed{
+\begin{aligned}
+v\mapsto av &: (J_1,J_2,J_3)\mapsto(J_1,J_2,aJ_3),\\
+h\mapsto bh &: (J_1,J_2,J_3)\mapsto(J_1,bJ_2,bJ_3).
+\end{aligned}
+}
+$$
+
+Simultaneous scaling gives $(J_1,bJ_2,abJ_3)$. Consistent typed bijective renaming of root, component and asset identities preserves all three objectives, tracked lineage accounting and attainable witnesses up to the same bijections.
+
+**Proof.** Under value scaling every lineage equality is preserved and the live identities, cuts and threshold tests are unchanged. Consequently each trace has unchanged l and h and an asset-weighted payoff multiplied by a. A positive scalar preserves the order of every finite set of payoffs, so its maximum is multiplied by a; the other extrema are unchanged. Under clock scaling, nonnegative dwell and positive horizon are preserved. Cut and live-asset predicates are unchanged because the fixed transition and confirmation semantics depend on stage indices, not absolute elapsed hours. Each trace's h and w is multiplied by b, with unchanged l. Maximizing over the same family proves the second relationship and composing the operations proves simultaneous scaling.
+
+For renaming let $\pi_R,\pi_C,\pi_U$ be bijections on the respective typed identity sets to renamed sets. Transport the stratum, incidence and reduction relation, targets, prior and allowed sets, trajectory edges, asset values, lineage and authorization/confirmation indices consistently. Each directed reachability path maps bijectively to a renamed path, so
+
+$$
+\operatorname{cl}_{D'}(\pi_R(F))=\pi_R(\operatorname{cl}_D(F)),
+\qquad
+B'(\pi_R(F))=\pi_C(B(F)).
+$$
+
+The second equality follows by transported incidence and bijective intersection membership. Thus every target-containment test is preserved. Each additional candidate X corresponds bijectively to $\pi_R(X)$ of the same cardinality, proving equality of residual minima, including zero and infinity. The transported lineage preserves entry and exit indices, so the live representatives are mapped by $\pi_U$ with equal values. Transporting the state relations gives a bijection on complete trajectories, preserving all stage cuts and rewards. The payoff sets and their extrema coincide, and any attaining witness maps to an attaining witness in the other model. This does not require lexicographic tie-breaking to select the corresponding witness. $\square$
+
+**Boundary.** The clock theorem is not a statement about real-time adversarial budgets, timed key expiry or deadlines that change with elapsed hours. The value theorem does not cover value-dependent target or attack rules, fee schedules, supply caps violated by scaling or arithmetic outside the contract domain. Renaming is mathematical identity transport, not an assertion that receipt digests, ordering, signatures or chosen tied witnesses are identical.
+
+### CRV-THM-011 — Conditional confirmation-timing dominance
+
+**Revision record (9D).** The 9A registration said that the early asset's compromise predicate implies the late asset's predicate "at each stage/state." Interpreting state as only the admitted initiating-state set is insufficient for residual-cut ordering. This subsection strengthens the hypothesis explicitly to every relevant augmented initiating set, including all additional residual-cut candidates. The original registration is retained in PR #27 history and quoted here; the revised statement supersedes that potentially weaker interpretation. No solver behavior or experimental population is changed.
+
+**Hypotheses.** DEF-001–007, H1–H7 as applicable. Compare two complete matched fixed schedules E (early) and L (late) on the same graph, initial cohort, clock, threshold and nonempty trace family. At each stage, pair the two live representatives of every initial lineage; they have equal value by THM-006. Stage governance is identical. For every stage t, every paired lineage x, every admitted state F at that stage, and every additional initiating set $X\subseteq R\setminus F$, require
+
+$$
+\psi_{\mathcal T^E_{x,t}}(F\cup X)=1
+\ \Longrightarrow\
+\psi_{\mathcal T^L_{x,t}}(F\cup X)=1.
+$$
+
+Here each target family includes that representative's own governance and settlement targets. This is a comparison of the modeled compromise events, not a comparison of the apparent number of signatures. The condition is satisfied, for example, when the relevant early adverse target is a superset of the corresponding late adverse target and all other predicates are unchanged; requiring more compromised components makes that adverse event harder to attain.
+
+**Statement.**
+
+$$
+\boxed{
+J_1(E)\ge J_1(L),\qquad
+J_2(E)\le J_2(L),\qquad
+J_3(E)\le J_3(L).
+}
+$$
+
+**Proof.** Fix a stage and admitted F. For each paired lineage the hypothesis implies inclusion of the early feasible additional-root family in the late feasible additional-root family. Hence its early residual minimum is at least its late residual minimum, with the same infinity convention. The same implication holds for the stage composite: if its early predicate is true, either the common stage governance predicate is true or one of its early live-asset predicates is true. In the first case the late stage governance is true; in the second the corresponding late live-asset predicate is true. Therefore the early composite residual minimum is at least the late composite residual minimum.
+
+For a finite fixed threshold, a larger cut cannot change a false below-threshold indicator to true. With matched nonnegative dwell and equal-value paired lineages this gives $d^E_t(F)\le d^L_t(F)$ and $w^E_t(F)\le w^L_t(F)$ at every stage/state. For every common trace the early transition-stage minimum is no smaller, and both early cumulative exposures are no larger. Taking the respective minima and maxima over the same nonempty family preserves those pointwise inequalities. $\square$
+
+**Counterexample to the original weaker interpretation and to unrestricted faster migration.** Use roots a,b with independent singleton components c_a,c_b, no reductions and empty governance. One initial 100-satoshi output has settlement family $\{\{c_a,c_b\}\}$, with successor settlement family $\{\{c_a\}\}$. The same successor is authorized at stage 0, confirmed at stage 1 in E or stage 2 in L. Both schedules have dwell (0,1,1), threshold 2, and static budget zero (only F empty). All live-output compromise predicates are false at that admitted F, so pointwise implication on admitted states alone holds in both directions. But adding root a hypothetically compromises the early successor and not the late initial output at stage 1. The cuts are (2,1,1) in E and (2,2,1) in L, giving
+
+| Schedule | J1 | J2 (hours) | J3 (satoshi-hours) |
+|---|---:|---:|---:|
+| Early | 1 | 2 | 200 |
+| Late | 1 | 1 | 100 |
+
+Thus earlier confirmation into a weaker policy can increase exposure, even with matched terminal policies and equal values, and implication merely on current adversarial states is insufficient. The stronger augmented-set hypothesis excludes this counterexample. The Phase 8F.2 timing ablation instead replaced a singleton adverse settlement target by a conjunction containing it, meeting the sufficient predicate implication at each intermediate stage. Its earlier observed inequalities remain supported. Pending-stock reduction alone is not security dominance.
+
+### CRV-THM-012 — Finite-family Pareto and robust-envelope correctness
+
+**Hypotheses.** DEF-009, H3–H7 as applicable. Finite declared strategy identities S, evaluable subset K, a common objective orientation (minimize all coordinates of $z=(-J_1,J_2,J_3)$ or append goal shortfall G), and finite nonempty scenario family $\mathscr Q$ for robust assessment. Known vectors have equal dimension and ordered coordinates, including negative infinity only in the first coordinate. Unknown is not an ordered numeric value.
+
+**Statement, part A (frontier).** Define $x\prec y$ iff $x_i\le y_i$ for every coordinate i and $x_j<y_j$ for at least one j. The algorithm that returns
+
+$$
+\boxed{
+\operatorname{ND}(K,z)=
+\{s\in K:\nexists r\in K,\ z(r)\prec z(s)\}
+}
+$$
+
+by checking all known pairs returns exactly the nondominated identities. Tied identities are retained or excluded together; no one tie dominates another. A nonempty finite K has at least one nondominated identity, and every dominated identity is dominated by a nondominated identity.
+
+**Proof.** The coordinate order is total in each coordinate, including the admitted infinity convention. The strict dominance relation is irreflexive (no strict self inequality) and transitive: coordinatewise inequalities compose, and a strict inequality in either of two comparisons stays strict through the other comparison. It is therefore asymmetric. For each pair, either vectors are identical, one dominates the other, or neither dominates; the cases are exhaustive and mutually exclusive. Inspecting all known pairs produces exactly the set of dominators for each strategy, so accepting only empty dominator sets is equivalent to the displayed definition. Distinct identities with equal vectors cannot dominate one another and have identical dominator conditions. For a nonempty finite K, repeatedly choosing a dominator of a dominated identity must terminate because transitivity and irreflexivity forbid cycles. The terminating identity is nondominated and dominates the starting identity by transitivity. $\square$
+
+This establishes finite-family correctness, not global optimization over unenumerated schedules. If K is empty the returned frontier is empty; if K is a proper subset of S it is conditional on K. An excluded unknown strategy could dominate known ones if its metrics become available. Goal-aware dominance is computed anew in four dimensions; it is not necessarily the three-dimensional frontier with a filter applied.
+
+**Statement, part B (robust envelope).** For a strategy s evaluable in every scenario, set $Z_i(s)=\max_{q\in\mathscr Q} z_i(s,q)$ for the three oriented objective coordinates. Then
+
+$$
+Z(s)=(-R_1(s),R_2(s),R_3(s))
+$$
+
+with R defined in DEF-009, and each coordinate is attained in at least one declared scenario. If $z(s,q)\le z(r,q)$ coordinatewise for all q, then $Z(s)\le Z(r)$ coordinatewise (not necessarily strict). The robust frontier is $\operatorname{ND}(K_{\rm all},Z)$ where $K_{\rm all}$ comprises the identities known in every scenario; the goal-aware vector appends G(s). Each worst coordinate equals the corresponding extremum over the union of the declared feasible scenario trace families for that fixed schedule and common payoff semantics.
+
+**Proof.** For the first coordinate, negation reverses the order on extended cut values, so $\max_q(-J_1(s,q))=-\min_q J_1(s,q)$. The other two coordinates are already maxima. Finiteness and nonemptiness ensure each coordinate has an attaining scenario. Pointwise inequalities are preserved by maximizing over a common set. Since the schedule and terminal goal declarations are fixed across scenarios, its terminal live representatives depend only on the declared confirmation events (LEM-003), not on failure trajectories. G is therefore scenario-independent. For each coordinate, maximizing the oriented payoff over a union of the scenario trace sets equals the maximum of their individual maxima: each member of the union belongs to a scenario, and each scenario's maximizing trace belongs to the union. The equivalent minimum statement holds for J1. These identities establish the stated robust extrema. Part A applied on $K_{\rm all}$ proves the frontier computation. $\square$
+
+By the current reporting contract an unknown scenario blocks a complete numerical envelope; the max of known scenarios alone is not a complete result. This is a conservative evidence rule, not a proof that every partially known envelope is mathematically indeterminable using additional certified bounds. The current SDK does not perform such inference.
+
+**Realizable counterexample: robust frontier is not the intersection of scenario frontiers.** Two independent roots a,b control singleton components c_a,c_b. One initial 100-satoshi output has empty governance and settlement targets; all stage governance is empty. In strategy s, a successor with singleton settlement target $\{c_a\}$ is authorized at stage 0 and confirmed at stage 1; in strategy r the successor instead has target $\{c_b\}$ and confirms at stage 2. Both use the same initial inventory, graph, threshold one and dwell (0,1,1). The two static scenarios admit only $\{a\}$ or only $\{b\}$ respectively, with budget one and unrestricted residual cuts. The actual vectors are
+
+| Strategy | Scenario a (J1,J2,J3) | Scenario b (J1,J2,J3) | Worst-coordinate envelope |
+|---|---|---|---|
+| s | (0,2,200) | (1,0,0) | (0,2,200) |
+| r | (1,0,0) | (0,1,100) | (0,1,100) |
+
+Scenario a's objective frontier is {r}; scenario b's is {s}. Their intersection is empty. The robust objective frontier is {r}, because r's worst envelope dominates s's. The example concerns objective frontiers, without terminal-goal ranking. The result is derived for a valid declared synthetic fixed-schedule model; it is not a recommended transaction strategy.
+
+**Counterexample to jointly attained robust coordinates.** Use the same two independent roots, two stages with dwell (2,1), threshold one, governance target $\{c_a\}$ at both stages, one initially empty-target 100-satoshi output and a successor confirmed at stage 1 with singleton settlement target $\{c_b\}$. The static singleton scenarios $\{a\}$ and $\{b\}$ give vectors $(0,3,0)$ and $(0,1,100)$, respectively. Their robust envelope $(0,3,100)$ is attained coordinatewise but not by either scenario or a single trajectory in their union. This is the THM-007 common-attainment countermodel separated into scenarios.
+
+**Source correspondence.** [Strategy assessment](src/crv/migration_strategies.py) uses pairwise strict dominance, preserves identity ties, and excludes unknown vectors; [sensitivity assessment](src/crv/migration_sensitivity.py) computes worst-coordinate values with their attaining scenario IDs, requires every cell known for a robust envelope, checks invariant goal shortfall, and computes the robust fronts. These procedures correspond to the abstract statements above; the proofs do not establish the correctness of all possible Python input processing or physical migration outcomes.
+
+### CRV-THM-013 — Conditional refinement of finite architectural completion families
+
+**Hypotheses.** DEF-003, H1–H2, and the finite completion semantics of HYP-001. Let $\varnothing\ne\mathcal M'\subseteq\mathcal M$ be a refinement of a nonempty finite declared completion family. The outcome, prior/allowed-root query within each retained model, and cut function $k:\mathcal M\to\mathbb N_0\cup\{+\infty\}$ do not change. This is elimination of alternatives, not an alteration of the retained models.
+
+**Statement.**
+
+$$
+\boxed{
+\min_{m\in\mathcal M}k(m)
+\le\min_{m\in\mathcal M'}k(m)
+\le\max_{m\in\mathcal M'}k(m)
+\le\max_{m\in\mathcal M}k(m).
+}
+$$
+
+The refined conditional cut range is contained in the original conditional cut range. If sound member intervals $[l_m,u_m]$ are fixed, then the conservative enclosure $[\min l_m,\max u_m]$ also contracts by inclusion; the respective minimum and maximum bounds from THM-005 remain sound.
+
+**Proof.** The set of cut values on $\mathcal M'$ is a nonempty subset of the set of cut values on $\mathcal M$. The minimum of the larger set is a lower bound for every retained value, and its maximum is an upper bound for every retained value. Taking the retained extrema and using nonemptiness proves the chain. The same minimum and maximum subset argument applies separately to the fixed lower and upper endpoints. THM-005 establishes their relation to the true modeled extrema. $\square$
+
+**Boundary.** Refinement can leave the range unchanged; it does not necessarily increase the actual security of any architecture. For example, cuts (1,2,3) refined to the singleton model of cut 2 produce [2,2], not a physical security improvement. If the true architecture was excluded, the interval no longer encloses it. Digest verification or catalog filtering is not evidence that membership is true. If refinement changes the graph or the outcome function of retained models, subset monotonicity need not apply. Recomputing bounds with different algorithms can also change reported interval endpoints; the contraction of the conservative *reported* enclosure requires fixed valid member bounds (or independently proven tighter replacements). Empty or out-of-scope families are not assigned numerical extrema by this theorem.
+
+### 9D optimization proof audit
+
+| Obligation | Deductive status | Critical scope |
 |---|---|---|
-| CRV-THM-008 | With fixed rewards and nonempty nested trace sets A subset B, J1(B) <= J1(A), J2(B) >= J2(A), J3(B) >= J3(A). | DEF-007, H7 |
-| CRV-THM-009 | With every state initial and self-loops at every incoming stage, trace inclusion iff state inclusion and edge inclusion at each stage, for nonempty profiles of identical horizon. | DEF-006, H4 |
-| CRV-THM-010 | Positive integer value scaling multiplies J3 alone; positive integer clock scaling multiplies J2 and J3; typed bijective renaming preserves all objectives when incidence, policies, trajectories and reductions are transported consistently. | DEF-001–007, H3–H7; scaling within valid arithmetic domain |
-| CRV-THM-011 | In matched schedules, if every early live asset is paired by lineage with a late live asset of equal value and its compromise predicate implies the late predicate at each stage/state, and stage governance is unchanged, early objectives are no worse. | H7, DEF-005–007; not a theorem about arbitrary faster migration |
-| CRV-THM-012 | Strict coordinate dominance yields exactly the finite nondominated set; ties remain distinct; a complete numeric robust envelope requires evaluability in every declared scenario. | DEF-009 |
-| CRV-THM-013 | A nonempty nested finite completion family has nondecreasing minimum and nonincreasing maximum when refined to a subset, with the same outcome function. | DEF-003, fixed outcome and admissibility; actual membership unestablished |
+| CRV-THM-008 | Proved above | Nested nonempty trace families, fixed payoffs |
+| CRV-THM-009 | Proved above | Common horizon, all states initial, every self-loop present |
+| CRV-THM-010 | Proved above | Positive scaling, stage-local unchanged semantics, typed bijections |
+| CRV-THM-011 | Proved with explicit strengthened hypothesis | Predicate implication on all augmented residual-query states |
+| CRV-THM-012 | Proved above | Evaluable finite declared families, complete scenario coverage for envelopes |
+| CRV-THM-013 | Proved above | Nonempty subset of fixed alternative models and same cut function |
 
-Proofs: reserved for 9D. Include counterexamples to unconstrained timing monotonicity, ordering by budget across nonnested profiles, and conflating robust frontier with intersection.
+THM-011's revision is essential and is recorded rather than treated as a proof of the weaker interpretation. All five remaining law candidates are promoted with their precise hypotheses. Seventeen of eighteen registered written proof obligations are complete under their stated (including explicitly revised) hypotheses. CRV-THM-014 remains registered for 9F. Phase 9E must identify exactly which results are formalized and kernel-checked; a written proof or successful CI replay alone is not machine verification.
 
 ## 9E — Machine-checked formalization
 
@@ -761,19 +943,77 @@ $
 
 **Foundation:** [CRV-LEM-004](#crv-lem-004--exact-reachable-prefix-extrema-with-independent-witnesses), [CRV-THM-007](#crv-thm-007--exact-structural-temporal-objective-computation-and-attainment), THM-002, THM-004, THM-006, DEF-006–008, H1–H6. J1 excludes stage zero; cumulative exposure includes it. Separate extrema need not share a witness. The envelope concerns modeled vulnerability, not expected loss or confirmed spendability. Missing coverage, hidden path-dependent constraints and adaptive schedules fall outside the exact claim.
 
-### Candidate law register — not established by this section
+### CRV-LAW-007 — Adversarial feasible-family monotonicity
 
-The following labels reserve a place for later mathematical consolidation. The precise statements, hypotheses, and any revisions must follow the cited theorem proofs before promotion into the proved register.
+**Status:** Deductively proved; machine verification pending.
 
-| Stable ID | Candidate relationship | Required theorem(s) | Status |
-|---|---|---|---|
-| CRV-LAW-007 | Adversarial feasible-family monotonicity | THM-008, THM-009 | Registered |
-| CRV-LAW-008 | Value/time scaling and identity invariance | THM-010 | Registered |
-| CRV-LAW-009 | Conditional confirmation-timing dominance | THM-011 | Registered |
-| CRV-LAW-010 | Finite-family Pareto and robust-envelope characterization | THM-012 | Registered |
-| CRV-LAW-011 | Conditional completion-family refinement | THM-013 | Registered |
+For fixed payoff semantics and nonempty nested feasible trace families $\mathscr A\subseteq\mathscr B$,
 
-Algorithm-correctness and bounded-search guarantees (THM-002, THM-005), though necessary to the overall theorem, are not automatically separate laws. The unified CSTRAT statement (THM-014) remains the culminating theorem, not a proved law at this stage.
+$$
+J_1(\mathscr B)\le J_1(\mathscr A),\qquad
+J_2(\mathscr B)\ge J_2(\mathscr A),\qquad
+J_3(\mathscr B)\ge J_3(\mathscr A).
+$$
+
+With all states initially available and self-loops at every incoming stage, trace inclusion is equivalent to state inclusion and inclusion of every corresponding stage edge set. **Foundation:** [CRV-THM-008](#crv-thm-008--monotonicity-under-nested-admissible-trajectory-families), [CRV-THM-009](#crv-thm-009--exact-trace-family-inclusion-from-states-and-stage-edges). Equality is permitted; higher budget alone does not guarantee nesting. Unknown is not a numeric extremum.
+
+### CRV-LAW-008 — Value, clock and identity invariance
+
+**Status:** Deductively proved; machine verification pending.
+
+Under matched fixed stage-local semantics, positive integer value and clock scaling satisfy
+
+$$
+(v,h)\mapsto(av,bh)
+\quad\Longrightarrow\quad
+(J_1,J_2,J_3)\mapsto(J_1,bJ_2,abJ_3).
+$$
+
+Consistent typed bijective identity renaming preserves the objective vector and maps attaining witnesses to attaining witnesses. **Foundation:** [CRV-THM-010](#crv-thm-010--value-scaling-clock-scaling-and-typed-identity-invariance). Scaling must stay within the valid domain; real elapsed-time constraints or value-dependent policies require separate analysis.
+
+### CRV-LAW-009 — Conditional confirmation-timing dominance
+
+**Status:** Deductively proved under the strengthened hypothesis of THM-011; machine verification pending.
+
+For matched fixed schedules E and L with equal-value live representatives paired by initial lineage, unchanged stage governance, common admissible traces, and early compromise implying late compromise on every relevant augmented set $F\cup X$ for $X\subseteq R\setminus F$,
+
+$$
+J_1(E)\ge J_1(L),\qquad J_2(E)\le J_2(L),\qquad J_3(E)\le J_3(L).
+$$
+
+**Foundation:** [CRV-THM-011](#crv-thm-011--conditional-confirmation-timing-dominance). This is a scoped sufficient condition, not a law that arbitrary earlier confirmation is safer. The proof explicitly supersedes the weaker reading restricted to admitted F alone.
+
+### CRV-LAW-010 — Finite-family Pareto and robust-envelope characterization
+
+**Status:** Deductively proved; machine verification pending.
+
+For known oriented vectors z on an evaluable finite strategy set K,
+
+$$
+\operatorname{ND}(K,z)=
+\{s\in K:\nexists r\in K,\ z(r)\prec z(s)\}.
+$$
+
+For a fixed schedule with all declared scenario cells known, the robust oriented vector is $Z_i(s)=\max_{q\in\mathscr Q}z_i(s,q)$, and the robust frontier uses the same nondominance relation on these complete envelopes. **Foundation:** [CRV-THM-012](#crv-thm-012--finite-family-pareto-and-robust-envelope-correctness). Distinct tied identities remain distinct. Robust frontiers are not intersections of scenario frontiers; separate worst coordinates need not be jointly attained. Unknown strategies remain outside the corresponding evaluable domain.
+
+### CRV-LAW-011 — Conditional completion-family refinement
+
+**Status:** Deductively proved; machine verification pending.
+
+For a nonempty refined family $\mathcal M'\subseteq\mathcal M$ with a fixed modeled cut function k,
+
+$$
+\min_{\mathcal M}k\le\min_{\mathcal M'}k
+\le\max_{\mathcal M'}k\le\max_{\mathcal M}k.
+$$
+
+**Foundation:** [CRV-THM-013](#crv-thm-013--conditional-refinement-of-finite-architectural-completion-families), THM-005. Narrower conditional ranges do not imply that any actual architecture improved or that it is included in the retained family.
+
+### Law-register status at Phase 9D
+
+All eleven registered relationships have written deductive support within their stated hypotheses, including the explicitly strengthened LAW-009. They are conditional mathematical laws of the defined cybersecurity resilience model, not independent discoveries of physical laws or claims of originality. Machine-verification scope and final independent review remain pending. CSTRAT is still a registered unified theorem.
+
+Algorithm-correctness and bounded-search guarantees (THM-002, THM-005), though necessary to the overall theorem, are not counted as separate laws. The unified CSTRAT statement (THM-014) remains the culminating theorem.
 
 ### Phase 9 closure criteria
 
@@ -795,6 +1035,6 @@ Develop 9A–9F on a single review branch and PR #27, preserving incremental com
 
 The Phase 8F baseline records 130 tests per installed distribution across Python 3.11–3.14; 640 randomized reference cells; 221,368 enumerated admissible traces in those cells; 120 metamorphic checks; 32 additional sensitivity cells; 24 frontier checks; nine edge controls; zero detected reference mismatches. The counts overlap and do not establish universal correctness.
 
-Phases 9A.1–9C establish CRV-LEM-001–004 and CRV-THM-001–007 deductively under their explicit hypotheses. Six conditional mathematical laws are now supported by written proofs. None of these is yet machine-checked or externally reviewed. The optimization and CSTRAT obligations remain registered. Existing formal/computational results are preserved as evidence for their specific earlier statements, not transferred automatically to these theorem formulations.
+Phases 9A.1–9D establish CRV-LEM-001–004 and CRV-THM-001–013 deductively under their explicit hypotheses, including the strengthened THM-011 condition recorded in 9D. Eleven conditional mathematical laws are now supported by written proofs. None of these is yet machine-checked or externally reviewed. CSTRAT remains registered for final synthesis. Existing formal/computational results are preserved as evidence for their specific earlier statements, not transferred automatically to these theorem formulations.
 
 **Design Top-Down. Verify Bottom-Up. Iterate Across.**
