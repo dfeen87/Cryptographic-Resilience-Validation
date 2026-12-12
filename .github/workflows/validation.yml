@@ -22,7 +22,7 @@ jobs:
       - name: Run modeled regression suite
         run: |
           set -o pipefail
-          python -m unittest -v test_appendix_bcd_validation test_phase7a_audit 2>&1 | tee regression.log
+          python scripts/run_research_checks.py regression 2>&1 | tee regression.log
       - name: Generate reproducible report
         run: python appendix_bcd_validation_engine.py --seed 20261211 --summary-only --json-out validation_report.json
       - uses: actions/upload-artifact@v4
@@ -49,21 +49,14 @@ jobs:
       - name: Run formal verification
         run: |
           set -o pipefail
-          python -m unittest -v test_formal_verification test_phase7b test_phase7c test_phase7d test_phase7e 2>&1 | tee formal.log
+          python scripts/run_research_checks.py formal 2>&1 | tee formal.log
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
       - name: Generate Phase 7A audit report
-        run: python scripts/phase7a_report.py --output phase7a_report.json
-      - name: Verify archived Phase 7B dataset manifests
-        if: ${{ hashFiles('reports/phase7b/phase7b_run.json') != '' }}
-        run: python -m experiments.phase7b_run --verify --output-dir reports/phase7b
-      - name: Verify archived Phase 7C dataset manifests
-        if: ${{ hashFiles('reports/phase7c/manifest.json') != '' }}
-        run: python -m experiments.phase7c_run --verify --output-dir reports/phase7c
-      - name: Verify archived Phase 7D outcomes and source hashes
-        if: ${{ hashFiles('reports/phase7d/manifest.json') != '' }}
-        run: python -m experiments.phase7d_verify --verify --output-dir reports/phase7d
+        run: python scripts/run_research_checks.py phase7a --output phase7a_report.json
+      - name: Verify archived Phase 7B–7E manifests and formal outcomes
+        run: python -m experiments.phase7e_replay integrity --output-dir reports/phase7e
       - name: Verify consolidated research artifact index
         if: ${{ hashFiles('reports/phase7f/provenance.json') != '' }}
         run: python -m experiments.phase7f_package verify

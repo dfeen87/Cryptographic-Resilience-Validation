@@ -21,7 +21,7 @@
   "license_sha256": "69248bb1c5777fc1737cd8dc53c21e78f1c1287116a4b937df707214fa745015",
   "links": {
     "broken": [],
-    "relative_targets_examined": 180,
+    "relative_targets_examined": 185,
     "scope": "Markdown inline destinations, file existence. Anchors and external network availability are excluded."
   },
   "sensitive": {
@@ -44,5 +44,11 @@
     "original_sha256": "5e5ed75e80a8251d5b496605133236b43b478cfcb5334c0415513742247d22f9",
     "corrected_sha256": "e04b70e1eb2e8f5ac56b2c43ad153035cf1fe099516a1ad51c288c4fb6360c8f",
     "scope": "Title text only; verified migration summary/table equality and largest-first zero reference. Original figure, renderer and source map retained. README contribution wording and correction documentation added. Prior sensitive-pattern findings retained."
+  },
+  "root_organization": {
+    "base_snapshot": "871885e7e8cb8156456b7483076c0ae89a3fbba5",
+    "relocation_receipt": "tests/layout.json",
+    "relocated_tests": 7,
+    "scope": "Seven regression source blobs moved byte for byte; current orchestration, documentation and index updated. Historical manifests, evidence and core engine preserved. Historical source-path verification uses an isolated compatibility workspace; CI required."
   }
 }

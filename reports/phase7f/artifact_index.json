@@ -6,9 +6,9 @@
       "sha256": "10205b2ba797b7440094e1d9e420377e0662d01ddbb23d02649663b143300cf4"
     },
     {
-      "bytes": 2978,
+      "bytes": 2434,
       "path": ".github/workflows/validation.yml",
-      "sha256": "793a74938faf14ed8ef6c0a85a95fd6b87d1fb44eb4808ff7f048e2d0fae9c58"
+      "sha256": "b9492c795ad411e7f416e5e3732861b13d1a6e1d42304f4ce43e2183b52950a1"
     },
     {
       "bytes": 74,
@@ -26,9 +26,9 @@
       "sha256": "69248bb1c5777fc1737cd8dc53c21e78f1c1287116a4b937df707214fa745015"
     },
     {
-      "bytes": 26408,
+      "bytes": 26548,
       "path": "README.md",
-      "sha256": "552c9e428d7f1f62fdb75602e52336faf6739259f8d92ebf0b8b40fce03f778c"
+      "sha256": "00ae25fe78ed8bf40ba776f916a2fd032ba040195b7718b663baefa11f28c923"
     },
     {
       "bytes": 139506,
@@ -176,9 +176,9 @@
       "sha256": "7a0c30b96521dbb869e18958ba5bfe21b6fb16e0a2fe5331a69bdb1020456f9d"
     },
     {
-      "bytes": 3589,
+      "bytes": 3595,
       "path": "docs/PHASE7F_COUNTEREXAMPLE_CATALOGUE.md",
-      "sha256": "d1d68512d44c00217a51eb3330bae511d9c43c2bd602663b4446ef6a20a0301e"
+      "sha256": "33855c1b340f35dd3c7b40db373e4ea8648eceb168688c71d28da7f75861cd8e"
     },
     {
       "bytes": 2772,
@@ -201,9 +201,9 @@
       "sha256": "1c5d477d49d462daca83ce463fb4479b1d5037e559d24b76a72613bacdca014b"
     },
     {
-      "bytes": 4607,
+      "bytes": 5112,
       "path": "docs/PHASE7F_REPLICATION_GUIDE.md",
-      "sha256": "a22b829cf6610f5252e2c50b73319b8ac9a11d11e455221290729f8ed096e0be"
+      "sha256": "4a4e52338cb9ad7b7701b4e95adeb971de2be03bd4eebd0ff6d8937c3bc9298c"
     },
     {
       "bytes": 2568,
@@ -311,9 +311,9 @@
       "sha256": "2363e873aea88ad959bc8344d6feb6c86e489630e566eba0bf016b25f9ab0d63"
     },
     {
-      "bytes": 12744,
+      "bytes": 13309,
       "path": "experiments/phase7e_replay.py",
-      "sha256": "7c5f2df33943c688052b2c9cb87c3cfec894ac6ab62a6523db2adf86c5c6c2fa"
+      "sha256": "cdb921a0122e1461f81c733b10b7c0070a68b3ff85f629c5e14d7cda5ee87bef"
     },
     {
       "bytes": 17268,
@@ -326,9 +326,9 @@
       "sha256": "1f1f17bf514a790753772ec2725f3990307f7d922cecacb9585de94164bea0a1"
     },
     {
-      "bytes": 13483,
+      "bytes": 13609,
       "path": "experiments/phase7f_package.py",
-      "sha256": "d403ea2b8718e2caa2cc31b661d5ed525df8e8d7d57f899722ee54bd06936b1a"
+      "sha256": "cdc08071994675c96baec7710e5ae4ddaf4565b2352325a9e72312a35c02ad0a"
     },
     {
       "bytes": 18959,
@@ -621,9 +621,9 @@
       "sha256": "6d504fd0b0b186b9f329556ac7cdab6f934eec2426ba3cbc1b0733a10d9a03d5"
     },
     {
-      "bytes": 2244,
+      "bytes": 2683,
       "path": "reports/phase7f/audit.json",
-      "sha256": "59bbe60c5c68f4dce7264e02ef34a55153138a49955e0de7e499df7d5a942dce"
+      "sha256": "99cdcfc5c8c1b4a09bc5fe94216ad4d4320fd934fae8a81c500c18c9571e35e4"
     },
     {
       "bytes": 111590,
@@ -681,43 +681,58 @@
       "sha256": "b647f123a04162e0907e66c5a78bca58f0882899c5d7eb4988139eacaa773fbd"
     },
     {
+      "bytes": 4787,
+      "path": "scripts/run_research_checks.py",
+      "sha256": "5e09b0b801f4fee4dde52ca2bade48080a3602ad6346b499e79cb4a87195871c"
+    },
+    {
       "bytes": 2777,
       "path": "scripts/verify_phase7f_figure_correction.py",
       "sha256": "78ffdd6bbaa010c5507ad41eb7b48b4d395b0791648f7c2622b050d1f5aa8265"
     },
     {
+      "bytes": 1790,
+      "path": "tests/README.md",
+      "sha256": "894439c6120d294da6cbe5f3315aeff05e6bbce6b9af0ea79e330b811a7288b8"
+    },
+    {
+      "bytes": 1906,
+      "path": "tests/layout.json",
+      "sha256": "42709dcdf353f0a52a7ad56e36c36b50453566ee1ca81f9767d984f27e1ac8a6"
+    },
+    {
       "bytes": 16646,
-      "path": "test_appendix_bcd_validation.py",
+      "path": "tests/test_appendix_bcd_validation.py",
       "sha256": "82ca5ee09dda2cd8901148414c331f9ef5ae64d1a221129df8d38b196fd08e94"
     },
     {
       "bytes": 1939,
-      "path": "test_formal_verification.py",
+      "path": "tests/test_formal_verification.py",
       "sha256": "8e106a0d791c027a2960eda93c87cd43613173b42ba12e51fd74f60f375373fa"
     },
     {
       "bytes": 23667,
-      "path": "test_phase7a_audit.py",
+      "path": "tests/test_phase7a_audit.py",
       "sha256": "7064aa0bfe0754c693e2b6e4848741ce712a3c8cae4885be3040363dcf813096"
     },
     {
       "bytes": 7112,
-      "path": "test_phase7b.py",
+      "path": "tests/test_phase7b.py",
       "sha256": "f0f6fcdbc7f492e7d52ff1aeb1eea0857fa599eb82df407a380d33c9b3e0f311"
     },
     {
       "bytes": 2745,
-      "path": "test_phase7c.py",
+      "path": "tests/test_phase7c.py",
       "sha256": "0b59a1626643e4303c9bc2394a7fb30dec62538508231cb323a69176279246be"
     },
     {
       "bytes": 3085,
-      "path": "test_phase7d.py",
+      "path": "tests/test_phase7d.py",
       "sha256": "b83e20435854d370c472fbb96c87a50c56340d5d2cf24da37753ff03bbf85184"
     },
     {
       "bytes": 1982,
-      "path": "test_phase7e.py",
+      "path": "tests/test_phase7e.py",
       "sha256": "3b266c3829b88819639bf4eb00decd06ba46fc6d8affeeac7813d312c5810039"
     },
     {

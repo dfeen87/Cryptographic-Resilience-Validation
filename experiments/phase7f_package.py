@@ -9,6 +9,7 @@ import re
 from urllib.parse import unquote
 
 from experiments.phase7e_replay import read, records, sha
+from scripts.run_research_checks import historical_path, relocation_map
 
 
 ROOT=Path(".")
@@ -142,7 +143,7 @@ def inventory():
     prior=read(Path("reports/phase7e/baseline_blobs.json"))
     verified=0; deviations=[]
     for name,expected in prior["files"].items():
-        path=Path(name)
+        path=historical_path(name)
         if not path.exists():
             deviations.append({"path":name,"type":"missing"})
             continue
@@ -169,6 +170,7 @@ def inventory():
 
 
 def verify():
+    relocation_map()
     manifest=read(PROVENANCE)
     index=Path(manifest["index"])
     if sha(index)!=manifest["index_sha256"]:
@@ -185,13 +187,13 @@ def verify():
     if len(case_ids) != len(cases):
         raise ValueError("Duplicate counterexample identity")
     for case in cases:
-        if not Path(case["source"]).is_file():
+        if not historical_path(case["source"]).is_file():
             raise ValueError(case["source"])
     evidence = read(OUT/"evidence_registry.json")["entries"]
     if len({entry["id"] for entry in evidence}) != len(evidence):
         raise ValueError("Duplicate evidence identity")
     for entry in evidence:
-        if set(entry["counterexamples"]) - case_ids or not all(Path(p).exists() for p in entry["evidence"]):
+        if set(entry["counterexamples"]) - case_ids or not all(historical_path(p).exists() for p in entry["evidence"]):
             raise ValueError(entry["id"])
     for entry in read(OUT/"figure_sources.json"):
         if not all(Path(p).is_file() for p in [entry["figure"], *entry["datasets"]]):

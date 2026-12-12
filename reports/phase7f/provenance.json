@@ -3,8 +3,8 @@
   "baseline_source_receipt": "reports/phase7e/baseline_blobs.json",
   "classification": "Proposed / Modeled",
   "environment_and_historical_receipt": "reports/phase7e/provenance.json",
-  "files": 148,
+  "files": 151,
   "index": "reports/phase7f/artifact_index.json",
-  "index_sha256": "cddd7246c7a8c74b46c72ba2331615623e456d508ad757ca5913730f62e735c3",
+  "index_sha256": "9ee8f56ecb2a7d613ab06456a3a879af0223787e5d7cdb9d96474fa20be8d46b",
   "phase7e_gate": "dcb0ee42d6072a47a23bb1b34d2683dbc716b863"
 }

@@ -1,0 +1,47 @@
+{
+  "historical_snapshot": "871885e7e8cb8156456b7483076c0ae89a3fbba5",
+  "relocations": [
+    {
+      "historical_path": "test_appendix_bcd_validation.py",
+      "current_path": "tests/test_appendix_bcd_validation.py",
+      "git_blob": "628ca7b2896921115ce8b61cf4887ba0302b5e4b",
+      "sha256": "82ca5ee09dda2cd8901148414c331f9ef5ae64d1a221129df8d38b196fd08e94"
+    },
+    {
+      "historical_path": "test_formal_verification.py",
+      "current_path": "tests/test_formal_verification.py",
+      "git_blob": "6dac3266f94cd6c2174295cf37f42943033c73b9",
+      "sha256": "8e106a0d791c027a2960eda93c87cd43613173b42ba12e51fd74f60f375373fa"
+    },
+    {
+      "historical_path": "test_phase7a_audit.py",
+      "current_path": "tests/test_phase7a_audit.py",
+      "git_blob": "2306abe56e91b0e0e9881d72d06b30fac34df392",
+      "sha256": "7064aa0bfe0754c693e2b6e4848741ce712a3c8cae4885be3040363dcf813096"
+    },
+    {
+      "historical_path": "test_phase7b.py",
+      "current_path": "tests/test_phase7b.py",
+      "git_blob": "855976eea0f05db69a2548fa4025a9e3ef5f2c36",
+      "sha256": "f0f6fcdbc7f492e7d52ff1aeb1eea0857fa599eb82df407a380d33c9b3e0f311"
+    },
+    {
+      "historical_path": "test_phase7c.py",
+      "current_path": "tests/test_phase7c.py",
+      "git_blob": "4e8589fcc592d136a8792fe0338cbfad4585dee3",
+      "sha256": "0b59a1626643e4303c9bc2394a7fb30dec62538508231cb323a69176279246be"
+    },
+    {
+      "historical_path": "test_phase7d.py",
+      "current_path": "tests/test_phase7d.py",
+      "git_blob": "d23c57ceaebef1f11545905330f239949d0283b7",
+      "sha256": "b83e20435854d370c472fbb96c87a50c56340d5d2cf24da37753ff03bbf85184"
+    },
+    {
+      "historical_path": "test_phase7e.py",
+      "current_path": "tests/test_phase7e.py",
+      "git_blob": "cbbd9d74ca803491d9f0a6f01d514d1a61f6faa0",
+      "sha256": "3b266c3829b88819639bf4eb00decd06ba46fc6d8affeeac7813d312c5810039"
+    }
+  ]
+}
