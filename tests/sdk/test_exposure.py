@@ -208,6 +208,10 @@ class LedgerAndBoundaryTests(unittest.TestCase):
         wire = inventory.to_dict()
         sums = wire["aggregate"]
         self.assertEqual(sums["conditional_bounds"], {"lower_sats":1,"upper_sats":2_100_000_000_000_000})
+        self.assertEqual(sums["conditional_share"], {
+            "lower_numerator_sats": 1, "upper_numerator_sats": 2_100_000_000_000_000,
+            "denominator_observed_sats": 2_100_000_000_000_000,
+        })
         self.assertEqual(sum(v["sats"] for v in sums["exposure_classes"].values()), sums["observed_sats"])
         self.assertEqual(sum(v["outputs"] for v in sums["exposure_classes"].values()), 3)
         self.assertEqual(sums["overlapping_attributes"]["schnorr"]["outputs"], 1)
@@ -224,7 +228,9 @@ class LedgerAndBoundaryTests(unittest.TestCase):
 
     def test_empty_and_conventional_assets(self):
         empty, data = OBS([])
-        self.assertEqual(assess(empty, data).to_dict()["aggregate"]["conditional_bounds"], {"lower_sats":0,"upper_sats":0})
+        empty_metrics = assess(empty, data).to_dict()["aggregate"]
+        self.assertEqual(empty_metrics["conditional_bounds"], {"lower_sats":0,"upper_sats":0})
+        self.assertNotIn("conditional_share", empty_metrics)
         obs, data = OBS([(TAP_OUTPUT, 1, "p2tr")])
         result = assess(obs, data, ThreatModel()).to_dict()
         self.assertEqual(result["outputs"][0]["exposure"], "exposure_not_established")

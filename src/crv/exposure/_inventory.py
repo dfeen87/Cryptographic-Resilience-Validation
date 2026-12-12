@@ -215,6 +215,11 @@ def _aggregate(outputs: list[dict], threat: str) -> dict:
                  "exposure_classes": buckets, "overlapping_attributes": attributes}
     if threat == THREAT_QUANTUM:
         aggregate["conditional_bounds"] = {"lower_sats": exposed, "upper_sats": total}
+        if total:
+            aggregate["conditional_share"] = {
+                "lower_numerator_sats": exposed, "upper_numerator_sats": total,
+                "denominator_observed_sats": total,
+            }
     return aggregate
 
 

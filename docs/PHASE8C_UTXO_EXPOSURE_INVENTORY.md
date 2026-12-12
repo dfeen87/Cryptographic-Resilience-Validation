@@ -36,7 +36,8 @@ allowed RPCs and parameters on the same Regtest profile.
 | `project_exposure()` | Builds partial Phase 8A dependency and fixed-schedule asset contracts for a selected subset. |
 
 The [synthetic example](../examples/utxo_exposure.py) demonstrates different
-visibility states and exact asset reconciliation. The [Regtest example](../examples/bitcoin_exposure_regtest.py)
+visibility states and exact asset reconciliation, with `--json` for the full
+synthetic receipt. The [Regtest example](../examples/bitcoin_exposure_regtest.py)
 uses the installed adapter, prompts for the designated RPC password and
 displays the redacted report. `--check-install` verifies packaged access
 without contacting Bitcoin Core.
@@ -131,13 +132,17 @@ evidence, and recognized routes under the conventional profile. It provides
 no favorable security verdict.
 
 Each observed satoshi enters one bucket. The denominator for any share is
-the total unique observed satoshis. A ratio for zero observed value is
-undefined. ECDSA, Schnorr and public-material attributes are overlapping
+the total unique observed satoshis. `conditional_share` reports the exact
+lower and upper numerators over that denominator when it is positive. The
+zero-value case omits the share. ECDSA, Schnorr and public-material attributes are overlapping
 measures, each computed once per output. The lower bound is established
 conditional exposure. The upper bound adds every remaining observed satoshi
 because incomplete data cannot rule out exposure. Both describe this observed
 set and condition. They are point-in-time amounts in satoshis and measure no
-value-time, probability, expected loss or J₃.
+value-time, probability, expected loss or J₃. Coinbase maturity and
+confirmations are separate settlement state. An immature output can count
+toward the cryptographic bound if its key route meets the hypothetical
+condition. That classification makes no claim it can be spent now.
 
 ## Privacy, limits and projection
 

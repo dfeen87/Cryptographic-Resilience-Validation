@@ -42,17 +42,30 @@ assumptions, canonical encoding, and limits.
 ## Verification
 
 The installed suite includes 38 Phase 8A/8B cases and 14 exposure cases.
-Phase 8C tests include both a pinned source BIP341 two-leaf vector and
+Phase 8C tests include both a [BIP341 two-leaf vector](https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0341/wallet-test-vectors.json) and
 synthetic controls for mismatched commitments, invalid points, stale or
 unanchored transaction evidence, copied outpoints, upper bounds, exact
 monetary conservation, shared failure roots, and the overall deadline.
 
-The PR workflow exercises a clean wheel and source install across Python
-3.11–3.14. The [isolated fixture](../tests/regtest/bitcoin_exposure_30_2.py)
-runs the checksum-pinned real Bitcoin Core 30.2.0 executable. It sets up
-independent outpoints, derives a real historical tip proof, and keeps all
-privileged RPCs in the fixture. PR workflow evidence records the live outcome
-separately from mocked and vector results.
+All 52 tests passed from outside the checkout after each offline wheel and
+isolated source installation on Python 3.11–3.14. All packaging examples
+executed. The preserved scientific checks passed 33 regression tests, 25
+formal and compatibility tests, 7/7 original JS fixtures, and the archive,
+integrity and figure-correction gates.
+
+The [isolated fixture](../tests/regtest/bitcoin_exposure_30_2.py) used the
+checksum-pinned Bitcoin Core 30.2.0 Linux x86-64 release. It matched six
+known Regtest outpoints and independently computed exact amounts for direct
+P2PK, reused P2PKH, fresh P2WPKH, P2WSH multisig, P2TR, and an unsupported
+P2WSH predicate. It verified the mined legacy transaction's tip proof, the
+multisig witness commitment, and one Taproot control block. The fixture
+preserved unresolved fresh disclosure and alternate routes, checked that
+ECDSA and Schnorr use a single model root, rejected a non-allowlisted history
+RPC on the observation identity, and cleaned up both test nodes. The first
+passing run measured 5,021,371,445 observed satoshis with hypothetical bounds
+[5,016,366,878, 5,021,371,445]. Live coinbase amounts can vary with fixture
+fees, so the assertions recompute totals against independently known live
+values. [First live execution](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/48994339651/job/150695883317).
 
 ## Phase 8D
 

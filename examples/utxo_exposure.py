@@ -1,5 +1,6 @@
 """Synthetic point-in-time exposure, exact accounting and redacted sharing."""
 
+import argparse
 import hashlib
 import json
 from hashlib import sha256
@@ -52,6 +53,9 @@ def make_observation(fixtures, tip=TIP):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--json", action="store_true", help="emit the full machine-readable synthetic inventory")
+    args = parser.parse_args()
     key_hash = hashlib.new("ripemd160", sha256(KEY).digest(), usedforsecurity=False).digest()
     sources = [
         (b"\x21" + KEY + b"\xac", 1, "p2pk"),
@@ -66,5 +70,8 @@ if __name__ == "__main__":
     aggregate = result.to_dict()["aggregate"]
     assert aggregate["observed_sats"] == 500
     assert aggregate["conditional_bounds"] == {"lower_sats": 1, "upper_sats": 500}
-    print("Synthetic observed sats = 500. Conditional point-in-time interval = [1, 500] sats.")
-    print(json.dumps(result.redacted_summary(), sort_keys=True))
+    if args.json:
+        print(result.to_json())
+    else:
+        print("Synthetic observed sats = 500. Conditional point-in-time interval = [1, 500] sats.")
+        print(json.dumps(result.redacted_summary(), sort_keys=True))
