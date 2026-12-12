@@ -2,7 +2,7 @@
 
 **Author:** Don Michael Feeney Jr.  
 **Affiliation:** Member of Information Physics Institute  
-**Status:** Phase 9D — supporting deductive proofs complete (CRV-LEM-001–004, CRV-THM-001–013, with the explicit strengthened hypothesis of THM-011); machine verification and unified theorem remain pending.  
+**Status:** Phase 9D — supporting deductive proofs complete (CRV-LEM-001–004, CRV-THM-001–013, with the explicit strengthened hypothesis of THM-011); Lean 4 formalization candidate registered (9E); kernel verification and unified theorem remain pending.  
 **Computational baseline:** SDK v1.2.0 development source, Phase 8F closure commit d294012ce12edea48a73002c1ad43a965d4c0af3. The published v1.2.0 tag predates Phase 8F.
 
 ## Research purpose and proof discipline
@@ -27,7 +27,7 @@ A result may have several labels. CI success cannot promote a registered theorem
 | 9B | Structural resilience laws and proofs | Four additional theorems deductively proved |
 | 9C | Temporal dynamics and conservation | Four additional results deductively proved |
 | 9D | Adversarial optimization laws | Six additional theorems deductively proved; THM-011 hypothesis strengthened |
-| 9E | Machine-checked formalization | Planned |
+| 9E | Lean 4 machine-checked verification | 25 candidate declarations; kernel check pending |
 | 9F | Unified theorem, mathematical laws and proof boundary | Registered; eleven laws with written proofs |
 
 ## 9A — Definitions and hypotheses
@@ -837,9 +837,34 @@ The refined conditional cut range is contained in the original conditional cut r
 
 THM-011's revision is essential and is recorded rather than treated as a proof of the weaker interpretation. All five remaining law candidates are promoted with their precise hypotheses. Seventeen of eighteen registered written proof obligations are complete under their stated (including explicitly revised) hypotheses. CRV-THM-014 remains registered for 9F. Phase 9E must identify exactly which results are formalized and kernel-checked; a written proof or successful CI replay alone is not machine verification.
 
-## 9E — Machine-checked formalization
+## 9E — Lean 4 machine-checked verification
 
-Reserved. Select theorem statements from the proved deductive sections; formalize with explicit finite types and extended cut codomain. Record Lean version, dependencies, exact build command, source paths, theorem names, proof status and axioms. No sorry, admit or custom axioms that encode the desired result may be counted as proofs. Disclose standard logical axioms and distinguish theorem formalization from verification of the Python code.
+**Status:** Formalization candidate committed; kernel verification pending the new workflow. No successful Lean build is claimed before recorded execution. The local execution environment did not have Lean and could not download it. The pinned official release is verified as available in GitHub release metadata; no upstream archive digest was supplied there. CI records the archive's observed SHA-256, not an independently authenticated checksum.
+
+### Formal verification protocol
+
+- [Lean source](verification/lean/CRV.lean), [statement/axiom register](verification/lean/proof_manifest.json), [audit](verification/lean/audit.py), [workflow](.github/workflows/lean.yml).
+- Pinned Lean 4.19.0, standard library only; no Mathlib or extra Lake packages. Reproduce from the repository root with the pinned Lean distribution on PATH: `cd verification/lean; set -o pipefail; lean -o /tmp/CRV.olean CRV.lean 2>&1 | tee /tmp/crv-lean-axioms.txt; python3 audit.py /tmp/crv-lean-axioms.txt`. Use a shell supporting pipefail (bash).
+- The workflow compiles source with warnings treated as errors, prints transitive axiom dependencies for every registered theorem, and fails closed if any report is absent, duplicated or contains an axiom outside the standard Lean logical allowlist (propext, Classical.choice, Quot.sound). Proof escape tokens and unregistered theorem declarations are rejected. Actual per-declaration dependencies are emitted, not assumed.
+- The kernel checks the declarations, not the Markdown document as prose. The mapping below is a scope audit. In particular an abstract extremum predicate includes an attaining witness; it does not assert existence of an optimum for an arbitrary infinite feasible set. Exact cuts use Option Nat with none denoting positive infinity only when the feasible family is empty; duplicate-free candidate lists encode cardinality. Relational closure is parameterized by the already reflexive-transitive reachability relation, rather than formalizing the executable graph traversal.
+
+### Registered formal statement mapping
+
+| Written result | Lean declarations (CRV namespace) | Exact scope |
+|---|---|---|
+| CRV-LEM-001 | `closure_extensive`, `closure_monotone`, `closure_idempotent`, `closure_indexed_union`, `blast_indexed_union` | Relational D* supplied; reflexivity/transitivity explicit; no graph-to-path executable refinement. |
+| CRV-LEM-002 / THM-001 | `residual_hit_iff`, `residual_cut_equiv`, `exact_cut_unique` | Exact feasible-family equivalence for duplicate-free candidate lists; cut finite/infinite semantics and uniqueness. No proof of enumeration existence or completeness. |
+| CRV-THM-003 / THM-004 | `exact_cut_antitone`, `exact_cut_union` | Feasible-set inclusion and disjunction minimum; graph-to-inclusion and prior-set witness transformation remain written proofs. |
+| CRV-THM-006 | `lineage_value_conservation`, `pending_le_tracked` | Value-preserving representative map and pending subset sum; live-representative bijection/causality (LEM-003) and pending balance remain written. |
+| CRV-LEM-004 / THM-007 | `extremum_transform`, `extremum_over_fibers`, `cut_min_monotone`, `prefix_cut_step`, `prefix_exposure_step` | One-step recurrence, attained witnesses, predecessor/final-state partition; full horizon induction and executable refinement remain written. |
+| CRV-THM-008 | `nested_extremum` | Generic attained extrema over nested feasible families, both orientations; includes extended values when relation supplied. |
+| CRV-THM-009 | `trace_inclusion_iff` | Full bounded-horizon relation theorem with all states initially available and self-loops; edges have endpoints in state set. |
+| CRV-THM-010 | `exposure_scaling` | Scaling an attained nonnegative exposure maximum; full schedule scaling/typed renaming remain written. |
+| CRV-THM-011 | `timing_residual_order` | Residual-candidate implication core; not the entire timing theorem. Explicit augmented candidate domain. |
+| CRV-THM-012 | `dominance_irreflexive`, `dominance_transitive`, `tied_dominators`, `extremum_over_fibers` | Finite integer-coordinate strict order and tied dominators; robust union extremum core. Infinity orientation, algorithmic frontier and complete scenario coverage remain written. |
+| CRV-THM-013 | `completion_refinement` | Finite-valued attained minimum/maximum contraction; infinity case follows written proof, not this declaration. |
+
+The candidate has 25 registered theorem declarations. These are selected proof cores and some full scoped statements, not 25 fully formalized Markdown theorems. Full cardinality-layer algorithm correctness (THM-002), bounded search and interval propagation (THM-005), lineage causality/bijection (LEM-003), the complete recurrence induction, full timing/scaling statements and CSTRAT are not claimed machine-checked by this source. No Python refinement proof is provided. The eleven laws retain their written deductive status; any machine-check status must refer to exact declarations and their coverage, not a blanket label. The final phase will retain this scope distinction and archive the successful CI run, source digest, toolchain version and axiom report if the gate passes.
 
 ## 9F — Registered unified theorem (CSTRAT, CRV-THM-014)
 
