@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dfeen87.github.io/crv/schemas/cryptographic_threat_model-1.0.0.json",
+  "title": "Cryptographic threat model 1.0.0",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "contract": {
+      "type": "string",
+      "const": "cryptographic_threat_model"
+    },
+    "profile": {
+      "type": "string",
+      "enum": [
+        "conventional",
+        "hypothetical_secp256k1_dlp_break"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "contract",
+    "profile"
+  ],
+  "additionalProperties": false,
+  "$defs": {}
+}

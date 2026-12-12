@@ -22,6 +22,7 @@ class BitcoinCoreConfig:
     network: str = "regtest"
     connect_timeout: float = 3.0
     read_timeout: float = 4.0
+    collection_timeout: float = 30.0
 
     def __post_init__(self):
         if type(self.host) is not str or self.host not in ("127.0.0.1", "::1"):
@@ -37,6 +38,8 @@ class BitcoinCoreConfig:
         for timeout in (self.connect_timeout, self.read_timeout):
             if type(timeout) not in (int, float) or not 0.05 <= timeout <= 10 or not isfinite(timeout):
                 raise ValidationError("RPC timeouts must be between 0.05 and 10 seconds")
+        if type(self.collection_timeout) not in (int, float) or not 0.05 <= self.collection_timeout <= 120:
+            raise ValidationError("RPC collection deadline must be between 0.05 and 120 seconds")
 
 
 @dataclass(frozen=True)

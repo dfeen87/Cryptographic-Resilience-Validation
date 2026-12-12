@@ -31,3 +31,6 @@ jobs:
           python -m pip install .
           cd "$RUNNER_TEMP"
           python -I "$GITHUB_WORKSPACE/tests/regtest/bitcoin_core_30_2.py" "$RUNNER_TEMP/bitcoin-30.2/bin/bitcoind"
+      - name: Verify live Phase 8C exposure inventory
+        working-directory: ${{ runner.temp }}
+        run: python -I "$GITHUB_WORKSPACE/tests/regtest/bitcoin_exposure_30_2.py" "$RUNNER_TEMP/bitcoin-30.2/bin/bitcoind"

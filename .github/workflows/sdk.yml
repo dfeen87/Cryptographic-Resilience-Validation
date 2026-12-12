@@ -45,3 +45,5 @@ jobs:
             "$py" -I "$GITHUB_WORKSPACE/examples/value_time.py"
             "$py" -I "$GITHUB_WORKSPACE/examples/bitcoin_core_readonly.py" --check-install
           done
+            "$py" -I "$GITHUB_WORKSPACE/examples/utxo_exposure.py"
+            "$py" -I "$GITHUB_WORKSPACE/examples/bitcoin_exposure_regtest.py" --check-install

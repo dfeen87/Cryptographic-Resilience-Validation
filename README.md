@@ -47,6 +47,12 @@ and links them to separately declared models. See the
 [adapter guide](docs/PHASE8B_BITCOIN_CORE_ADAPTER.md) and
 [implementation record](docs/PHASE8B_IMPLEMENTATION.md).
 
+Phase 8C develops a per-UTXO exposure inventory for the isolated Regtest
+profile. It verifies supported script commitments, distinguishes local and
+public disclosure evidence, and reconciles observed satoshis under a declared
+threat model. See the [exposure guide](docs/PHASE8C_UTXO_EXPOSURE_INVENTORY.md)
+and [implementation record](docs/PHASE8C_IMPLEMENTATION.md).
+
 ## Principal scientific contribution
 
 The principal contribution of this research is an integrated and reproducible computational methodology for evaluating structural, temporal, and asset-weighted resilience within cryptographic authorization and migration systems. By connecting dependency-based residual trust-domain cuts, adaptive adversarial trajectories, and confirmed asset-settlement states within a common mathematical framework, this work demonstrates conditional disagreements between security assessments that would otherwise be evaluated independently.
