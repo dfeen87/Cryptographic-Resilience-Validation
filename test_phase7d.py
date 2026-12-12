@@ -41,6 +41,13 @@ class TestPhase7D(unittest.TestCase):
         script = "\n".join(verify.setup({"timeout_ms": 1000}) + d + ["(assert "+v+")" for v in claims] + ["(check-sat)"])
         self.assertEqual(verify.solver(script, 4)["stdout"].strip(), "sat")
 
+    def test_epoch_mutation_does_not_block_initial_recovery(self):
+        registry = json.loads(verify.REGISTRY.read_text())
+        case = next(o for o in registry["obligations"] if o["id"] == "M-epoch")
+        d, claims = model.wallet_query(case, registry)
+        script = "\n".join(verify.setup(registry) + d + ["(assert "+v+")" for v in claims] + ["(check-sat)"])
+        self.assertEqual(verify.solver(script, 8)["stdout"].strip(), "sat")
+
     def test_frozen_registry_integrity(self):
         self.assertEqual(verify.verifiable_hashes(verify.FROZEN), verify.FROZEN)
         manifest = Path("reports/phase7d/manifest.json")
