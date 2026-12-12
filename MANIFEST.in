@@ -5,4 +5,5 @@ include docs/PHASE8D_DEPENDENCY_EVIDENCE.md docs/PHASE8D_EVIDENCE_SEMANTICS.md d
 include examples/dependency_evidence.py
 include docs/PHASE8E_MIGRATION_REPORTING.md examples/migration_reporting.py
 include docs/PHASE8E_STRATEGY_COMPARISON.md examples/migration_strategies.py
+include docs/PHASE8E_TRAJECTORY_SENSITIVITY.md examples/migration_sensitivity.py
 prune tests
