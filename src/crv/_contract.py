@@ -24,6 +24,7 @@ SCHEMAS = frozenset({
     "utxo_exposure_inventory", "empirical_wallet_evidence", "mainnet_wallet_observation",
     "utxo_temporal_eligibility", "empirical_exposure_report",
     "authorization_architecture", "dependency_evidence",
+    "dependency_completion_policy", "evidence_conditioned_assessment",
 })
 
 
