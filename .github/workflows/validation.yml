@@ -49,12 +49,15 @@ jobs:
       - name: Run formal verification
         run: |
           set -o pipefail
-          python -m unittest -v test_formal_verification 2>&1 | tee formal.log
+          python -m unittest -v test_formal_verification test_phase7b 2>&1 | tee formal.log
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
       - name: Generate Phase 7A audit report
         run: python scripts/phase7a_report.py --output phase7a_report.json
+      - name: Verify archived Phase 7B dataset manifests
+        if: ${{ hashFiles('reports/phase7b/phase7b_run.json') != '' }}
+        run: python -m experiments.phase7b_run --verify --output-dir reports/phase7b
       - uses: actions/upload-artifact@v4
         if: always()
         with:
