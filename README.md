@@ -121,9 +121,9 @@ The diagram describes the research model, not an implemented consensus protocol.
 
 For a finite inventory of initiating roots, let B(D) denote the components compromised by roots D, including the declared mathematical reduction closure. Each M in the compromise-target family represents a sufficient component compromise set.
 
-$$
-\kappa_S(F)=\min\left\{|D'|:\ D'\subseteq\mathcal R\setminus F,\ \exists M\in\mathcal M_{\mathrm{bad}},\ M\subseteq B(F\cup D')\right\}.
-$$
+```math
+\kappa_S(F)=\min\left\lbrace \lvert D'\rvert:\ D'\subseteq\mathcal{R}\setminus F,\ \exists M\in\mathcal{M}_{\mathrm{bad}},\ M\subseteq B(F\cup D')\right\rbrace.
+```
 
 The engine evaluates the smallest number of **additional** initiating root failures needed after an assumed failure set F. The units are root counts, not probabilities, monetary attack costs, or estimates of real-world cryptanalytic effort.
 
