@@ -1,8 +1,20 @@
 # Changelog
 
+## v1.3.0 — Mathematical Foundations and Scientific Qualification
+
+Release candidate; no tag or release created.
+
+- Consolidate Phase 8F computational qualification and Phase 9 mathematical foundations: four lemmas, fourteen theorems including CSTRAT, eleven conditional principles and 25 scoped Lean declarations.
+- Link Paper III: [10.5281/zenodo.25134613](https://doi.org/10.5281/zenodo.25134613). Preserve the audited proof body and pinned v1.2.0 evidence.
+- Update SDK distribution identity, version assertion, citation metadata, guide and README. All 22 schema versions remain 1.0.0; assessment algorithms and permissions are unchanged.
+- Historical report hashes include SDK version identity; v1.3.0 replay must be evaluated separately. No retroactive relabeling of v1.2.0 receipts.
+- Reconcile only README and CITATION.cff entries in the Phase 7F working integrity index and its enclosing digest. The [prior index](https://github.com/dfeen87/Cryptographic-Resilience-Validation/blob/cdf6b81e38df2cc4d8bb69e5c73441ccfc36c2c9/reports/phase7f/artifact_index.json) and [prior provenance](https://github.com/dfeen87/Cryptographic-Resilience-Validation/blob/cdf6b81e38df2cc4d8bb69e5c73441ccfc36c2c9/reports/phase7f/provenance.json) remain immutable at the audited commit.
+
+No full CSTRAT machine proof, implementation refinement or operational assurance is asserted. Phase 10 remains a separate research branch. Candidate CI pending.
+
 ## v1.2.0 — Adversarial Migration Assessment and Robust Strategy Analysis
 
-Release preparation; publication requires an explicit tag and release.
+[Published release](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.2.0).
 
 - Stage-by-stage modeled migration accounting, objective-specific witness replay and matched pair comparisons.
 - Finite matched strategy families, terminal-policy goal shortfall, exact objective and goal-aware Pareto frontiers.

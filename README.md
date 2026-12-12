@@ -8,16 +8,19 @@
 
 *Research focus: structural, temporal and economic resilience of cryptographic authorization, with post-quantum Bitcoin wallet governance as the primary modeled application.*
 
-**Python · Dependency hypergraphs · Combinatorial optimization · Bitcoin Core · SMT-LIB / Z3**
+**Python · Dependency hypergraphs · Combinatorial optimization · Bitcoin Core · SMT-LIB / Z3 · Lean 4**
 
-[![SDK release v1.1.0](https://img.shields.io/badge/SDK-v1.1.0-0f766e?style=flat-square&logo=github)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.1.0)
+[![SDK v1.3.0 candidate](https://img.shields.io/badge/SDK-v1.3.0_candidate-0f766e?style=flat-square&logo=github)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/pull/27)
+[![Published SDK v1.2.0](https://img.shields.io/badge/Published_SDK-v1.2.0-64748b?style=flat-square)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.2.0)
 [![Python 3.11–3.14](https://img.shields.io/badge/Python-3.11--3.14-3776AB?style=flat-square&logo=python&logoColor=white)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49001723204)
 [![Runtime dependencies: zero](https://img.shields.io/badge/Runtime_dependencies-0-64748b?style=flat-square)](docs/PHASE8A_SDK.md)
-[![88 SDK tests](https://img.shields.io/badge/SDK_tests-88_passed-22863a?style=flat-square)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49000844592)
+[![130 SDK tests on audited baseline](https://img.shields.io/badge/Baseline_SDK_tests-130_passed-22863a?style=flat-square)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49014232619)
+[![Lean 4: 25 declarations](https://img.shields.io/badge/Lean_4-25_checked-5b4b8a?style=flat-square)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49014232638)
 [![Bitcoin Core 30.2 Regtest](https://img.shields.io/badge/Bitcoin_Core-30.2_Regtest-F7931A?style=flat-square&logo=bitcoin&logoColor=white)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49001723239)
 
 [![Paper I DOI](https://img.shields.io/badge/Paper_I_DOI-10.5281%2Fzenodo.25109083-0b7285?style=flat-square&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25109083)
 [![Paper II DOI](https://img.shields.io/badge/Paper_II_DOI-10.5281%2Fzenodo.25114601-0b7285?style=flat-square&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25114601)
+[![Paper III DOI](https://img.shields.io/badge/Paper_III_DOI-10.5281%2Fzenodo.25134613-0b7285?style=flat-square&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25134613)
 [![Research status: Proposed / Modeled](https://img.shields.io/badge/Research-Proposed%20%2F%20Modeled-64748b?style=flat-square)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/pull/1)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2563eb?style=flat-square)](LICENSE)
 
@@ -27,7 +30,7 @@
 
 [Quick start](#quick-start) · [SDK capabilities](#sdk-capabilities) · [Verified SDK results](#verified-sdk-results) · [Research findings](#research-at-a-glance) · [Reproduce the research](#reproduce-the-research) · [Citation](#citation-and-license)
 
-[Release v1.1.0](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.1.0) · [SDK guide](docs/PHASE8A_SDK.md) · [Evidence registry](reports/phase7f/evidence_registry.json) · [Research limitations](docs/PHASE7F_RESEARCH_LIMITATIONS.md)
+[Release v1.2.0](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.2.0) · [Mathematical foundations](CRYPTOGRAPHIC_MIGRATION_RESILIENCE.md) · [SDK guide](docs/PHASE8A_SDK.md) · [Evidence registry](reports/phase7f/evidence_registry.json) · [Research limitations](docs/PHASE7F_RESEARCH_LIMITATIONS.md)
 
 *Don Michael Feeney Jr. · Member of Information Physics Institute*
 
@@ -37,22 +40,25 @@
 
 ---
 
-## Start here — two scientific software releases
+## Start here — scientific software and research releases
 
 | Release | Purpose | Evidence |
 | --- | --- | --- |
-| v1.2.0 — Adversarial Migration Assessment and Robust Strategy Analysis (release preparation) | Phase 8E migration reporting, matched strategy frontiers and trajectory sensitivity | [Verified Phase 8E results](docs/PHASE8E_RESULTS.md) |
+| v1.3.0 — Mathematical Foundations and Scientific Qualification (release candidate) | Phase 8F cross-layer qualification, Phase 9 CSTRAT and scoped Lean verification | [Mathematical foundations](CRYPTOGRAPHIC_MIGRATION_RESILIENCE.md) · [Phase 8F evidence](docs/PHASE8F_RESULTS.md) |
+| [v1.2.0 — Adversarial Migration Assessment and Robust Strategy Analysis](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.2.0) | Phase 8E migration reporting, matched strategy frontiers and trajectory sensitivity | [Verified Phase 8E results](docs/PHASE8E_RESULTS.md) |
 | [v1.1.0 — Evidence-Conditioned Cryptographic Resilience SDK](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.1.0) | Installable Python application layer, Phases 8A–8D | [SDK results](docs/PHASE8D_RESULTS.md) · [Changelog](CHANGELOG.md) |
 | [v1.0.0 — Frozen scientific reference](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.0.0) | Phase 7A–7F computational research package cited by Paper II | [Scientific consolidation](docs/PHASE7F_SCIENTIFIC_CONSOLIDATION.md) · [Replication guide](docs/PHASE7F_REPLICATION_GUIDE.md) |
 
 The published v1.1.0 tag resolves to [`a4b56c3`](https://github.com/dfeen87/Cryptographic-Resilience-Validation/commit/a4b56c367cd8c070c6363ada3ed12a3ea77c0b71). All three workflows passed for that commit: [SDK installation](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49001723204), [computational/formal validation](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49001723161) and [live Regtest](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49001723239). These are pinned execution records, not a live CI-status claim.
+
+The v1.3.0 candidate preserves existing assessment algorithms and all 22 schema 1.0.0 contracts. The latest published software release is v1.2.0. Candidate CI qualification is separate from the audited baseline; no tag or release is implied.
 
 ### Quick start
 
 Python 3.11–3.14; no mandatory third-party runtime dependencies. Install the published SDK from its tagged source in an isolated environment:
 
 ```bash
-git clone --branch v1.1.0 --depth 1 https://github.com/dfeen87/Cryptographic-Resilience-Validation.git
+git clone --branch v1.2.0 --depth 1 https://github.com/dfeen87/Cryptographic-Resilience-Validation.git
 cd Cryptographic-Resilience-Validation
 python -m venv .venv
 # Activate the environment (POSIX shells):
@@ -69,10 +75,10 @@ from crv import SDK_VERSION, SCHEMA_VERSION, ResilienceEngine
 from crv.dependencies import DependencyEvidenceEngine
 from crv.exposure import ExposureEngine
 
-print(SDK_VERSION, SCHEMA_VERSION)  # 1.1.0, 1.0.0
+print(SDK_VERSION, SCHEMA_VERSION)  # 1.2.0, 1.0.0 (published tag)
 ```
 
-See the [SDK guide](docs/PHASE8A_SDK.md) and [worked examples](examples/) for complete inputs. Package version 1.1.0 and the sixteen JSON contract versions (1.0.0) are independent identities.
+See the [SDK guide](docs/PHASE8A_SDK.md) and [worked examples](examples/) for complete inputs. Package version and the 22 JSON contract versions (1.0.0) are independent identities. The v1.3.0 candidate checkout reports SDK_VERSION 1.3.0.
 
 ### SDK capabilities
 
@@ -108,7 +114,7 @@ The diagram is conceptual: the caller explicitly binds selected exposure observa
 
 | Validation measure | Recorded result |
 | --- | --- |
-| Installed-package SDK tests | 88 per distribution, on Python 3.11, 3.12, 3.13 and 3.14 |
+| Installed-package SDK tests | 130 per distribution on Python 3.11–3.14 at the audited Phase 9 baseline (v1.2.0 development source); candidate rerun required |
 | Controlled architecture experiments | Eight confirmed regression cases |
 | Reproducibility | Byte-identical wheel/sdist synthetic reports and identical report SHA-256 across all four Python versions |
 | Paired live Regtest | One synthetic observed output; 5,000,000,000 satoshis; prohibited transaction RPC denied |
@@ -150,7 +156,7 @@ Within this fixed cohort, conditional exposure was 100% of observed value and th
 
 ## Phase 8E — Migration assessment and robust strategy analysis
 
-The v1.2.0 source release candidate extends the published v1.1.0 SDK with three local assessment interfaces. The latest published release remains v1.1.0 until an explicit v1.2.0 tag is created.
+The published v1.2.0 SDK extends v1.1.0 with three local assessment interfaces. The v1.3.0 candidate retains these interfaces.
 
 | Increment | Capability |
 |---|---|
@@ -165,9 +171,17 @@ from crv.migration_strategies import MigrationStrategyEngine
 from crv.migration_sensitivity import MigrationSensitivityEngine
 ```
 
-After installing this development checkout, run `python examples/migration_reporting.py`, `python examples/migration_strategies.py` and `python examples/migration_sensitivity.py` using synthetic fixtures only. The earlier tagged v1.1.0 quick start remains unchanged above. Phase 8E adds six contracts for 22 total, all independently at schema version 1.0.0.
+After installing this development checkout, run `python examples/migration_reporting.py`, `python examples/migration_strategies.py` and `python examples/migration_sensitivity.py` using synthetic fixtures only. The tagged v1.2.0 quick start above supports these examples. Phase 8E adds six contracts for 22 total, all independently at schema version 1.0.0.
 
 The merged Phase 8E implementation passed 112 SDK tests per installed distribution on Python 3.11–3.14 and byte-identical replay of all three synthetic examples. In the rotation stress fixture, a budget-one mobile adversary yields 400 satoshi-hours, versus 300 for budget-two persistent compromise. These trace families are nonnested. Goal-aware frontiers preserve distinctions between exposure, pending value and declared terminal-policy attainment. Unknown coverage is not imputed. See the [verified results and provenance](docs/PHASE8E_RESULTS.md). No claim of operational security or universal migration optimality is made.
+
+## Phases 8F and 9 — Computational qualification and mathematical foundations
+
+The [Phase 8F qualification](docs/PHASE8F_RESULTS.md) covers 40 base architectures, 640 randomized assessment cells and 221,368 admissible trajectory occurrences with zero detected reference disagreements in the registered campaign. These counts are not independent samples.
+
+The **Conditional Structural-Temporal Resilience Assessment Theorem (CSTRAT)** integrates residual cuts, causal asset accounting, exact trajectory extrema and robust strategy comparison. The audited mathematical foundation contains four lemmas, fourteen theorems and eleven conditional principles; 25 selected Lean 4 declarations were kernel-checked. The full CSTRAT composition is a written proof, not a fully machine-checked theorem or a proof of Python refinement. The AI-assisted scientific review positions the contribution as a conditional integration of established mathematical methods; priority, external human peer review and operational assurance remain open.
+
+[Paper III DOI](https://doi.org/10.5281/zenodo.25134613) · [Full mathematical record](CRYPTOGRAPHIC_MIGRATION_RESILIENCE.md) · [Lean scope](verification/lean/proof_manifest.json) · [Independent reconstruction](verification/phase9/replay.py)
 
 ## Principal scientific contribution
 
@@ -224,6 +238,16 @@ All Phase 7A–7F results are Proposed / Modeled. Manuscript hypotheses H01–H0
 
 ## Research publications
 
+### Paper III — Structural and Temporal Resilience in Cryptographic Migration
+
+*Structural and Temporal Resilience in Cryptographic Migration — Residual Cuts, Asset Exposure, and Conditional Correctness*
+
+**Don Michael Feeney Jr. · 2026 · Mathematical research preprint**
+
+**DOI:** [10.5281/zenodo.25134613](https://doi.org/10.5281/zenodo.25134613)
+
+Develops CSTRAT, conditional structural-temporal principles, scoped Lean verification and an AI-assisted scientific assessment. The [audited mathematical source](CRYPTOGRAPHIC_MIGRATION_RESILIENCE.md) is distinct from the manuscript publication and from the software release. No claim of full formal refinement or operational security.
+
 ### Paper II — Beyond Cryptographic Diversity
 
 *Beyond Cryptographic Diversity: Structural Cuts, Adaptive Compromise, and Settlement Exposure in Cryptographic Authorization*
@@ -250,7 +274,7 @@ Companion research to the frozen Version 5 manuscript:
 | Appendix C — adversarial extensions | Byzantine checkpoint restoration, adaptive failure trajectories, typed roots, open-world uncertainty and persistent containment |
 | Appendix D — dual-boundary architecture | Authorization-path completeness, architectural ablation, asset-weighted exposure and conjunctive acceptance |
 
-The separate [AILEE Trust Layer v10.8.0 software release](https://github.com/dfeen87/AILEE-Trust-Layer/releases/tag/v10.8.0) is referenced by [DOI 10.5281/zenodo.25015276](https://doi.org/10.5281/zenodo.25015276). This is the **software DOI**, distinct from the [Version 5 manuscript DOI](https://doi.org/10.5281/zenodo.25109083). Neither of these DOIs, nor the Paper II DOI, identifies this companion validation repository.
+The separate [AILEE Trust Layer v10.8.0 software release](https://github.com/dfeen87/AILEE-Trust-Layer/releases/tag/v10.8.0) is referenced by [DOI 10.5281/zenodo.25015276](https://doi.org/10.5281/zenodo.25015276). This is the **software DOI**, distinct from the [Version 5 manuscript DOI](https://doi.org/10.5281/zenodo.25109083). The three manuscript DOIs identify the respective research manuscripts, not this companion validation software.
 
 The frozen manuscript and archived AILEE v10.8.0 Observed artifacts are not modified by this initiative.
 
@@ -457,7 +481,9 @@ The regression modules are organized in [tests/](tests/README.md). Their histori
 | 7E | Computational scaling and historical replay | Completed within declared limits |
 | 7F | Scientific consolidation and replication package | Completed within declared limits |
 | 8A–8D | Installable mathematical, observation, exposure and evidence-conditioned assessment SDK | Published v1.1.0; verified within declared scope |
-| 8E | Migration accounting, goal-aware strategy frontiers, adversarial sensitivity | Implemented and CI-verified within declared scope; v1.2.0 release preparation |
+| 8E | Migration accounting, goal-aware strategy frontiers, adversarial sensitivity | Published v1.2.0; verified within declared scope |
+| 8F | Integrated, randomized, reference and scaling qualification | Completed at pinned development baseline |
+| 9 | CSTRAT, conditional principles, Lean and scientific audit | Written proofs and scoped kernel checks; v1.3.0 release candidate |
 | Future research | Authenticated evidence provenance and scoped appraisal | Proposed; not implemented |
 | Operational assurance | Physical independence, authenticated evidence truth, deployment security and verified recovery | Not established |
 
@@ -493,7 +519,9 @@ This acknowledgment recognizes AI-assisted research tools, not institutional col
 
 **Frozen computational artifacts:** Feeney Jr., D. M. (2026). *Cryptographic Resilience Validation* (Version 1.0.0) [Computer software]. GitHub. [v1.0.0 release](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.0.0).
 
-**Assessment SDK:** Feeney Jr., D. M. (2026). *Cryptographic Resilience Validation* (Version 1.1.0) [Computer software]. GitHub. [v1.1.0 release](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.1.0). See [CITATION.cff](CITATION.cff) and cite the exact commit or verified archived version used. The manuscript DOIs identify their respective manuscripts, not the SDK. No new software DOI is asserted here.
+**Mathematical manuscript:** Feeney Jr., D. M. (2026). *Structural and Temporal Resilience in Cryptographic Migration — Residual Cuts, Asset Exposure, and Conditional Correctness*. Zenodo. [https://doi.org/10.5281/zenodo.25134613](https://doi.org/10.5281/zenodo.25134613).
+
+**Assessment SDK:** Feeney Jr., D. M. (2026). *Cryptographic Resilience Validation* (Version 1.2.0) [Computer software]. GitHub. [v1.2.0 release](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.2.0). Version 1.3.0 is an unpublished candidate. See [CITATION.cff](CITATION.cff) and cite the exact commit or verified archived version used. The manuscript DOIs identify their respective manuscripts, not the SDK. No new software DOI is asserted here.
 
 The software is provided under the [MIT License](https://github.com/dfeen87/Cryptographic-Resilience-Validation/blob/main/LICENSE). It is supplied without warranty and is not suitable for production asset custody.
 

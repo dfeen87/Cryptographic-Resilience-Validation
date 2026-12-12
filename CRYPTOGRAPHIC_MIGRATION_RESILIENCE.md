@@ -2,6 +2,7 @@
 
 **Author:** Don Michael Feeney Jr.  
 **Affiliation:** Member of Information Physics Institute  
+**Manuscript DOI:** [10.5281/zenodo.25134613](https://doi.org/10.5281/zenodo.25134613)  
 **Status:** Phase 9 audit revision. Four lemmas, fourteen theorems and eleven conditional principles. Twenty-five selected Lean declarations checked. Independent human peer review and implementation refinement remain open.  
 **Computational baseline:** SDK v1.2.0 development source, Phase 8F closure commit d294012ce12edea48a73002c1ad43a965d4c0af3. The published v1.2.0 tag predates Phase 8F.
 

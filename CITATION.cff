@@ -5,7 +5,7 @@ message: >-
   manuscript when relying on its mathematical framework.
 title: "Cryptographic Resilience Validation"
 type: software
-version: "1.2.0"
+version: "1.3.0"
 authors:
   - family-names: "Feeney"
     given-names: "Don Michael"
@@ -22,6 +22,8 @@ abstract: >-
   eligibility measurement, and evidence-conditioned structural assessment.
   Version 1.2.0 extends migration reporting, goal-aware Pareto analysis and
   adversarial trajectory sensitivity over finite declared strategy families.
+  Version 1.3.0 consolidates Phase 8F computational qualification and Phase 9
+  mathematical foundations, including CSTRAT and scoped Lean verification.
   All prospective security results are conditional on their declared models.
 keywords:
   - cryptographic resilience
@@ -43,6 +45,24 @@ references:
     year: 2026
     doi: "10.5281/zenodo.25109083"
     url: "https://doi.org/10.5281/zenodo.25109083"
+  - type: preprint
+    title: "Beyond Cryptographic Diversity: Structural Cuts, Adaptive Compromise, and Settlement Exposure in Cryptographic Authorization"
+    authors:
+      - family-names: "Feeney"
+        given-names: "Don Michael"
+        name-suffix: "Jr."
+    year: 2026
+    doi: "10.5281/zenodo.25114601"
+    url: "https://doi.org/10.5281/zenodo.25114601"
+  - type: preprint
+    title: "Structural and Temporal Resilience in Cryptographic Migration — Residual Cuts, Asset Exposure, and Conditional Correctness"
+    authors:
+      - family-names: "Feeney"
+        given-names: "Don Michael"
+        name-suffix: "Jr."
+    year: 2026
+    doi: "10.5281/zenodo.25134613"
+    url: "https://doi.org/10.5281/zenodo.25134613"
   - type: software
     title: "AILEE Trust Layer"
     authors:
