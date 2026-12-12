@@ -1,0 +1,3 @@
+include docs/PHASE8A_SDK.md
+include examples/structural_boundaries.py examples/value_time.py
+prune tests

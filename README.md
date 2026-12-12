@@ -29,6 +29,18 @@
 
 ---
 
+## Python SDK development
+
+The [v1.0.0 release](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.0.0)
+is the frozen scientific reference cited by Paper II. Phase 8A develops the
+v1.1.0 Python application layer for local, wallet-independent assessment of
+declared authorization and migration models.
+
+Install from this checkout with `python -m pip install .`. See the
+[SDK guide](docs/PHASE8A_SDK.md), [synthetic examples](examples), and
+[Phase 8A implementation record](docs/PHASE8A_IMPLEMENTATION.md). The
+Phase 7 reproduction instructions below still use a full checkout.
+
 ## Principal scientific contribution
 
 The principal contribution of this research is an integrated and reproducible computational methodology for evaluating structural, temporal, and asset-weighted resilience within cryptographic authorization and migration systems. By connecting dependency-based residual trust-domain cuts, adaptive adversarial trajectories, and confirmed asset-settlement states within a common mathematical framework, this work demonstrates conditional disagreements between security assessments that would otherwise be evaluated independently.
