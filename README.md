@@ -10,7 +10,8 @@
 
 **Python · Dependency hypergraphs · Exact combinatorial optimization · Byzantine quorums · SMT-LIB / Z3**
 
-[![Manuscript DOI](https://img.shields.io/badge/Manuscript_DOI-10.5281%2Fzenodo.25109083-0b7285?style=flat-square&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25109083)
+[![Paper I DOI](https://img.shields.io/badge/Paper_I_DOI-10.5281%2Fzenodo.25109083-0b7285?style=flat-square&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25109083)
+[![Paper II DOI](https://img.shields.io/badge/Paper_II_DOI-10.5281%2Fzenodo.25114601-0b7285?style=flat-square&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25114601)
 [![Research status: Proposed / Modeled](https://img.shields.io/badge/Research-Proposed%20%2F%20Modeled-64748b?style=flat-square)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/pull/1)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2563eb?style=flat-square)](LICENSE)
 
@@ -81,7 +82,21 @@ The [final validation report](docs/PHASE7F_FINAL_VALIDATION_REPORT.md) records 5
 
 All Phase 7A–7F results are Proposed / Modeled. Manuscript hypotheses H01–H06 remain **NOT ESTABLISHED** under their original criteria.
 
-## Scientific foundations
+## Research publications
+
+### Paper II — Beyond Cryptographic Diversity
+
+*Beyond Cryptographic Diversity: Structural Cuts, Adaptive Compromise, and Settlement Exposure in Cryptographic Authorization*
+
+**Don Michael Feeney Jr. · December 12, 2026 · Preprint**
+
+**DOI:** [10.5281/zenodo.25114601](https://doi.org/10.5281/zenodo.25114601)
+
+Paper II presents the integrated computational methodology and scientific findings of the Phase 7A–7F research program. It connects residual trust-domain cuts, adaptive compromise, and settlement-conditioned asset exposure to examine when structural, temporal, and asset-weighted resilience assessments disagree. The manuscript cites [Cryptographic Resilience Validation v1.0.0](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.0.0) as its reproducible computational reference. Results remain conditional on declared synthetic inventories and abstract transition models; operational security and independent external replication remain unestablished.
+
+The manuscript is licensed under CC BY 4.0. Its DOI identifies the preprint, not the MIT-licensed validation software.
+
+### Paper I — Scientific foundations
 
 Companion research to the frozen Version 5 manuscript:
 
@@ -95,7 +110,7 @@ Companion research to the frozen Version 5 manuscript:
 | Appendix C — adversarial extensions | Byzantine checkpoint restoration, adaptive failure trajectories, typed roots, open-world uncertainty and persistent containment |
 | Appendix D — dual-boundary architecture | Authorization-path completeness, architectural ablation, asset-weighted exposure and conjunctive acceptance |
 
-The separate [AILEE Trust Layer v10.8.0 software release](https://github.com/dfeen87/AILEE-Trust-Layer/releases/tag/v10.8.0) is referenced by [DOI 10.5281/zenodo.25015276](https://doi.org/10.5281/zenodo.25015276). This is the **software DOI**, distinct from the [Version 5 manuscript DOI](https://doi.org/10.5281/zenodo.25109083). Neither DOI identifies this companion validation repository.
+The separate [AILEE Trust Layer v10.8.0 software release](https://github.com/dfeen87/AILEE-Trust-Layer/releases/tag/v10.8.0) is referenced by [DOI 10.5281/zenodo.25015276](https://doi.org/10.5281/zenodo.25015276). This is the **software DOI**, distinct from the [Version 5 manuscript DOI](https://doi.org/10.5281/zenodo.25109083). Neither of these DOIs, nor the Paper II DOI, identifies this companion validation repository.
 
 The frozen manuscript and archived AILEE v10.8.0 Observed artifacts are not modified by this initiative.
 
@@ -313,17 +328,11 @@ See the [validation limitations](https://github.com/dfeen87/Cryptographic-Resili
 
 ## Acknowledgments
 
-The author wishes to express his sincere gratitude to OpenAI and the brilliant minds behind ChatGPT. Throughout the development of this research, ChatGPT has served as an invaluable intellectual sounding board, providing opportunities to explore ideas, challenge assumptions, refine mathematical and scientific concepts, and navigate complex engineering challenges.
+The author expresses sincere gratitude to the people behind OpenAI's ChatGPT and Google's Gemini. ChatGPT served as an intellectual sounding board for conceptual exploration, critical examination of assumptions, mathematical refinement, and scientific communication. Gemini assisted in translating theoretical concepts into executable computational models and reproducible software. Microsoft Copilot assisted with manuscript formatting and editorial clarity.
 
-A special thank you is also extended to Google and the talented teams behind Gemini, whose technology assisted in transforming theoretical concepts into executable computational models, experimental implementations, and reproducible software.
+These technologies have enabled an independent researcher to investigate complex scientific questions, challenge his own reasoning, and turn mathematical ideas into auditable computational research. The author recognizes the ingenuity and dedication of the people who develop them and the possibilities they create for human curiosity and scientific discovery.
 
-The technologies developed by these teams have enabled an independent researcher to explore increasingly complex scientific questions, expand his intellectual capabilities, and translate theoretical concepts into rigorous computational investigations.
-
-Behind these remarkable technologies are people whose dedication, ingenuity, and commitment to advancing human capability deserve recognition.
-
-This work represents not only a meaningful personal achievement but also a testament to the remarkable possibilities that emerge when human curiosity, perseverance, scientific rigor, and artificial intelligence work together.
-
-The author retains full responsibility for the research, its scientific conclusions, and its limitations.
+This acknowledgment recognizes AI-assisted research tools, not institutional collaboration, endorsement, or independent validation. The author retains full responsibility for the research, evidence, conclusions, and limitations.
 
 ## Citation and license
 
@@ -331,13 +340,17 @@ The author retains full responsibility for the research, its scientific conclusi
 
 **Foundational manuscript:** Feeney Jr., D. M. (2026). *Cryptographic Failure Resilience and Minimum Trust-Domain Cut Analysis for Post-Quantum Hybrid Bitcoin Wallet Governance*. Version 5. Zenodo. [https://doi.org/10.5281/zenodo.25109083](https://doi.org/10.5281/zenodo.25109083).
 
-**Computational artifacts:** See [CITATION.cff](CITATION.cff) and cite the exact commit or verified archived version used in an experiment. Do not invent a release DOI; the repository's own DOI is not yet specified.
+**Companion preprint:** Feeney Jr., D. M. (2026). *Beyond Cryptographic Diversity: Structural Cuts, Adaptive Compromise, and Settlement Exposure in Cryptographic Authorization*. Zenodo. [https://doi.org/10.5281/zenodo.25114601](https://doi.org/10.5281/zenodo.25114601).
+
+**Computational artifacts:** Feeney Jr., D. M. (2026). *Cryptographic Resilience Validation* (Version 1.0.0) [Computer software]. GitHub. [v1.0.0 release](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.0.0). See [CITATION.cff](CITATION.cff) and cite the exact commit or verified archived version used. No software DOI has been verified for this repository.
 
 The software is provided under the [MIT License](https://github.com/dfeen87/Cryptographic-Resilience-Validation/blob/main/LICENSE). It is supplied without warranty and is not suitable for production asset custody.
 
 ---
 
 <div align="center">
+
+**Measure the Dependencies. Model the Adversary. Quantify the Exposure.**
 
 **Design Top-Down. Verify Bottom-Up. Iterate Across.**
 

@@ -5,6 +5,6 @@
   "environment_and_historical_receipt": "reports/phase7e/provenance.json",
   "files": 151,
   "index": "reports/phase7f/artifact_index.json",
-  "index_sha256": "ad4ac6724b168ecde276901a3f8060ea63cebe88019532a12c7d941bfd3b606f",
+  "index_sha256": "79cf623df3a4634b75cc860f858025d3f36f6e9099201f5252f5fd137900717b",
   "phase7e_gate": "dcb0ee42d6072a47a23bb1b34d2683dbc716b863"
 }
