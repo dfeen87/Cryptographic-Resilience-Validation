@@ -17,4 +17,5 @@ include MATHEMATICAL_PROOFS.md docs/PHASE8F_RESULTS.md
 include reports/phase8f/verified_qualification.json reports/phase8f/qualification_provenance.json
 include verification/lean/CRV.lean verification/lean/lean-toolchain verification/lean/proof_manifest.json verification/lean/audit.py
 include reports/phase9e/verified_axioms.json reports/phase9e/provenance.json
+include reports/phase9f/closure_register.json
 prune tests

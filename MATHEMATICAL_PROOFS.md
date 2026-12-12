@@ -2,12 +2,12 @@
 
 **Author:** Don Michael Feeney Jr.  
 **Affiliation:** Member of Information Physics Institute  
-**Status:** Phase 9D — supporting deductive proofs complete (CRV-LEM-001–004, CRV-THM-001–013, with the explicit strengthened hypothesis of THM-011); 25 selected Lean 4 declarations kernel-checked (9E); unified theorem remains pending.  
+**Status:** Phase 9F — all eighteen written proof obligations complete (CRV-LEM-001–004, CRV-THM-001–014), including the explicitly strengthened THM-011; eleven conditional laws; twenty-five selected Lean 4 declarations kernel-checked. External review and final candidate integration pending.  
 **Computational baseline:** SDK v1.2.0 development source, Phase 8F closure commit d294012ce12edea48a73002c1ad43a965d4c0af3. The published v1.2.0 tag predates Phase 8F.
 
 ## Research purpose and proof discipline
 
-The working objective is a **Conditional Structural-Temporal Resilience Assessment Theorem (CSTRAT)**. This document develops a deductive account of the finite declared model, its abstract assessment algorithms, and their exact/bounded outputs. It is not a proof of the security of Bitcoin, post-quantum cryptography, a deployed wallet, or every behavior of the Python package. Scientific novelty is a separate literature question.
+The central result is the **Conditional Structural-Temporal Resilience Assessment Theorem (CSTRAT)**, proved in Section 9F under its explicit hypotheses. This document develops a deductive account of the finite declared model, its abstract assessment algorithms, and their exact/bounded outputs. It is not a proof of the security of Bitcoin, post-quantum cryptography, a deployed wallet, or every behavior of the Python package. Scientific novelty is a separate literature question.
 
 Evidence labels are independent:
 
@@ -28,7 +28,7 @@ A result may have several labels. CI success cannot promote a registered theorem
 | 9C | Temporal dynamics and conservation | Four additional results deductively proved |
 | 9D | Adversarial optimization laws | Six additional theorems deductively proved; THM-011 hypothesis strengthened |
 | 9E | Lean 4 machine-checked verification | 25 registered declarations kernel-checked; scoped coverage |
-| 9F | Unified theorem, mathematical laws and proof boundary | Registered; eleven laws with written proofs |
+| 9F | Unified theorem, mathematical laws and proof boundary | Written unified proof complete; final candidate integration pending |
 
 ## 9A — Definitions and hypotheses
 
@@ -80,7 +80,7 @@ The objective has unit root costs. A finite cut has a feasible witness attaining
 
 The residual set A for structural queries can be restricted independently of F. In the existing migration SDK, residual cut queries use A=R even when adversarial trajectory initiators are restricted. A failure budget limits the current initiating state, not the additional hypothetical cut query. Neither closure size nor additional-root cardinality is an attack probability.
 
-### CRV-DEF-004 — Hitting-set representation (proof target)
+### CRV-DEF-004 — Hitting-set representation
 
 For any target $T\in\mathcal T$, define $T_F=T\setminus B(F)$ and
 
@@ -326,11 +326,11 @@ The same feasible-family equality proves the witness assertion: the cardinality-
 
 **Why the binary/OR hypotheses matter.** As a countermodel outside DEF-001, take roots a, b, z; a single component c depending on z; no prior failures; allowed initiators $\{a,b\}$; target $\{c\}$. Replace binary reduction closure with a joint-trigger rule in which z fails only when both a and b initiate. Neither singleton compromises c, but the pair does. The original minimum is 2 while the singleton-derived hit set is empty and the dual minimum is infinity. Thus the theorem cannot be extended to arbitrary synergistic compromise rules by merely retaining the same singleton hitting-set construction.
 
-**Implementation correspondence.** The definitions correspond to [HypergraphSpec and solve_min_cut_id_mhs](appendix_bcd_validation_engine.py), including residual candidate roots, single-root footprints and disjunctive target handling. The proof establishes mathematical equivalence of the two optimization formulations. It does not yet prove the cardinality-layer enumeration, pruning, bounded search or implementation refinement; those remain in 9B. The underlying closure and hitting-set principles are established mathematics, not a claim of novel general combinatorial theory.
+**Implementation correspondence.** The definitions correspond to [HypergraphSpec and solve_min_cut_id_mhs](appendix_bcd_validation_engine.py), including residual candidate roots, single-root footprints and disjunctive target handling. The proof establishes mathematical equivalence of the two optimization formulations. The cardinality-layer enumeration, pruning and bounded search are proved separately in 9B; implementation refinement remains outside the proof. The underlying closure and hitting-set principles are established mathematics, not a claim of novel general combinatorial theory.
 
 ## 9B — Structural resilience laws and proofs
 
-**Status:** All registered structural obligations LEM-001–002 and THM-001–005 have written deductive proofs (the first three in 9A.1). These concern the defined abstract model and the specified search procedures; machine-checking and independent mathematical review remain pending.
+**Status:** All registered structural obligations LEM-001–002 and THM-001–005 have written deductive proofs (the first three in 9A.1). These concern the defined abstract model and the specified search procedures; selected formal coverage is recorded in 9E, and external mathematical review remains pending.
 
 ### CRV-THM-002 — Correctness of exact cardinality-layer search
 
@@ -640,11 +640,11 @@ The objective vector is $(J_1,J_2,J_3)=(0,3,100)$, but neither admissible trajec
 | CRV-LEM-004 | Proved above | Sufficient Markov state, fixed stage-local rewards |
 | CRV-THM-007 | Proved above | Nonempty complete trace family, exact cuts and valid arithmetic |
 
-The four written proofs complete the registered 9C obligations. LAW-005 and LAW-006 are promoted in the cumulative register. The pending ledger identity and exposure envelope are derived corollaries of the proved results, not separately counted theorem obligations. No new algorithms, contract fields, schema changes or execution capabilities are introduced. The optimization proofs follow in 9D; external review, machine verification and CSTRAT final synthesis remain pending.
+The four written proofs complete the registered 9C obligations. LAW-005 and LAW-006 are promoted in the cumulative register. The pending ledger identity and exposure envelope are derived corollaries of the proved results, not separately counted theorem obligations. No new algorithms, contract fields, schema changes or execution capabilities are introduced. The optimization proofs follow in 9D, selected formal verification in 9E and the unified proof in 9F; external review remains pending.
 
 ## 9D — Adversarial optimization laws
 
-**Status:** CRV-THM-008–013 are deductively proved below, with a necessary explicit strengthening of THM-011's predicate-comparison hypothesis. This completes the supporting written proof obligations, not the final unified theorem or machine verification. All numerical comparisons are conditional on the declared evaluable model.
+**Status:** CRV-THM-008–013 are deductively proved below, with a necessary explicit strengthening of THM-011's predicate-comparison hypothesis. This completes the supporting written proof obligations; selected formal verification and the unified theorem follow in 9E and 9F. All numerical comparisons are conditional on the declared evaluable model.
 
 ### CRV-THM-008 — Monotonicity under nested admissible trajectory families
 
@@ -835,7 +835,7 @@ The refined conditional cut range is contained in the original conditional cut r
 | CRV-THM-012 | Proved above | Evaluable finite declared families, complete scenario coverage for envelopes |
 | CRV-THM-013 | Proved above | Nonempty subset of fixed alternative models and same cut function |
 
-THM-011's revision is essential and is recorded rather than treated as a proof of the weaker interpretation. All five remaining law candidates are promoted with their precise hypotheses. Seventeen of eighteen registered written proof obligations are complete under their stated (including explicitly revised) hypotheses. CRV-THM-014 remains registered for 9F. Phase 9E must identify exactly which results are formalized and kernel-checked; a written proof or successful CI replay alone is not machine verification.
+THM-011's revision is essential and is recorded rather than treated as a proof of the weaker interpretation. All five remaining law candidates are promoted with their precise hypotheses. Seventeen of eighteen registered written proof obligations are complete under their stated (including explicitly revised) hypotheses. CRV-THM-014 is proved by composition in 9F. Phase 9E identifies exactly which results are formalized and kernel-checked; a written proof or successful CI replay alone is not machine verification.
 
 ## 9E — Lean 4 machine-checked verification
 
@@ -872,13 +872,165 @@ The verified source has 25 registered theorem declarations. These are selected p
 
 The [exact successful audit JSON](reports/phase9e/verified_axioms.json) and [execution provenance](reports/phase9e/provenance.json) are version-controlled. The initial [failed run](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49011140863) rejected the infinity branch of exact_cut_antitone because CutLE b none did not reduce definitionally before case analysis; timing_residual_order consequently depended on sorryAx in that failed elaboration. The correction split b explicitly without changing the theorem statement, weakening a hypothesis or relaxing the axiom gate. The corrected run contains no such dependency. The failed attempt is retained as part of the scientific record.
 
-All law entries have checked formal coverage at the level explicitly mapped in this section; this is not a blanket kernel proof of every written theorem or law in its entirety. The full abstract recurrence induction and other unformalized arguments remain written proofs. External mathematical review and the final unified theorem remain pending. The verification archive's digest is metadata; its bytes were not independently downloaded and rehashed. No upstream distribution checksum was available in release metadata; the recorded download digest is observational.
+All law entries have checked formal coverage at the level explicitly mapped in this section; this is not a blanket kernel proof of every written theorem or law in its entirety. The full abstract recurrence induction and other unformalized arguments remain written proofs. External mathematical review remains pending; the unified written theorem follows in 9F. The verification archive's digest is metadata; its bytes were not independently downloaded and rehashed. No upstream distribution checksum was available in release metadata; the recorded download digest is observational.
 
-## 9F — Registered unified theorem (CSTRAT, CRV-THM-014)
+## 9F — Unified theorem and scientific closure
 
-**Proposed statement, not proved.** For every finite model satisfying the applicable H1–H7, with nonempty feasible trajectory family and exact completed residual-cut queries, the abstract cut-and-recurrence algorithm returns the specified residual minima and the three independent migration extrema with attaining witnesses when finite (and an attaining trajectory for infinite J1). The associated finite-family comparison algorithm returns the nondominated identities on its evaluable domain; a robust envelope is computed only for strategies with known metrics under every declared scenario. The specified lineage, monotonicity and invariance properties follow under their respective additional hypotheses. A bounded structural result is certified only as an interval, not an exact cut unless the endpoints coincide.
+### CRV-THM-014 — Conditional Structural-Temporal Resilience Assessment Theorem (CSTRAT)
 
-Proof structure: THM-001–002 supply exact cuts; THM-006 supplies stage accounting; THM-007 supplies dynamic-programming correspondence; THM-008–013 supply scoped corollaries; THM-005 supplies bounded reporting separately. No implication to physical security or complete Python refinement is included. Later proof review must check that the unified statement actually follows from the proved lemmas, narrowing it explicitly if necessary.
+**Status:** Deductively proved in this section under explicit hypotheses; selected supporting formal statements are kernel-checked (9E). The complete unified theorem is not itself a Lean declaration. External mathematical review and Python implementation refinement remain outstanding.
+
+**Statement revision and interpretation.** The 9A registration proposed a unified exact structural-temporal assessment with scoped optimization properties and separate bounded reporting. This final statement separates the conclusions by their applicable hypotheses instead of requiring every optional comparison hypothesis for every query. It incorporates the strengthened augmented-set condition of THM-011. No claim of universal deployment security or mathematical priority is added.
+
+**Hypotheses and domain.** Use DEF-001–009 and HYP-001. In particular:
+
+- Structural queries satisfy H1–H2: finite typed roots/components, fixed OR-incidence and binary mathematical reductions, fixed adverse target families, unit initiating-root cost, and specified prior/allowed roots.
+- Exact structural computation uses the complete cardinality-layer procedure of THM-002. Bounded computation uses the specifically described sound procedure of THM-005 instead; its finite budget is not a premise for exactness.
+- Migration adds H3–H6: finite causal value-preserving one-to-one lineage, fixed stage policies and clock, sufficient finite transition state, nonempty feasible complete trace family, declared complete dependency/route/asset coverage, zero unresolved value, and completed exact residual cuts and arithmetic. The residual query allows all R, independently of the restricted adversarial initiating states. Stage zero is excluded only from the transition-cut objective.
+- Comparisons use H7 and the specific additional hypotheses of THM-003–004 and THM-008–013. Each strategy is a fixed schedule, not an adaptive policy. Known and unknown strategies are explicitly distinguished; robust envelopes are reported only on the all-scenarios-known subset.
+- Declared coverage, completion membership, reductions and lineage events are inputs to the model, not verified facts about a deployed system.
+
+**Conclusion A — Structural correspondence.** For each specified structural query, define the feasible family
+
+$$
+\mathcal X_{\mathcal T}(F;A)
+=\{X\subseteq A\setminus F:\psi_{\mathcal T}(F\cup X)=1\}.
+$$
+
+The exact procedure returns the extended minimum
+
+$$
+\boxed{
+\kappa_{\mathcal T}(F;A)
+=\min_{X\in\mathcal X_{\mathcal T}(F;A)}|X|
+=\min_{T\in\mathcal T}m_T(F;A).
+}
+$$
+
+A finite answer has an allowed minimum witness, and infinity means the declared feasible family is empty. If the bounded procedure stops with a finite interval, it returns a feasible upper witness and sound lower bound,
+
+$$
+L\le\kappa_{\mathcal T}(F;A)\le U.
+$$
+
+Coincident endpoints certify exactness; otherwise the interval remains bounded. Valid completion-family intervals enclose the extrema only on their declared finite nonempty family.
+
+**Conclusion B — Temporal accounting and optimality.** Let $V_*=\sum_{x\in U_0^{\rm init}}v(x)$, $H_*=\sum_{t=0}^{N-1}h_t$. Every initial lineage has exactly one live representative at each modeled stage, and
+
+$$
+V_t=V_*,\qquad 0\le P_t\le V_*,
+\qquad P_t=P_{t-1}+A_t-Q_t.
+$$
+
+Here $A_t$ is newly authorized value and $Q_t$ is confirmed transition flow. Let $\mathcal R_{N-1}$ denote the reachable final-state layer. The exact cut-and-recurrence algorithm of DEF-008 returns
+
+$$
+\boxed{
+\begin{aligned}
+J_1
+ &= \min_{f\in\mathcal R_{N-1}}L_{N-1}(f)
+ = \min_{\alpha\in\mathscr A}\min_{1\le t<N}k_t(F_t),\\
+J_2
+ &= \max_{f\in\mathcal R_{N-1}}H_{N-1}(f)
+ = \max_{\alpha\in\mathscr A}\sum_{t=0}^{N-1}d_t(F_t),\\
+J_3
+ &= \max_{f\in\mathcal R_{N-1}}W_{N-1}(f)
+ = \max_{\alpha\in\mathscr A}\sum_{t=0}^{N-1}w_t(F_t).
+\end{aligned}
+}
+$$
+
+Each objective has an independently attaining admissible trajectory, including an infinite J1. The exposure envelope is
+
+$$
+\boxed{0\le J_2\le H_*,\qquad 0\le J_3\le V_*J_2\le V_*H_*.}
+$$
+
+**Conclusion C — Comparative and robust optimality on declared families.** For known strategy vectors $z=(-J_1,J_2,J_3)$, or the goal-aware extension, the finite pairwise comparison procedure returns exactly
+
+$$
+\operatorname{ND}(K,z)=\{s\in K:\nexists r\in K,\ z(r)\prec z(s)\}.
+$$
+
+For a finite nonempty scenario set $\mathscr Q$ and an all-scenarios-known strategy s, the robust oriented envelope is $Z_i(s)=\max_{q\in\mathscr Q}z_i(s,q)$ for each of the three objective coordinates, with the same nondominance procedure on the all-known subset. The goal-aware robust vector appends the scenario-independent terminal goal shortfall. Each coordinate is attained, but the complete envelope need not be jointly attainable. These results assert objective extrema for fixed schedules and exact nondominance among declared known candidates, not the discovery of an optimal schedule outside those candidates.
+
+**Conclusion D — Scoped mathematical laws.** Under their respective additional conditions the eleven laws in the cumulative register follow: union-preserving closure; residual-cut equivalence; structural and residual-cut monotonicity; disjunctive boundary minimum and settlement invariance; lineage conservation; exact structural-temporal recurrence; nested adversarial-family monotonicity and state/edge inclusion; positive scaling and typed identity invariance; conditional confirmation-timing dominance; finite-family Pareto and robust-envelope characterization; and conditional completion-family refinement. None is asserted outside its stated hypotheses.
+
+**Proof (composition, not empirical inference).**
+
+1. **Structural layer.** LEM-001 proves that binary reduction closure and component blast radius distribute over unions. Therefore LEM-002 transforms each residual target predicate into intersection with its residual hit sets for exactly the same allowed additional candidates. THM-001 then identifies the feasible candidate families across the disjunctive target alternatives, establishing equality of the two minima and their minimum witnesses. By THM-002 irrelevant-root pruning preserves every minimum witness and cardinality-ordered exhaustive enumeration returns the minimum or certifies infeasibility. When the separately specified bounded branch is used, THM-005 supplies an attainable upper witness and the completed-layer lower invariant; its completion-family part propagates pointwise bounds through finite extrema. These arguments establish A, including zero, infinity and bounded cases. No bounded interval is substituted for an exact migration cut.
+
+2. **Temporal layer.** The authorization and confirmation constraints imply strict entry-index increase along lineage edges. LEM-003 partitions the horizon into consecutive half-open live intervals on each initial path, so a unique live representative is available at every stage. THM-006 transports initial values to those representatives, establishes the pending subset bound and derives the authorization/confirmation balance. Thus the stage inventory and stage/asset target families are fixed independently of the adversarial trajectory. For every admitted state and stage, A supplies the exact residual minima required to define $k_t$, $d_t$ and $w_t$. These are deterministic stage-local reward functions. H4 ensures that feasible extensions depend only on the sufficient current state and incoming stage. LEM-004 then proves by prefix induction that retaining one attained extremum per state per coordinate is exact: extending a prefix applies a nondecreasing minimum or additive transformation and taking the appropriate extremum across predecessor fibers preserves attainment. THM-007 partitions complete traces by final state and obtains exactly the displayed objective extrema. Its exposure-envelope corollary follows because every output's adverse family is included in the stage composite, giving $w_t(F)\le V_* d_t(F)\le V_*h_t$ pointwise. Sum along each trace and take maxima over the same family. This establishes B without assuming a common attaining trajectory or that the computationally tested traces exhaust every possible finite model.
+
+3. **Comparative layer.** Apply B separately to each evaluable fixed schedule in a matched family. Its objective vector is therefore the exact vector specified by DEF-009. LEM-003 and THM-006 identify its terminal representative and value per initial lineage, so the terminal goal calculation compares the stipulated target-family equalities and counts each lineage's value once. With a finite family of oriented vectors, THM-012 proves that the pairwise strict dominance procedure returns exactly the nondominated identities, preserving ties. For each schedule with complete scenario metrics, the extrema over the union of its declared scenario trace families equal the appropriate extrema over their individual extrema, as proved in THM-012. Negation reverses the J1 order; hence the worst oriented vector is the coordinatewise maximum. Terminal goal shortfall depends on the fixed schedule, not on a failure trajectory. Apply the same nondominance proof to these envelopes on the all-known domain. This proves C; no extension to unknown vectors or undeclared strategies follows.
+
+4. **Scoped consequences.** For D, LEM-001 and THM-001 yield LAW-001–002. THM-003–004 yield LAW-003–004 by feasible-set inclusion (with the prior-failure witness transformation) and disjunctive union, with a fixed settlement projection for invariance. LEM-003–004 and THM-006–007 yield LAW-005–006. THM-008–009 yield LAW-007 on nested nonempty families and under the self-loop extension hypotheses. THM-010 yields LAW-008 for positive scaling and transported identities. THM-011 yields LAW-009 only when predicate implication holds on all relevant augmented residual-query sets, not merely the admitted initiating states. THM-012 yields LAW-010 on the finite evaluable domain and THM-013 yields LAW-011 on a nonempty subset with fixed cut function. All these implications use their already proved hypotheses; none relies on a generalization inferred from the experiments.
+
+The four conclusions follow from the supporting deductive results with no dependence on a later theorem, on CI success, or on an assumption of the conclusion. This completes the conditional abstract-algorithm theorem. $\square$
+
+### 9F.1 — Proof dependency and coverage ledger
+
+The dependency order below is acyclic. Definition and hypothesis identifiers are omitted from the dependency column where they are already explicit in the corresponding statement. The formal coverage column describes the exact 9E declarations rather than claiming that a Lean result proves all surrounding prose.
+
+| ID | Principal earlier results used | Written proof | Lean coverage |
+|---|---|---|---|
+| LEM-001 | Definitions | 9A.1 | Relational closure and blast union, with reachability supplied |
+| LEM-002 | LEM-001 | 9A.1 | Residual hit feasibility |
+| THM-001 | LEM-002 | 9A.1 | Feasible-family exact-cut equivalence/uniqueness, not enumeration existence |
+| THM-002 | LEM-001–002, THM-001 | 9B | Not separately formalized |
+| THM-003 | LEM-001, THM-001 | 9B | Abstract feasible-set antitonicity core |
+| THM-004 | DEF-002–003 | 9B | Disjunction minimum core |
+| THM-005 | LEM-001–002, THM-001–002 | 9B | Not separately formalized |
+| LEM-003 | DEF-005 | 9C | Not separately formalized |
+| THM-006 | LEM-003 | 9C | Representative-map sum and pending-subset bound |
+| LEM-004 | DEF-006–008 | 9C | One-step monotone transformation and predecessor-fiber extrema |
+| THM-007 | THM-002, LEM-003–004, THM-006; THM-004 for envelope | 9C | Prefix-cut/exposure steps and final-fiber extrema; no full induction |
+| THM-008 | DEF-007 | 9D | Generic nested attained extrema |
+| THM-009 | DEF-006 | 9D | Full scoped trace inclusion (given self-loops/endpoints) |
+| THM-010 | DEF-001–007, lineage conservation | 9D | Exposure scaling core; no full typed renaming |
+| THM-011 | THM-006, DEF-003, DEF-007 | 9D | Augmented residual implication core, strengthened hypothesis |
+| THM-012 | LEM-003, DEF-009 | 9D | Integer-coordinate strict-order and fiber-extremum cores |
+| THM-013 | DEF-003, THM-005 | 9D | Finite-valued attained extrema contraction |
+| THM-014 | All supporting results as scoped in conclusions A–D | 9F | Composition in prose; no unified Lean declaration |
+
+All eighteen registered obligations (four lemmas and fourteen theorems) have written proofs under their final stated hypotheses. This does not mean eighteen complete theorem translations have been checked in Lean. The twenty-five exact formal declarations from 9E are separately inventoried in the proof manifest; their individual axiom dependencies are preserved. The eleven laws are a theorem-backed register, not eleven additional independent proof obligations.
+
+### 9F.2 — Boundary and counterexample audit
+
+| Excluded inference | Why the theorem does not establish it |
+|---|---|
+| General joint-trigger compromise reduces to singleton hitting sets | 9A.1 countermodel: binary union property fails; actual cut 2 versus singleton-derived infinity |
+| Additional dependencies always strictly reduce resilience | THM-003 permits equality and requires the same adverse event |
+| Governance and settlement conjunction equals their disjunctive minimum | THM-004 gives separate-root counterexample: conjunction cut 2, disjunction 1 |
+| All bounded results are exact | THM-005: partially searched layers preserve only a certified interval |
+| Pending or cumulative confirmed flow adds to tracked stock | THM-006: a 100-sat lineage with two confirmations has 200-sat cumulative flow, not 300-sat stock |
+| Hidden history can be omitted from a Markov state | LEM-004: retaining only the best prefix can discard a feasible better continuation |
+| All objective extrema share one trace | THM-007: separate traces attain 3 hours and 100 sat-hours |
+| Higher nominal budget orders all adversaries | THM-008: disjoint restricted profiles can reverse the comparison |
+| Trace inclusion always implies catalog/edge inclusion | THM-009: unreachable edges need not occur on complete traces |
+| Earlier confirmation is universally safer | THM-011: earlier weaker replacement yields 2 hours/200 sat-hours versus 1 hour/100 sat-hours |
+| Robust frontier equals intersection of individual frontiers | THM-012: individual frontiers are disjoint but robust frontier is nonempty |
+| Narrower model family proves physical improvement or actual membership | THM-013: refinement changes alternatives, not necessarily architecture |
+
+These are constructed mathematical countermodels or logical boundaries, not claims about attacks on real wallets. They show why the stated assumptions must be preserved. The original weaker interpretation of THM-011 is explicitly rejected and retained in the revision record.
+
+### 9F.3 — Scientific closure and reproducibility
+
+The scientific result has three distinct evidence layers:
+
+| Evidence layer | Verified record | Scope |
+|---|---|---|
+| Computational corroboration | Phase 8F: 640 independently assessed randomized cells; 221,368 admissible traces in those cells; 120 metamorphic checks; 32 additional sensitivity cells; 24 frontier checks; 9 edge controls; no detected reference disagreements; 130 SDK tests per installed distribution | Bounded synthetic declared models; overlapping observations, not independent population samples |
+| Deductive mathematical argument | Four lemmas, fourteen theorems and eleven conditional law entries in this document | Abstract model and algorithms under explicit hypotheses |
+| Kernel verification | Lean 4.19.0: 25 registered declarations, 14 without axiom dependencies, 11 using only allowlisted standard logical axioms; zero unapproved dependencies | Exact declarations and scope of 9E; no whole-document or Python refinement claim |
+
+The 9E closure head 5d34ae0098e0a169cdfb1d6fda77e54afd342269 passed all four workflows: [SDK](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49011420797), [prospective computational validation](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49011420808), [Bitcoin Core Regtest](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49011420864), and [Lean](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49011420809). The Lean replay report from job 150751383981 matches the archived successful audit JSON exactly. This is verified pre-9F evidence; the final candidate's CI is a separate check.
+
+The completed Phase 9 written theorem is a finite-model correctness result. It explains why the specified mathematical assessment procedures compute their declared outcomes. It does not prove that a deployed architecture is correctly described by the input graph, that a reduction is physically realizable, that a wallet is non-bypassable or post-quantum secure, or that an adversary will follow the model. Unknown coverage remains unknown. Operational availability, fees, reorganization, adaptive control, actual recovery, cryptographic authenticity, financial loss and population-level exposure are outside the claim. No actual mainnet wallet campaign or transaction execution is authorized or performed by this proof.
+
+The contribution is a conditional integration of structural cut analysis, temporal accounting and adversarial objective optimization. The component mathematical techniques are established mathematics; originality, significance relative to the literature, and external peer review remain separate scholarly questions. No priority or general law of nature is claimed. A future manuscript may state CSTRAT as the proved abstract theorem and report its scoped computational/formal corroboration, but must preserve these boundaries.
+
+**Reproduction and release boundary.** The exact computational record is [Phase 8F results](docs/PHASE8F_RESULTS.md) and its qualification JSON/provenance; the formal record is [verified axioms](reports/phase9e/verified_axioms.json), [Lean provenance](reports/phase9e/provenance.json) and the pinned verification protocol in 9E. The [Phase 9 closure register](reports/phase9f/closure_register.json) preserves the proof inventory and known verification baseline. This increment does not change the frozen engine, runtime SDK, schemas, Lean source, published v1.2.0 tag or historical evidence. Final candidate CI and explicit author merge approval are required before repository integration. The written proof is complete within its declared domain, not externally certified.
 
 ## Foundational Mathematical Laws of Structural and Temporal Cybersecurity Resilience
 
@@ -1042,15 +1194,15 @@ $$
 
 **Foundation:** [CRV-THM-013](#crv-thm-013--conditional-refinement-of-finite-architectural-completion-families), THM-005. Narrower conditional ranges do not imply that any actual architecture improved or that it is included in the retained family.
 
-### Law-register status at Phase 9D
+### Final law-register status at Phase 9F
 
-All eleven registered relationships have written deductive support within their stated hypotheses, including the explicitly strengthened LAW-009. They are conditional mathematical laws of the defined cybersecurity resilience model, not independent discoveries of physical laws or claims of originality. Machine-verification scope is recorded in 9E; final independent review remains pending. CSTRAT is still a registered unified theorem.
+All eleven registered relationships have written deductive support within their stated hypotheses, including the explicitly strengthened LAW-009. They are conditional mathematical laws of the defined cybersecurity resilience model, not independent discoveries of physical laws or claims of originality. Machine-verification scope is recorded in 9E; final independent review remains pending. CSTRAT is deductively proved in 9F, with the law-specific hypotheses preserved.
 
-Algorithm-correctness and bounded-search guarantees (THM-002, THM-005), though necessary to the overall theorem, are not counted as separate laws. The unified CSTRAT statement (THM-014) remains the culminating theorem.
+Algorithm-correctness and bounded-search guarantees (THM-002, THM-005), though necessary to the overall theorem, are not counted as separate laws. The unified CSTRAT statement (THM-014) is the culminating theorem, not an additional independent law.
 
-### Phase 9 closure criteria
+### Phase 9 closure criteria and status
 
-Develop 9A–9F on a single review branch and PR #27, preserving incremental commits. Do not merge any intermediate phase. At final closure, reconcile all proof and law statuses; verify theorem dependencies, boundary cases, counterexamples, computational provenance, formal statements and machine-checking results; disclose any unresolved obligations and deviations from the initial scope. Only then request final review and explicit merge approval. A completed PR or a green software workflow alone is not a proof certificate.
+All six increments are preserved on the single review branch and PR #27. Written proof and law inventories, proof dependencies, boundary cases, counterexamples and the scoped computational/formal evidence have been consolidated in 9F. The 9E audit was replayed successfully without changes to Lean source. The original THM-011 hypothesis was explicitly strengthened. Full Lean formalization, Python refinement, independent mathematical review and novelty assessment remain outside this closure. Final candidate CI and explicit author merge approval remain pending; no intermediate phase has been merged. A completed PR or a green software workflow alone is not a proof certificate.
 
 ## Source correspondence and computational baseline
 
@@ -1068,6 +1220,6 @@ Develop 9A–9F on a single review branch and PR #27, preserving incremental com
 
 The Phase 8F baseline records 130 tests per installed distribution across Python 3.11–3.14; 640 randomized reference cells; 221,368 enumerated admissible traces in those cells; 120 metamorphic checks; 32 additional sensitivity cells; 24 frontier checks; nine edge controls; zero detected reference mismatches. The counts overlap and do not establish universal correctness.
 
-Phases 9A.1–9D establish CRV-LEM-001–004 and CRV-THM-001–013 deductively under their explicit hypotheses, including the strengthened THM-011 condition recorded in 9D. Eleven conditional mathematical laws are now supported by written proofs. Twenty-five selected Lean declarations have passed kernel and axiom verification, with exact coverage recorded in 9E; the written proofs have not undergone external review. CSTRAT remains registered for final synthesis. Existing formal/computational results are preserved as evidence for their specific earlier statements, not transferred automatically to these theorem formulations.
+Phases 9A.1–9F establish CRV-LEM-001–004 and CRV-THM-001–014 deductively under their explicit hypotheses, including the strengthened THM-011 condition recorded in 9D. Eleven conditional mathematical laws have written deductive support. Twenty-five selected Lean declarations have passed kernel and axiom verification, with exact coverage recorded in 9E; the written proofs have not undergone external review. CSTRAT is the unified written theorem, not a complete machine-checked refinement proof. Existing formal/computational results are preserved as evidence for their specific earlier statements, not transferred automatically to these theorem formulations.
 
 **Design Top-Down. Verify Bottom-Up. Iterate Across.**

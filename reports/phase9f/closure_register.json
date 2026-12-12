@@ -1,0 +1,318 @@
+{
+  "phase": "9F",
+  "classification": "Written deductive closure candidate; scoped observed computational and Lean evidence",
+  "prior_verified_head": "5d34ae0098e0a169cdfb1d6fda77e54afd342269",
+  "prior_verified_tree": "c809611aae51c36685c39288cdb154740c04f1a3",
+  "prior_verified_workflows": {
+    "sdk": 49011420797,
+    "computational": 49011420808,
+    "regtest": 49011420864,
+    "lean": 49011420809
+  },
+  "lean_replay_job": 150751383981,
+  "lean_report_exact_match": true,
+  "lean_source_sha256": "22273b0aa69f9f99d7d09edcba97b1f08f5fd363e5d9958bf381cc1e32f655c3",
+  "lean_declarations": 25,
+  "lean_axiom_counts": {
+    "no_axiom_dependencies": 14,
+    "standard_axiom_dependencies": 11,
+    "unapproved_axiom_dependencies": 0
+  },
+  "proof_obligations": [
+    {
+      "id": "CRV-LEM-001",
+      "status": "written_deductive_proof",
+      "section": "9A.1",
+      "formal_scope": [
+        {
+          "declarations": [
+            "CRV.closure_extensive",
+            "CRV.closure_monotone",
+            "CRV.closure_idempotent",
+            "CRV.closure_indexed_union",
+            "CRV.blast_indexed_union"
+          ],
+          "scope": "Relational D* supplied; reflexivity/transitivity explicit; no graph-to-path executable refinement."
+        }
+      ]
+    },
+    {
+      "id": "CRV-LEM-002",
+      "status": "written_deductive_proof",
+      "section": "9A.1",
+      "formal_scope": [
+        {
+          "declarations": [
+            "CRV.residual_hit_iff",
+            "CRV.residual_cut_equiv",
+            "CRV.exact_cut_unique"
+          ],
+          "scope": "Exact feasible-family equivalence for duplicate-free candidate lists; cut finite/infinite semantics and uniqueness. No proof of enumeration existence or completeness."
+        }
+      ]
+    },
+    {
+      "id": "CRV-LEM-003",
+      "status": "written_deductive_proof",
+      "section": "9C",
+      "formal_scope": []
+    },
+    {
+      "id": "CRV-LEM-004",
+      "status": "written_deductive_proof",
+      "section": "9C",
+      "formal_scope": [
+        {
+          "declarations": [
+            "CRV.extremum_transform",
+            "CRV.extremum_over_fibers",
+            "CRV.cut_min_monotone",
+            "CRV.prefix_cut_step",
+            "CRV.prefix_exposure_step"
+          ],
+          "scope": "One-step recurrence, attained witnesses, predecessor/final-state partition; full horizon induction and executable refinement remain written."
+        }
+      ]
+    },
+    {
+      "id": "CRV-THM-001",
+      "status": "written_deductive_proof",
+      "section": "9A.1",
+      "formal_scope": [
+        {
+          "declarations": [
+            "CRV.residual_hit_iff",
+            "CRV.residual_cut_equiv",
+            "CRV.exact_cut_unique"
+          ],
+          "scope": "Exact feasible-family equivalence for duplicate-free candidate lists; cut finite/infinite semantics and uniqueness. No proof of enumeration existence or completeness."
+        }
+      ]
+    },
+    {
+      "id": "CRV-THM-002",
+      "status": "written_deductive_proof",
+      "section": "9B",
+      "formal_scope": []
+    },
+    {
+      "id": "CRV-THM-003",
+      "status": "written_deductive_proof",
+      "section": "9B",
+      "formal_scope": [
+        {
+          "declarations": [
+            "CRV.exact_cut_antitone",
+            "CRV.exact_cut_union"
+          ],
+          "scope": "Feasible-set inclusion and disjunction minimum; graph-to-inclusion and prior-set witness transformation remain written proofs."
+        }
+      ]
+    },
+    {
+      "id": "CRV-THM-004",
+      "status": "written_deductive_proof",
+      "section": "9B",
+      "formal_scope": [
+        {
+          "declarations": [
+            "CRV.exact_cut_antitone",
+            "CRV.exact_cut_union"
+          ],
+          "scope": "Feasible-set inclusion and disjunction minimum; graph-to-inclusion and prior-set witness transformation remain written proofs."
+        }
+      ]
+    },
+    {
+      "id": "CRV-THM-005",
+      "status": "written_deductive_proof",
+      "section": "9B",
+      "formal_scope": []
+    },
+    {
+      "id": "CRV-THM-006",
+      "status": "written_deductive_proof",
+      "section": "9C",
+      "formal_scope": [
+        {
+          "declarations": [
+            "CRV.lineage_value_conservation",
+            "CRV.pending_le_tracked"
+          ],
+          "scope": "Value-preserving representative map and pending subset sum; live-representative bijection/causality (LEM-003) and pending balance remain written."
+        }
+      ]
+    },
+    {
+      "id": "CRV-THM-007",
+      "status": "written_deductive_proof",
+      "section": "9C",
+      "formal_scope": [
+        {
+          "declarations": [
+            "CRV.extremum_transform",
+            "CRV.extremum_over_fibers",
+            "CRV.cut_min_monotone",
+            "CRV.prefix_cut_step",
+            "CRV.prefix_exposure_step"
+          ],
+          "scope": "One-step recurrence, attained witnesses, predecessor/final-state partition; full horizon induction and executable refinement remain written."
+        }
+      ]
+    },
+    {
+      "id": "CRV-THM-008",
+      "status": "written_deductive_proof",
+      "section": "9D",
+      "formal_scope": [
+        {
+          "declarations": [
+            "CRV.nested_extremum"
+          ],
+          "scope": "Generic attained extrema over nested feasible families, both orientations; includes extended values when relation supplied."
+        }
+      ]
+    },
+    {
+      "id": "CRV-THM-009",
+      "status": "written_deductive_proof",
+      "section": "9D",
+      "formal_scope": [
+        {
+          "declarations": [
+            "CRV.trace_inclusion_iff"
+          ],
+          "scope": "Full bounded-horizon relation theorem with all states initially available and self-loops; edges have endpoints in state set."
+        }
+      ]
+    },
+    {
+      "id": "CRV-THM-010",
+      "status": "written_deductive_proof",
+      "section": "9D",
+      "formal_scope": [
+        {
+          "declarations": [
+            "CRV.exposure_scaling"
+          ],
+          "scope": "Scaling an attained nonnegative exposure maximum; full schedule scaling/typed renaming remain written."
+        }
+      ]
+    },
+    {
+      "id": "CRV-THM-011",
+      "status": "written_deductive_proof",
+      "section": "9D",
+      "formal_scope": [
+        {
+          "declarations": [
+            "CRV.timing_residual_order"
+          ],
+          "scope": "Residual-candidate implication core; not the entire timing theorem. Explicit augmented candidate domain."
+        }
+      ]
+    },
+    {
+      "id": "CRV-THM-012",
+      "status": "written_deductive_proof",
+      "section": "9D",
+      "formal_scope": [
+        {
+          "declarations": [
+            "CRV.dominance_irreflexive",
+            "CRV.dominance_transitive",
+            "CRV.tied_dominators",
+            "CRV.extremum_over_fibers"
+          ],
+          "scope": "Finite integer-coordinate strict order and tied dominators; robust union extremum core. Infinity orientation, algorithmic frontier and complete scenario coverage remain written."
+        }
+      ]
+    },
+    {
+      "id": "CRV-THM-013",
+      "status": "written_deductive_proof",
+      "section": "9D",
+      "formal_scope": [
+        {
+          "declarations": [
+            "CRV.completion_refinement"
+          ],
+          "scope": "Finite-valued attained minimum/maximum contraction; infinity case follows written proof, not this declaration."
+        }
+      ]
+    },
+    {
+      "id": "CRV-THM-014",
+      "status": "written_deductive_proof",
+      "section": "9F",
+      "formal_scope": []
+    }
+  ],
+  "laws": [
+    {
+      "id": "CRV-LAW-001",
+      "status": "written_deductive_support"
+    },
+    {
+      "id": "CRV-LAW-002",
+      "status": "written_deductive_support"
+    },
+    {
+      "id": "CRV-LAW-003",
+      "status": "written_deductive_support"
+    },
+    {
+      "id": "CRV-LAW-004",
+      "status": "written_deductive_support"
+    },
+    {
+      "id": "CRV-LAW-005",
+      "status": "written_deductive_support"
+    },
+    {
+      "id": "CRV-LAW-006",
+      "status": "written_deductive_support"
+    },
+    {
+      "id": "CRV-LAW-007",
+      "status": "written_deductive_support"
+    },
+    {
+      "id": "CRV-LAW-008",
+      "status": "written_deductive_support"
+    },
+    {
+      "id": "CRV-LAW-009",
+      "status": "written_deductive_support",
+      "condition": "strengthened augmented-set predicate implication, THM-011"
+    },
+    {
+      "id": "CRV-LAW-010",
+      "status": "written_deductive_support"
+    },
+    {
+      "id": "CRV-LAW-011",
+      "status": "written_deductive_support"
+    }
+  ],
+  "computational_baseline": {
+    "sdk_version": "1.2.0",
+    "randomized_cells": 640,
+    "admissible_traces": 221368,
+    "metamorphic_checks": 120,
+    "reference_disagreements": 0
+  },
+  "unified_theorem_machine_checked": false,
+  "external_review": false,
+  "python_refinement": false,
+  "novelty_assessed": false,
+  "final_candidate_ci": "pending_at_registration",
+  "merge_authorization": "required",
+  "limitations": [
+    "finite declared mathematical domain",
+    "selected formal statements only; exact scope in proof_manifest.json and 9E",
+    "THM-011 stronger hypothesis supersedes weaker admitted-state-only reading",
+    "no deployment security or actual architecture membership claim",
+    "no claim of priority or external scientific replication"
+  ]
+}
