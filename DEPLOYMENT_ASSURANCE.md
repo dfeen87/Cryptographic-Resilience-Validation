@@ -39,3 +39,11 @@ Use a census of the following fixed cases. No statistical sampling, RNG seed or 
 Campaign III and scientific closure are reserved for independent review. No live mainnet observation, production credentials, distribution release or execution path in the SDK. Test only disposable disconnected Regtest nodes and synthetic evidence. Hardware attestation is unsupported.
 
 Design Top-Down. Verify Bottom-Up. Iterate Across.
+
+## 10A · Traceability
+
+[Contract v1](experiments/phase10/matrix.psv) uses UTF-8 pipe-separated fields. H1–H7 expand CRV-HYP-001. Each row names an engineering check, its required evidence, a reference at the pinned commit, its primary condition, scope, limitations and prerequisite IDs. References locate existing methods, never evidence of a deployment. Dependencies are trace links, including optional comparisons and bounded cases. Apply §9F A–D separately. Direct checks cover submitted data. Conditional checks require additional correspondence. Hypothetical entries retain unobserved coverage assumptions. All deployment statuses start unknown.
+
+**Scope discrepancy A1.** The frozen manifest lists the right declarations but the descriptions of THM-008, 011, 012 and 013 respectively describe recurrence, overstate explicit augmentation, describe predicate inclusion and describe dominance. For Phase 10 use §9E and [Lean statements](verification/lean/CRV.lean) at lines 248, 359, 368–388 and 389. They establish nested attained extrema, generic predicate inclusion as a premise to residual ordering, integer dominance and ties with a separate fiber lemma, and finite-valued completion contraction. The written argument supplies augmentation. This resolves the metadata ambiguity here without changing any Phase 9 bytes. The audit was AI-assisted reanalysis, with no independent institutional review claimed.
+
+Run `python3 experiments/phase10/contract.py` and `python3 -m unittest discover -s experiments/phase10 -v` from the repository root. CPython 3.12.8 validated all 45 entries, five pinned digests and the axiom inventory. Duplicate, missing, elevated, dangling, cyclic and altered cases were rejected. The first protocol commit passed all four CI workflows. Job 150765082226 confirmed the archival census was skipped.
