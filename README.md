@@ -303,6 +303,20 @@ Independent criticism, counterexamples, reproducibility reports and negative res
 
 See the [validation limitations](https://github.com/dfeen87/Cryptographic-Resilience-Validation/blob/51b9a206631f5dc2d6128eb4f4afeb6d4ad6efcc/docs/VALIDATION_SCOPE.md) before interpreting any result.
 
+## Acknowledgments
+
+The author wishes to express his sincere gratitude to OpenAI and the brilliant minds behind ChatGPT. Throughout the development of this research, ChatGPT has served as an invaluable intellectual sounding board, providing opportunities to explore ideas, challenge assumptions, refine mathematical and scientific concepts, and navigate complex engineering challenges.
+
+A special thank you is also extended to Google and the talented teams behind Gemini, whose technology assisted in transforming theoretical concepts into executable computational models, experimental implementations, and reproducible software.
+
+The technologies developed by these teams have enabled an independent researcher to explore increasingly complex scientific questions, expand his intellectual capabilities, and translate theoretical concepts into rigorous computational investigations.
+
+Behind these remarkable technologies are people whose dedication, ingenuity, and commitment to advancing human capability deserve recognition.
+
+This work represents not only a meaningful personal achievement but also a testament to the remarkable possibilities that emerge when human curiosity, perseverance, scientific rigor, and artificial intelligence work together.
+
+The author retains full responsibility for the research, its scientific conclusions, and its limitations.
+
 ## Citation and license
 
 **Research initiative:** Don Michael Feeney Jr., *Cryptographic Resilience Validation*, 2026.
