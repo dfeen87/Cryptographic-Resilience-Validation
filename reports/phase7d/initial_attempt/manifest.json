@@ -1,0 +1,34 @@
+{
+  "artifact_sha256": {
+    "counterexample_registry.json": "c5ba36fd7a562f0fb7b60e4f683fa8605e75a0e37f9f7f7dfbb2a0c6fd99c133",
+    "quorum_mobile_v1.smt2": "4617580f9bf2a9ca1777cd4b85318e2829b345c56592b63cb9fe6441bdbb3885",
+    "solver_outcomes.jsonl.gz": "a2fbd0d2a591b65364d1d5f385afec1a41ba439f1e1d941e6b7ced260d077d40",
+    "wallet_induction_v1.smt2": "86dcf1aad814d3d6d2a79bbfcedcb40451ee85027f5c4c7e3e44ee72e9cd4a51"
+  },
+  "classification": "Proposed / Modeled",
+  "elapsed_seconds": 4.0079,
+  "environment": {
+    "platform": "macOS-26.7.4-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]",
+    "python_sha256": "b502cb4c5b46b8d4192ec6bcb600ce8922f1afc396fcf646e8765c6eba74a0bf",
+    "z3": "Z3 version 4.16.0 - 64 bit",
+    "z3_sha256": "537a502af2f4013a8e887beebe525a0dae84918a61ff545991e36dfda07ed6d7"
+  },
+  "implementation_commit": "63468fba38bfd993c6878b62cb5ccd9bc6c558a0",
+  "source_sha256": {
+    "docs/PHASE7D_FORMAL_SPECIFICATION.md": "95025bc1870309e6520f0c2416e5f784a239a8c2ce0531ba3d6a1ec81a9f6ff0",
+    "docs/PHASE7D_VERIFICATION_PROTOCOL.md": "d395d3d5b4551944c07174fada4fd66cc3181aeecc6c0c301d11d87907a6a43e",
+    "experiments/phase7d_model.py": "576312fb7a0dfed43302a31b75222b0f92b36091c5da8bb144580ef61dbbda3c",
+    "experiments/phase7d_reference.py": "61bc0bf36679a5805843240b2ca355d0a671443c25c66b1ae03e03ec6740e07e",
+    "experiments/phase7d_verify.py": "13b00ae2571854687a296261f8b62177beb6cb7017cfa548bcda0e4b3b80bd51",
+    "reports/phase7b/phase7b_run.json": "4e622bb9ebc09a8feb8a5bc877af291c543ac646634d662fd5b477301fd67a3b",
+    "reports/phase7c/manifest.json": "ea49d5eb24389edb6ad37b201b1c208084f05eecdeaedd4fdf9f7c06b8388647",
+    "test_phase7d.py": "08910e0ced27593fef17e5401b10d94c7303c43a62eab72e810749279b5eb0b2",
+    "verification/phase7_appendix_cd_prospective_v4.smt2": "4a01d39a95756bc4471505c47f65ecedc90d9f61eb31d543eb4aebae1b7b06b4",
+    "verification/phase7a_transition_obligations.smt2": "45b2f207bbfb90247159158ab52e84ce7ea9dc284b57dbec759fde8b89b6cdbe",
+    "verification/phase7b_mathematical_controls.smt2": "ff1e867ba7adb3609b47d3e745b986acacc8b351519fc784b847d40bb7c610a6",
+    "verification/phase7d_obligations.json": "ef764a3c7d833471774401e35892e1460580ee3bc90301a7ad4bc7c63dd9d764"
+  },
+  "spec_commit": "06863dfcd836ac83312ca47b10fda58b0ca857db",
+  "version": "7D.1"
+}
