@@ -10,7 +10,7 @@
     }
   ],
   "baseline_unmodified_blobs": 94,
-  "citation": "README metadata preserved. Foundational DOI identifies the manuscript.",
+  "citation": "README and CITATION.cff reconciled with main. Foundational DOI identifies the manuscript; AILEE DOI identifies the separate AILEE software.",
   "ignored_generated_paths": [
     "__pycache__",
     ".mpl-cache",
@@ -21,11 +21,16 @@
   "license_sha256": "69248bb1c5777fc1737cd8dc53c21e78f1c1287116a4b937df707214fa745015",
   "links": {
     "broken": [],
-    "relative_targets_examined": 132,
+    "relative_targets_examined": 135,
     "scope": "Markdown inline destinations, file existence. Anchors and external network availability are excluded."
   },
   "sensitive": {
     "indicators": [],
     "scope": "Targeted patterns in text and compressed JSONL. No matched values recorded."
+  },
+  "reconciliation": {
+    "phase7f_snapshot": "fd187b04ff119c1e52d661549eaeb105cd4e31b4",
+    "main_parent": "32d0649758c50518d9c932868c612c37c87ea68b",
+    "scope": "README and citation metadata only; original audit findings retained, relative README links rechecked and index refreshed."
   }
 }

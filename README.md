@@ -4,7 +4,7 @@
 
 ### Beyond cryptographic diversity: structural, temporal, and end-to-end security
 
-**A computational and formal research programme for post-quantum hybrid Bitcoin wallet governance**
+**A computational and formal research initiative for post-quantum hybrid Bitcoin wallet governance**
 
 **Python · Dependency hypergraphs · Exact combinatorial optimization · Byzantine quorums · SMT-LIB / Z3**
 
@@ -22,7 +22,7 @@
 
 </div>
 
-> **Research status — Proposed / Modeled.** This is a prospective computational validation programme, not a production wallet, cryptographic implementation, or security certification. Physical trust-domain independence and operational deployment resilience remain unestablished. Native post-quantum Layer-1 enforcement is hypothetical. Do not use this software to authorize or safeguard real assets.
+> **Research status — Proposed / Modeled.** This is a prospective computational validation initiative, not a production wallet, cryptographic implementation, or security certification. Physical trust-domain independence and operational deployment resilience remain unestablished. Native post-quantum Layer-1 enforcement is hypothetical. Do not use this software to authorize or safeguard real assets.
 
 ---
 
@@ -52,7 +52,7 @@ Companion research to the frozen Version 5 manuscript:
 
 The separate [AILEE Trust Layer v10.8.0 software release](https://github.com/dfeen87/AILEE-Trust-Layer/releases/tag/v10.8.0) is referenced by [DOI 10.5281/zenodo.25015276](https://doi.org/10.5281/zenodo.25015276). This is the **software DOI**, distinct from the [Version 5 manuscript DOI](https://doi.org/10.5281/zenodo.25109083). Neither DOI identifies this companion validation repository.
 
-The frozen manuscript and archived AILEE v10.8.0 Observed artifacts are not modified by this programme.
+The frozen manuscript and archived AILEE v10.8.0 Observed artifacts are not modified by this initiative.
 
 ## Dual-boundary research model
 
@@ -177,9 +177,9 @@ No architecture-specific temporal, recovery, or exposure result may be borrowed 
 
 ## Reproduce the research
 
-**The computational implementation is currently developed in [draft PR #1](https://github.com/dfeen87/Cryptographic-Resilience-Validation/pull/1).** The default branch may contain documentation only. The commands below deliberately check out the exact verified code snapshot, so subsequent development cannot silently change the cited baseline.
+**The full six-phase research candidate is developed in [PR #1](https://github.com/dfeen87/Cryptographic-Resilience-Validation/pull/1).** For the complete campaign, follow the [replication guide](docs/PHASE7F_REPLICATION_GUIDE.md) using the full commit history. The commands below deliberately check out the original verified baseline, not the final research candidate.
 
-Prerequisites: Git, Python 3.9+ (standard library engine), Node.js 22 for the historical fixture check, and the Z3 command-line executable on PATH. The repository is currently private; authorized GitHub access is required.
+Prerequisites: Git, Python 3.9+ (standard library engine), Node.js 22 for the historical fixture check, and the Z3 command-line executable on PATH. If the repository is private, authorized GitHub access is required.
 
 ```bash
 git clone https://github.com/dfeen87/Cryptographic-Resilience-Validation.git
@@ -235,19 +235,20 @@ Paths below refer to the pinned research snapshot; the links remain useful while
 
 All Phase 7A–7F results are Proposed / Modeled. Manuscript hypotheses H01–H06 remain **NOT ESTABLISHED** under their original criteria.
 
-## Prospective research programme
+## Research initiative status
 
 | Phase | Research objective | Status |
 | --- | --- | --- |
-| Foundation | Preserve inputs, establish executable models and CI | Baseline completed; draft |
-| 7A | Adversarial manuscript-to-code conformance audit | Next |
-| 7B | Independent reference checks and counterexample-driven corrections | Planned |
-| 7C | Matched ablations, randomized topologies and UTXO inventories | Planned |
-| 7D | Transition-system invariants, mutation controls and refinement verification | Planned |
-| 7E | Reproducibility, computational scaling and experimental reporting | Planned |
+| Foundation | Preserve inputs, establish executable models and CI | Historical baseline completed |
+| 7A | Adversarial manuscript-to-code conformance audit | Completed within modeled scope |
+| 7B | Mathematical audit and comparative validation | Completed within modeled scope |
+| 7C | Confirmatory statistical experiments and sensitivity analysis | Completed within modeled scope |
+| 7D | Formal state-transition verification and counterexamples | Completed within modeled scope |
+| 7E | Computational scaling and historical replay | Completed within declared limits |
+| 7F | Scientific consolidation and replication package | Completed within declared limits |
 | Operational assurance | Physical independence, real certificates, attestation and live cross-runtime verification | Not established |
 
-These are prospective research milestones, not completed experiments. The next audit must distinguish exact mathematical results from artifacts of the chosen model and evaluate the manuscript's H01–H06 criteria without substituting favorable illustrative scenarios.
+The Phase 7A–7F research candidate is documented in the [final validation report](docs/PHASE7F_FINAL_VALIDATION_REPORT.md). The report records the original Phase 7F snapshot; subsequent metadata reconciliation is reflected in the current artifact index. Independent external replication, production assurance and manuscript hypotheses H01–H06 remain unestablished.
 
 ## Evidence policy and collaboration
 
@@ -263,11 +264,11 @@ See the [validation limitations](https://github.com/dfeen87/Cryptographic-Resili
 
 ## Citation and license
 
-**Research programme:** Don Michael Feeney Jr. (Member of Information Physics Institute), *Cryptographic Resilience Validation*, 2026.
+**Research initiative:** Don Michael Feeney Jr., *Cryptographic Resilience Validation*, 2026.
 
 **Foundational manuscript:** Feeney Jr., D. M. (2026). *Cryptographic Failure Resilience and Minimum Trust-Domain Cut Analysis for Post-Quantum Hybrid Bitcoin Wallet Governance*. Version 5. Zenodo. [https://doi.org/10.5281/zenodo.25109083](https://doi.org/10.5281/zenodo.25109083).
 
-**Computational artifacts:** Cite the exact commit or verified archived version used in an experiment. Do not invent a release DOI; the repository's own DOI is not yet specified.
+**Computational artifacts:** See [CITATION.cff](CITATION.cff) and cite the exact commit or verified archived version used in an experiment. Do not invent a release DOI; the repository's own DOI is not yet specified.
 
 The software is provided under the [MIT License](https://github.com/dfeen87/Cryptographic-Resilience-Validation/blob/main/LICENSE). It is supplied without warranty and is not suitable for production asset custody.
 

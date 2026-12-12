@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: >-
+  If you use this research software, please cite the repository and identify
+  the exact commit or archived version used. Please also cite the foundational
+  manuscript when relying on its mathematical framework.
+title: "Cryptographic Resilience Validation"
+type: software
+authors:
+  - family-names: "Feeney"
+    given-names: "Don Michael"
+    name-suffix: "Jr."
+    affiliation: "Information Physics Institute"
+repository-code: "https://github.com/dfeen87/Cryptographic-Resilience-Validation"
+license: MIT
+abstract: >-
+  A computational and formal research programme investigating structural,
+  temporal, and economic resilience in cryptographic systems through
+  dependency hypergraphs, exact combinatorial optimization, Byzantine quorum
+  analysis, adaptive adversarial modeling, and formal verification.
+  All prospective security results are conditional on their declared models.
+keywords:
+  - cryptographic resilience
+  - post-quantum cryptography
+  - Bitcoin wallet governance
+  - dependency hypergraphs
+  - combinatorial optimization
+  - Byzantine fault tolerance
+  - formal verification
+  - adaptive adversarial modeling
+  - reproducible research
+references:
+  - type: preprint
+    title: "Cryptographic Failure Resilience and Minimum Trust-Domain Cut Analysis for Post-Quantum Hybrid Bitcoin Wallet Governance"
+    authors:
+      - family-names: "Feeney"
+        given-names: "Don Michael"
+        name-suffix: "Jr."
+    year: 2026
+    doi: "10.5281/zenodo.25109083"
+    url: "https://doi.org/10.5281/zenodo.25109083"
+  - type: software
+    title: "AILEE Trust Layer"
+    authors:
+      - family-names: "Feeney"
+        given-names: "Don Michael"
+        name-suffix: "Jr."
+    version: "10.8.0"
+    year: 2026
+    doi: "10.5281/zenodo.25015276"
+    repository-code: "https://github.com/dfeen87/AILEE-Trust-Layer"

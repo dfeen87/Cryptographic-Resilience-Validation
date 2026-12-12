@@ -16,14 +16,19 @@
       "sha256": "086a35ab15ea37c8718b1424495fcee084768c297d1dc5f5da70266f310b35f3"
     },
     {
+      "bytes": 1855,
+      "path": "CITATION.cff",
+      "sha256": "d193783335a33232dd14a64aaea4e17c222940e2ab961d931bae57ad63f4953a"
+    },
+    {
       "bytes": 1079,
       "path": "LICENSE",
       "sha256": "69248bb1c5777fc1737cd8dc53c21e78f1c1287116a4b937df707214fa745015"
     },
     {
-      "bytes": 20122,
+      "bytes": 20391,
       "path": "README.md",
-      "sha256": "5fe1f7c0fadfbec0b69ffef141a111664ed03a39794a4035eae5a7c524ef1b99"
+      "sha256": "7c660fc9216e51bcf1bc3157380e8918b9770187e016caf9f7efdebb82a9ca6b"
     },
     {
       "bytes": 139506,
@@ -606,9 +611,9 @@
       "sha256": "6d504fd0b0b186b9f329556ac7cdab6f934eec2426ba3cbc1b0733a10d9a03d5"
     },
     {
-      "bytes": 837,
+      "bytes": 1201,
       "path": "reports/phase7f/audit.json",
-      "sha256": "d5db152a0c53dca2ad4f166bb78cfc7ff79adf83fe792e0c92dbb3a231022c1f"
+      "sha256": "aabb57192a8c355827811781d1c12e59a316c876828172b639c3df9ea0471093"
     },
     {
       "bytes": 111590,
