@@ -1,0 +1,84 @@
+{
+  "evaluated_commit": "d294012ce12edea48a73002c1ad43a965d4c0af3",
+  "tree": "f505f5e8c4251b9299b950cd61f51a9beb886b58",
+  "sdk_version": "1.2.0",
+  "observed_date_utc": "2026-12-12",
+  "pr26_head": "632aeb364655a19070bd09230a193e3d76730bdf",
+  "pr_runs": {
+    "sdk": 49007434805,
+    "formal": 49007434792,
+    "regtest": 49007434786
+  },
+  "main_runs": {
+    "sdk": 49007641418,
+    "formal": 49007641476,
+    "regtest": 49007641396
+  },
+  "qualification_file_sha256": "5c796fe401cd0981e6104ceabb4730ff09afcafae54cbd7e71985d4acff952a3",
+  "jobs": [
+    {
+      "job": 150738894279,
+      "name": "Installed SDK (Python 3.11)",
+      "tests_per_distribution": 130,
+      "passing_distribution_test_runs": 2
+    },
+    {
+      "job": 150738894071,
+      "name": "Installed SDK (Python 3.12)",
+      "tests_per_distribution": 130,
+      "passing_distribution_test_runs": 2
+    },
+    {
+      "job": 150738894371,
+      "name": "Installed SDK (Python 3.13)",
+      "tests_per_distribution": 130,
+      "passing_distribution_test_runs": 2
+    },
+    {
+      "job": 150738894311,
+      "name": "Installed SDK (Python 3.14)",
+      "tests_per_distribution": 130,
+      "passing_distribution_test_runs": 2
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "crv-phase8f4-qualification-python-3.11",
+      "id": 16630518855,
+      "archive_sha256": "sha256:2d527c6d39aab0f607e725aa296dc5f900a7d500403d34f2790462587e14a7d3"
+    },
+    {
+      "name": "crv-phase8f4-qualification-python-3.12",
+      "id": 16630823067,
+      "archive_sha256": "sha256:8a9089f0364588a5d9984b5cd8236aab75764115d6bacd557b0bc0f3e253e4d4"
+    },
+    {
+      "name": "crv-phase8f4-qualification-python-3.13",
+      "id": 16631007578,
+      "archive_sha256": "sha256:616913b953314376319e4f12ba64ecdebc3a835e85a885787af07676f4f9baf8"
+    },
+    {
+      "name": "crv-phase8f4-qualification-python-3.14",
+      "id": 16630693239,
+      "archive_sha256": "sha256:2f3470631e3edddff7a71f09c2e5d281f14b1d6b742cd13296ea774ce2b9344b"
+    },
+    {
+      "name": "crv-phase8f4-timing-python-3.11",
+      "id": 16630873330,
+      "archive_sha256": "sha256:0648f491842d61e4f807eae2cdccbbdc80fce8d46e5c8dec9db642ac861146cd"
+    },
+    {
+      "name": "crv-phase8f4-timing-python-3.12",
+      "id": 16631047333,
+      "archive_sha256": "sha256:cbeb396638fb2fdc6e0a1c18fa89c94c262b2334ff53536d15915537dc186928"
+    },
+    {
+      "name": "crv-phase8f4-timing-python-3.14",
+      "id": 16630957873,
+      "archive_sha256": "sha256:50b9453dada78ee9aec6bc3ef6251f67fd7e7b32e080ce1114593dfbc60b8f72"
+    }
+  ],
+  "evidence_basis": "Identical exact aggregate JSON text and file SHA-256 from four successful main-branch job logs; archived as original compact text plus newline. Archive digests from Actions metadata, not independently downloaded or rehashed.",
+  "artifact_listing_limitation": "Seven Phase 8F.4 archive entries returned; Python 3.13 timing archive not present in returned listing. No timing measurements extracted.",
+  "qualification": "Computationally corroborated, bounded synthetic declared models; not deductive proof or operational assurance"
+}
