@@ -4,7 +4,7 @@
 
 ### Beyond cryptographic diversity: structural, temporal, and end-to-end security
 
-**A computational and formal research programme for post-quantum hybrid Bitcoin wallet governance**
+**A computational and formal research initiative for post-quantum hybrid Bitcoin wallet governance**
 
 **Python · Dependency hypergraphs · Exact combinatorial optimization · Byzantine quorums · SMT-LIB / Z3**
 
@@ -22,7 +22,7 @@
 
 </div>
 
-> **Research status — Proposed / Modeled.** This is a prospective computational validation programme, not a production wallet, cryptographic implementation, or security certification. Physical trust-domain independence and operational deployment resilience remain unestablished. Native post-quantum Layer-1 enforcement is hypothetical. Do not use this software to authorize or safeguard real assets.
+> **Research status — Proposed / Modeled.** This is a prospective computational validation initiative, not a production wallet, cryptographic implementation, or security certification. Physical trust-domain independence and operational deployment resilience remain unestablished. Native post-quantum Layer-1 enforcement is hypothetical. Do not use this software to authorize or safeguard real assets.
 
 ---
 
@@ -52,7 +52,7 @@ Companion research to the frozen Version 5 manuscript:
 
 The separate [AILEE Trust Layer v10.8.0 software release](https://github.com/dfeen87/AILEE-Trust-Layer/releases/tag/v10.8.0) is referenced by [DOI 10.5281/zenodo.25015276](https://doi.org/10.5281/zenodo.25015276). This is the **software DOI**, distinct from the [Version 5 manuscript DOI](https://doi.org/10.5281/zenodo.25109083). Neither DOI identifies this companion validation repository.
 
-The frozen manuscript and archived AILEE v10.8.0 Observed artifacts are not modified by this programme.
+The frozen manuscript and archived AILEE v10.8.0 Observed artifacts are not modified by this initiative.
 
 ## Dual-boundary research model
 
@@ -220,7 +220,7 @@ Paths below refer to the pinned research snapshot; the links remain useful while
 | [Validation scope](https://github.com/dfeen87/Cryptographic-Resilience-Validation/blob/51b9a206631f5dc2d6128eb4f4afeb6d4ad6efcc/docs/VALIDATION_SCOPE.md) | Explicit limitations, corrections and research gates |
 | [CI workflow](https://github.com/dfeen87/Cryptographic-Resilience-Validation/blob/51b9a206631f5dc2d6128eb4f4afeb6d4ad6efcc/.github/workflows/validation.yml) | Automated reproducibility and formal checks |
 
-## Prospective research programme
+## Prospective research initiative
 
 | Phase | Research objective | Status |
 | --- | --- | --- |
@@ -248,7 +248,7 @@ See the [validation limitations](https://github.com/dfeen87/Cryptographic-Resili
 
 ## Citation and license
 
-**Research programme:** Don Michael Feeney Jr. (Member of Information Physics Institute), *Cryptographic Resilience Validation*, 2026.
+**Research initiative:** Don Michael Feeney Jr., *Cryptographic Resilience Validation*, 2026.
 
 **Foundational manuscript:** Feeney Jr., D. M. (2026). *Cryptographic Failure Resilience and Minimum Trust-Domain Cut Analysis for Post-Quantum Hybrid Bitcoin Wallet Governance*. Version 5. Zenodo. [https://doi.org/10.5281/zenodo.25109083](https://doi.org/10.5281/zenodo.25109083).
 
