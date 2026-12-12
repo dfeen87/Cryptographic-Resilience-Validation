@@ -50,7 +50,23 @@ jobs:
           path: ${{ runner.temp }}/crv-phase8d3-regtest.json
           if-no-files-found: error
 
+      - name: Validate Phase 10 inventory and controlled protocol correspondence
+        run: |
+          python -m pip install cryptography==45.0.5
+          python -I -m unittest discover -s experiments/phase10 -v
+          python experiments/phase10/qualification.py
+          python experiments/phase10/regtest.py "$RUNNER_TEMP/bitcoin-30.2/bin/bitcoind"
+
+      - name: Check controlled approval process outages under disconnected Regtest
+        run: python experiments/phase10/processes.py "$RUNNER_TEMP/bitcoin-30.2/bin/bitcoind"
+
+      - name: Verify journal recovery, value, witness replay and chain reversal
+        run: python experiments/phase10/operations.py "$RUNNER_TEMP/bitcoin-30.2/bin/bitcoind"
+
   archival-mainnet:
+    # Exclude the unrelated archival acquisition on the stacked Phase 10 PR
+    # and its integration branch. Preserve the existing main-push census.
+    if: github.head_ref != 'feat/phase10-deployment-assurance' && github.head_ref != 'feat/phase9a-mathematical-foundations'
     name: Registered archival mainnet census
     needs: bitcoin-core
     runs-on: ubuntu-latest
