@@ -8,4 +8,5 @@ include docs/PHASE8E_STRATEGY_COMPARISON.md examples/migration_strategies.py
 include docs/PHASE8E_TRAJECTORY_SENSITIVITY.md examples/migration_sensitivity.py
 include docs/PHASE8E_RESULTS.md
 include reports/phase8e/verified_aggregate.json
+include docs/PHASE8F1_INTEGRATED_VALIDATION.md examples/integrated_validation.py
 prune tests
