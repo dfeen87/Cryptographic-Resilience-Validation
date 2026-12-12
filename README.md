@@ -59,6 +59,18 @@ next-block eligibility are measured independently. See the
 [empirical protocol](docs/PHASE8C1_EMPIRICAL_PROTOCOL.md) and
 [eligibility specification](docs/PHASE8C1_CONSENSUS_ELIGIBILITY.md).
 
+Phase 8D adds versioned architecture and dependency evidence, local bounded
+content checks, and explicit finite completion families with independently
+checked small-model cuts. Governance, observed settlement and operational
+assurance remain distinct. See the [evidence guide](docs/PHASE8D_DEPENDENCY_EVIDENCE.md),
+[completion semantics](docs/PHASE8D_MODEL_COMPLETIONS.md),
+[controlled validation protocol](docs/PHASE8D_VALIDATION.md), and
+[implementation record](docs/PHASE8D_IMPLEMENTATION.md). Run
+`python examples/dependency_evidence.py` after SDK installation to compute
+the eight synthetic architecture experiments; the live Regtest workflow
+compares two declared custody models over the same observed output.
+These are conditional modeled assessments, not deployment certifications.
+
 ## Principal scientific contribution
 
 The principal contribution of this research is an integrated and reproducible computational methodology for evaluating structural, temporal, and asset-weighted resilience within cryptographic authorization and migration systems. By connecting dependency-based residual trust-domain cuts, adaptive adversarial trajectories, and confirmed asset-settlement states within a common mathematical framework, this work demonstrates conditional disagreements between security assessments that would otherwise be evaluated independently.

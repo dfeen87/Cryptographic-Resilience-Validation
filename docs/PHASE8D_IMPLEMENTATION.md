@@ -11,3 +11,23 @@ Status: candidate; installed SDK CI, existing historical integrity workflows and
 - Added regression tests for exact and bounded families, invalid constraints, prior failures, reductions, out-of-scope results, recovery, deterministic receipts, conflict propagation and observed predicate preservation.
 
 No modifications to frozen engine, published papers, historical evidence, mainnet access, workflow configuration or package version. The Phase 7F index excludes Phase 8 application-layer artifacts. No successful test execution is claimed by this record. Phase 8D.3 must complete worked architecture experiments, live Regtest paired comparison, comprehensive privacy/resource testing, documentation and scientific traceability. Evidence authenticity, actual family membership and operational independence remain unestablished. Explicit families do not support arbitrary graph changes; signature and attestation evaluation remain unsupported. No release or merge is authorized.
+
+## Phase 8D.3 — Validation candidate
+
+Phase 8D.2 merged at `f8a127566f70f2f5dbb4cf7019c27a86438fc2a0`; the preceding PR head `045ffa92ca64ec42da66450333870e6acc91d464` passed SDK run 48999856133, prospective validation run 48999856214 and Regtest run 48999856186. These are prior-stage results only.
+
+- Eight synthetic architectures now have an executable runner with independently specified regression assertions and computed receipts. The SDK workflow compares wheel and sdist reports and publishes replay-checked artifacts.
+- A paired isolated Regtest fixture uses one actual read-only observed asset inventory and two declared custody architectures. It preserves settlement and temporal observations, checks the prohibited RPC boundary, and exports only an aggregate result.
+- Negative controls address malformed and oversized inputs, completion count, cooperative deadline, payload access, redaction, deterministic replay and continuity declarations.
+- README and its live artifact-index entry are reconciled; frozen scientific identities and artifacts are unchanged.
+- The [controlled validation protocol](PHASE8D_VALIDATION.md) documents conditional assumptions, expected results, reproduction, Appendix A context and limitations.
+
+### Acceptance ledger
+
+Implemented at candidate level: architecture and evidence contracts; explicit root incidence; evidence evaluation; conflicts and stale evidence; explicit completion families; independent reference solver; distinct modeled authorization boundaries; selected exposure binding; continuity declarations; local redaction and parser/solver limits; executable controlled experiment and Regtest protocols.
+
+Outstanding until the candidate CI completes: verified computed architecture results, successful live Regtest comparison, wheel/sdist replay, packaging compatibility and historical integrity checks. Archive the exact candidate commit, workflow IDs, artifact references, result digests and observed aggregate findings in a subsequent record. No claim of completed empirical validation or release readiness is made here.
+
+Remaining scope limitations: only bounded local digest checking; no independent architectural truth or source authentication; fixed-path addition-only families; no proof of actual membership; reference enumeration capped at eight usable roots; cooperative deadline; no verified operational recovery, spendability or deployment assurance. The authorized mainnet wallet campaign remains separate and is not executed by this phase.
+
+Suggested Phase 8E: evidence provenance and supported independently scoped verification methods, followed by explicit non-monotone completion semantics only after mathematical justification. No new mainnet permissions or release publication are authorized.
