@@ -1,0 +1,33 @@
+name: Bitcoin Core 30.2 live Regtest
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  bitcoin-core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Acquire and verify Bitcoin Core 30.2 Linux x86-64
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          archive=bitcoin-30.2-x86_64-linux-gnu.tar.gz
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            --connect-timeout 15 --max-time 180 --output "$archive" "https://bitcoincore.org/bin/bitcoin-core-30.2/$archive"
+          printf '%s  %s\n' 6aa7bb4feb699c4c6262dd23e4004191f6df7f373b5d5978b5bcdd4bb72f75d8 "$archive" | sha256sum --check --strict
+          tar -xzf "$archive" bitcoin-30.2/bin/bitcoind
+      - name: Install SDK and run read-only adapter against isolated Regtest
+        run: |
+          set -euo pipefail
+          python -m pip install .
+          cd "$RUNNER_TEMP"
+          python -I "$GITHUB_WORKSPACE/tests/regtest/bitcoin_core_30_2.py" "$RUNNER_TEMP/bitcoin-30.2/bin/bitcoind"

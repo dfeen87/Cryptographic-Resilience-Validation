@@ -43,4 +43,5 @@ jobs:
             "$py" -Im unittest discover -s "$GITHUB_WORKSPACE/tests/sdk" -v
             "$py" -I "$GITHUB_WORKSPACE/examples/structural_boundaries.py"
             "$py" -I "$GITHUB_WORKSPACE/examples/value_time.py"
+            "$py" -I "$GITHUB_WORKSPACE/examples/bitcoin_core_readonly.py" --check-install
           done

@@ -26,9 +26,9 @@
       "sha256": "69248bb1c5777fc1737cd8dc53c21e78f1c1287116a4b937df707214fa745015"
     },
     {
-      "bytes": 28779,
+      "bytes": 29100,
       "path": "README.md",
-      "sha256": "8937a7d26cfca6e61fd59809008c3ea3c8982dc7dfb472f4952f7dcbd1f1e91c"
+      "sha256": "15df5321cbe3b1b91e8ed9e270aaa601cbaca12feebdfa193a3427101c37c261"
     },
     {
       "bytes": 139506,
@@ -756,5 +756,5 @@
       "sha256": "ef764a3c7d833471774401e35892e1460580ee3bc90301a7ad4bc7c63dd9d764"
     }
   ],
-  "index_scope": "Phase 7F research inventory with the current README hash. Phase 8A SDK files are outside this index."
+  "index_scope": "Phase 7F research inventory with the current README hash. Phase 8 application-layer artifacts are outside this index."
 }

@@ -20,6 +20,7 @@ Input: TypeAlias = Document | str | bytes
 
 SCHEMAS = frozenset({
     "dependency_inventory", "adversarial_trajectory", "asset_migration", "assessment_result",
+    "bitcoin_core_observation",
 })
 
 
