@@ -52,10 +52,10 @@ def stop(proc, pipe):
         check(not proc.is_alive(), "worker cleanup")
 
 
-def trial(groups, fault):
+def trial(groups, fault, proposal="proposal1"):
     ctx = multiprocessing.get_context("spawn")
     keys = [secrets.token_bytes(32) for _ in range(3)]
-    challenge = secrets.token_hex(16)
+    challenge = secrets.token_hex(16) + ":" + proposal
     live = {}
     with ExitStack() as stack:
         for group in groups:
