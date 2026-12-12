@@ -98,3 +98,16 @@ The check covers the selected Python functions on these finite inputs. It does n
 Predictions are three valid votes in healthy and newly provisioned recovery cases, zero versus two after terminating the first child, zero after terminating all children, one when two replies are discarded and zero for stale, old-challenge or altered messages. Termination is real. Loss is injected at the pipe reader. The clock and approval services are fixtures. This experiment tests availability and message checks, never the ability to forge a signature or a value of the compromise cut. Recovery here is clean reprovisioning. Persistent migration recovery is a separate test.
 
 **Failure E1, retained.** [Job 150767665660](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49016461286/job/150767665660) stopped on shared/lost. Skipping two reads left two replies in the same FIFO. The third read retrieved a differently addressed response and authentication rejected it. The failed job did not log an exact count. Preserve this as a separate queued-reply control predicting zero valid shared votes and one separate vote. In the original loss comparison consume and discard each selected reply so the remaining reader sees its own response. Keep the original one-vote expectation.
+
+**Observed E2.** [Job 150767989098](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49016568105/job/150767989098), head `a69944a251d65376cb298bb7898f13875b3609a2`, checkout `011a2d46e465693b02567952fc3e6b3d04126dc2`, CPython 3.12.16. All 13 checks and both process configurations passed the corrected controls.
+
+| Valid replies | Healthy | First process stopped | All stopped | Two lost | Two queued | Stale | Old challenge | Altered | Reprovisioned |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Shared |3|0|0|1|0|0|0|0|3|
+| Separate |3|2|0|1|1|0|0|0|3|
+
+Only separate workers retained quorum after a first-process outage. These are conditional counts for one deterministic design per cell. The single runner supplied process separation, no container, physical host, independent runtime, hardware or administrative separation. Network partition behavior and independent evidence producers remain unverified.
+
+### 10F preregistered fixture
+
+One 50 BTC synthetic P2WPKH coinbase after maturity, one equal P2WPKH successor, no fee, no split, stages initial, authorized and confirmed. Use manual block inclusion. Require 2 of 3 process votes on the unsigned transaction digest. Stop the journal writer after persisting authorization, restore from a separate checkpoint, reject duplicate, stale, changed-value and rollback cases. Require the predecessor to remain the sole live confirmed output until inclusion. Compare confirmations 1 and 2. Only before chain reversal compare SDK ledger and independent static zero-budget witness replay under one shared mathematical root, threshold 2 and assigned dwell [0,3,1] hours. Expect (1,4,20000000000) in model units. Invalidate the inclusion block and build an alternate branch. Require withdrawal of the confirmed projection. No post-reorg objective. Logical hours are stipulated, never derived from runner time.
