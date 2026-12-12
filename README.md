@@ -8,9 +8,17 @@
 
 **Python · Dependency hypergraphs · Exact combinatorial optimization · Byzantine quorums · SMT-LIB / Z3**
 
+[![Manuscript DOI](https://img.shields.io/badge/Manuscript_DOI-10.5281%2Fzenodo.25109083-0b7285?style=flat-square&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25109083)
+[![Research status: Proposed / Modeled](https://img.shields.io/badge/Research-Proposed%20%2F%20Modeled-64748b?style=flat-square)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/pull/1)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2563eb?style=flat-square)](LICENSE)
+
+[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=flat-square&logo=python&logoColor=white)](#reproduce-the-research)
+[![Formal verification: SMT-LIB / Z3](https://img.shields.io/badge/Formal_Verification-SMT--LIB%20%2F%20Z3-5b4b8a?style=flat-square)](#what-the-baseline-actually-establishes)
+[![Verified baseline: CI passed](https://img.shields.io/badge/Pinned_Baseline-CI_passed-22863a?style=flat-square&logo=githubactions&logoColor=white)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/48920473066)
+
 [Research candidate](https://github.com/dfeen87/Cryptographic-Resilience-Validation/pull/1) · [Verified baseline](https://github.com/dfeen87/Cryptographic-Resilience-Validation/commit/51b9a206631f5dc2d6128eb4f4afeb6d4ad6efcc) · [Validation results](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/48920473066) · [Research limitations](https://github.com/dfeen87/Cryptographic-Resilience-Validation/blob/51b9a206631f5dc2d6128eb4f4afeb6d4ad6efcc/docs/VALIDATION_SCOPE.md)
 
-*Don Michael Feeney Jr. · Information Physics Institute*
+*Don Michael Feeney Jr. · Member of Information Physics Institute*
 
 </div>
 
@@ -34,13 +42,15 @@ Companion research to the frozen Version 5 manuscript:
 
 *Cryptographic Failure Resilience and Minimum Trust-Domain Cut Analysis for Post-Quantum Hybrid Bitcoin Wallet Governance*, Appendices B–D.
 
+**Manuscript DOI:** [10.5281/zenodo.25109083](https://doi.org/10.5281/zenodo.25109083)
+
 | Research strand | Computational focus |
 | --- | --- |
 | Appendix B — structural and temporal resilience | Exact dependency cuts, residual resilience, availability and state-augmented migration |
 | Appendix C — adversarial extensions | Byzantine checkpoint restoration, adaptive failure trajectories, typed roots, open-world uncertainty and persistent containment |
 | Appendix D — dual-boundary architecture | Authorization-path completeness, architectural ablation, asset-weighted exposure and conjunctive acceptance |
 
-The separate [AILEE Trust Layer v10.8.0 software release](https://github.com/dfeen87/AILEE-Trust-Layer/releases/tag/v10.8.0) is referenced by [DOI 10.5281/zenodo.25015276](https://doi.org/10.5281/zenodo.25015276). This is the **software DOI**, not the manuscript DOI or a DOI for this repository. The version-specific manuscript DOI will be recorded only when confirmed.
+The separate [AILEE Trust Layer v10.8.0 software release](https://github.com/dfeen87/AILEE-Trust-Layer/releases/tag/v10.8.0) is referenced by [DOI 10.5281/zenodo.25015276](https://doi.org/10.5281/zenodo.25015276). This is the **software DOI**, distinct from the [Version 5 manuscript DOI](https://doi.org/10.5281/zenodo.25109083). Neither DOI identifies this companion validation repository.
 
 The frozen manuscript and archived AILEE v10.8.0 Observed artifacts are not modified by this programme.
 
@@ -238,7 +248,11 @@ See the [validation limitations](https://github.com/dfeen87/Cryptographic-Resili
 
 ## Citation and license
 
-**Research programme:** Don Michael Feeney Jr., *Cryptographic Resilience Validation*, Information Physics Institute, 2026. Cite the exact commit or verified archived version used in an experiment. Do not invent a release DOI; the repository's own DOI is not yet specified.
+**Research programme:** Don Michael Feeney Jr. (Member of Information Physics Institute), *Cryptographic Resilience Validation*, 2026.
+
+**Foundational manuscript:** Feeney Jr., D. M. (2026). *Cryptographic Failure Resilience and Minimum Trust-Domain Cut Analysis for Post-Quantum Hybrid Bitcoin Wallet Governance*. Version 5. Zenodo. [https://doi.org/10.5281/zenodo.25109083](https://doi.org/10.5281/zenodo.25109083).
+
+**Computational artifacts:** Cite the exact commit or verified archived version used in an experiment. Do not invent a release DOI; the repository's own DOI is not yet specified.
 
 The software is provided under the [MIT License](https://github.com/dfeen87/Cryptographic-Resilience-Validation/blob/main/LICENSE). It is supplied without warranty and is not suitable for production asset custody.
 
