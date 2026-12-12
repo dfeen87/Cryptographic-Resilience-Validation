@@ -2,6 +2,11 @@
 
 
 def replay(metrics, sats, dwell, threshold, *, shared, budget):
+    if (type(sats) is not int or sats < 0 or type(threshold) is not int or threshold <= 0
+            or type(dwell) is not tuple or len(dwell) != 3
+            or any(type(h) is not int or h < 0 for h in dwell) or not sum(dwell)
+            or type(shared) is not bool or type(budget) is not int or budget not in (0, 1)):
+        raise ValueError("outside the static three-stage oracle domain")
     # The predecessor needs a. The successor needs a, or a AND b in the
     # separate control. No additional routes, reductions or stage-wide targets.
     traces = [()] + ([("root-a",), ("root-b",)] if budget == 1 else [])

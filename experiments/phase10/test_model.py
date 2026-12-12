@@ -12,8 +12,11 @@ class Refinement(unittest.TestCase):
             expected = min(vector, key=[Status.NO, Status.GAP, Status.OUT, Status.YES].index)
             self.assertIs(criterion(inputs), expected)
             for name, weaker in product(inputs, (Status.GAP, Status.OUT, Status.NO)):
-                self.assertIsNot(criterion({**inputs, name: weaker}), Status.YES)
-        for malformed in ({}, dict.fromkeys("MEPIO", True), dict.fromkeys("MEPIOX", Status.YES)):
+                replaced = {**inputs, name: weaker}
+                expected = min(replaced.values(), key=[Status.NO, Status.GAP, Status.OUT, Status.YES].index)
+                self.assertIs(criterion(replaced), expected)
+        for malformed in ({}, dict.fromkeys("MEPIO", True), dict.fromkeys("MEPIOX", Status.YES),
+                          dict.fromkeys("MEPIO", []), {**dict.fromkeys("MEPIO", Status.NO), "M": "bad"}):
             self.assertIs(criterion(malformed), Status.GAP)
 
     def test_predicates(self):
@@ -77,6 +80,9 @@ class Refinement(unittest.TestCase):
             for bad in ({"value": -1}, {"witness": [[], ["root-a"], []]}, {"kind": "unknown"}):
                 with self.assertRaises(ValueError):
                     replay(dict(data, J1={**data["J1"], **bad}), **args)
+        for invalid in (dict(budget=2), dict(dwell=(0, 1)), dict(threshold=True)):
+            with self.assertRaises(ValueError):
+                replay(data, **{**args, **invalid})
 
     def test_assessment_imports(self):
         import ast

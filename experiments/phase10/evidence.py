@@ -73,7 +73,6 @@ class Window:
         require(a.enabled is True and integer(a.epoch) and integer(a.start)
                 and integer(a.end) and integer(now) and a.start <= now <= a.end
                 and now >= self.clock, "anchor or clock")
-        self.clock = now
         Ed25519PublicKey.from_public_bytes(a.public).verify(signature, DOMAIN + raw)
         row = _decode(raw)
         require(type(row) is dict and row.keys() == FIELDS and raw == encode(row), "canonical")
@@ -86,8 +85,9 @@ class Window:
         i, e, n = row["issued"], row["expires"], row["serial"]
         require(all(map(integer, (i, e, n))) and a.start <= i <= now <= e <= a.end
                 and e - i <= 300 and n > self.serial, "expired or replay")
-        # Consume authenticated fresh serials even when their claims fail.
-        self.serial = n
+        # Commit both watermarks after authenticated stream admission. The
+        # claims can still fail appraisal, but the envelope cannot be replayed.
+        self.serial, self.clock = n, now
         receipt = DependencyEvidenceEngine().assess(
             architecture=arch, evidence=bundle, uncertainty=policy,
             as_of=now, content=payloads).to_dict()

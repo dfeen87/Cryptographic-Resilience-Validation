@@ -82,6 +82,18 @@ class Inventory(unittest.TestCase):
         self.row["expires"] = 400
         self.assertEqual(self.submit(10)["E"], "violated")
 
+    def test_watermarks_change_only_after_authenticated_admission(self):
+        self.assertEqual(self.submit(10, signature=bytes(64))["E"], "violated")
+        self.assertEqual((self.w.serial, self.w.clock), (0, 0))
+        self.assertEqual(self.submit(11)["E"], "violated")
+        self.assertEqual((self.w.serial, self.w.clock), (0, 0))
+        self.assertEqual(self.submit(5, edges=frozenset())["E"], "violated")
+        self.assertEqual((self.w.serial, self.w.clock), (1, 5))
+        self.assertEqual(self.submit(10)["E"], "violated")
+        self.assertEqual((self.w.serial, self.w.clock), (1, 5))
+        self.row["serial"] = 2
+        self.assertEqual(self.submit(6)["consistency"], "satisfied")
+
     def test_false_inventory(self):
         # Two observers repeating the same omission pass agreement despite a hidden host.
         first = self.submit()

@@ -136,7 +136,7 @@ def exercise(binary):
         scores = compare(stocks)
         print("10F pre-reorg", json.dumps(dict(stocks=stocks, model=scores,
               recovered=True, stale_rejected=True, duplicate_rejected=True,
-              checkpoint_rollback_rejected=True, fee_excluded=True, depths=[1, 2])), flush=True)
+              journal_digest_mismatch_rejected=True, fee_excluded=True, depths=[1, 2])), flush=True)
         call("invalidateblock", [block])
         check(call("getblockchaininfo")["blocks"] == 100, "unexpected fork height")
         for _ in range(3):
