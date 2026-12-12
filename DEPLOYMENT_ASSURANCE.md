@@ -59,3 +59,19 @@ The verifier accepts inclusive integer UTC windows up to 300 seconds, checks rec
 **Results.** CPython 3.12.8 with cryptography 45.0.5 passed seven cumulative test methods. All eight 8D.3 fixtures agreed with bounded independent references. The governance intervals were [2,2] for separate declarations, [1,1] for each shared host, implementation, administrator, recovery or mathematical dependency, [1,2] for incomplete coverage and [3,3] for stronger governance. Settlement and declared disjunction stayed [1,1]. These are deterministic reuse checks. Tampering, wrong trust context, replay, clock rollback, scope change, record conflict, stale data and software mismatch failed closed.
 
 **Counterexample B1.** A valid signature and a matching observer both omitted the same common host. Agreement passed. Supplying both hidden edges caused rejection while authentication remained satisfied. Neither result establishes physical truth. No automatic E satisfaction is implemented.
+
+## 10C · Protocol qualification
+
+[Source correspondence, assumptions and reproduction](experiments/phase10/PROTOCOL.md) · [Regtest driver](experiments/phase10/regtest.py). Local macOS denied the loopback bind before launch. [CI job 150766471492](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49016102501/job/150766471492) ran the actual probes on CPython 3.12.16 and the checksum-pinned Core 30.2 archive for head `014b2debcb53600447e153cbf01d20bfa0375c2b`, checkout `7764a0ef83a9f5b9107934b798c4b2e4a1589a66`.
+
+| Probe | Observed decision |
+|---|---|
+| Coinbase depth 99 → 100 | premature spend → allowed |
+| Unsigned native witness input | witness program hash mismatch |
+| Candidate height equal to lock → above lock | non-final → allowed |
+| Same signed spend labeled denied and approved externally | allowed in both policy probes |
+| Zero fee | min relay fee not met, then included by generateblock with one confirmation |
+
+**Counterexample C1.** Treating relay eligibility as block validity misclassifies the included zero-fee spend. External approval labels are a negative control for an input absent from the protocol. The observed vector supports the tested script and context only. THM-004 applies to a declared loss-of-either-control alarm. It cannot generally be used for actual unauthorized settlement. No observation establishes a cryptographic break, post-quantum settlement or a complete attack model.
+
+**Campaign I gate.** The four head runs succeeded (49016102493 SDK, 49016102474 Lean, 49016102505 computational including formal, 49016102501 Regtest including the seven contract methods). Archival acquisition was skipped. The traceability, authentication, uncertainty, protocol and regression gate permits scoped Campaign II experiments. This gate does not satisfy A.
