@@ -79,10 +79,12 @@ def trial(groups, fault):
             if fault == "alter":
                 msg += b"X"
             pipe.send_bytes(mac + msg)
-            if fault == "lost" and i < 2:
+            if fault == "queued" and i < 2:
                 continue
             check(pipe.poll(5), "service timeout")
             data = pipe.recv_bytes(256)
+            if fault == "lost" and i < 2:
+                continue
             body = data[32:]
             if (body == b"approve|" + request(i, challenge, issued)
                     and 0 <= 10 - issued <= 2
@@ -100,7 +102,8 @@ def exercise(binary):
                                          ("separate", [(0,), (1,), (2,)], 2)):
             counts = {}
             for fault, expected in (("healthy", 3), ("first", survivors), ("common", 0),
-                                    ("lost", 1), ("stale", 0), ("replay", 0),
+                                    ("lost", 1), ("queued", int(name == "separate")),
+                                    ("stale", 0), ("replay", 0),
                                     ("alter", 0), ("recovered", 3)):
                 counts[fault] = trial(groups, fault)
                 check(counts[fault] == expected, name + "/" + fault)

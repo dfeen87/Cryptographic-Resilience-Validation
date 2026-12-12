@@ -90,3 +90,11 @@ The verifier accepts inclusive integer UTC windows up to 300 seconds, checks rec
 | D6. Assessment code has no explicit imports of experimental execution modules | AST import check passed on the SDK and four assessment modules | Syntactic check only. No proof against dynamic execution or arbitrary code |
 
 The check covers the selected Python functions on these finite inputs. It does not discharge full H1–H7 correspondence. Proceed to controlled process tests only.
+
+## 10E · Process deployment and fault protocol
+
+[Driver](experiments/phase10/processes.py). Run `python experiments/phase10/processes.py /absolute/path/to/verified/bitcoind`. Each case starts a new synthetic service group within the isolated node lifetime. One group colocates three HMAC responders in one child. The other spawns three separate children. A single coordinator knows all ephemeral keys. Use domain-separated request/reply MACs, distinct worker IDs, a random challenge, an epoch, a proposal, and a two-tick freshness limit. Count each identity once. Two of three responses are required. The parent and OS are common causes in both deployments.
+
+Predictions are three valid votes in healthy and newly provisioned recovery cases, zero versus two after terminating the first child, zero after terminating all children, one when two replies are discarded and zero for stale, old-challenge or altered messages. Termination is real. Loss is injected at the pipe reader. The clock and approval services are fixtures. This experiment tests availability and message checks, never the ability to forge a signature or a value of the compromise cut. Recovery here is clean reprovisioning. Persistent migration recovery is a separate test.
+
+**Failure E1, retained.** [Job 150767665660](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49016461286/job/150767665660) stopped on shared/lost. Skipping two reads left two replies in the same FIFO. The third read retrieved a differently addressed response and authentication rejected it. The failed job did not log an exact count. Preserve this as a separate queued-reply control predicting zero valid shared votes and one separate vote. In the original loss comparison consume and discard each selected reply so the remaining reader sees its own response. Keep the original one-vote expectation.
