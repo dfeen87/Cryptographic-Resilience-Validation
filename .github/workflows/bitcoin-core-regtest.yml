@@ -56,6 +56,9 @@ jobs:
           python -I -m unittest discover -s experiments/phase10 -v
           python experiments/phase10/regtest.py "$RUNNER_TEMP/bitcoin-30.2/bin/bitcoind"
 
+      - name: Check controlled approval process outages under disconnected Regtest
+        run: python experiments/phase10/processes.py "$RUNNER_TEMP/bitcoin-30.2/bin/bitcoind"
+
   archival-mainnet:
     if: github.head_ref != 'feat/phase10-deployment-assurance'
     name: Registered archival mainnet census
