@@ -78,3 +78,18 @@ jobs:
           name: crv-phase8e-migration-python-${{ matrix.python }}
           path: ${{ runner.temp }}/crv-phase8e-migration.json
           if-no-files-found: error
+
+      - name: Replay Phase 8E.2 strategy frontiers across distributions
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          script="$GITHUB_WORKSPACE/examples/migration_strategies.py"
+          wheel/bin/python -I "$script" > crv-phase8e2-strategies.json
+          sdist/bin/python -I "$script" > crv-phase8e2-replay.json
+          cmp crv-phase8e2-strategies.json crv-phase8e2-replay.json
+          sha256sum crv-phase8e2-strategies.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crv-phase8e2-strategies-python-${{ matrix.python }}
+          path: ${{ runner.temp }}/crv-phase8e2-strategies.json
+          if-no-files-found: error
