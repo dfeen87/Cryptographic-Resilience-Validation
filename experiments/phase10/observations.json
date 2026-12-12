@@ -1,0 +1,186 @@
+{
+  "version": "1.0.0",
+  "baseline": "cdf6b81e38df2cc4d8bb69e5c73441ccfc36c2c9",
+  "phase9_doi": "pending",
+  "protocol": "937e70195c44192bf26509754cbb719dc13f6104",
+  "head": "4716b6d6e0665c769703f52f7a47c57da905fec8",
+  "checkout": "1ab4dbe4a17a8ea12f220b63d150aa39db055e77",
+  "environment": {
+    "chain": "regtest",
+    "runner": "ubuntu-latest x86_64",
+    "core": "30.2",
+    "source": "4d7d5f6b79d4c11c47e7a828d81296918fd11d4d",
+    "archive_sha256": "6aa7bb4feb699c4c6262dd23e4004191f6df7f373b5d5978b5bcdd4bb72f75d8",
+    "python": "3.12.16",
+    "cryptography": "45.0.5",
+    "lean": "4.19.0",
+    "z3_existing_formal_suite": "4.13.3",
+    "sdk": "1.2.0",
+    "random_seed": null
+  },
+  "runs": [
+    {
+      "id": 49016788268,
+      "name": "Lean 4 mathematical proof verification",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 150768691705,
+          "name": "lean",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 49016788118,
+      "name": "Prospective computational validation",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 150768691281,
+          "name": "formal",
+          "conclusion": "success"
+        },
+        {
+          "id": 150768691539,
+          "name": "validation",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 49016788140,
+      "name": "Bitcoin Core 30.2 live Regtest",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 150768691227,
+          "name": "bitcoin-core",
+          "conclusion": "success"
+        },
+        {
+          "id": 150768805714,
+          "name": "Registered archival mainnet census",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "id": 49016788116,
+      "name": "SDK contracts and installation",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 150768691152,
+          "name": "Installed SDK (Python 3.14)",
+          "conclusion": "success"
+        },
+        {
+          "id": 150768691411,
+          "name": "Installed SDK (Python 3.11)",
+          "conclusion": "success"
+        },
+        {
+          "id": 150768691435,
+          "name": "Installed SDK (Python 3.12)",
+          "conclusion": "success"
+        },
+        {
+          "id": 150768691471,
+          "name": "Installed SDK (Python 3.13)",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "scope": "single runner, synthetic assets, deterministic controls, scoped finite checks",
+  "results_job": 150768691227,
+  "tests_phase10": 13,
+  "protocol_decisions": {
+    "100-deep": "allowed",
+    "99-deep": "bad-txns-premature-spend-of-coinbase",
+    "approval-False": "allowed",
+    "approval-True": "allowed",
+    "height-equal": "non-final",
+    "height-past": "allowed",
+    "included": true,
+    "no-witness": "mempool-script-verify-flag-failed (Witness program hash mismatch)",
+    "zero-fee": "min relay fee not met"
+  },
+  "votes": {
+    "shared": {
+      "alter": 0,
+      "common": 0,
+      "first": 0,
+      "healthy": 3,
+      "lost": 1,
+      "queued": 0,
+      "recovered": 3,
+      "replay": 0,
+      "stale": 0
+    },
+    "separate": {
+      "alter": 0,
+      "common": 0,
+      "first": 2,
+      "healthy": 3,
+      "lost": 1,
+      "queued": 1,
+      "recovered": 3,
+      "replay": 0,
+      "stale": 0
+    }
+  },
+  "stock_order": [
+    "old_live",
+    "pending_subset",
+    "new_live"
+  ],
+  "model_order": [
+    "J1_roots",
+    "J2_assigned_hours",
+    "J3_satoshi_hours"
+  ],
+  "migration": {
+    "stocks": [
+      [
+        5000000000,
+        0,
+        0
+      ],
+      [
+        5000000000,
+        5000000000,
+        0
+      ],
+      [
+        0,
+        0,
+        5000000000
+      ]
+    ],
+    "model": [
+      1,
+      4,
+      20000000000
+    ],
+    "recovered": true,
+    "stale_rejected": true,
+    "duplicate_rejected": true,
+    "checkpoint_rollback_rejected": true,
+    "fee_excluded": true,
+    "depths": [
+      1,
+      2
+    ]
+  },
+  "reversal": "10F alternate branch: predecessor restored, successor absent, metrics withdrawn",
+  "retained_failure": {
+    "job": 150767665660,
+    "case": "shared/lost",
+    "reason": "unread replies remained queued",
+    "original_count": null
+  },
+  "integrated_assurance": "unknown",
+  "independent_review": "reserved"
+}

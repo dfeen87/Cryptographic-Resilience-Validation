@@ -111,3 +111,31 @@ Only separate workers retained quorum after a first-process outage. These are co
 ### 10F preregistered fixture
 
 One 50 BTC synthetic P2WPKH coinbase after maturity, one equal P2WPKH successor, no fee, no split, stages initial, authorized and confirmed. Use manual block inclusion. Require 2 of 3 process votes on the unsigned transaction digest. Stop the journal writer after persisting authorization, restore from a separate checkpoint, reject duplicate, stale, changed-value and rollback cases. Require the predecessor to remain the sole live confirmed output until inclusion. Compare confirmations 1 and 2. Only before chain reversal compare SDK ledger and independent static zero-budget witness replay under one shared mathematical root, threshold 2 and assigned dwell [0,3,1] hours. Expect (1,4,20000000000) in model units. Invalidate the inclusion block and build an alternate branch. Require withdrawal of the confirmed projection. No post-reorg objective. Logical hours are stipulated, never derived from runner time.
+
+## 10F · Migration, recovery and a limit of fixed lineage
+
+Run `python experiments/phase10/operations.py /absolute/path/to/verified/bitcoind` under the same conditions as 10C. [Implementation](experiments/phase10/operations.py) · [live log](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49016788140/job/150768691227). The authorization binds the hash of the unsigned transaction through the challenge. A common outage and stale responses each failed quorum. With one worker stopped, two votes remained. The child writer exited after flushing the authorization and before acknowledging it. The parent reloaded the journal against its retained digest. An altered snapshot, duplicate events, stale evidence and a value change were rejected. The parent, its checkpoint and Core remained live. Whole-host recovery, checkpoint rollback together with the journal and power-loss durability are untested.
+
+| Observed projection | Live predecessor (sats) | Pending subset (sats) | Live successor (sats) |
+|---|---:|---:|---:|
+| Initial |5,000,000,000|0|0|
+| Recovered authorization |5,000,000,000|5,000,000,000|0|
+| Confirmed |0|0|5,000,000,000|
+
+Confirmed UTXO reads matched the single live representative. Pending is the controller's authorized amount, not mempool stock. The observed transfer changed the destination and retained the same script type. No migration to a quantum-resistant script occurred. The SDK agreed with independent per-coordinate replay on the declared projection before reversal. J₁ = 1 initiating root, J₂ = 4 assigned hours and J₃ = 20,000,000,000 satoshi-hours. Only the empty initiating trajectory was allowed. These are synthetic model scores, not observed elapsed time, real adversary optima or loss estimates.
+
+**Counterexample F1.** After one and then two confirmations, local invalidation and three replacement blocks restored the predecessor and removed the successor. The reporting probe withdrew the projection. Fixed-lineage rollback was rejected. This is an intentionally forced fork, with no evidence about a natural reorg rate or durable finality.
+
+### Open proof obligations and boundaries for review
+
+- **EXT-1** Define value flows with fees, multiple inputs, change and splits. Prove conservation including exits and specify attribution before comparing exposure. The changed-value rejection used a synthetic event, not an observed fee estimate.
+- **EXT-2** Define branch-indexed lineage, checkpoint invalidation and reward reversal. Prove a unique active representative per branch and demonstrate replay equivalence under switches before post-reorg reporting.
+- **EXT-3** Bind independently administered observations, trusted time, authenticated checkpoints and deployment binaries to the precise script and authority inventory. Establish the relevant event equivalence in both directions. Model replacement, revocation, recovery and correlated faults. The separate evidence and process experiments do not supply this end-to-end link.
+
+These remain outside CSTRAT. The scoped experiment supports a conditional engineering argument only. Shared physical dependencies, actual architecture membership, exhaustive Python refinement, production security and any integrated A verdict remain unresolved. Campaign III requires independent scientific review.
+
+## Engineering handoff
+
+[Machine-readable observations and job IDs](experiments/phase10/observations.json) record implementation head `4716b6d6e0665c769703f52f7a47c57da905fec8` and PR checkout `1ab4dbe4a17a8ea12f220b63d150aa39db055e77`. All applicable workflows passed. The Lean job reproduced the frozen axiom JSON. The pre-existing formal job used Z3 4.13.3. The new finite relation checks were run with Python. Each SDK job on Python 3.11.18, 3.12.16, 3.13.18 and 3.14.10 passed 130 tests on each installed distribution. The Regtest job passed 13 Phase 10 methods and the three live drivers. The archival mainnet job was skipped. The Campaign II gate is qualified within this single-host laboratory scope only.
+
+Reproduce from a clean checkout of the recorded head using the four workflows and their pinned inputs. For the Phase 10 subset install the project in an isolated CPython 3.12 environment with cryptography 45.0.5, then run the discovery command and the three drivers above. Compare normalized observations, excluding temporary identifiers and elapsed times. A repeated run checks reproducibility of the same fixtures. The hosted image and transitive dependencies are not fully pinned. No release or merge is part of this handoff.
