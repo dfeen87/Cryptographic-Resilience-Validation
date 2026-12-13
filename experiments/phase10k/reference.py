@@ -108,3 +108,15 @@ def factor(demands, rows):
            for j in range(len(rows[0]))):
         return inf
     return max(sum(x * y for x, y in zip(p, d)) for p in vertices(tuple(rows)) for d in demands)
+
+
+@lru_cache(None)
+def unmatched_units(need, supply):
+    """Leave the first unit unmatched or choose any eligible unused partner."""
+    if not need:
+        return 0
+    best = 1 + unmatched_units(need[1:], supply)
+    for i, other in enumerate(supply):
+        if other <= need[0]:
+            best = min(best, unmatched_units(need[1:], supply[:i] + supply[i+1:]))
+    return best

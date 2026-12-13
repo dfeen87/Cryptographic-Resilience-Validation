@@ -77,3 +77,24 @@ def transfer(demands, rows):
     if not all(check(p, rows) for p in proofs):
         raise AssertionError("invalid covering or pricing certificate")
     return max(p.factor for p in proofs), proofs
+
+
+def unmatched(demand, supply):
+    """Match (cut, tagged amount) lots to comparison lots with no larger cut."""
+    from collections import defaultdict
+
+    delta = defaultdict(int)
+    for sign, lots in ((1, demand), (-1, supply)):
+        for cut, value in lots:
+            if (type(value) is not int or value < 0 or
+                    (cut != inf and (type(cut) is not int or cut < 0))):
+                raise ValueError("invalid lot")
+            if cut != inf:
+                delta[cut] += sign * value
+    prefix = defect = 0
+    threshold = None
+    for cut in sorted(delta):
+        prefix += delta[cut]
+        if prefix > defect:
+            defect, threshold = prefix, cut + 1
+    return defect, threshold

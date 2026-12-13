@@ -133,6 +133,16 @@ class Adversary(unittest.TestCase):
 
 
 class Inversion(unittest.TestCase):
+    def test_worked_example(self):
+        from example import example
+        report = example()
+        self.assertEqual(report["shared"], (0, 3, 3))
+        self.assertEqual(report["pair_scopes"], (0, 2, 2))
+        self.assertEqual(report["minimal_missing"], [[0, 1, 2]])
+        self.assertEqual(report["full_budget"], 2)
+        self.assertEqual(report["multiplier"], "3/2")
+        self.assertEqual(report["prices"], ["1/2"] * 3)
+
     def test_subsets_and_joint_tag_levels(self):
         tree = branches(2, (1, 1))
         roots = frozenset("abc")
@@ -196,6 +206,25 @@ class Correspondence(unittest.TestCase):
         for a, b in ((d, m), (((0, 5), (7, 1)), ((2, 3), (1, 4))),
                      (((2, 3, 1),), ((3, 0, 1), (1, 4, 0), (0, 1, 5)))):
             self.assertEqual(transfer(a, b)[0], ref.factor(a, b))
+
+    def test_cut_ordered_transport(self):
+        from itertools import product
+        from transfer import unmatched
+
+        def units(v):
+            return tuple(k for k, amount in enumerate(v) for _ in range(amount))
+
+        for a, b in product(product(range(3), repeat=3), repeat=2):
+            amount, threshold = unmatched(enumerate(a), enumerate(b))
+            self.assertEqual(amount, ref.unmatched_units(units(a), units(b)))
+            if amount:
+                self.assertEqual(sum(a[:threshold]) - sum(b[:threshold]), amount)
+            else:
+                self.assertIsNone(threshold)
+        self.assertEqual(unmatched([(inf, 7), (0, 2)], [(1, 9)]), (2, 1))
+        self.assertEqual(unmatched([(2, 6)], [(1, 2), (2, 4)]), (0, None))
+        with self.assertRaises(ValueError):
+            unmatched([(1, -3)], [])
 
     def test_simultaneous_costs(self):
         def rows(shared, pooled):
