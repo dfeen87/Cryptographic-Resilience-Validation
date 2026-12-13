@@ -1,0 +1,22 @@
+{
+  "workflow": "Phase 16B scientific verification",
+  "event": "push",
+  "implementation_commit": "134bcc006ebc4b8e947fc68ebabd8809cc502a87",
+  "parent_commit": "bc16bfed100e608f517fef7ea46ac380bce42e01",
+  "run_id": 49083564693,
+  "job_id": 150983786706,
+  "conclusion": "success",
+  "artifact": {
+    "id": 16663197534,
+    "name": "phase16b-verification-49083564693",
+    "bytes": 94460,
+    "digest": "sha256:e0a2ba7a945588ebc4c0a658e1be12dd41ebf62eb7d8dce271c8275fd4d85e1b"
+  },
+  "evidence": {
+    "audited_declarations": 69,
+    "ordered_solver_checks": 7,
+    "regressions_and_mutations": 14,
+    "deterministic_ledgers": 6
+  },
+  "job_log": "logs/hosted_49083564693.log"
+}

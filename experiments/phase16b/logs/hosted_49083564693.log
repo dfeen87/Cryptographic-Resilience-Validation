@@ -1,0 +1,327 @@
+﻿2026-12-13T07:46:48.1072192Z Current runner version: '2.338.2'
+2026-12-13T07:46:48.1092509Z ##[group]Runner Image Provisioner
+2026-12-13T07:46:48.1093087Z Hosted Compute Agent
+2026-12-13T07:46:48.1093496Z Version: 20261111.635
+2026-12-13T07:46:48.1093930Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-13T07:46:48.1094373Z Build Date: 2026-11-11T01:49:01Z
+2026-12-13T07:46:48.1094776Z Worker ID: {c4063cb1-e34c-4a14-8a76-7db6f91ab17c}
+2026-12-13T07:46:48.1095260Z Region: centralus
+2026-12-13T07:46:48.1095611Z Cloud: Azure
+2026-12-13T07:46:48.1095998Z ##[endgroup]
+2026-12-13T07:46:48.1097060Z ##[group]Operating System
+2026-12-13T07:46:48.1097464Z Ubuntu
+2026-12-13T07:46:48.1097854Z 24.04.5
+2026-12-13T07:46:48.1098209Z LTS
+2026-12-13T07:46:48.1098824Z ##[endgroup]
+2026-12-13T07:46:48.1099177Z ##[group]Runner Image
+2026-12-13T07:46:48.1099557Z Image: ubuntu-24.04
+2026-12-13T07:46:48.1100204Z Version: 20261129.29.1
+2026-12-13T07:46:48.1101171Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-13T07:46:48.1102113Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-13T07:46:48.1102683Z ##[endgroup]
+2026-12-13T07:46:48.1103443Z ##[group]GITHUB_TOKEN Permissions
+2026-12-13T07:46:48.1104946Z Contents: read
+2026-12-13T07:46:48.1105391Z Metadata: read
+2026-12-13T07:46:48.1105740Z ##[endgroup]
+2026-12-13T07:46:48.1107357Z Secret source: Actions
+2026-12-13T07:46:48.1107954Z Cache mode: write
+2026-12-13T07:46:48.1108543Z Prepare workflow directory
+2026-12-13T07:46:48.1358271Z Prepare all required actions
+2026-12-13T07:46:48.1407908Z Getting action download info
+2026-12-13T07:46:48.4804232Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-13T07:46:48.5988409Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-13T07:46:48.6930136Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-13T07:46:48.8982596Z Complete job name: verify
+2026-12-13T07:46:48.9629112Z ##[group]Run actions/checkout@v4
+2026-12-13T07:46:48.9629557Z with:
+2026-12-13T07:46:48.9629997Z   fetch-depth: 2
+2026-12-13T07:46:48.9630323Z   repository: dfeen87/Cryptographic-Resilience-Validation
+2026-12-13T07:46:48.9632832Z   token: ***
+2026-12-13T07:46:48.9633212Z   ssh-strict: true
+2026-12-13T07:46:48.9633579Z   ssh-user: git
+2026-12-13T07:46:48.9633938Z   persist-credentials: true
+2026-12-13T07:46:48.9634241Z   clean: true
+2026-12-13T07:46:48.9634523Z   sparse-checkout-cone-mode: true
+2026-12-13T07:46:48.9634814Z   fetch-tags: false
+2026-12-13T07:46:48.9635063Z   show-progress: true
+2026-12-13T07:46:48.9635315Z   lfs: false
+2026-12-13T07:46:48.9635579Z   submodules: false
+2026-12-13T07:46:48.9635873Z   set-safe-directory: true
+2026-12-13T07:46:48.9636196Z   allow-unsafe-pr-checkout: false
+2026-12-13T07:46:48.9636614Z ##[endgroup]
+2026-12-13T07:46:49.2046251Z Syncing repository: dfeen87/Cryptographic-Resilience-Validation
+2026-12-13T07:46:49.2048393Z ##[group]Getting Git version info
+2026-12-13T07:46:49.2049335Z Working directory is '/home/runner/work/Cryptographic-Resilience-Validation/Cryptographic-Resilience-Validation'
+2026-12-13T07:46:49.2050956Z [command]/usr/bin/git version
+2026-12-13T07:46:49.2133414Z git version 2.56.1
+2026-12-13T07:46:49.2181429Z ##[endgroup]
+2026-12-13T07:46:49.2193814Z Temporarily overriding HOME='/home/runner/work/_temp/b9c756b8-d868-45f8-9c00-5e278bd92cb0' before making global git config changes
+2026-12-13T07:46:49.2195183Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T07:46:49.2198192Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Cryptographic-Resilience-Validation/Cryptographic-Resilience-Validation
+2026-12-13T07:46:49.2256187Z Deleting the contents of '/home/runner/work/Cryptographic-Resilience-Validation/Cryptographic-Resilience-Validation'
+2026-12-13T07:46:49.2263503Z ##[group]Initializing the repository
+2026-12-13T07:46:49.2271525Z [command]/usr/bin/git init /home/runner/work/Cryptographic-Resilience-Validation/Cryptographic-Resilience-Validation
+2026-12-13T07:46:49.2394260Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-13T07:46:49.2394997Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-13T07:46:49.2395854Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-13T07:46:49.2396687Z hint: call:
+2026-12-13T07:46:49.2397194Z hint:
+2026-12-13T07:46:49.2397753Z hint: 	git config --global init.defaultBranch <name>
+2026-12-13T07:46:49.2398324Z hint:
+2026-12-13T07:46:49.2398803Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-13T07:46:49.2399612Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-13T07:46:49.2400372Z hint:
+2026-12-13T07:46:49.2400723Z hint: 	git branch -m <name>
+2026-12-13T07:46:49.2401117Z hint:
+2026-12-13T07:46:49.2401795Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-13T07:46:49.2402984Z Initialized empty Git repository in /home/runner/work/Cryptographic-Resilience-Validation/Cryptographic-Resilience-Validation/.git/
+2026-12-13T07:46:49.2410890Z [command]/usr/bin/git remote add origin https://github.com/dfeen87/Cryptographic-Resilience-Validation
+2026-12-13T07:46:49.2486296Z ##[endgroup]
+2026-12-13T07:46:49.2487055Z ##[group]Disabling automatic garbage collection
+2026-12-13T07:46:49.2490075Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-13T07:46:49.2535276Z ##[endgroup]
+2026-12-13T07:46:49.2536018Z ##[group]Setting up auth
+2026-12-13T07:46:49.2542346Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T07:46:49.2594722Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T07:46:49.2969328Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T07:46:49.3016171Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T07:46:49.3236372Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T07:46:49.3282219Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T07:46:49.3493360Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-13T07:46:49.3541544Z ##[endgroup]
+2026-12-13T07:46:49.3542117Z ##[group]Fetching the repository
+2026-12-13T07:46:49.3552740Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=2 origin +134bcc006ebc4b8e947fc68ebabd8809cc502a87:refs/remotes/origin/feat/phase15a-qualification
+2026-12-13T07:46:49.9936015Z From https://github.com/dfeen87/Cryptographic-Resilience-Validation
+2026-12-13T07:46:49.9937210Z  * [new ref]         134bcc006ebc4b8e947fc68ebabd8809cc502a87 -> origin/feat/phase15a-qualification
+2026-12-13T07:46:49.9939249Z ##[endgroup]
+2026-12-13T07:46:49.9939869Z ##[group]Determining the checkout info
+2026-12-13T07:46:49.9940841Z ##[endgroup]
+2026-12-13T07:46:49.9945293Z [command]/usr/bin/git sparse-checkout disable
+2026-12-13T07:46:50.0013148Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-13T07:46:50.0058409Z ##[group]Checking out the ref
+2026-12-13T07:46:50.0060380Z [command]/usr/bin/git checkout --progress --force -B feat/phase15a-qualification refs/remotes/origin/feat/phase15a-qualification
+2026-12-13T07:46:50.0392480Z Switched to a new branch 'feat/phase15a-qualification'
+2026-12-13T07:46:50.0396648Z branch 'feat/phase15a-qualification' set up to track 'origin/feat/phase15a-qualification'.
+2026-12-13T07:46:50.0406690Z ##[endgroup]
+2026-12-13T07:46:50.0470380Z [command]/usr/bin/git log -1 --format=%H
+2026-12-13T07:46:50.0510438Z 134bcc006ebc4b8e947fc68ebabd8809cc502a87
+2026-12-13T07:46:50.0816162Z ##[group]Run actions/setup-python@v5
+2026-12-13T07:46:50.0816685Z with:
+2026-12-13T07:46:50.0816971Z   python-version: 3.12
+2026-12-13T07:46:50.0817330Z   check-latest: false
+2026-12-13T07:46:50.0822682Z   token: ***
+2026-12-13T07:46:50.0822993Z   update-environment: true
+2026-12-13T07:46:50.0823377Z   allow-prereleases: false
+2026-12-13T07:46:50.0823754Z   freethreaded: false
+2026-12-13T07:46:50.0824081Z ##[endgroup]
+2026-12-13T07:46:50.1922574Z ##[group]Installed versions
+2026-12-13T07:46:50.1994495Z (node:2227) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T07:46:50.1996255Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T07:46:50.2008364Z Successfully set up CPython (3.12.16)
+2026-12-13T07:46:50.2009627Z ##[endgroup]
+2026-12-13T07:46:50.2216670Z ##[group]Run set -euo pipefail
+2026-12-13T07:46:50.2217494Z [36;1mset -euo pipefail[0m
+2026-12-13T07:46:50.2218203Z [36;1mmkdir -p "$RUNNER_TEMP/phase16b-tools"[0m
+2026-12-13T07:46:50.2219052Z [36;1mtool_dir="$RUNNER_TEMP/phase16b-tools"[0m
+2026-12-13T07:46:50.2220515Z [36;1mtest "$(cat verification/phase16b/lean-toolchain)" = "leanprover/lean4:v4.19.0"[0m
+2026-12-13T07:46:50.2222989Z [36;1mcurl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o "$tool_dir/lean.tar.zst"[0m
+2026-12-13T07:46:50.2225563Z [36;1msha256sum "$tool_dir/lean.tar.zst" > "$tool_dir/lean.sha256"[0m
+2026-12-13T07:46:50.2226734Z [36;1mtar --zstd -xf "$tool_dir/lean.tar.zst" -C "$tool_dir"[0m
+2026-12-13T07:46:50.2227818Z [36;1mecho "$tool_dir/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"[0m
+2026-12-13T07:46:50.2228842Z [36;1mpython -m pip install z3-solver==4.16.0.0[0m
+2026-12-13T07:46:50.2229653Z [36;1mz3 --version[0m
+2026-12-13T07:46:50.2304564Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-13T07:46:50.2305592Z env:
+2026-12-13T07:46:50.2306157Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T07:46:50.2307366Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-13T07:46:50.2308604Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T07:46:50.2310005Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T07:46:50.2311441Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T07:46:50.2312850Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-13T07:46:50.2313804Z ##[endgroup]
+2026-12-13T07:46:50.2541095Z   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+2026-12-13T07:46:50.2542683Z                                  Dload  Upload   Total   Spent    Left  Speed
+2026-12-13T07:46:50.2543153Z 
+2026-12-13T07:46:50.3056073Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-13T07:46:50.3566340Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-13T07:46:51.2926534Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-13T07:46:51.2926873Z 
+2026-12-13T07:46:51.2927024Z 100  327M  100  327M    0     0   315M      0  0:00:01  0:00:01 --:--:--  315M
+2026-12-13T07:46:57.2761723Z Collecting z3-solver==4.16.0.0
+2026-12-13T07:46:57.3469014Z   Downloading z3_solver-4.16.0.0-py3-none-manylinux_2_27_x86_64.whl.metadata (602 bytes)
+2026-12-13T07:46:57.3648997Z Downloading z3_solver-4.16.0.0-py3-none-manylinux_2_27_x86_64.whl (31.7 MB)
+2026-12-13T07:46:57.6783206Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 31.7/31.7 MB 115.3 MB/s  0:00:00
+2026-12-13T07:46:57.9103039Z Installing collected packages: z3-solver
+2026-12-13T07:46:58.2777257Z Successfully installed z3-solver-4.16.0.0
+2026-12-13T07:46:58.2782478Z 
+2026-12-13T07:46:58.2783376Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-13T07:46:58.2783794Z [notice] To update, run: pip install --upgrade pip
+2026-12-13T07:46:58.3522116Z Z3 version 4.16.0 - 64 bit
+2026-12-13T07:46:58.3565409Z ##[group]Run set -euo pipefail
+2026-12-13T07:46:58.3565650Z [36;1mset -euo pipefail[0m
+2026-12-13T07:46:58.3565849Z [36;1mresults_dir="$RUNNER_TEMP/phase16b-results"[0m
+2026-12-13T07:46:58.3566039Z [36;1mmkdir -p "$results_dir"[0m
+2026-12-13T07:46:58.3566231Z [36;1mcp "$RUNNER_TEMP/phase16b-tools/lean.sha256" "$results_dir"[0m
+2026-12-13T07:46:58.3566496Z [36;1mprintf '%s\n' "$GITHUB_SHA" > "$results_dir/implementation_commit.txt"[0m
+2026-12-13T07:46:58.3566763Z [36;1mgit rev-parse HEAD^ > "$results_dir/immediate_parent_commit.txt"[0m
+2026-12-13T07:46:58.3567002Z [36;1mprintf '%s\n' "$GITHUB_RUN_ID" > "$results_dir/run_id.txt"[0m
+2026-12-13T07:46:58.3567227Z [36;1mpython --version > "$results_dir/python_version.txt"[0m
+2026-12-13T07:46:58.3567453Z [36;1mif test -f experiments/phase16b/SHA256SUMS.txt; then[0m
+2026-12-13T07:46:58.3567784Z [36;1m  sha256sum --strict -c experiments/phase16b/SHA256SUMS.txt | tee "$results_dir/tracked_digests.log"[0m
+2026-12-13T07:46:58.3568078Z [36;1mfi[0m
+2026-12-13T07:46:58.3568304Z [36;1mpython verification/phase16b/audit.py --out "$results_dir" 2>&1 | tee "$results_dir/lean_audit.log"[0m
+2026-12-13T07:46:58.3568675Z [36;1mpython verification/phase16b/smt.py --out "$results_dir" 2>&1 | tee "$results_dir/z3_audit.log"[0m
+2026-12-13T07:46:58.3569054Z [36;1mpython -O -m unittest discover -s experiments/phase16b -p 'test_*.py' -v 2>&1 | tee "$results_dir/tests.log"[0m
+2026-12-13T07:46:58.3569478Z [36;1mPYTHONHASHSEED=1 python -O experiments/phase16b/run.py --out "$results_dir/replay1" 2>&1 | tee "$results_dir/replay1.log"[0m
+2026-12-13T07:46:58.3570195Z [36;1mPYTHONHASHSEED=2 python -O experiments/phase16b/run.py --out "$results_dir/replay2" 2>&1 | tee "$results_dir/replay2.log"[0m
+2026-12-13T07:46:58.3570670Z [36;1mdiff -qr "$results_dir/replay1" "$results_dir/replay2" | tee "$results_dir/determinism.log"[0m
+2026-12-13T07:46:58.3570959Z [36;1mif test -f experiments/phase16b/CLAIM_MANIFEST.json; then[0m
+2026-12-13T07:46:58.3571440Z [36;1m  python experiments/phase16b/claim_manifest.py --audit "$results_dir/lean_declarations.json"               --check experiments/phase16b/CLAIM_MANIFEST.json | tee "$results_dir/claims.log"[0m
+2026-12-13T07:46:58.3571873Z [36;1m  for file in "$results_dir"/replay1/*.json; do[0m
+2026-12-13T07:46:58.3572076Z [36;1m    cmp "$file" "experiments/phase16b/${file##*/}"[0m
+2026-12-13T07:46:58.3572249Z [36;1m  done[0m
+2026-12-13T07:46:58.3572359Z [36;1mfi[0m
+2026-12-13T07:46:58.3572465Z [36;1m([0m
+2026-12-13T07:46:58.3572577Z [36;1m  cd "$results_dir"[0m
+2026-12-13T07:46:58.3572820Z [36;1m  find . -type f ! -name artifacts.sha256 -print0 | sort -z | xargs -0 sha256sum > artifacts.sha256[0m
+2026-12-13T07:46:58.3573068Z [36;1m)[0m
+2026-12-13T07:46:58.3612888Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-13T07:46:58.3613142Z env:
+2026-12-13T07:46:58.3613328Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T07:46:58.3613582Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-13T07:46:58.3613816Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T07:46:58.3614029Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T07:46:58.3614238Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T07:46:58.3614450Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-13T07:46:58.3614632Z   PHASE16B_LEAN: lean
+2026-12-13T07:46:58.3614767Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-13T07:46:58.3614913Z   PHASE16B_REQUIRE_TOOLS: 1
+2026-12-13T07:46:58.3615051Z ##[endgroup]
+2026-12-13T07:46:58.3750447Z .github/workflows/phase16b.yml: OK
+2026-12-13T07:46:58.3750837Z experiments/phase16b/CLAIM_MANIFEST.json: OK
+2026-12-13T07:46:58.3751402Z experiments/phase16b/COUNTEREXAMPLES.json: OK
+2026-12-13T07:46:58.3751968Z experiments/phase16b/EMPTY_LAYER_66_38.json: OK
+2026-12-13T07:46:58.3752282Z experiments/phase16b/FINAL_QUALIFICATION_REPORT.md: OK
+2026-12-13T07:46:58.3752797Z experiments/phase16b/GRAPH_CUTOFFS.json: OK
+2026-12-13T07:46:58.3753085Z experiments/phase16b/HISTORICAL_EXTRACT.json: OK
+2026-12-13T07:46:58.3753394Z experiments/phase16b/MANUSCRIPT_CORRECTIONS.md: OK
+2026-12-13T07:46:58.3753712Z experiments/phase16b/MATHEMATICAL_PROOFS.md: OK
+2026-12-13T07:46:58.3754002Z experiments/phase16b/MINIMUM_EXCLUSIONS.json: OK
+2026-12-13T07:46:58.3754294Z experiments/phase16b/OBLIGATION_STATUS.json: OK
+2026-12-13T07:46:58.3754565Z experiments/phase16b/RESULTS.json: OK
+2026-12-13T07:46:58.3754827Z experiments/phase16b/THEOREM_STATUS.json: OK
+2026-12-13T07:46:58.3755093Z experiments/phase16b/WITNESS_72_43.json: OK
+2026-12-13T07:46:58.3755360Z experiments/phase16b/claim_manifest.py: OK
+2026-12-13T07:46:58.3755626Z experiments/phase16b/information.py: OK
+2026-12-13T07:46:58.3755934Z experiments/phase16b/logs/determinism.log: OK
+2026-12-13T07:46:58.3756247Z experiments/phase16b/logs/execution_receipts.json: OK
+2026-12-13T07:46:58.3756560Z experiments/phase16b/logs/historical_replay.log: OK
+2026-12-13T07:46:58.3756857Z experiments/phase16b/logs/lean.stderr.log: OK
+2026-12-13T07:46:58.3757127Z experiments/phase16b/logs/lean.stdout.log: OK
+2026-12-13T07:46:58.3757312Z experiments/phase16b/logs/lean_audit.log: OK
+2026-12-13T07:46:58.3757505Z experiments/phase16b/logs/lean_declarations.json: OK
+2026-12-13T07:46:58.3757712Z experiments/phase16b/logs/lean_receipt.json: OK
+2026-12-13T07:46:58.3757936Z experiments/phase16b/logs/lean_version.txt: OK
+2026-12-13T07:46:58.3758164Z experiments/phase16b/logs/python_version.txt: OK
+2026-12-13T07:46:58.3758349Z experiments/phase16b/logs/seed1.log: OK
+2026-12-13T07:46:58.3758521Z experiments/phase16b/logs/seed2.log: OK
+2026-12-13T07:46:58.3758690Z experiments/phase16b/logs/tests.log: OK
+2026-12-13T07:46:58.3758860Z experiments/phase16b/logs/z3.stderr.log: OK
+2026-12-13T07:46:58.3759042Z experiments/phase16b/logs/z3.stdout.log: OK
+2026-12-13T07:46:58.3759217Z experiments/phase16b/logs/z3_audit.log: OK
+2026-12-13T07:46:58.3759402Z experiments/phase16b/logs/z3_receipt.json: OK
+2026-12-13T07:46:58.3759584Z experiments/phase16b/logs/z3_version.txt: OK
+2026-12-13T07:46:58.3759891Z experiments/phase16b/maintenance.py: OK
+2026-12-13T07:46:58.3760224Z experiments/phase16b/maintenance_reference.py: OK
+2026-12-13T07:46:58.3760526Z experiments/phase16b/provenance.py: OK
+2026-12-13T07:46:58.3760798Z experiments/phase16b/quorums_and_transfer.py: OK
+2026-12-13T07:46:58.3761140Z experiments/phase16b/reactive.py: OK
+2026-12-13T07:46:58.3761422Z experiments/phase16b/renewal.py: OK
+2026-12-13T07:46:58.3761670Z experiments/phase16b/run.py: OK
+2026-12-13T07:46:58.3761925Z experiments/phase16b/test_phase16b.py: OK
+2026-12-13T07:46:58.3762213Z verification/phase16b/Phase16BProofs.lean: OK
+2026-12-13T07:46:58.3762491Z verification/phase16b/audit.py: OK
+2026-12-13T07:46:58.3762751Z verification/phase16b/lean-toolchain: OK
+2026-12-13T07:46:58.3763034Z verification/phase16b/obligations.smt2: OK
+2026-12-13T07:46:58.3763308Z verification/phase16b/smt.py: OK
+2026-12-13T07:47:05.2572558Z Kernel compilation and dependency audit passed for 69 declarations.
+2026-12-13T07:47:05.3060230Z Checked 7 ordered QF_LIA verdicts
+2026-12-13T07:47:18.6286417Z test_actual_failed_kernel_and_stale_manifest (test_phase16b.Phase16B.test_actual_failed_kernel_and_stale_manifest) ... ok
+2026-12-13T07:47:18.6400070Z test_actual_solver_diagnostic_then_check (test_phase16b.Phase16B.test_actual_solver_diagnostic_then_check) ... ok
+2026-12-13T07:47:18.6401564Z test_crossover_and_premature (test_phase16b.Phase16B.test_crossover_and_premature) ... ok
+2026-12-13T07:47:18.6436096Z test_cycle_mutants (test_phase16b.Phase16B.test_cycle_mutants) ... ok
+2026-12-13T07:47:18.6438850Z test_deadline_and_caps (test_phase16b.Phase16B.test_deadline_and_caps) ... ok
+2026-12-13T07:47:18.6493052Z test_earlier_time_and_sentinel (test_phase16b.Phase16B.test_earlier_time_and_sentinel) ... ok
+2026-12-13T07:47:18.6494130Z test_greedy_cost (test_phase16b.Phase16B.test_greedy_cost) ... ok
+2026-12-13T07:47:18.6498979Z test_map_entropy (test_phase16b.Phase16B.test_map_entropy) ... ok
+2026-12-13T07:47:18.6500111Z test_nonvacuity_and_branch_attribution (test_phase16b.Phase16B.test_nonvacuity_and_branch_attribution) ... ok
+2026-12-13T07:47:18.6501543Z test_selection_and_cap (test_phase16b.Phase16B.test_selection_and_cap) ... ok
+2026-12-13T07:47:18.6518543Z test_strict_lean_receipts (test_phase16b.Phase16B.test_strict_lean_receipts) ... ok
+2026-12-13T07:47:18.6535328Z test_strict_smt_and_historical (test_phase16b.Phase16B.test_strict_smt_and_historical) ... ok
+2026-12-13T07:47:18.6540507Z test_unmapped_and_unqualified_claims (test_phase16b.Phase16B.test_unmapped_and_unqualified_claims) ... ok
+2026-12-13T07:47:18.6541042Z test_unreachable_history (test_phase16b.Phase16B.test_unreachable_history) ... ok
+2026-12-13T07:47:18.6542308Z 
+2026-12-13T07:47:18.6542602Z ----------------------------------------------------------------------
+2026-12-13T07:47:18.6543065Z Ran 14 tests in 11.977s
+2026-12-13T07:47:18.6543192Z 
+2026-12-13T07:47:18.6543260Z OK
+2026-12-13T07:47:18.8477625Z Running maintenance traces, analytic exclusions and labeled word comparisons
+2026-12-13T07:47:19.7927343Z Running bounded-detector belief games and full-length trace replay
+2026-12-13T07:47:20.3707127Z Running explicit and compact renewal, price and schedule checks
+2026-12-13T07:47:20.7969964Z Running finite-field, feedback, Shannon, quorum and transfer checks
+2026-12-13T07:47:20.8802520Z Completed all enabled successor comparisons
+2026-12-13T07:47:21.0666770Z Running maintenance traces, analytic exclusions and labeled word comparisons
+2026-12-13T07:47:22.0063821Z Running bounded-detector belief games and full-length trace replay
+2026-12-13T07:47:22.5814376Z Running explicit and compact renewal, price and schedule checks
+2026-12-13T07:47:22.9984007Z Running finite-field, feedback, Shannon, quorum and transfer checks
+2026-12-13T07:47:23.0818867Z Completed all enabled successor comparisons
+2026-12-13T07:47:23.1136009Z Linked 10 claims to 69 audited declarations
+2026-12-13T07:47:23.1322572Z ##[group]Run actions/upload-artifact@v4
+2026-12-13T07:47:23.1322736Z with:
+2026-12-13T07:47:23.1322863Z   name: phase16b-verification-49083564693
+2026-12-13T07:47:23.1323039Z   path: /home/runner/work/_temp/phase16b-results/
+2026-12-13T07:47:23.1323205Z   if-no-files-found: warn
+2026-12-13T07:47:23.1323333Z   compression-level: 6
+2026-12-13T07:47:23.1323454Z   overwrite: false
+2026-12-13T07:47:23.1323572Z   include-hidden-files: false
+2026-12-13T07:47:23.1323700Z env:
+2026-12-13T07:47:23.1324091Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T07:47:23.1324329Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-13T07:47:23.1324556Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T07:47:23.1324762Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T07:47:23.1324986Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T07:47:23.1325221Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-13T07:47:23.1325395Z ##[endgroup]
+2026-12-13T07:47:23.2401017Z (node:2416) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T07:47:23.2401415Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T07:47:23.2490319Z With the provided path, there will be 35 files uploaded
+2026-12-13T07:47:23.2490807Z Artifact name is valid!
+2026-12-13T07:47:23.2491018Z Root directory input is valid!
+2026-12-13T07:47:23.5095597Z Beginning upload of artifact content to blob storage
+2026-12-13T07:47:23.5598847Z (node:2416) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-13T07:47:23.7917539Z Uploaded bytes 94460
+2026-12-13T07:47:23.8384342Z Finished uploading artifact content to blob storage!
+2026-12-13T07:47:23.8384882Z SHA256 digest of uploaded artifact zip is e0a2ba7a945588ebc4c0a658e1be12dd41ebf62eb7d8dce271c8275fd4d85e1b
+2026-12-13T07:47:23.8386516Z Finalizing artifact upload
+2026-12-13T07:47:24.1598335Z Artifact phase16b-verification-49083564693.zip successfully finalized. Artifact ID 16663197534
+2026-12-13T07:47:24.1598876Z Artifact phase16b-verification-49083564693 has been successfully uploaded! Final size is 94460 bytes. Artifact ID is 16663197534
+2026-12-13T07:47:24.1605109Z Artifact download URL: https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49083564693/artifacts/16663197534
+2026-12-13T07:47:24.1782785Z Post job cleanup.
+2026-12-13T07:47:24.2559098Z (node:2428) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T07:47:24.2559523Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T07:47:24.2661910Z Post job cleanup.
+2026-12-13T07:47:24.3273054Z [command]/usr/bin/git version
+2026-12-13T07:47:24.3335834Z git version 2.56.1
+2026-12-13T07:47:24.3359527Z Temporarily overriding HOME='/home/runner/work/_temp/2ecf5304-8c03-41cd-87ee-346ec4ac8107' before making global git config changes
+2026-12-13T07:47:24.3360624Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T07:47:24.3363761Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Cryptographic-Resilience-Validation/Cryptographic-Resilience-Validation
+2026-12-13T07:47:24.3395604Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T07:47:24.3425622Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T07:47:24.3650562Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T07:47:24.3676428Z http.https://github.com/.extraheader
+2026-12-13T07:47:24.3685824Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-13T07:47:24.3715554Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T07:47:24.3982875Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T07:47:24.4037192Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T07:47:24.4376172Z Cleaning up orphan processes
+2026-12-13T07:47:24.4619601Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
