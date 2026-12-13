@@ -1,0 +1,11 @@
+{
+  "discrepancies": 0,
+  "pairs": 4096,
+  "requests": 32768,
+  "sharp_error_bits": {
+    "0": 567,
+    "1": 3232,
+    "2": 296,
+    "3": 1
+  }
+}

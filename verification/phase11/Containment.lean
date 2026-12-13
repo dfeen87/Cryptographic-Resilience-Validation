@@ -109,6 +109,31 @@ theorem suffixBarrier (danger reset : Nat → Prop) (last t : Nat)
 theorem elapsed (old newPart : Nat) : old ≤ old + newPart := by
   omega
 
+
+/-- A chain starts at U = request union captures and adds one element per step.
+    m, r and h are the two ranks and the largest common independent size.
+    The exchange premise says a simultaneous rank rise extends a common set.
+    'naive' is request nullity in m and 'seen' is r of the chosen captures.
+    The conclusion bounds the excess exponent by the full-set defect. -/
+theorem projectionBound (m r h : Nat → Int) (size naive seen : Int) (steps : Nat)
+    (request : naive ≤ size - m 0) (captures : seen ≤ h 0)
+    (growth : ∀ i, i < steps →
+        m (i+1) ≤ m i + 1 ∧ r (i+1) ≤ r i + 1 ∧ h i ≤ h (i+1) ∧
+        (m i < m (i+1) → r i < r (i+1) → h i < h (i+1))) :
+    naive - (r 0 - seen) ≤ size + (steps : Int) - m steps - r steps + h steps := by
+  induction steps with
+  | zero => omega
+  | succ n ih =>
+    have prev := ih (fun i hi => growth i (by omega))
+    obtain ⟨a, b, c, both⟩ := growth n (by omega)
+    by_cases hm : m n < m (n+1)
+    · by_cases hr : r n < r (n+1)
+      · have inc := both hm hr
+        omega
+      · omega
+    · omega
+
+#print axioms projectionBound
 #print axioms deficitCover
 #print axioms universalCut
 #print axioms knownRoute

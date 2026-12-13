@@ -4,7 +4,7 @@ import re
 import sys
 
 expected = set("deficitCover universalCut knownRoute publicUpdate quorumWindow visitBalance "
-               "reuseFloor finiteReuse suffixBarrier elapsed".split())
+               "reuseFloor finiteReuse suffixBarrier elapsed projectionBound".split())
 source = Path(__file__).with_name("Containment.lean").read_text()
 for pattern in (r"^theorem (\w+)", r"^#print axioms (\w+)"):
     names = re.findall(pattern, source, re.M)

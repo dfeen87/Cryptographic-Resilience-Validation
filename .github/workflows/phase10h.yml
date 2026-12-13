@@ -75,16 +75,20 @@ jobs:
           for seed in 1 2; do
             PYTHONHASHSEED="$seed" python experiments/phase11/campaign.py > "phase11-$seed.json"
             PYTHONHASHSEED="$seed" python experiments/phase11/extensions.py > "phase11-extra-$seed.json"
+            PYTHONHASHSEED="$seed" python experiments/phase11/dual.py > "phase11-dual-$seed.json"
           done
+          cmp phase11-dual-1.json phase11-dual-2.json
+          cmp phase11-dual-1.json experiments/phase11/DUAL.json
           cmp phase11-1.json phase11-2.json
           cmp phase11-1.json experiments/phase11/RESULTS.json
           cmp phase11-extra-1.json phase11-extra-2.json
           cmp phase11-extra-1.json experiments/phase11/EXTENSIONS.json
-          sha256sum phase11-1.json phase11-extra-1.json
+          sha256sum phase11-1.json phase11-extra-1.json phase11-dual-1.json
       - uses: actions/upload-artifact@v4
         with:
           name: phase11-containment
           path: |
             phase11-1.json
             phase11-extra-1.json
+            phase11-dual-1.json
           if-no-files-found: error
