@@ -189,6 +189,12 @@ The **Conditional Structural-Temporal Resilience Assessment Theorem (CSTRAT)** i
 
 The proposed five-condition CSTDAF qualification criterion separates mathematical correctness, architectural evidence, protocol correspondence, implementation correspondence and operational validation. Phase 10 maps 45 obligations and records finite checks, authenticated inventory counterexamples, isolated Bitcoin Core Regtest observations, same-host process faults, journal recovery and chain reversal. These are scoped experiments, not physical trust-domain independence or production certification. The integrated assurance verdict remains unknown. See the [research record](DEPLOYMENT_ASSURANCE.md), [qualification record](experiments/phase10/qualification_record.json) and [integration correction](experiments/phase10/INTEGRATION_RECORD.json). The harness is separate from the read-only SDK; the live experiments require a repository checkout, verified Core binary and explicitly installed experimental dependencies.
 
+### Phase 10H–10K — Which histories must a migration audit cover?
+
+**Research candidate on [PR 30](https://github.com/dfeen87/Cryptographic-Resilience-Validation/pull/30).** Two models can agree on every pair of active chain views while their worst three-view exposures are 2 and 3 tagged unit-hours. The extension computes which exposure combinations can share one persistent explanation, one asset allocation and one complete mobile path. It characterizes sufficient local tests and gives sharp bounds on exposure missed by those tests. The models support splits, merges, fees and reversals. Deployment assurance remains unknown.
+
+[Phase 10H certificate](experiments/phase10h/MATHEMATICS.md) · [Proofs and counterexamples](experiments/phase10k/MATHEMATICS.md) · [Worked example](experiments/phase10k/example.py) · [Verification and open obligations](experiments/phase10k/EVIDENCE.md) · [Prior work](experiments/phase10k/RELATED_WORK.md)
+
 ## Principal scientific contribution
 
 The principal contribution of this research is an integrated and reproducible computational methodology for evaluating structural, temporal, and asset-weighted resilience within cryptographic authorization and migration systems. By connecting dependency-based residual trust-domain cuts, adaptive adversarial trajectories, and confirmed asset-settlement states within a common mathematical framework, this work demonstrates conditional disagreements between security assessments that would otherwise be evaluated independently.
