@@ -1,0 +1,40 @@
+{
+  "discrepancies": 0,
+  "placement": {
+    "common_build_passes": 0,
+    "passing": [
+      [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          3
+        ]
+      ],
+      [
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          3
+        ]
+      ]
+    ],
+    "placement_quorum_pairs": 280
+  },
+  "policy_cases": 360,
+  "recycling": {
+    "instances": 1512,
+    "schedules": 246288
+  },
+  "retained": {
+    "budget_checks": 128,
+    "forward_histories": 65536
+  }
+}
