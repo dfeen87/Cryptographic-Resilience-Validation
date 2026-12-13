@@ -102,3 +102,50 @@ theorem suffixChange (shared oldPart newPart : Nat) :
 #print axioms stockStep
 #print axioms suffixChange
 end HistoryTransfer
+
+namespace HistoryTransfer
+
+variable {I J K W : Type}
+
+def Contained (x y : I → Prop) := ∀ i, x i → y i
+def Fits (m : J → I → Prop) (x : I → Prop) := ∃ j, Contained x (m j)
+
+/-- Given an exact family of minimal obstructions, the tested projections
+    suffice for *every* candidate support iff every obstruction is tested whole. -/
+theorem windowCriterion (m : J → I → Prop) (bad : K → I → Prop) (window : W → I → Prop)
+    (complete : ∀ x, Fits m x ↔ ∀ k, ¬ Contained (bad k) x)
+    (minimal : ∀ k x, Contained x (bad k) → ¬ Contained (bad k) x → Fits m x) :
+    (∀ x : I → Prop, (∀ w, Fits m (fun i => x i ∧ window w i)) → Fits m x) ↔
+    (∀ k, ∃ w, Contained (bad k) (window w)) := by
+  constructor
+  · intro sufficient k
+    apply Classical.byContradiction
+    intro missing
+    have ok : Fits m (bad k) := by
+      apply sufficient
+      intro w
+      apply minimal k
+      · exact fun _ h => h.1
+      · intro contains
+        exact missing ⟨w, fun i hi => (contains i hi).2⟩
+    exact ((complete (bad k)).mp ok k) (fun _ hi => hi)
+  · intro covered x tests
+    apply (complete x).mpr
+    intro k subset
+    obtain ⟨w, hw⟩ := covered k
+    exact ((complete _).mp (tests w) k) (fun i hi => ⟨subset i hi, hw i hi⟩)
+
+/-- Prefix causes compose by set union when persistent requirements are upward closed. -/
+theorem combineGenerators (left : J → I → Prop) (right : K → I → Prop)
+    (active : I → Prop) :
+    ((∃ j, Contained (left j) active) ∧ (∃ k, Contained (right k) active)) ↔
+      ∃ j k, Contained (fun i => left j i ∨ right k i) active := by
+  constructor
+  · rintro ⟨⟨j, hj⟩, ⟨k, hk⟩⟩
+    exact ⟨j, k, fun i hi => hi.elim (hj i) (hk i)⟩
+  · rintro ⟨j, k, h⟩
+    exact ⟨⟨j, fun i hi => h i (Or.inl hi)⟩, ⟨k, fun i hi => h i (Or.inr hi)⟩⟩
+
+#print axioms windowCriterion
+#print axioms combineGenerators
+end HistoryTransfer

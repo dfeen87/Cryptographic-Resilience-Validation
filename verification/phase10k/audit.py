@@ -1,10 +1,10 @@
-"""Audit the nine printed dependencies separately from the historical Lean register."""
+"""Audit the printed dependencies separately from the historical Lean register."""
 from pathlib import Path
 import re
 import sys
 
 expected = set("dotMono dotLinear dotZero dotScale interchange coverBound priceLower "
-               "stockStep suffixChange".split())
+               "stockStep suffixChange windowCriterion combineGenerators".split())
 source = Path(__file__).with_name("Transfer.lean").read_text()
 for pattern in (r"^theorem (\w+)", r"^#print axioms (\w+)"):
     names = re.findall(pattern, source, re.M)

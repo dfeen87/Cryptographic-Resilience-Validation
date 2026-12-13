@@ -1,0 +1,51 @@
+{
+  "disagreements": 0,
+  "fixtures": 28,
+  "inverse_budget_cases": 832,
+  "local": {
+    "cost_comparisons": 872,
+    "rank_histogram": {
+      "0": 64,
+      "2": 37,
+      "3": 8
+    }
+  },
+  "symmetric": [
+    {
+      "budget": 1,
+      "domains": 4,
+      "factor": "2",
+      "full_cost": 3,
+      "scope_size": 2
+    },
+    {
+      "budget": 2,
+      "domains": 4,
+      "factor": "6/5",
+      "full_cost": 3,
+      "scope_size": 2
+    },
+    {
+      "budget": 2,
+      "domains": 6,
+      "factor": "5/4",
+      "full_cost": 4,
+      "scope_size": 3
+    },
+    {
+      "budget": 3,
+      "domains": 6,
+      "factor": "20/19",
+      "full_cost": 4,
+      "scope_size": 3
+    },
+    {
+      "budget": 4,
+      "domains": 6,
+      "factor": "1",
+      "full_cost": 4,
+      "scope_size": 3
+    }
+  ],
+  "trace_occurrences_across_budgets": 8821
+}

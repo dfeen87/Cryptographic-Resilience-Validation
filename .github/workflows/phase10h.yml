@@ -44,9 +44,15 @@ jobs:
           PYTHONHASHSEED=2 python experiments/phase10k/verify.py > phase10k-replay.json
           cmp phase10k.json phase10k-replay.json
           cmp phase10k.json experiments/phase10k/RESULTS.json
-          sha256sum phase10k.json
+          PYTHONHASHSEED=1 python experiments/phase10k/extensions.py > extensions.json
+          PYTHONHASHSEED=2 python experiments/phase10k/extensions.py > extensions-replay.json
+          cmp extensions.json extensions-replay.json
+          cmp extensions.json experiments/phase10k/EXTENSIONS.json
+          sha256sum phase10k.json extensions.json
       - uses: actions/upload-artifact@v4
         with:
           name: phase10k-history-correspondence
-          path: phase10k.json
+          path: |
+            phase10k.json
+            extensions.json
           if-no-files-found: error

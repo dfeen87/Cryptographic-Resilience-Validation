@@ -7,6 +7,7 @@ from dynamics import (World, Rule, joint_cut, diagnoses, persistent_sets, profil
                       objectives)
 from fixtures import EMPTY, STATIC, LOOP, branches, grid, mobile, views_of, scope_world
 from ledger import Ledger, Transfer, Lot, View, Observations, allocations
+from obligations import minimum_budget, obstructions
 import reference as ref
 from transfer import check, transfer
 
@@ -129,6 +130,41 @@ class Adversary(unittest.TestCase):
         worlds, views, tau, budget = mobile(3)
         rows, _ = ref.traces(worlds, views, tau, budget)
         self.assertEqual(profiles(worlds, views, tau, budget), ref.maximal(rows))
+
+
+class Inversion(unittest.TestCase):
+    def test_subsets_and_joint_tag_levels(self):
+        tree = branches(2, (1, 1))
+        roots = frozenset("abc")
+        views = views_of(2)
+        rule = Rule((), tuple((u, (frozenset("ab"),) if u == "c0" else
+                               (frozenset("bc"),) if u == "c1" else ())
+                              for u, _ in tree.stock("v0").live))
+        w = World(tree, roots, (), (rule, rule), STATIC, (LOOP,))
+        self.assertEqual(minimum_budget([w], views, 1, [(0, 2)]), 3)
+        self.assertEqual(minimum_budget([w], views, 2, [(0, 0), (0, 2)]), 1)
+        self.assertEqual(minimum_budget([w], views, 3, [(1, 2)]), 0)
+        self.assertEqual(minimum_budget([w], views, 2, [(1, 3)]), inf)
+        # Evidence already needs a or c, but neither alone exposes two units at tau=2.
+        w = replace(w, conflicts=(frozenset("ac"),))
+        self.assertEqual(minimum_budget([w], views, 2, []), 1)
+        self.assertEqual(minimum_budget([w], views, 2, [(0, 2), (1, 1)]), 2)
+        self.assertEqual(minimum_budget([replace(w, edges=(frozenset(),))], views, 1, []), inf)
+        with self.assertRaises(ValueError):
+            minimum_budget([w], views, 1, [(2, 1)])
+
+    def test_inconsistency_is_not_a_universal_bound(self):
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            obstructions({EMPTY: 0, frozenset("ab"): 2}, 1)
+        with self.assertRaisesRegex(ValueError, "no coherent"):
+            obstructions({EMPTY: inf}, 9)
+
+    def test_all_single_views_pass_but_one_pair_fails(self):
+        worlds, views = grid(1, 2, True, False)
+        table = {s: minimum_budget(worlds, views, 1, [(t, 1) for t in s])
+                 for s in ref.subsets(range(2))}
+        self.assertEqual(obstructions(table, 1), {frozenset({0, 1})})
+        self.assertEqual(table[frozenset({0, 1})], inf)
 
 
 class Correspondence(unittest.TestCase):
