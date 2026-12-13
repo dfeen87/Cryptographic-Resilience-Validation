@@ -40,6 +40,28 @@ def write(path, value, *, pretty=False):
     tmp.replace(path)
 
 
+def centered_certificate(model, period):
+    result=m.centered_period(period)
+    P,L,u=result["period"],result["total"],result["boundary"]
+    start=lambda t: period[t % P]
+    for j in range(1,model.d+model.R+1):
+        before=sum(start(t) for t in range(u-j,u))
+        after=sum(start(t) for t in range(u,u+j))
+        require(P*before<=L*j<=P*after,"centered telescoping")
+    l=next((i for i in range(1,model.R+1) if P*(model.n-model.S)<=(L-P)*i
+            and model.d*L+P*i<=P*model.S),None)
+    require(l is not None and L>P,"centered integer witness")
+    bound=model.R if model.overlap else model.d+model.R
+    require(model.n*P<=L*bound and model.d*model.n<=(model.d+l)*(model.S-l),
+            "centered safety and quadratic bounds")
+    result["integer_witness"]=l
+    x=Fraction(model.n*P,L)-model.d
+    require(x>0 and model.S>=x+Fraction(model.d*model.n,1)/(model.d+x)
+            and x+(model.d if model.overlap else 0)<=model.R,"centered x bound")
+    result["x"]=str(x)
+    return result
+
+
 def maintenance_cases(out):
     exception = m.Model(66,38,3,4,False)
     empty = m.solve(exception, max_steps=10, keep_layers=True)
@@ -89,7 +111,7 @@ def maintenance_cases(out):
                        "lower_pairs":len(smaller),"start_type":"clean","lower_bound":
                        m.radical_lower(model.d,model.overlap) if model.regime==4 else model.n,
                        "prefix":prefix,"period":period,"coverage":coverage,"closure":compact_cycle,
-                       "verified_steps":len(cycle["steps"]),"centered":m.centered_period(period)})
+                       "verified_steps":len(cycle["steps"]),"centered":centered_certificate(model,period)})
     write(out/"MINIMUM_EXCLUSIONS.json",all_rows)
     check_small, pruning, graph_states, graph_edges = 0,0,0,0
     for n,d,ov in product(range(1,6),range(1,4),(False,True)):

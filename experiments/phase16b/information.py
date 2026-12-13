@@ -197,8 +197,9 @@ def shannon_case(distribution, windows, L, *, tolerance=1e-11):
             cells[public,tuple(source[i] for i in I)][tuple(source[i] for i in S)] += weight
         return sum(max(cell.values()) for cell in cells.values())
 
-    return {"entropy": f[ground], "g": g[ground], "split": split, "max_gap": exact,
-            "relaxed_gap": relaxed, "residual": residual, "tolerance": tolerance,
+    return {"entropy": round(f[ground],12), "g": round(g[ground],12),
+            "split": round(split,12), "max_gap": round(exact,12),
+            "relaxed_gap": round(relaxed,12), "residual": round(residual,15), "tolerance": tolerance,
             "full_request_fixed_capture_map": str(max(guess(ground,I) for I in independence))}
 
 

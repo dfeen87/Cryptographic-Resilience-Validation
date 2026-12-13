@@ -1,0 +1,16 @@
+{
+  "command": [
+    "lean",
+    "-DwarningAsError=true",
+    "-o",
+    "Qualified.olean",
+    "Qualified.lean"
+  ],
+  "exit_code": 0,
+  "generated_source_sha256": "9d8be4410584478081c20a7ffa29716709f2a74ab59993553e71a0e623382f2e",
+  "olean_created": true,
+  "source_sha256": "1f030589dd50664c1d836eafbe31565a954dc1a5d22510ab50185134be701a2e",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "377272e629aaccb1e5c04cd3fed68dd0613d899a060775064eea97e0844f7ff2",
+  "version": "Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)"
+}

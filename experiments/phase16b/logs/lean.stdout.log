@@ -1,0 +1,465 @@
+@@phase16b_begin Phase16B.sufCount_le_length
+'Phase16B.sufCount_le_length' depends on axioms: [propext]
+@@phase16b_type Phase16B.sufCount_le_length
+Phase16B.sufCount_le_length (ages : List Nat) (j : Nat) : Phase16B.sufCount ages j ≤ ages.length
+@@phase16b_begin Phase16B.sufCount_antitone
+'Phase16B.sufCount_antitone' depends on axioms: [propext]
+@@phase16b_type Phase16B.sufCount_antitone
+Phase16B.sufCount_antitone (ages : List Nat) {j1 j2 : Nat} (hle : j1 ≤ j2) :
+  Phase16B.sufCount ages j2 ≤ Phase16B.sufCount ages j1
+@@phase16b_begin Phase16B.sufCount_zero_of_lt
+'Phase16B.sufCount_zero_of_lt' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.sufCount_zero_of_lt
+Phase16B.sufCount_zero_of_lt {ages : List Nat} {j : Nat} (hdesc : Phase16B.IsDesc ages)
+  (hlt : ∀ (x : Nat), x ∈ ages → x < j) : Phase16B.sufCount ages j = 0
+@@phase16b_begin Phase16B.sufCount_drop_eq
+'Phase16B.sufCount_drop_eq' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.sufCount_drop_eq
+Phase16B.sufCount_drop_eq (ages : List Nat) (w j : Nat) (hdesc : Phase16B.IsDesc ages) :
+  Phase16B.sufCount (List.drop w ages) j = Phase16B.sufCount ages j - w
+@@phase16b_begin Phase16B.stepAges_length
+'Phase16B.stepAges_length' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.stepAges_length
+Phase16B.stepAges_length (ages : List Nat) (w : Nat) (hw : w ≤ ages.length) :
+  (Phase16B.stepAges ages w).length = ages.length
+@@phase16b_begin Phase16B.stepAges_ge_one
+'Phase16B.stepAges_ge_one' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.stepAges_ge_one
+Phase16B.stepAges_ge_one (ages : List Nat) (w y : Nat) : y ∈ Phase16B.stepAges ages w → 1 ≤ y
+@@phase16b_begin Phase16B.stepAges_isDesc
+'Phase16B.stepAges_isDesc' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.stepAges_isDesc
+Phase16B.stepAges_isDesc (ages : List Nat) (w : Nat) (hdesc : Phase16B.IsDesc ages) :
+  Phase16B.IsDesc (Phase16B.stepAges ages w)
+@@phase16b_begin Phase16B.sufCount_append
+'Phase16B.sufCount_append' depends on axioms: [propext]
+@@phase16b_type Phase16B.sufCount_append
+Phase16B.sufCount_append (xs ys : List Nat) (j : Nat) :
+  Phase16B.sufCount (xs ++ ys) j = Phase16B.sufCount xs j + Phase16B.sufCount ys j
+@@phase16b_begin Phase16B.sufCount_map_succ
+'Phase16B.sufCount_map_succ' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.sufCount_map_succ
+Phase16B.sufCount_map_succ (xs : List Nat) (j : Nat) :
+  Phase16B.sufCount (List.map (fun x => x + 1) xs) (j + 1) = Phase16B.sufCount xs j
+@@phase16b_begin Phase16B.sufCount_stepAges_succ
+'Phase16B.sufCount_stepAges_succ' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.sufCount_stepAges_succ
+Phase16B.sufCount_stepAges_succ (ages : List Nat) (w j : Nat) (hdesc : Phase16B.IsDesc ages) (hj : 1 ≤ j) :
+  Phase16B.sufCount (Phase16B.stepAges ages w) (j + 1) = Phase16B.sufCount ages j - w
+@@phase16b_begin Phase16B.capS_matchLe_iff
+'Phase16B.capS_matchLe_iff' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.capS_matchLe_iff
+Phase16B.capS_matchLe_iff (bound K : Nat) (s : Nat → Nat) (B : Nat) (hBK : B < K) :
+  Phase16B.matchLe bound s B ↔ Phase16B.matchLe bound (Phase16B.capS K s) B
+@@phase16b_begin Phase16B.matchLe_mono_state
+'Phase16B.matchLe_mono_state' does not depend on any axioms
+@@phase16b_type Phase16B.matchLe_mono_state
+Phase16B.matchLe_mono_state (bound1 bound2 : Nat) (s1 s2 : Nat → Nat) (B : Nat) (hb : bound1 ≤ bound2)
+  (hs : ∀ (j : Nat), s1 j ≤ s2 j) : Phase16B.matchLe bound2 s2 B → Phase16B.matchLe bound1 s1 B
+@@phase16b_begin Phase16B.avail_downward_closed
+'Phase16B.avail_downward_closed' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.avail_downward_closed
+Phase16B.avail_downward_closed (n : Nat) (s : Nat → Nat) (S w' w : Nat) (hw_lt : w' ≤ w) (hw_n : w ≤ n)
+  (hw_avail : w + 1 ≤ S) (hmatch : Phase16B.matchLe (n - w) (fun j => s j - w) (S - w)) :
+  Phase16B.matchLe (n - w') (fun j => s j - w') (S - w')
+@@phase16b_begin Phase16B.legalBatch_mono_state
+'Phase16B.legalBatch_mono_state' does not depend on any axioms
+@@phase16b_type Phase16B.legalBatch_mono_state
+Phase16B.legalBatch_mono_state (n : Nat) (overlap : Bool) (R S : Nat) (s1 s2 : Nat → Nat) (w : Nat)
+  (hs : ∀ (j : Nat), s1 j ≤ s2 j) : Phase16B.legalBatch n overlap R S s2 w → Phase16B.legalBatch n overlap R S s1 w
+@@phase16b_begin Phase16B.mLim_eq_true_iff
+'Phase16B.mLim_eq_true_iff' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.mLim_eq_true_iff
+Phase16B.mLim_eq_true_iff (b bound : Nat) (f : Nat → Nat) :
+  (decide (bound ≤ b) || (List.range (b + 2)).any fun j => decide (1 ≤ j) && decide (f j + (j - 1) ≤ b)) = true ↔
+    Phase16B.matchLe bound f b
+@@phase16b_begin Phase16B.legalBatchDec_eq_true_iff
+'Phase16B.legalBatchDec_eq_true_iff' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.legalBatchDec_eq_true_iff
+Phase16B.legalBatchDec_eq_true_iff (n : Nat) (overlap : Bool) (R S : Nat) (s : Nat → Nat) (w : Nat) :
+  Phase16B.legalBatchDec n overlap R S s w = true ↔ Phase16B.legalBatch n overlap R S s w
+@@phase16b_begin Phase16B.maxLegalSearch_spec
+'Phase16B.maxLegalSearch_spec' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.maxLegalSearch_spec
+Phase16B.maxLegalSearch_spec (n : Nat) (overlap : Bool) (R S : Nat) (s : Nat → Nat) (m : Nat) :
+  (∀ (w_star : Nat),
+      Phase16B.maxLegalSearch n overlap R S s m = some w_star →
+        w_star ≤ m ∧
+          Phase16B.legalBatch n overlap R S s w_star ∧
+            ∀ (w : Nat), w ≤ m → Phase16B.legalBatch n overlap R S s w → w ≤ w_star) ∧
+    (Phase16B.maxLegalSearch n overlap R S s m = none → ∀ (w : Nat), w ≤ m → ¬Phase16B.legalBatch n overlap R S s w)
+@@phase16b_begin Phase16B.exists_max_legal_batch
+'Phase16B.exists_max_legal_batch' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.exists_max_legal_batch
+Phase16B.exists_max_legal_batch (n : Nat) (overlap : Bool) (R S : Nat) (s : Nat → Nat)
+  (hex : ∃ w, Phase16B.legalBatch n overlap R S s w) : ∃ w_star, Phase16B.isMaxLegal n overlap R S s w_star
+@@phase16b_begin Phase16B.nextS_monotone
+'Phase16B.nextS_monotone' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.nextS_monotone
+Phase16B.nextS_monotone (n : Nat) (s1 s2 : Nat → Nat) (w1 w2 : Nat) (hs : ∀ (j : Nat), s1 j ≤ s2 j) (hw : w2 ≤ w1)
+  (j : Nat) : Phase16B.nextS n s1 w1 j ≤ Phase16B.nextS n s2 w2 j
+@@phase16b_begin Phase16B.greedy_dominates_step_tv
+'Phase16B.greedy_dominates_step_tv' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.greedy_dominates_step_tv
+Phase16B.greedy_dominates_step_tv (n : Nat) (overlap : Bool) (R_t S_t : Nat) (sG sA : Nat → Nat) (wG wA : Nat)
+  (hdom : ∀ (j : Nat), sG j ≤ sA j) (hmax : Phase16B.isMaxLegal n overlap R_t S_t sG wG)
+  (hA : Phase16B.legalBatch n overlap R_t S_t sA wA) :
+  wA ≤ wG ∧ ∀ (j : Nat), Phase16B.nextS n sG wG j ≤ Phase16B.nextS n sA wA j
+@@phase16b_begin Phase16B.greedy_dominates_horizon_tv
+'Phase16B.greedy_dominates_horizon_tv' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.greedy_dominates_horizon_tv
+Phase16B.greedy_dominates_horizon_tv (n : Nat) (overlap : Bool) (R S s0 wG wA : Nat → Nat) (sG sA : Nat → Nat → Nat)
+  (hsG0 : sG 0 = s0) (hsA0 : sA 0 = s0) (hstepG : ∀ (t : Nat), sG (t + 1) = Phase16B.nextS n (sG t) (wG t))
+  (hstepA : ∀ (t : Nat), sA (t + 1) = Phase16B.nextS n (sA t) (wA t))
+  (hmaxG : ∀ (t : Nat), Phase16B.isMaxLegal n overlap (R t) (S t) (sG t) (wG t))
+  (hlegA : ∀ (t : Nat), Phase16B.legalBatch n overlap (R t) (S t) (sA t) (wA t)) (t : Nat) :
+  wA t ≤ wG t ∧ ∀ (j : Nat), sG t j ≤ sA t j
+@@phase16b_begin Phase16B.unit_cost_nonoptimal_d1
+'Phase16B.unit_cost_nonoptimal_d1' does not depend on any axioms
+@@phase16b_type Phase16B.unit_cost_nonoptimal_d1
+Phase16B.unit_cost_nonoptimal_d1 : 5 + 4 + 4 > 4 + 4 + 4 ∧ 5 + 1 ≤ 6 ∧ 4 + 2 ≤ 6
+@@phase16b_begin Phase16B.greedy_fails_d2_witness
+'Phase16B.greedy_fails_d2_witness' does not depend on any axioms
+@@phase16b_type Phase16B.greedy_fails_d2_witness
+Phase16B.greedy_fails_d2_witness :
+  let n := 16;
+  let q := 4;
+  let b := 1;
+  let a := 1;
+  let S := n - q - b - a;
+  let w0Greedy := S - 1;
+  n - w0Greedy - b - a - 2 < q ∧ 8 + 8 = n ∧ 8 + 2 ≤ S
+@@phase16b_begin Phase16B.cstatic_ge_iff
+'Phase16B.cstatic_ge_iff' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.cstatic_ge_iff
+Phase16B.cstatic_ge_iff (N k target : Nat) (hk : 2 ≤ k) (hN : 1 ≤ N) :
+  target ≤ (N - 1) / (k - 1) ↔ (k - 1) * target + 1 ≤ N
+@@phase16b_begin Phase16B.totalResets_cons_le
+'Phase16B.totalResets_cons_le' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.totalResets_cons_le
+Phase16B.totalResets_cons_le (pi : Phase16B.CausalPolicy) (b : Bool) (hist : List Bool) :
+  Phase16B.totalResets pi hist ≤ Phase16B.totalResets pi (b :: hist)
+@@phase16b_begin Phase16B.totalResets_cons_reset
+'Phase16B.totalResets_cons_reset' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.totalResets_cons_reset
+Phase16B.totalResets_cons_reset (pi : Phase16B.CausalPolicy) (b : Bool) (hist : List Bool) (hne : hist ≠ [])
+  (hpi : pi hist = true) : Phase16B.totalResets pi hist + 1 ≤ Phase16B.totalResets pi (b :: hist)
+@@phase16b_begin Phase16B.neverResetPi_safe_lt_k
+'Phase16B.neverResetPi_safe_lt_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@phase16b_type Phase16B.neverResetPi_safe_lt_k
+Phase16B.neverResetPi_safe_lt_k (N k A mu phi : Nat) (hAk : A < k) :
+  Phase16B.PolicySafe Phase16B.neverResetPi N k A mu phi ∧
+    ∀ (h : List Bool), Phase16B.totalResets Phase16B.neverResetPi h = 0
+@@phase16b_begin Phase16B.staticPi_step_aux
+'Phase16B.staticPi_step_aux' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.staticPi_step_aux
+Phase16B.staticPi_step_aux (L m : Nat) (hm : 0 < m) (hL : 0 < L) :
+  (L % m = 0 → (L - 1) % m + 1 = m ∧ 1 + (L - 1) / m = L / m) ∧
+    (L % m ≠ 0 → (L - 1) % m + 1 = L % m ∧ (L - 1) % m + 1 < m ∧ (L - 1) / m = L / m)
+@@phase16b_begin Phase16B.static_age_step
+'Phase16B.static_age_step' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.static_age_step
+Phase16B.static_age_step (k : Nat) (h : List Bool) (signal : Bool) (hk : 2 ≤ k) :
+  (if (h != [] && Phase16B.staticPi k h) = true then 0 else Phase16B.staticAge k h) + 1 =
+    Phase16B.staticAge k (signal :: h)
+@@phase16b_begin Phase16B.staticPi_safe
+'Phase16B.staticPi_safe' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.staticPi_safe
+Phase16B.staticPi_safe (N k A mu phi : Nat) (hk : 2 ≤ k) : Phase16B.PolicySafe (Phase16B.staticPi k) N k A mu phi
+@@phase16b_begin Phase16B.staticPi_budget
+'Phase16B.staticPi_budget' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.staticPi_budget
+Phase16B.staticPi_budget (N k : Nat) (hk : 2 ≤ k) (h : List Bool) :
+  h.length ≤ N → Phase16B.totalResets (Phase16B.staticPi k) h ≤ (N - 1) / (k - 1)
+@@phase16b_begin Phase16B.thresholdPi_totalResets
+'Phase16B.thresholdPi_totalResets' depends on axioms: [propext]
+@@phase16b_type Phase16B.thresholdPi_totalResets
+Phase16B.thresholdPi_totalResets (r p : Nat) (h : List Bool) :
+  Phase16B.totalResets (Phase16B.thresholdPi r p) h = (Phase16B.epochTrace r p h).resets
+@@phase16b_begin Phase16B.reactivePi_budget_inv
+'Phase16B.reactivePi_budget_inv' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.reactivePi_budget_inv
+Phase16B.reactivePi_budget_inv (r p : Nat) (h : List Bool) :
+  let s := Phase16B.epochTrace r p h;
+  r * s.resets ≤ s.prior ∧ (0 < s.resets → r * (s.resets - 1) ≤ p)
+@@phase16b_begin Phase16B.reactivePi_budget
+'Phase16B.reactivePi_budget' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.reactivePi_budget
+Phase16B.reactivePi_budget (N k A mu phi : Nat) (hk : 2 ≤ k) (hmu : mu ≤ k - 2) (h : List Bool) :
+  h.length ≤ N → Phase16B.totalResets (Phase16B.reactivePi k A mu phi) h ≤ 1 + (A + phi - k) / (k - 1 - mu)
+@@phase16b_begin Phase16B.accounted_step
+'Phase16B.accounted_step' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.accounted_step
+Phase16B.accounted_step (k A mu phi : Nat) (hk : 2 ≤ k) (hAk : k ≤ A) (h : List Bool) (u a fn fp : Nat) (y : Bool)
+  (x fneg fpos : Nat) (hd : x ≤ 1) (hY : Phase16B.signalValue y + fneg = x + fpos) (ha : a + x ≤ A)
+  (hfn : fn + fneg ≤ mu) (hfp : fp + fpos ≤ phi) (hi : Phase16B.Accounted k A mu phi h u a fn fp) :
+  Phase16B.Accounted k A mu phi (y :: h) ((if (h != [] && Phase16B.reactivePi k A mu phi h) = true then 0 else u) + x)
+    (a + x) (fn + fneg) (fp + fpos)
+@@phase16b_begin Phase16B.reactivePi_safe
+'Phase16B.reactivePi_safe' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.reactivePi_safe
+Phase16B.reactivePi_safe (N k A mu phi : Nat) (hk : 2 ≤ k) (hAk : k ≤ A) :
+  Phase16B.PolicySafe (Phase16B.reactivePi k A mu phi) N k A mu phi
+@@phase16b_begin Phase16B.runRoundAux_props
+'Phase16B.runRoundAux_props' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.runRoundAux_props
+Phase16B.runRoundAux_props (pi : Phase16B.CausalPolicy) (r rem idx : Nat) (hist : List Bool) :
+  let res := Phase16B.runRoundAux pi r rem idx hist;
+  hist.length ≤ res.snd.fst.length ∧
+    res.snd.fst.length ≤ hist.length + rem ∧
+      res.snd.snd ≤ r - idx ∧
+        Phase16B.countTrue res.snd.fst = Phase16B.countTrue hist + res.snd.snd ∧
+          (res.fst = true → res.snd.fst ≠ [] ∧ pi res.snd.fst = true) ∧
+            Phase16B.totalResets pi hist ≤ Phase16B.totalResets pi res.snd.fst ∧
+              (hist ≠ [] →
+                pi hist = true → 0 < rem → Phase16B.totalResets pi hist + 1 ≤ Phase16B.totalResets pi res.snd.fst)
+@@phase16b_begin Phase16B.runRoundAux_ok_trace
+'Phase16B.runRoundAux_ok_trace' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.runRoundAux_ok_trace
+Phase16B.runRoundAux_ok_trace (pi : Phase16B.CausalPolicy) (A mu phi r rem idx : Nat) (hist : List Bool)
+  (hreach :
+    ∃ u,
+      Phase16B.Reachable pi A mu phi hist u (Phase16B.countTrue hist - min (Phase16B.countTrue hist) phi) 0
+        (min (Phase16B.countTrue hist) phi))
+  (hbud : Phase16B.countTrue hist + (r - idx) ≤ A + phi) :
+  let res := Phase16B.runRoundAux pi r rem idx hist;
+  ∃ u,
+    Phase16B.Reachable pi A mu phi res.snd.fst u
+      (Phase16B.countTrue res.snd.fst - min (Phase16B.countTrue res.snd.fst) phi) 0
+      (min (Phase16B.countTrue res.snd.fst) phi)
+@@phase16b_begin Phase16B.runRoundAux_fail_trace
+'Phase16B.runRoundAux_fail_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@phase16b_type Phase16B.runRoundAux_fail_trace
+Phase16B.runRoundAux_fail_trace (pi : Phase16B.CausalPolicy) (A mu phi k r rem idx : Nat) (hist : List Bool)
+  (u a fn fp : Nat) (hk : 2 ≤ k) (hreach : Phase16B.Reachable pi A mu phi hist u a fn fp)
+  (hfail : (Phase16B.runRoundAux pi r rem idx hist).fst = false) (hstart : idx = 0 → hist = [] ∨ pi hist = true)
+  (hmid : 0 < idx → hist ≠ [] ∧ pi hist = false) (hrem_u : idx = 0 → rem + 0 = k - 1)
+  (hrem_u_pos : 0 < idx → u + rem = k - 1) (hrem_fn : if idx < r then fn = 0 ∧ r - idx + mu = rem else fn + rem = mu)
+  (ha_bnd : a + rem + 1 ≤ A) :
+  let hOut := (Phase16B.runRoundAux pi r rem idx hist).snd.fst;
+  hOut ≠ [] ∧ pi hOut = false ∧ ∃ a' fn', Phase16B.Reachable pi A mu phi hOut (k - 1) a' fn' fp ∧ a' + 1 ≤ A ∧ fn' ≤ mu
+@@phase16b_begin Phase16B.simRounds_spec
+'Phase16B.simRounds_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@phase16b_type Phase16B.simRounds_spec
+Phase16B.simRounds_spec (pi : Phase16B.CausalPolicy) (N k A mu phi target rem done : Nat) (hist : List Bool)
+  (hk : 2 ≤ k) (hAk : k ≤ A) (hmu : mu ≤ k - 2) (htarg : target ≤ 1 + (A + phi - k) / (k - 1 - mu))
+  (hN_fit : (k - 1) * target < N) (hdone_eq : done + rem = target) (hlen : hist.length ≤ (k - 1) * done)
+  (hcnt : Phase16B.countTrue hist ≤ done * (k - 1 - mu))
+  (hreset_cnt : done = 0 ∧ hist = [] ∨ 0 < done ∧ hist ≠ [] ∧ pi hist = true ∧ done - 1 ≤ Phase16B.totalResets pi hist)
+  (hreach :
+    ∃ u,
+      Phase16B.Reachable pi A mu phi hist u (Phase16B.countTrue hist - min (Phase16B.countTrue hist) phi) 0
+        (min (Phase16B.countTrue hist) phi)) :
+  let out := Phase16B.simRounds pi k (k - 1 - mu) rem hist;
+  (out.fst = true →
+      out.snd.length ≤ (k - 1) * target ∧
+        (target = 0 ∧ out.snd = [] ∨
+            0 < target ∧ out.snd ≠ [] ∧ pi out.snd = true ∧ target - 1 ≤ Phase16B.totalResets pi out.snd) ∧
+          ∃ u,
+            Phase16B.Reachable pi A mu phi out.snd u (Phase16B.countTrue out.snd - min (Phase16B.countTrue out.snd) phi)
+              0 (min (Phase16B.countTrue out.snd) phi)) ∧
+    (out.fst = false →
+      out.snd.length < N ∧
+        out.snd ≠ [] ∧
+          pi out.snd = false ∧
+            ∃ a fn fp, Phase16B.Reachable pi A mu phi out.snd (k - 1) a fn fp ∧ a + 1 ≤ A ∧ fn ≤ mu ∧ fp ≤ phi)
+@@phase16b_begin Phase16B.idle_extension
+'Phase16B.idle_extension' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.idle_extension
+Phase16B.idle_extension (pi : Phase16B.CausalPolicy) (A mu phi : Nat) (h : List Bool) (u a fn fp : Nat)
+  (hr : Phase16B.Reachable pi A mu phi h u a fn fp) (extra : Nat) :
+  ∃ full, Phase16B.Play pi (h.length + extra) A mu phi full ∧ Phase16B.totalResets pi h ≤ Phase16B.totalResets pi full
+@@phase16b_begin Phase16B.reactive_forcing_lower_bound
+'Phase16B.reactive_forcing_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@phase16b_type Phase16B.reactive_forcing_lower_bound
+Phase16B.reactive_forcing_lower_bound (pi : Phase16B.CausalPolicy) (N k A mu phi : Nat) (hk : 2 ≤ k) (hN : 1 ≤ N)
+  (hAk : k ≤ A) (hmu : mu ≤ k - 2) :
+  let cStatic := (N - 1) / (k - 1);
+  let jCap := 1 + (A + phi - k) / (k - 1 - mu);
+  let target := min cStatic jCap;
+  ∃ h,
+    (h.length ≤ N ∧ target ≤ Phase16B.totalResets pi h ∧ ∃ u a fn fp, Phase16B.Reachable pi A mu phi h u a fn fp) ∨
+      h.length < N ∧
+        h ≠ [] ∧
+          pi h = false ∧ ∃ a fn fp, Phase16B.Reachable pi A mu phi h (k - 1) a fn fp ∧ a + 1 ≤ A ∧ fn ≤ mu ∧ fp ≤ phi
+@@phase16b_begin Phase16B.reactive_exact_optimality_all_horizons
+'Phase16B.reactive_exact_optimality_all_horizons' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@phase16b_type Phase16B.reactive_exact_optimality_all_horizons
+Phase16B.reactive_exact_optimality_all_horizons (N k A mu phi : Nat) (hk : 2 ≤ k) (hN : 1 ≤ N) (hAk : k ≤ A)
+  (hmu : mu ≤ k - 2) :
+  let cStatic := (N - 1) / (k - 1);
+  let jCap := 1 + (A + phi - k) / (k - 1 - mu);
+  let opt := min cStatic jCap;
+  (∃ pi, Phase16B.PolicySafe pi N k A mu phi ∧ ∀ (h : List Bool), h.length ≤ N → Phase16B.totalResets pi h ≤ opt) ∧
+    ∀ (pi : Phase16B.CausalPolicy),
+      Phase16B.PolicySafe pi N k A mu phi → ∃ h, Phase16B.Play pi N A mu phi h ∧ opt ≤ Phase16B.totalResets pi h
+@@phase16b_begin Phase16B.multistep_r3_revoc_family_valid
+'Phase16B.multistep_r3_revoc_family_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@phase16b_type Phase16B.multistep_r3_revoc_family_valid
+Phase16B.multistep_r3_revoc_family_valid (d : Nat) (hd : 1 ≤ d) :
+  let n := 4 * d + 8;
+  let q := d + 2;
+  let R := q - 2;
+  let S := n - q - 2;
+  let W := 2 * d + 4;
+  R = d ∧ S = 3 * d + 4 ∧ 2 * W = n ∧ ∀ (m_out : Nat), m_out ≤ d → m_out ≤ R ∧ W + m_out ≤ S
+@@phase16b_begin Phase16B.multistep_r3_overlap_family_valid
+'Phase16B.multistep_r3_overlap_family_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@phase16b_type Phase16B.multistep_r3_overlap_family_valid
+Phase16B.multistep_r3_overlap_family_valid (d : Nat) (hd : 1 ≤ d) :
+  let n := 6 * d + 8;
+  let q := 2 * d + 2;
+  let R := q - 2;
+  let S := n - q - 2;
+  let offTotal := 3 * d + 4;
+  R = 2 * d ∧
+    S = 4 * d + 4 ∧
+      2 * offTotal = n ∧ ∀ (m_out m_all : Nat), m_out ≤ d → m_all ≤ 2 * d → m_all ≤ R ∧ offTotal + m_out ≤ S
+@@phase16b_begin Phase16B.positive_price_sync_lb
+'Phase16B.positive_price_sync_lb' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.positive_price_sync_lb
+Phase16B.positive_price_sync_lb (M tau : Nat) (hM : 1 ≤ M) (ht1 : 1 ≤ tau) (ht3 : tau ≤ 3)
+  (hcover : min 2 tau + min 1 tau + min 3 tau ≥ 2 + tau) :
+  let cheapAvail := min 2 tau + min 1 tau;
+  let cheapTaken := min (2 + tau) cheapAvail;
+  let expTaken := 2 + tau - cheapTaken;
+  cheapTaken + M * expTaken ≥ M + 2
+@@phase16b_begin Phase16B.indep_set_reduction_exact
+'Phase16B.indep_set_reduction_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@phase16b_type Phase16B.indep_set_reduction_exact
+Phase16B.indep_set_reduction_exact (m b N hitsOutsideB : Nat) (hbm : b ≤ m) (hN : 1 ≤ N) :
+  let db := 4 * b * N;
+  let q := 4 * m * N - 4 * (m - b) + 3;
+  let mobBound := 4 * (m - b) * (N - 1) + 2 + hitsOutsideB;
+  db + mobBound ≥ q ↔ 1 ≤ hitsOutsideB
+@@phase16b_begin Phase16B.indep_set_realizable_step_refresh
+'Phase16B.indep_set_realizable_step_refresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@phase16b_type Phase16B.indep_set_realizable_step_refresh
+Phase16B.indep_set_realizable_step_refresh {eC : Nat} (N ePrev eCur : Nat) (heP : ePrev ≤ 1) (_heC : eCur ≤ 1)
+  (hN : 1 ≤ N) : 3 ≤ 4 + eC - ePrev ∧ 4 * (N - 1) ≤ 4 * N
+@@phase16b_begin Phase16B.partition_n2_gadget_exact
+'Phase16B.partition_n2_gadget_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@phase16b_type Phase16B.partition_n2_gadget_exact
+Phase16B.partition_n2_gadget_exact (M bL sumIn : Nat) (hsum : sumIn ≤ 2 * M) :
+  let sumOut := 2 * M - sumIn;
+  let db := 2 * bL + sumIn;
+  let c0 := bL + 2 * M;
+  let c1 := M + 1;
+  let mobTau0 := c0 + c1;
+  let mobTau1 := bL + 2 * sumOut + c1;
+  let q := 3 * bL + 4 * M + 1;
+  db + mobTau0 ≥ q ∧ db + mobTau1 ≥ q ↔ sumIn = M
+@@phase16b_begin Phase16B.reset_count_step
+'Phase16B.reset_count_step' depends on axioms: [propext]
+@@phase16b_type Phase16B.reset_count_step
+Phase16B.reset_count_step (pi : Phase16B.CausalPolicy) (h : List Bool) (y : Bool) :
+  Phase16B.totalResets pi (y :: h) = (if Phase16B.paidReset pi h = true then 1 else 0) + Phase16B.totalResets pi h
+@@phase16b_begin Phase16B.silent_idle
+'Phase16B.silent_idle' depends on axioms: [propext]
+@@phase16b_type Phase16B.silent_idle
+Phase16B.silent_idle (pi : Phase16B.CausalPolicy) (A mu phi t : Nat) :
+  Phase16B.Reachable pi A mu phi (List.replicate t false) 0 0 0 0
+@@phase16b_begin Phase16B.silent_bound
+'Phase16B.silent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@phase16b_type Phase16B.silent_bound
+Phase16B.silent_bound (pi : Phase16B.CausalPolicy) (N k A mu phi : Nat) (hk : 2 ≤ k) (hA : k ≤ A) (hm : k - 1 ≤ mu)
+  (safe : Phase16B.PolicySafe pi N k A mu phi) (t : Nat) (ht : t ≤ N) :
+  Phase16B.silentStreak pi t ≤ k - 1 ∧
+    Phase16B.Reachable pi A mu phi (List.replicate t false) (Phase16B.silentStreak pi t) (Phase16B.silentStreak pi t)
+      (Phase16B.silentStreak pi t) 0
+@@phase16b_begin Phase16B.silent_length
+'Phase16B.silent_length' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.silent_length
+Phase16B.silent_length (pi : Phase16B.CausalPolicy) (k t : Nat)
+  (bound : ∀ (i : Nat), i ≤ t → Phase16B.silentStreak pi i ≤ k - 1) :
+  t ≤ Phase16B.totalResets pi (List.replicate t false) * (k - 1) + Phase16B.silentStreak pi t
+@@phase16b_begin Phase16B.silent_attains
+'Phase16B.silent_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@phase16b_type Phase16B.silent_attains
+Phase16B.silent_attains (N k A mu phi : Nat) (hk : 2 ≤ k) (hA : k ≤ A) (hm : k - 1 ≤ mu) :
+  Phase16B.AttainsValue N k A mu phi ((N - 1) / (k - 1))
+@@phase16b_begin Phase16B.theorem13g
+'Phase16B.theorem13g' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@phase16b_type Phase16B.theorem13g
+Phase16B.theorem13g (N k A mu phi : Nat) (hk : 2 ≤ k) (hN : 1 ≤ N) :
+  Phase16B.AttainsValue N k A mu phi (Phase16B.minimaxValue N k A mu phi)
+@@phase16b_begin Phase16B.strict_tail_index
+'Phase16B.strict_tail_index' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.strict_tail_index
+Phase16B.strict_tail_index (ages : List Nat) (j : Nat) :
+  Phase16B.sufCount ages (j + 1) = (List.filter (fun age => decide (j < age)) ages).length
+@@phase16b_begin Phase16B.clip_advance
+'Phase16B.clip_advance' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.clip_advance
+Phase16B.clip_advance (cap age : Nat) : min cap (min cap age + 1) = min cap (age + 1)
+@@phase16b_begin Phase16B.same_width_tail_simulation
+'Phase16B.same_width_tail_simulation' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.same_width_tail_simulation
+Phase16B.same_width_tail_simulation (s t : Nat → Nat) (w j : Nat) (hle : ∀ (k : Nat), s k ≤ t k) : s j - w ≤ t j - w
+@@phase16b_begin Phase16B.finite_word_simulation
+'Phase16B.finite_word_simulation' does not depend on any axioms
+@@phase16b_type Phase16B.finite_word_simulation
+Phase16B.finite_word_simulation {State Action : Type} (le : State → State → Prop) (step : State → Action → State → Prop)
+  (simulate : ∀ (s t : State) (a : Action) (t' : State), le s t → step t a t' → ∃ s', step s a s' ∧ le s' t')
+  {word : List Action} {t t' : State} (path : Phase16B.Follows step t word t') (s : State) :
+  le s t → ∃ s', Phase16B.Follows step s word s' ∧ le s' t'
+@@phase16b_begin Phase16B.follows_append
+'Phase16B.follows_append' does not depend on any axioms
+@@phase16b_type Phase16B.follows_append
+Phase16B.follows_append {State Action : Type} {step : State → Action → State → Prop} {first middle last : State}
+  {left right : List Action} (a : Phase16B.Follows step first left middle)
+  (b : Phase16B.Follows step middle right last) : Phase16B.Follows step first (left ++ right) last
+@@phase16b_begin Phase16B.repeated_word_survival
+'Phase16B.repeated_word_survival' does not depend on any axioms
+@@phase16b_type Phase16B.repeated_word_survival
+Phase16B.repeated_word_survival {State Action : Type} (le : State → State → Prop) (step : State → Action → State → Prop)
+  (refl : ∀ (s : State), le s s) (trans : ∀ {s t u : State}, le s t → le t u → le s u)
+  (simulate : ∀ (s t : State) (a : Action) (t' : State), le s t → step t a t' → ∃ s', step s a s' ∧ le s' t')
+  (start stop : State) (word : List Action) (witness : Phase16B.Follows step start word stop) (closure : le stop start)
+  (n : Nat) : ∃ next, Phase16B.Follows step start (Phase16B.repeatWord word n) next ∧ le next start
+@@phase16b_begin Phase16B.one_layer_coverage
+'Phase16B.one_layer_coverage' does not depend on any axioms
+@@phase16b_type Phase16B.one_layer_coverage
+Phase16B.one_layer_coverage {State Action : Type} (le : State → State → Prop) (step : State → Action → State → Prop)
+  (trans : ∀ {s t u : State}, le s t → le t u → le s u)
+  (simulate : ∀ (s t : State) (a : Action) (t' : State), le s t → step t a t' → ∃ s', step s a s' ∧ le s' t')
+  (layer next reach : State → Prop) (covers : ∀ (t : State), reach t → ∃ s, layer s ∧ le s t)
+  (retains : ∀ (s : State) (a : Action) (s' : State), layer s → step s a s' → ∃ u, next u ∧ le u s') (t : State)
+  (a : Action) (t' : State) : reach t → step t a t' → ∃ u, next u ∧ le u t'
+@@phase16b_begin Phase16B.modulo_no_wrap_collision
+'Phase16B.modulo_no_wrap_collision' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.modulo_no_wrap_collision
+Phase16B.modulo_no_wrap_collision (n i j : Nat) (hij : i ≤ j) (span : j - i < n) (collision : i % n = j % n) : i = j
+@@phase16b_begin Phase16B.gap_async_lower
+'Phase16B.gap_async_lower' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.gap_async_lower
+Phase16B.gap_async_lower (M x y z : Nat) (outsideLarge : 2 ≤ x + y) : 2 ≤ Phase16B.gapCost M x y z
+@@phase16b_begin Phase16B.gap_common_lower
+'Phase16B.gap_common_lower' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.gap_common_lower
+Phase16B.gap_common_lower (M x y z required : Nat) (hy : y ≤ 1) (hRequired : 2 ≤ required)
+  (hCommon : Phase16B.gapFeasible required x y z) : M + 2 ≤ Phase16B.gapCost M x y z
+@@phase16b_begin Phase16B.gap_attaining_counts
+'Phase16B.gap_attaining_counts' depends on axioms: [propext]
+@@phase16b_type Phase16B.gap_attaining_counts
+Phase16B.gap_attaining_counts (M : Nat) :
+  2 ≤ 2 + 0 ∧ Phase16B.gapCost M 2 0 0 = 2 ∧ Phase16B.gapFeasible 2 1 1 1 ∧ Phase16B.gapCost M 1 1 1 = M + 2
+@@phase16b_begin Phase16B.zero_cutoff_final
+'Phase16B.zero_cutoff_final' depends on axioms: [propext, Quot.sound]
+@@phase16b_type Phase16B.zero_cutoff_final
+Phase16B.zero_cutoff_final (m b N : Nat) (hb : b ≤ m) (hN : 1 ≤ N) :
+  4 * b * N + 4 * (m - b) * (N - 1) + 1 + 2 = 4 * m * N - 4 * (m - b) + 3
+@@phase16b_begin Phase16B.canonical_safety_iff
+'Phase16B.canonical_safety_iff' does not depend on any axioms
+@@phase16b_type Phase16B.canonical_safety_iff
+Phase16B.canonical_safety_iff {Lane : Type} (outages : (Lane → Prop) → Prop) (F : Lane → Prop) :
+  (∀ (Q : Lane → Prop), Phase16B.canonicalQuorum outages Q → ∃ x, Q x ∧ ¬F x) ↔
+    ∀ (U : Lane → Prop), outages U → ∃ x, ¬U x ∧ ¬F x
+@@phase16b_begin Phase16B.canonical_intersection_iff
+'Phase16B.canonical_intersection_iff' does not depend on any axioms
+@@phase16b_type Phase16B.canonical_intersection_iff
+Phase16B.canonical_intersection_iff {Lane : Type} (outages : (Lane → Prop) → Prop) (F : Lane → Prop) :
+  (∀ (Q Q' : Lane → Prop),
+      Phase16B.canonicalQuorum outages Q → Phase16B.canonicalQuorum outages Q' → ∃ x, Q x ∧ Q' x ∧ ¬F x) ↔
+    ∀ (U U' : Lane → Prop), outages U → outages U' → ∃ x, ¬U x ∧ ¬U' x ∧ ¬F x
+@@phase16b_end

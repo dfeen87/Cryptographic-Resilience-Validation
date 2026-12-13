@@ -1,0 +1,42 @@
+{
+  "local_source_receipt": {
+    "archival_scope": "Content identity is bound by SHA256SUMS.txt; the hosted workflow records the exact evaluated Git commit and its parent.",
+    "computational_command": "PYTHONHASHSEED={1,2} python3 -B -O experiments/phase16b/run.py --out <fresh-dir>",
+    "historical_document_command": "PYTHONHASHSEED=1 python3 -B -O experiments/phase16b/run.py --out <fresh-dir> --historical-dir <original-document-directory>",
+    "result_digests": {
+      "experiments/phase16b/COUNTEREXAMPLES.json": "0ee74c06b122535dfbb7ab97142979d974f6967bd26cbce0851d4dde096d6b09",
+      "experiments/phase16b/EMPTY_LAYER_66_38.json": "bef5c12cee09520832215c40688272a17b08682e01b329dcc7c93a0f17b91052",
+      "experiments/phase16b/GRAPH_CUTOFFS.json": "745deb861b68ccfe4028bdaf793f71a54926a02fc3c7fc0213f2c9ba65ab6435",
+      "experiments/phase16b/HISTORICAL_EXTRACT.json": "d54958722ee08e895bf17fe02cf137bbb0c8eeada55e29ab18a80ac48aa9b650",
+      "experiments/phase16b/MINIMUM_EXCLUSIONS.json": "2535ae2da886332ef111749bc28e4092dbae36d717dab4a072f422b8ab91af4f",
+      "experiments/phase16b/RESULTS.json": "7971a404d4a915e64f63d417fb94e7f2bcfd2374e37b114cc56b0df3a0615776",
+      "experiments/phase16b/WITNESS_72_43.json": "cec49c5a53141bda3fdc4d586543dcbc19d89e7198e2808619427fbeaa95cb20"
+    },
+    "suite_exit_codes": {
+      "deterministic_diff": 0,
+      "historical": 0,
+      "lean": 0,
+      "seed1": 0,
+      "seed2": 0,
+      "solver": 0,
+      "tests": 0
+    },
+    "tool_versions": {
+      "lean": "Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)",
+      "python": "Python 3.14.6",
+      "z3": "Z3 version 4.16.0 - 64 bit"
+    },
+    "verification_suite_command": "PHASE16B_REQUIRE_TOOLS=1 python3 -B -O -m unittest discover -s experiments/phase16b -p test_*.py -v"
+  },
+  "normative_baseline": "0098cac640583221e8a9f63c2fc6cdd520464d07",
+  "pre_consolidation_hosted_workflow": {
+    "artifact_id": 16663156035,
+    "artifact_sha256": "98c2a91043a5097cb2461d6e446379d4daf873f7a033b517d58045075857e34d",
+    "conclusion": "success",
+    "implementation_commit": "bc16bfed100e608f517fef7ea46ac380bce42e01",
+    "job_id": 150981035059,
+    "parent_commit": "da03f08e9bd5fcb364951afecdb3fb8875e03f4d",
+    "run_id": 49082685241,
+    "scope": "Earlier 65-declaration source and its then-current qualification suites."
+  }
+}

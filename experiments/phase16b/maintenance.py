@@ -69,7 +69,8 @@ def shape(state):
 
 
 def no_older(left, right):
-    if shape(left) != shape(right):
+    if (shape(left) != shape(right) or
+            any(type(a) is not type(b) for a,b in zip(left.slots,right.slots))):
         return False
     groups = [(left.online, right.online)]
     groups.extend((x, y) for x, y in zip(left.slots, right.slots)

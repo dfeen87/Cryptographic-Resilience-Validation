@@ -1,0 +1,305 @@
+[
+  {
+    "id": "X01",
+    "oldest_next": [
+      [
+        2
+      ],
+      [
+        3
+      ]
+    ],
+    "online_ages": [
+      2,
+      1
+    ],
+    "test": "test_selection_and_cap",
+    "youngest_next": [
+      [
+        3
+      ],
+      [
+        2
+      ]
+    ]
+  },
+  {
+    "id": "X02",
+    "misclipped_rank": 1,
+    "rank": 2,
+    "test": "test_selection_and_cap"
+  },
+  {
+    "failing_width": 9,
+    "id": "X03",
+    "parameters": [
+      16,
+      4,
+      2
+    ],
+    "working_word": [
+      8,
+      0
+    ]
+  },
+  {
+    "cheaper": [
+      4,
+      4,
+      4
+    ],
+    "costly": [
+      5,
+      4,
+      4
+    ],
+    "id": "X04",
+    "test": "test_greedy_cost"
+  },
+  {
+    "id": "X05",
+    "integer_witness": 2,
+    "parameters": [
+      8,
+      2,
+      3,
+      6
+    ]
+  },
+  {
+    "clean_depth": 4,
+    "id": "X06",
+    "warm_record": "RESULTS.json maintenance.prewarmed_30"
+  },
+  {
+    "id": "X07",
+    "parameters": {
+      "A": 0,
+      "phi": 0
+    },
+    "test": "test_unreachable_history"
+  },
+  {
+    "bad": [
+      {
+        "breach": false,
+        "capture": 0,
+        "captures": 0,
+        "epoch_captures": 0,
+        "false_alarms": 1,
+        "misses": 0,
+        "reset": false,
+        "resets": 0,
+        "signal": 1,
+        "t": 0
+      },
+      {
+        "breach": false,
+        "capture": 1,
+        "captures": 1,
+        "epoch_captures": 1,
+        "false_alarms": 1,
+        "misses": 0,
+        "reset": false,
+        "resets": 0,
+        "signal": 1,
+        "t": 1
+      },
+      {
+        "breach": false,
+        "capture": 1,
+        "captures": 2,
+        "epoch_captures": 1,
+        "false_alarms": 1,
+        "misses": 0,
+        "reset": true,
+        "resets": 1,
+        "signal": 1,
+        "t": 2
+      },
+      {
+        "breach": false,
+        "capture": 1,
+        "captures": 3,
+        "epoch_captures": 2,
+        "false_alarms": 1,
+        "misses": 0,
+        "reset": false,
+        "resets": 1,
+        "signal": 1,
+        "t": 3
+      },
+      {
+        "breach": false,
+        "capture": 1,
+        "captures": 4,
+        "epoch_captures": 3,
+        "false_alarms": 1,
+        "misses": 0,
+        "reset": false,
+        "resets": 1,
+        "signal": 1,
+        "t": 4
+      },
+      {
+        "breach": true,
+        "capture": 1,
+        "captures": 5,
+        "epoch_captures": 4,
+        "false_alarms": 1,
+        "misses": 1,
+        "reset": false,
+        "resets": 1,
+        "signal": 0,
+        "t": 5
+      }
+    ],
+    "corrected": [
+      {
+        "breach": false,
+        "capture": 0,
+        "captures": 0,
+        "epoch_captures": 0,
+        "false_alarms": 1,
+        "misses": 0,
+        "reset": false,
+        "resets": 0,
+        "signal": 1,
+        "t": 0
+      },
+      {
+        "breach": false,
+        "capture": 1,
+        "captures": 1,
+        "epoch_captures": 1,
+        "false_alarms": 1,
+        "misses": 0,
+        "reset": false,
+        "resets": 0,
+        "signal": 1,
+        "t": 1
+      },
+      {
+        "breach": false,
+        "capture": 1,
+        "captures": 2,
+        "epoch_captures": 1,
+        "false_alarms": 1,
+        "misses": 0,
+        "reset": true,
+        "resets": 1,
+        "signal": 1,
+        "t": 2
+      },
+      {
+        "breach": false,
+        "capture": 1,
+        "captures": 3,
+        "epoch_captures": 2,
+        "false_alarms": 1,
+        "misses": 0,
+        "reset": false,
+        "resets": 1,
+        "signal": 1,
+        "t": 3
+      },
+      {
+        "breach": false,
+        "capture": 1,
+        "captures": 4,
+        "epoch_captures": 1,
+        "false_alarms": 1,
+        "misses": 0,
+        "reset": true,
+        "resets": 2,
+        "signal": 1,
+        "t": 4
+      },
+      {
+        "breach": false,
+        "capture": 1,
+        "captures": 5,
+        "epoch_captures": 2,
+        "false_alarms": 1,
+        "misses": 1,
+        "reset": false,
+        "resets": 2,
+        "signal": 0,
+        "t": 5
+      }
+    ],
+    "id": "X08"
+  },
+  {
+    "id": "X09",
+    "result": "RESULTS.json renewal.price",
+    "zero_denominator": true
+  },
+  {
+    "exact_cost": 3000000000000000000,
+    "id": "X10"
+  },
+  {
+    "id": "X11",
+    "test": "test_deadline_and_caps"
+  },
+  {
+    "id": "X12",
+    "test": "test_deadline_and_caps"
+  },
+  {
+    "id": "X13",
+    "probabilities": [
+      "1",
+      "4/5",
+      "3/5"
+    ]
+  },
+  {
+    "id": "X14",
+    "test": "test_map_entropy"
+  },
+  {
+    "id": "X15",
+    "witness": [
+      [
+        100
+      ],
+      [
+        0,
+        100,
+        101,
+        102
+      ],
+      [
+        1,
+        100,
+        103,
+        104
+      ]
+    ]
+  },
+  {
+    "id": "X16",
+    "individual_and_joint_costs": [
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "id": "X17",
+    "qualification": "deductive model boundary",
+    "reference": "Phase 16A IV.1"
+  },
+  {
+    "id": "X18",
+    "loads": [
+      2,
+      2,
+      2
+    ],
+    "record": "RESULTS.json renewal.reuse",
+    "version_capacity": 3
+  }
+]

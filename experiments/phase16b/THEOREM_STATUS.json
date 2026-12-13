@@ -1,0 +1,436 @@
+{
+  "matrix_source": "Phase 16A Part II",
+  "rows": [
+    {
+      "classification": "deductive_with_finite_root_checks",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-12"
+      ],
+      "scope_or_limit": "root extraction from authenticated architecture open",
+      "theorem": "10H-1 and H1"
+    },
+    {
+      "classification": "deductive_with_supplied_path_checks",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-12"
+      ],
+      "scope_or_limit": "complete-history refinement and physical coverage open",
+      "theorem": "10H-2, extremal equality and H2"
+    },
+    {
+      "classification": "deductive_with_finite_branch_checks",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-12"
+      ],
+      "scope_or_limit": "separate operational elapsed and branch stock. Prior Lean covers identities",
+      "theorem": "I1 and I2"
+    },
+    {
+      "classification": "deductive_phase16a",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-12"
+      ],
+      "scope_or_limit": "transport extension not rerun",
+      "theorem": "I3 transport defect"
+    },
+    {
+      "classification": "deductive_with_finite_routes",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-12"
+      ],
+      "scope_or_limit": "general complete-path inverse recurrence and deployment refinement open",
+      "theorem": "J1 and J2"
+    },
+    {
+      "classification": "deductive_phase16a",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-12"
+      ],
+      "scope_or_limit": "LP duality assumed from standard result. No full Lean or fresh LP campaign",
+      "theorem": "K1, binary exception and composition"
+    },
+    {
+      "classification": "deductive_phase16a",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-12"
+      ],
+      "scope_or_limit": "prior logical obstruction scope only",
+      "theorem": "K2"
+    },
+    {
+      "classification": "deductive_phase16a",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-12"
+      ],
+      "scope_or_limit": "sharp special fixtures and attribution retained",
+      "theorem": "K3–K5"
+    },
+    {
+      "classification": "deductive_with_finite_route_certificates",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-10",
+        "16A-12"
+      ],
+      "scope_or_limit": "Hall premise not mechanized here. Campaign A counter attribution open",
+      "theorem": "T1, P12-10 and minimal-circuit pruning"
+    },
+    {
+      "classification": "deductive_with_nonvacuity_controls",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-12"
+      ],
+      "scope_or_limit": "model-to-architecture transfer assumes declared catalogs",
+      "theorem": "T2 and 2a"
+    },
+    {
+      "classification": "deductive_phase16a",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-12"
+      ],
+      "scope_or_limit": "requires full transcript simulation and excludes new independent information",
+      "theorem": "Public evolution limit"
+    },
+    {
+      "classification": "deductive_phase16a",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-11",
+        "16A-12"
+      ],
+      "scope_or_limit": "simultaneous coverage depends on version-invariant incidence",
+      "theorem": "T3 simultaneous placement"
+    },
+    {
+      "classification": "deductive_phase16a",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-12"
+      ],
+      "scope_or_limit": "free assignment and unit-load scope retained",
+      "theorem": "T4 reuse minimum"
+    },
+    {
+      "classification": "deductive_phase16a",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-06",
+        "16A-12"
+      ],
+      "scope_or_limit": "irreversible exogenous window result remains separate from T13g",
+      "theorem": "T5 interval and causal solvers"
+    },
+    {
+      "classification": "deductive_with_cutoff_checks",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-08"
+      ],
+      "scope_or_limit": "full Hall-to-partition equivalence is paper proof",
+      "theorem": "L8a, T8 and unit corollary"
+    },
+    {
+      "classification": "deductive_with_prime_field_checks",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-10"
+      ],
+      "scope_or_limit": "no extension-field or Lean probability claim",
+      "theorem": "T6 finite affine fibers"
+    },
+    {
+      "classification": "deductive_with_finite_certificates",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-10"
+      ],
+      "scope_or_limit": "full-request sharpness over common ground set",
+      "theorem": "T7 dual and coloop criterion"
+    },
+    {
+      "classification": "deductive_phase16a",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-11"
+      ],
+      "scope_or_limit": "independently attainable maxima in the declared universe",
+      "theorem": "Proposition A regimes"
+    },
+    {
+      "classification": "deductive_phase16a",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-08",
+        "16A-11"
+      ],
+      "scope_or_limit": "instantaneous renewal under freely selectable lane constraints",
+      "theorem": "Propositions B and E"
+    },
+    {
+      "classification": "deductive_phase16a",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-08",
+        "16A-10"
+      ],
+      "scope_or_limit": "distinct encoding, oracle and compromise scopes",
+      "theorem": "§3.11 target-zero, uniform and structured safety"
+    },
+    {
+      "classification": "deductive_with_archived_witness_checks",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-10"
+      ],
+      "scope_or_limit": "one compatible multideadline assignment",
+      "theorem": "Proposition C and U1a"
+    },
+    {
+      "classification": "deductive_with_reference_feedback",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-10"
+      ],
+      "scope_or_limit": "one attaining plan for timing equality. Full interleaving scope remains open",
+      "theorem": "Proposition D"
+    },
+    {
+      "classification": "deductive_with_finite_projection",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-10"
+      ],
+      "scope_or_limit": "true rank quotient and efficient-oracle premise",
+      "theorem": "L13a, T13b and 13c"
+    },
+    {
+      "classification": "deductive_with_shannon_map_checks",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-10"
+      ],
+      "scope_or_limit": "nonadaptive condition, rational MAP and separate logarithm tolerance",
+      "theorem": "T13d"
+    },
+    {
+      "classification": "canonical_equivalences_compiled",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-11"
+      ],
+      "scope_or_limit": "scoped canonical lane predicates and finite site checks",
+      "theorem": "T13e"
+    },
+    {
+      "classification": "deductive_with_compiled_fragments",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-02",
+        "16A-03",
+        "16A-04"
+      ],
+      "scope_or_limit": "unit-only maximal width feasibility and exact product condition",
+      "theorem": "T13f"
+    },
+    {
+      "classification": "deductive_with_compiled_fragments_and_labeled_certificates",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-02",
+        "16A-03",
+        "16A-04",
+        "16A-05"
+      ],
+      "scope_or_limit": "clean-start scope, no all-d Regime 4 claim",
+      "theorem": "M1–M8 multistep maintenance"
+    },
+    {
+      "classification": "full_stated_mathematical_model_compiled",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-01",
+        "16A-06"
+      ],
+      "scope_or_limit": "N>=1, k>=2, deterministic binary detector game and admissible full histories",
+      "theorem": "T13g"
+    },
+    {
+      "classification": "deductive_phase16a",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-08"
+      ],
+      "scope_or_limit": "overlapping incidence only",
+      "theorem": "T13h"
+    },
+    {
+      "classification": "deductive_with_executed_references",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-07",
+        "16A-08",
+        "16A-09"
+      ],
+      "scope_or_limit": "common-cutoff class separated from asynchronous",
+      "theorem": "T13i"
+    },
+    {
+      "classification": "deductive_with_finite_dp_controls",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-08"
+      ],
+      "scope_or_limit": "r and D encoding, strictly positive weights for equivalence",
+      "theorem": "T13j"
+    },
+    {
+      "classification": "deductive_with_compiled_arithmetic_and_smt",
+      "evidence": [
+        "OBLIGATION_STATUS.json",
+        "MATHEMATICAL_PROOFS.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "obligations": [
+        "16A-07",
+        "16A-08",
+        "16A-09"
+      ],
+      "scope_or_limit": "supplied-plan verification, encoding-sensitive synthesis and exact priced fixtures",
+      "theorem": "A1–A4 asynchronous renewal"
+    }
+  ]
+}

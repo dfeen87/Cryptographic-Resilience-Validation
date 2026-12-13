@@ -1384,6 +1384,62 @@ theorem finite_word_simulation {State Action : Type}
     obtain ⟨endState, hword, hle'⟩ := ih middle hle
     exact ⟨endState, .cons hmove hword, hle'⟩
 
+theorem follows_append {State Action : Type} {step : State → Action → State → Prop}
+    {first middle last : State} {left right : List Action}
+    (a : Follows step first left middle) (b : Follows step middle right last) :
+    Follows step first (left ++ right) last := by
+  induction a with
+  | nil s => exact b
+  | cons hstep hrest ih => exact .cons hstep (ih b)
+
+def repeatWord {Action : Type} (word : List Action) : Nat → List Action
+  | 0 => []
+  | n + 1 => repeatWord word n ++ word
+
+theorem repeated_word_survival {State Action : Type}
+    (le : State → State → Prop) (step : State → Action → State → Prop)
+    (refl : ∀ s, le s s) (trans : ∀ {s t u}, le s t → le t u → le s u)
+    (simulate : ∀ s t a t', le s t → step t a t' → ∃ s', step s a s' ∧ le s' t')
+    (start stop : State) (word : List Action) (witness : Follows step start word stop)
+    (closure : le stop start) (n : Nat) :
+    ∃ next, Follows step start (repeatWord word n) next ∧ le next start := by
+  induction n with
+  | zero => exact ⟨start, .nil start, refl start⟩
+  | succ n ih =>
+    obtain ⟨previous, priorPath, hprev⟩ := ih
+    obtain ⟨next, suffix, hnext⟩ := finite_word_simulation le step simulate witness previous hprev
+    exact ⟨next, follows_append priorPath suffix, trans hnext closure⟩
+
+theorem one_layer_coverage {State Action : Type}
+    (le : State → State → Prop) (step : State → Action → State → Prop)
+    (trans : ∀ {s t u}, le s t → le t u → le s u)
+    (simulate : ∀ s t a t', le s t → step t a t' → ∃ s', step s a s' ∧ le s' t')
+    (layer next reach : State → Prop)
+    (covers : ∀ t, reach t → ∃ s, layer s ∧ le s t)
+    (retains : ∀ s a s', layer s → step s a s' → ∃ u, next u ∧ le u s') :
+    ∀ t a t', reach t → step t a t' → ∃ u, next u ∧ le u t' := by
+  intro previous action stop hreached hstep
+  obtain ⟨representative, hm, hle⟩ := covers previous hreached
+  obtain ⟨nxt, hs, hn⟩ := simulate _ _ _ _ hle hstep
+  obtain ⟨u, hu, hul⟩ := retains _ _ _ hm hs
+  exact ⟨u, hu, trans hul hn⟩
+
+theorem modulo_no_wrap_collision (n i j : Nat) (hij : i ≤ j) (span : j - i < n)
+    (collision : i % n = j % n) : i = j := by
+  have hi := Nat.div_add_mod i n
+  have hj := Nat.div_add_mod j n
+  have hpos : 0 < n := by omega
+  have hgd : i / n ≤ j / n := by
+    apply (Nat.le_div_iff_mul_le hpos).2
+    exact Nat.le_trans (Nat.div_mul_le_self i n) hij
+  by_cases heq : i / n = j / n
+  · rw [heq, collision] at hi
+    omega
+  · have hg : i / n + 1 ≤ j / n := by omega
+    have hmul := Nat.mul_le_mul_left n hg
+    rw [Nat.mul_succ] at hmul
+    omega
+
 def gapCost (M x y z : Nat) : Nat := x + y + M * z
 
 def gapFeasible (required x y z : Nat) : Prop :=

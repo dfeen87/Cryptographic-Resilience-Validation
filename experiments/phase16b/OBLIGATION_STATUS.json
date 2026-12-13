@@ -1,0 +1,293 @@
+{
+  "normative_commit": "0098cac640583221e8a9f63c2fc6cdd520464d07",
+  "obligations": [
+    {
+      "acceptance_criteria": [
+        "Lean 4.19.0 kernel success on fresh generated source",
+        "Exact ordered dependencies and types for every theorem",
+        "Allowed axioms only",
+        "Actual failed compilation leaves no success manifest"
+      ],
+      "evidence": [
+        "../../verification/phase16b/Phase16BProofs.lean",
+        "CLAIM_MANIFEST.json",
+        "logs/lean_receipt.json",
+        "logs/tests.log"
+      ],
+      "executed_verification": "Fresh local compilation, 69 declarations, strict transitive audit. Actual missing-static-policy and broken-lemma runs fail, as do synthetic missing, repeated and unknown axiom reports.",
+      "id": "16A-01",
+      "limitations": "Compiler success covers exact declared propositions. Model correspondence for auxiliary results has separate status.",
+      "mathematical_justification": "The static policy uses positive divisible history lengths. Carry/no-carry arithmetic is scoped to quotient/remainder. The reactive invariant bounds current and prior alerts on reachable plays.",
+      "priority": "critical",
+      "status": "qualified_successor_build"
+    },
+    {
+      "acceptance_criteria": [
+        "Fixed-width oldest-online selection with strict tails",
+        "Labeled word equality and X01–X02",
+        "Validate input shape, thresholds and widths",
+        "Mechanize matching, placement and warm exchange"
+      ],
+      "evidence": [
+        "MATHEMATICAL_PROOFS.md",
+        "maintenance.py",
+        "maintenance_reference.py",
+        "RESULTS.json",
+        "logs/tests.log"
+      ],
+      "executed_verification": "270 exact labeled feasible-word comparisons, X01/X02 controls, and Lean tail indexing, clipping, sorted removal and modular injectivity.",
+      "id": "16A-02",
+      "limitations": "Complete Hall, two suffix counts and warm exchange are deductively justified. Their compositional Lean derivation from model M remains open. The finite words use the supported homogeneous mode.",
+      "mathematical_justification": "Cyclic blocks maximize recent distinct installations in both comparison universes. Warm exchange preserves the widths and improves or preserves relevant ranks. Newly offline ages need not improve.",
+      "priority": "critical",
+      "status": "deductive_and_executed_partial_formalization"
+    },
+    {
+      "acceptance_criteria": [
+        "Separate theorem exclusion, empty, certified infinite and unknown",
+        "Actual labeled cycle with closing state",
+        "Independent negative coverage checker",
+        "Validate hard limits, reversed closure and historical ghost"
+      ],
+      "evidence": [
+        "maintenance.py",
+        "maintenance_reference.py",
+        "EMPTY_LAYER_66_38.json",
+        "MINIMUM_EXCLUSIONS.json",
+        "WITNESS_72_43.json",
+        "CLAIM_MANIFEST.json"
+      ],
+      "executed_verification": "Independent graph comparison for all 90 tiny instances. Historical ghost reconstruction and corrected empty result. Independent checker regenerated 11916 legal successors for 66/38 and passes the empty layer.",
+      "id": "16A-03",
+      "limitations": "Abstract layer coverage and repeated-word induction are compiled. Full capped Python state refinement and finite-state termination are deductive. Detailed serialized negative layers are archived for the disputed pair.",
+      "mathematical_justification": "Same-width simulation preserves coverage at each layer. A nonempty word ending no older than its starting state can be repeated. A resource cutoff supplies no negative proof.",
+      "priority": "critical",
+      "status": "deductive_and_executed_partial_formalization"
+    },
+    {
+      "acceptance_criteria": [
+        "Prove startup and centered bounds from schedules",
+        "Check integer witness and exact specializations",
+        "Prove Regime 3 minima for all integer d",
+        "Explicit warm vs clean replay"
+      ],
+      "evidence": [
+        "MATHEMATICAL_PROOFS.md",
+        "RESULTS.json",
+        "MINIMUM_EXCLUSIONS.json",
+        "CLAIM_MANIFEST.json"
+      ],
+      "executed_verification": "R3 witness and distributed overlap checks for d=1–5, exact arithmetic at d=10, 1000 and 10^12, centered-period integer witnesses, warm 30-lane replay, clean depth four and X03–X06.",
+      "id": "16A-04",
+      "limitations": "Full Lean schedule-to-startup, centered bound, all-d minimality, and time-varying maximal-existence proof remain paper proofs. Analytical exclusion is never labeled an empty computed layer.",
+      "mathematical_justification": "Clean-start Hall descent proves R>=d or R>=2d. Centering an integral period potential gives a necessary integer witness. The sharp Regime 3 arithmetic lower bound meets alternating halves.",
+      "priority": "major",
+      "status": "deductive_and_executed_partial_formalization"
+    },
+    {
+      "acceptance_criteria": [
+        "Sign-checked radical bounds",
+        "Parity and time-eight exclusion of 66",
+        "Explicit d=1–3 witnesses and closure",
+        "Short-coverage mutation rejected"
+      ],
+      "evidence": [
+        "MATHEMATICAL_PROOFS.md",
+        "WITNESS_72_43.json",
+        "EMPTY_LAYER_66_38.json",
+        "MINIMUM_EXCLUSIONS.json",
+        "logs/z3_receipt.json"
+      ],
+      "executed_verification": "R4 analytic bound, complete smaller-pair ledger, independent 66/38 coverage check, Z3 finite time-eight split, all six labeled cycle replays, and mutated 72 block rejected.",
+      "id": "16A-05",
+      "limitations": "The general real-to-radical proof and circular coverage sufficiency are deductive. Regime 4 minima for d>=4 and threshold uniqueness remain open.",
+      "mathematical_justification": "M6 yields an AM–GM lower bound. Only q=38 at n=66 survives the parity partition for three-step revocation, and it fails by time eight. Sliding blocks give independent coverage for all four multistep words.",
+      "priority": "major",
+      "status": "deductive_and_executed_partial_formalization"
+    },
+    {
+      "acceptance_criteria": [
+        "AttainsValue on full-length reachable histories",
+        "Reachability maintained in forcing and padding",
+        "Independent unpruned belief recursion and chronologically budgeted traces",
+        "Test silent, premature, crossover and X07–X08"
+      ],
+      "evidence": [
+        "CLAIM_MANIFEST.json",
+        "reactive.py",
+        "RESULTS.json",
+        "COUNTEREXAMPLES.json",
+        "logs/tests.log"
+      ],
+      "executed_verification": "Full theorem13g compiled. 858 belief/optimal-policy/trace comparisons. Both crossover boundaries, unsafe and unreachable controls, 100-step values 1/2/3/33.",
+      "id": "16A-06",
+      "limitations": "Deterministic binary game, k>=2 and N>=1 in Lean. The executable extends the trivial N=0 convention. The source-level original Campaign F replay is separate.",
+      "mathematical_justification": "The proof preserves the actual forcing play separately from the alternate hidden actions that force a reset. The upper proof bounds P+Z and P+u by a+fp and u by Z+fn.",
+      "priority": "critical",
+      "status": "qualified_within_stated_game"
+    },
+    {
+      "acceptance_criteria": [
+        "Realize telescoping domain groups",
+        "Evaluate actual prefix installations with matching",
+        "Verify j=0 and edge-by-edge final identities",
+        "Document strong coNP and parameter scope"
+      ],
+      "evidence": [
+        "MATHEMATICAL_PROOFS.md",
+        "renewal.py",
+        "GRAPH_CUTOFFS.json",
+        "CLAIM_MANIFEST.json"
+      ],
+      "executed_verification": "11 ordered graph fixtures, complete cutoff tables with independent matching, prefix-bucket mutation and Lean arithmetic for the terminal identity.",
+      "id": "16A-07",
+      "limitations": "Full graph realization and complexity reduction are deductive. No general positive-budget synthesis classification.",
+      "mathematical_justification": "Earlier cutoff zero is at most q-2. The terminal zero cutoff equals q, so a violated plan corresponds to a size-b independent set.",
+      "priority": "major",
+      "status": "deductive_and_executed_partial_formalization"
+    },
+    {
+      "acceptance_criteria": [
+        "Separate explicit prices and binary runs",
+        "Implement maximal free decision and reachable triples",
+        "Return an attaining cap-optimal selection with exact cost",
+        "Encode reuse D, r and positive weights"
+      ],
+      "evidence": [
+        "MATHEMATICAL_PROOFS.md",
+        "renewal.py",
+        "RESULTS.json",
+        "CLAIM_MANIFEST.json"
+      ],
+      "executed_verification": "96 direct-cap/free-action comparisons, prices below/at/above 10^18, two small compact and two huge compact cases, and reuse saturation/zero-weight controls.",
+      "id": "16A-08",
+      "limitations": "A2 final cutoff arithmetic is compiled. DP reachability, cap equivalence and encoded reduction remain deductive. The compact reference scans subsets while leaving binary multiplicities compressed.",
+      "mathematical_justification": "Zero-cost monotonicity and common cap truncation are exact. Encoding size determines whether the explicit triple DP is polynomial.",
+      "priority": "major",
+      "status": "deductive_and_executed_partial_formalization"
+    },
+    {
+      "acceptance_criteria": [
+        "Keep quantified cutoff matrices distinct",
+        "Derive paid action cost per time",
+        "Verify 2 vs M+2, scaling and zero denominator",
+        "Reproduce 56/66 at q=6, q=4 negative"
+      ],
+      "evidence": [
+        "MATHEMATICAL_PROOFS.md",
+        "renewal.py",
+        "RESULTS.json",
+        "logs/z3_receipt.json",
+        "CLAIM_MANIFEST.json"
+      ],
+      "executed_verification": "Finite explicit schedule enumeration and paid event matrices. Z3 action-linked bounds and attainments with ordered common/individual quantifiers. Lean domain-count lower bounds and attaining counts.",
+      "id": "16A-09",
+      "limitations": "The mathematical bridge from time-indexed lane actions to common count thresholds is deductive and finite SMT checked, with no all-system correspondence claim.",
+      "mathematical_justification": "The large domain forces two cheap renewals. A common cutoff also forces one paid expensive lane because the two-lane domain can be excluded.",
+      "priority": "major",
+      "status": "deductive_and_executed_partial_formalization"
+    },
+    {
+      "acceptance_criteria": [
+        "Explicit fields, schedules and verifier hypotheses",
+        "Independent finite fiber, projection and MAP checks",
+        "Restore feedback windows in sidecar",
+        "Mechanize rank and Shannon ingredients"
+      ],
+      "evidence": [
+        "MATHEMATICAL_PROOFS.md",
+        "information.py",
+        "HISTORICAL_EXTRACT.json",
+        "RESULTS.json",
+        "logs/tests.log"
+      ],
+      "executed_verification": "Prime-field RREF with source-fiber enumeration, all five archived U1a witnesses, X13 exact feedback triple, non-field and deadline negative controls, exact MAP and bounded logarithm residuals.",
+      "id": "16A-10",
+      "limitations": "General time-gated multi-action strategies and extension fields are outside this implementation. T7, quotient and Shannon arguments remain deductive. No Lean affine, projection or entropy theorem.",
+      "mathematical_justification": "Linear posterior certainty uses compatible deadline assignments. Guessing uses actual timing and response alphabets. Nonadaptive Shannon gap and MAP remain distinct.",
+      "priority": "major",
+      "status": "partially_qualified"
+    },
+    {
+      "acceptance_criteria": [
+        "Distinguish lane, complete-site and representative policies",
+        "Check admitted outages and compromise pairs including self-pairs",
+        "Reproduce X15 and extra mobile capture"
+      ],
+      "evidence": [
+        "MATHEMATICAL_PROOFS.md",
+        "quorums_and_transfer.py",
+        "RESULTS.json",
+        "CLAIM_MANIFEST.json"
+      ],
+      "executed_verification": "Five lane-level site fixtures, stored failing intersections, and compiled canonical pair/triple equivalences.",
+      "id": "16A-11",
+      "limitations": "Threshold specialization and exact six-site combinatorics are deductive with finite checks. No delivery, consensus or cross-epoch conclusion.",
+      "mathematical_justification": "The least available policy is the upward closure of outage complements. Checking pair/triple non-cover is equivalent to safety and honest intersection for that policy.",
+      "priority": "major",
+      "status": "deductive_and_executed_partial_formalization"
+    },
+    {
+      "acceptance_criteria": [
+        "Validate supplied roots, windows, clock alignment and versions",
+        "Guard nonempty admitted histories and branch stock",
+        "Compare direct and inverse finite semantics",
+        "Publish remaining deployment assumptions and replay named historical fixtures"
+      ],
+      "evidence": [
+        "MATHEMATICAL_PROOFS.md",
+        "quorums_and_transfer.py",
+        "RESULTS.json",
+        "logs/tests.log"
+      ],
+      "executed_verification": "Root-map including noninjectivity and missing clauses, joint route/slot checks, empty family, zero-dwell, ambiguous tags, branch-local stock and sibling-spend rejection.",
+      "id": "16A-12",
+      "limitations": "No full reusable-version/authority-alternative or general complete-path adapter. Some historical transfer/price/signal fixtures remain documentary only. Hall and fractional LP arguments use external results. No model-to-deployment refinement or complete Lean wrapper.",
+      "mathematical_justification": "Residual clause containment is checked over priors. Fixed complete routes reduce to earliest deadlines and minimal supplier obligations. Same-stage reports only use admitted aligned histories.",
+      "priority": "major",
+      "status": "partially_qualified"
+    },
+    {
+      "acceptance_criteria": [
+        "Versioned comparison outcomes, source and log hashes",
+        "Strict solver exit and full ordered verdicts",
+        "Separate independent and historical replay status",
+        "Preserve F, A and interim E evidence gaps"
+      ],
+      "evidence": [
+        "HISTORICAL_EXTRACT.json",
+        "RESULTS.json",
+        "SHA256SUMS.txt",
+        "logs/z3_receipt.json",
+        "logs/lean_receipt.json"
+      ],
+      "executed_verification": "Both historical document digests verified locally. Two clean deterministic optimized replays. Actual malformed SMT then sat rejected, stale Lean log rejected, tampered/missing source and unmapped claim mutants rejected.",
+      "id": "16A-13",
+      "limitations": "196709 remains reported pending original source and execution receipts. F's 2950 and A's 164 remain outstanding. The 59 interim E discrepancies are reported; full interim source traces were unavailable.",
+      "mathematical_justification": "An arithmetic reconciliation fixes report scope without authenticating original execution. Receipt validation requires source digest, exit, command and output hashes.",
+      "priority": "major",
+      "status": "qualified_successor_ledger_with_open_provenance"
+    },
+    {
+      "acceptance_criteria": [
+        "Map every Phase 16A Part II entry",
+        "Write manuscript errata and evidence classes",
+        "Preserve attributed historical and formal scopes",
+        "Reject unqualified claims"
+      ],
+      "evidence": [
+        "THEOREM_STATUS.json",
+        "MANUSCRIPT_CORRECTIONS.md",
+        "FINAL_QUALIFICATION_REPORT.md",
+        "CLAIM_MANIFEST.json"
+      ],
+      "executed_verification": "Complete 32-row matrix, proposed manuscript changes, source and type manifest, and scoped claim mutation checks.",
+      "id": "16A-14",
+      "limitations": "External priority review and original replay provenance remain open. Proposed manuscript changes require author incorporation and review.",
+      "mathematical_justification": "Explicit scope and attribution are part of the claim. Proof, executable evidence, original-source replay and external deployment assurance have different premises.",
+      "priority": "major",
+      "status": "scientific_consolidation_delivered"
+    }
+  ],
+  "phase": "16B"
+}

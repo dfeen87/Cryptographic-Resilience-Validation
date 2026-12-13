@@ -1,0 +1,703 @@
+{
+  "all_audited_declarations": {
+    "Phase16B.accounted_step": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.accounted_step (k A mu phi : Nat) (hk : 2 \u2264 k) (hAk : k \u2264 A) (h : List Bool) (u a fn fp : Nat) (y : Bool)\n  (x fneg fpos : Nat) (hd : x \u2264 1) (hY : Phase16B.signalValue y + fneg = x + fpos) (ha : a + x \u2264 A)\n  (hfn : fn + fneg \u2264 mu) (hfp : fp + fpos \u2264 phi) (hi : Phase16B.Accounted k A mu phi h u a fn fp) :\n  Phase16B.Accounted k A mu phi (y :: h) ((if (h != [] && Phase16B.reactivePi k A mu phi h) = true then 0 else u) + x)\n    (a + x) (fn + fneg) (fp + fpos)"
+    },
+    "Phase16B.avail_downward_closed": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.avail_downward_closed (n : Nat) (s : Nat \u2192 Nat) (S w' w : Nat) (hw_lt : w' \u2264 w) (hw_n : w \u2264 n)\n  (hw_avail : w + 1 \u2264 S) (hmatch : Phase16B.matchLe (n - w) (fun j => s j - w) (S - w)) :\n  Phase16B.matchLe (n - w') (fun j => s j - w') (S - w')"
+    },
+    "Phase16B.canonical_intersection_iff": {
+      "axioms": [],
+      "type": "Phase16B.canonical_intersection_iff {Lane : Type} (outages : (Lane \u2192 Prop) \u2192 Prop) (F : Lane \u2192 Prop) :\n  (\u2200 (Q Q' : Lane \u2192 Prop),\n      Phase16B.canonicalQuorum outages Q \u2192 Phase16B.canonicalQuorum outages Q' \u2192 \u2203 x, Q x \u2227 Q' x \u2227 \u00acF x) \u2194\n    \u2200 (U U' : Lane \u2192 Prop), outages U \u2192 outages U' \u2192 \u2203 x, \u00acU x \u2227 \u00acU' x \u2227 \u00acF x"
+    },
+    "Phase16B.canonical_safety_iff": {
+      "axioms": [],
+      "type": "Phase16B.canonical_safety_iff {Lane : Type} (outages : (Lane \u2192 Prop) \u2192 Prop) (F : Lane \u2192 Prop) :\n  (\u2200 (Q : Lane \u2192 Prop), Phase16B.canonicalQuorum outages Q \u2192 \u2203 x, Q x \u2227 \u00acF x) \u2194\n    \u2200 (U : Lane \u2192 Prop), outages U \u2192 \u2203 x, \u00acU x \u2227 \u00acF x"
+    },
+    "Phase16B.capS_matchLe_iff": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.capS_matchLe_iff (bound K : Nat) (s : Nat \u2192 Nat) (B : Nat) (hBK : B < K) :\n  Phase16B.matchLe bound s B \u2194 Phase16B.matchLe bound (Phase16B.capS K s) B"
+    },
+    "Phase16B.clip_advance": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.clip_advance (cap age : Nat) : min cap (min cap age + 1) = min cap (age + 1)"
+    },
+    "Phase16B.cstatic_ge_iff": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.cstatic_ge_iff (N k target : Nat) (hk : 2 \u2264 k) (hN : 1 \u2264 N) :\n  target \u2264 (N - 1) / (k - 1) \u2194 (k - 1) * target + 1 \u2264 N"
+    },
+    "Phase16B.exists_max_legal_batch": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.exists_max_legal_batch (n : Nat) (overlap : Bool) (R S : Nat) (s : Nat \u2192 Nat)\n  (hex : \u2203 w, Phase16B.legalBatch n overlap R S s w) : \u2203 w_star, Phase16B.isMaxLegal n overlap R S s w_star"
+    },
+    "Phase16B.finite_word_simulation": {
+      "axioms": [],
+      "type": "Phase16B.finite_word_simulation {State Action : Type} (le : State \u2192 State \u2192 Prop) (step : State \u2192 Action \u2192 State \u2192 Prop)\n  (simulate : \u2200 (s t : State) (a : Action) (t' : State), le s t \u2192 step t a t' \u2192 \u2203 s', step s a s' \u2227 le s' t')\n  {word : List Action} {t t' : State} (path : Phase16B.Follows step t word t') (s : State) :\n  le s t \u2192 \u2203 s', Phase16B.Follows step s word s' \u2227 le s' t'"
+    },
+    "Phase16B.follows_append": {
+      "axioms": [],
+      "type": "Phase16B.follows_append {State Action : Type} {step : State \u2192 Action \u2192 State \u2192 Prop} {first middle last : State}\n  {left right : List Action} (a : Phase16B.Follows step first left middle)\n  (b : Phase16B.Follows step middle right last) : Phase16B.Follows step first (left ++ right) last"
+    },
+    "Phase16B.gap_async_lower": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.gap_async_lower (M x y z : Nat) (outsideLarge : 2 \u2264 x + y) : 2 \u2264 Phase16B.gapCost M x y z"
+    },
+    "Phase16B.gap_attaining_counts": {
+      "axioms": [
+        "propext"
+      ],
+      "type": "Phase16B.gap_attaining_counts (M : Nat) :\n  2 \u2264 2 + 0 \u2227 Phase16B.gapCost M 2 0 0 = 2 \u2227 Phase16B.gapFeasible 2 1 1 1 \u2227 Phase16B.gapCost M 1 1 1 = M + 2"
+    },
+    "Phase16B.gap_common_lower": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.gap_common_lower (M x y z required : Nat) (hy : y \u2264 1) (hRequired : 2 \u2264 required)\n  (hCommon : Phase16B.gapFeasible required x y z) : M + 2 \u2264 Phase16B.gapCost M x y z"
+    },
+    "Phase16B.greedy_dominates_horizon_tv": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.greedy_dominates_horizon_tv (n : Nat) (overlap : Bool) (R S s0 wG wA : Nat \u2192 Nat) (sG sA : Nat \u2192 Nat \u2192 Nat)\n  (hsG0 : sG 0 = s0) (hsA0 : sA 0 = s0) (hstepG : \u2200 (t : Nat), sG (t + 1) = Phase16B.nextS n (sG t) (wG t))\n  (hstepA : \u2200 (t : Nat), sA (t + 1) = Phase16B.nextS n (sA t) (wA t))\n  (hmaxG : \u2200 (t : Nat), Phase16B.isMaxLegal n overlap (R t) (S t) (sG t) (wG t))\n  (hlegA : \u2200 (t : Nat), Phase16B.legalBatch n overlap (R t) (S t) (sA t) (wA t)) (t : Nat) :\n  wA t \u2264 wG t \u2227 \u2200 (j : Nat), sG t j \u2264 sA t j"
+    },
+    "Phase16B.greedy_dominates_step_tv": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.greedy_dominates_step_tv (n : Nat) (overlap : Bool) (R_t S_t : Nat) (sG sA : Nat \u2192 Nat) (wG wA : Nat)\n  (hdom : \u2200 (j : Nat), sG j \u2264 sA j) (hmax : Phase16B.isMaxLegal n overlap R_t S_t sG wG)\n  (hA : Phase16B.legalBatch n overlap R_t S_t sA wA) :\n  wA \u2264 wG \u2227 \u2200 (j : Nat), Phase16B.nextS n sG wG j \u2264 Phase16B.nextS n sA wA j"
+    },
+    "Phase16B.greedy_fails_d2_witness": {
+      "axioms": [],
+      "type": "Phase16B.greedy_fails_d2_witness :\n  let n := 16;\n  let q := 4;\n  let b := 1;\n  let a := 1;\n  let S := n - q - b - a;\n  let w0Greedy := S - 1;\n  n - w0Greedy - b - a - 2 < q \u2227 8 + 8 = n \u2227 8 + 2 \u2264 S"
+    },
+    "Phase16B.idle_extension": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.idle_extension (pi : Phase16B.CausalPolicy) (A mu phi : Nat) (h : List Bool) (u a fn fp : Nat)\n  (hr : Phase16B.Reachable pi A mu phi h u a fn fp) (extra : Nat) :\n  \u2203 full, Phase16B.Play pi (h.length + extra) A mu phi full \u2227 Phase16B.totalResets pi h \u2264 Phase16B.totalResets pi full"
+    },
+    "Phase16B.indep_set_realizable_step_refresh": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.indep_set_realizable_step_refresh {eC : Nat} (N ePrev eCur : Nat) (heP : ePrev \u2264 1) (_heC : eCur \u2264 1)\n  (hN : 1 \u2264 N) : 3 \u2264 4 + eC - ePrev \u2227 4 * (N - 1) \u2264 4 * N"
+    },
+    "Phase16B.indep_set_reduction_exact": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.indep_set_reduction_exact (m b N hitsOutsideB : Nat) (hbm : b \u2264 m) (hN : 1 \u2264 N) :\n  let db := 4 * b * N;\n  let q := 4 * m * N - 4 * (m - b) + 3;\n  let mobBound := 4 * (m - b) * (N - 1) + 2 + hitsOutsideB;\n  db + mobBound \u2265 q \u2194 1 \u2264 hitsOutsideB"
+    },
+    "Phase16B.legalBatchDec_eq_true_iff": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.legalBatchDec_eq_true_iff (n : Nat) (overlap : Bool) (R S : Nat) (s : Nat \u2192 Nat) (w : Nat) :\n  Phase16B.legalBatchDec n overlap R S s w = true \u2194 Phase16B.legalBatch n overlap R S s w"
+    },
+    "Phase16B.legalBatch_mono_state": {
+      "axioms": [],
+      "type": "Phase16B.legalBatch_mono_state (n : Nat) (overlap : Bool) (R S : Nat) (s1 s2 : Nat \u2192 Nat) (w : Nat)\n  (hs : \u2200 (j : Nat), s1 j \u2264 s2 j) : Phase16B.legalBatch n overlap R S s2 w \u2192 Phase16B.legalBatch n overlap R S s1 w"
+    },
+    "Phase16B.mLim_eq_true_iff": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.mLim_eq_true_iff (b bound : Nat) (f : Nat \u2192 Nat) :\n  (decide (bound \u2264 b) || (List.range (b + 2)).any fun j => decide (1 \u2264 j) && decide (f j + (j - 1) \u2264 b)) = true \u2194\n    Phase16B.matchLe bound f b"
+    },
+    "Phase16B.matchLe_mono_state": {
+      "axioms": [],
+      "type": "Phase16B.matchLe_mono_state (bound1 bound2 : Nat) (s1 s2 : Nat \u2192 Nat) (B : Nat) (hb : bound1 \u2264 bound2)\n  (hs : \u2200 (j : Nat), s1 j \u2264 s2 j) : Phase16B.matchLe bound2 s2 B \u2192 Phase16B.matchLe bound1 s1 B"
+    },
+    "Phase16B.maxLegalSearch_spec": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.maxLegalSearch_spec (n : Nat) (overlap : Bool) (R S : Nat) (s : Nat \u2192 Nat) (m : Nat) :\n  (\u2200 (w_star : Nat),\n      Phase16B.maxLegalSearch n overlap R S s m = some w_star \u2192\n        w_star \u2264 m \u2227\n          Phase16B.legalBatch n overlap R S s w_star \u2227\n            \u2200 (w : Nat), w \u2264 m \u2192 Phase16B.legalBatch n overlap R S s w \u2192 w \u2264 w_star) \u2227\n    (Phase16B.maxLegalSearch n overlap R S s m = none \u2192 \u2200 (w : Nat), w \u2264 m \u2192 \u00acPhase16B.legalBatch n overlap R S s w)"
+    },
+    "Phase16B.modulo_no_wrap_collision": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.modulo_no_wrap_collision (n i j : Nat) (hij : i \u2264 j) (span : j - i < n) (collision : i % n = j % n) : i = j"
+    },
+    "Phase16B.multistep_r3_overlap_family_valid": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.multistep_r3_overlap_family_valid (d : Nat) (hd : 1 \u2264 d) :\n  let n := 6 * d + 8;\n  let q := 2 * d + 2;\n  let R := q - 2;\n  let S := n - q - 2;\n  let offTotal := 3 * d + 4;\n  R = 2 * d \u2227\n    S = 4 * d + 4 \u2227\n      2 * offTotal = n \u2227 \u2200 (m_out m_all : Nat), m_out \u2264 d \u2192 m_all \u2264 2 * d \u2192 m_all \u2264 R \u2227 offTotal + m_out \u2264 S"
+    },
+    "Phase16B.multistep_r3_revoc_family_valid": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.multistep_r3_revoc_family_valid (d : Nat) (hd : 1 \u2264 d) :\n  let n := 4 * d + 8;\n  let q := d + 2;\n  let R := q - 2;\n  let S := n - q - 2;\n  let W := 2 * d + 4;\n  R = d \u2227 S = 3 * d + 4 \u2227 2 * W = n \u2227 \u2200 (m_out : Nat), m_out \u2264 d \u2192 m_out \u2264 R \u2227 W + m_out \u2264 S"
+    },
+    "Phase16B.neverResetPi_safe_lt_k": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.neverResetPi_safe_lt_k (N k A mu phi : Nat) (hAk : A < k) :\n  Phase16B.PolicySafe Phase16B.neverResetPi N k A mu phi \u2227\n    \u2200 (h : List Bool), Phase16B.totalResets Phase16B.neverResetPi h = 0"
+    },
+    "Phase16B.nextS_monotone": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.nextS_monotone (n : Nat) (s1 s2 : Nat \u2192 Nat) (w1 w2 : Nat) (hs : \u2200 (j : Nat), s1 j \u2264 s2 j) (hw : w2 \u2264 w1)\n  (j : Nat) : Phase16B.nextS n s1 w1 j \u2264 Phase16B.nextS n s2 w2 j"
+    },
+    "Phase16B.one_layer_coverage": {
+      "axioms": [],
+      "type": "Phase16B.one_layer_coverage {State Action : Type} (le : State \u2192 State \u2192 Prop) (step : State \u2192 Action \u2192 State \u2192 Prop)\n  (trans : \u2200 {s t u : State}, le s t \u2192 le t u \u2192 le s u)\n  (simulate : \u2200 (s t : State) (a : Action) (t' : State), le s t \u2192 step t a t' \u2192 \u2203 s', step s a s' \u2227 le s' t')\n  (layer next reach : State \u2192 Prop) (covers : \u2200 (t : State), reach t \u2192 \u2203 s, layer s \u2227 le s t)\n  (retains : \u2200 (s : State) (a : Action) (s' : State), layer s \u2192 step s a s' \u2192 \u2203 u, next u \u2227 le u s') (t : State)\n  (a : Action) (t' : State) : reach t \u2192 step t a t' \u2192 \u2203 u, next u \u2227 le u t'"
+    },
+    "Phase16B.partition_n2_gadget_exact": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.partition_n2_gadget_exact (M bL sumIn : Nat) (hsum : sumIn \u2264 2 * M) :\n  let sumOut := 2 * M - sumIn;\n  let db := 2 * bL + sumIn;\n  let c0 := bL + 2 * M;\n  let c1 := M + 1;\n  let mobTau0 := c0 + c1;\n  let mobTau1 := bL + 2 * sumOut + c1;\n  let q := 3 * bL + 4 * M + 1;\n  db + mobTau0 \u2265 q \u2227 db + mobTau1 \u2265 q \u2194 sumIn = M"
+    },
+    "Phase16B.positive_price_sync_lb": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.positive_price_sync_lb (M tau : Nat) (hM : 1 \u2264 M) (ht1 : 1 \u2264 tau) (ht3 : tau \u2264 3)\n  (hcover : min 2 tau + min 1 tau + min 3 tau \u2265 2 + tau) :\n  let cheapAvail := min 2 tau + min 1 tau;\n  let cheapTaken := min (2 + tau) cheapAvail;\n  let expTaken := 2 + tau - cheapTaken;\n  cheapTaken + M * expTaken \u2265 M + 2"
+    },
+    "Phase16B.reactivePi_budget": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.reactivePi_budget (N k A mu phi : Nat) (hk : 2 \u2264 k) (hmu : mu \u2264 k - 2) (h : List Bool) :\n  h.length \u2264 N \u2192 Phase16B.totalResets (Phase16B.reactivePi k A mu phi) h \u2264 1 + (A + phi - k) / (k - 1 - mu)"
+    },
+    "Phase16B.reactivePi_budget_inv": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.reactivePi_budget_inv (r p : Nat) (h : List Bool) :\n  let s := Phase16B.epochTrace r p h;\n  r * s.resets \u2264 s.prior \u2227 (0 < s.resets \u2192 r * (s.resets - 1) \u2264 p)"
+    },
+    "Phase16B.reactivePi_safe": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.reactivePi_safe (N k A mu phi : Nat) (hk : 2 \u2264 k) (hAk : k \u2264 A) :\n  Phase16B.PolicySafe (Phase16B.reactivePi k A mu phi) N k A mu phi"
+    },
+    "Phase16B.reactive_exact_optimality_all_horizons": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.reactive_exact_optimality_all_horizons (N k A mu phi : Nat) (hk : 2 \u2264 k) (hN : 1 \u2264 N) (hAk : k \u2264 A)\n  (hmu : mu \u2264 k - 2) :\n  let cStatic := (N - 1) / (k - 1);\n  let jCap := 1 + (A + phi - k) / (k - 1 - mu);\n  let opt := min cStatic jCap;\n  (\u2203 pi, Phase16B.PolicySafe pi N k A mu phi \u2227 \u2200 (h : List Bool), h.length \u2264 N \u2192 Phase16B.totalResets pi h \u2264 opt) \u2227\n    \u2200 (pi : Phase16B.CausalPolicy),\n      Phase16B.PolicySafe pi N k A mu phi \u2192 \u2203 h, Phase16B.Play pi N A mu phi h \u2227 opt \u2264 Phase16B.totalResets pi h"
+    },
+    "Phase16B.reactive_forcing_lower_bound": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.reactive_forcing_lower_bound (pi : Phase16B.CausalPolicy) (N k A mu phi : Nat) (hk : 2 \u2264 k) (hN : 1 \u2264 N)\n  (hAk : k \u2264 A) (hmu : mu \u2264 k - 2) :\n  let cStatic := (N - 1) / (k - 1);\n  let jCap := 1 + (A + phi - k) / (k - 1 - mu);\n  let target := min cStatic jCap;\n  \u2203 h,\n    (h.length \u2264 N \u2227 target \u2264 Phase16B.totalResets pi h \u2227 \u2203 u a fn fp, Phase16B.Reachable pi A mu phi h u a fn fp) \u2228\n      h.length < N \u2227\n        h \u2260 [] \u2227\n          pi h = false \u2227 \u2203 a fn fp, Phase16B.Reachable pi A mu phi h (k - 1) a fn fp \u2227 a + 1 \u2264 A \u2227 fn \u2264 mu \u2227 fp \u2264 phi"
+    },
+    "Phase16B.repeated_word_survival": {
+      "axioms": [],
+      "type": "Phase16B.repeated_word_survival {State Action : Type} (le : State \u2192 State \u2192 Prop) (step : State \u2192 Action \u2192 State \u2192 Prop)\n  (refl : \u2200 (s : State), le s s) (trans : \u2200 {s t u : State}, le s t \u2192 le t u \u2192 le s u)\n  (simulate : \u2200 (s t : State) (a : Action) (t' : State), le s t \u2192 step t a t' \u2192 \u2203 s', step s a s' \u2227 le s' t')\n  (start stop : State) (word : List Action) (witness : Phase16B.Follows step start word stop) (closure : le stop start)\n  (n : Nat) : \u2203 next, Phase16B.Follows step start (Phase16B.repeatWord word n) next \u2227 le next start"
+    },
+    "Phase16B.reset_count_step": {
+      "axioms": [
+        "propext"
+      ],
+      "type": "Phase16B.reset_count_step (pi : Phase16B.CausalPolicy) (h : List Bool) (y : Bool) :\n  Phase16B.totalResets pi (y :: h) = (if Phase16B.paidReset pi h = true then 1 else 0) + Phase16B.totalResets pi h"
+    },
+    "Phase16B.runRoundAux_fail_trace": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.runRoundAux_fail_trace (pi : Phase16B.CausalPolicy) (A mu phi k r rem idx : Nat) (hist : List Bool)\n  (u a fn fp : Nat) (hk : 2 \u2264 k) (hreach : Phase16B.Reachable pi A mu phi hist u a fn fp)\n  (hfail : (Phase16B.runRoundAux pi r rem idx hist).fst = false) (hstart : idx = 0 \u2192 hist = [] \u2228 pi hist = true)\n  (hmid : 0 < idx \u2192 hist \u2260 [] \u2227 pi hist = false) (hrem_u : idx = 0 \u2192 rem + 0 = k - 1)\n  (hrem_u_pos : 0 < idx \u2192 u + rem = k - 1) (hrem_fn : if idx < r then fn = 0 \u2227 r - idx + mu = rem else fn + rem = mu)\n  (ha_bnd : a + rem + 1 \u2264 A) :\n  let hOut := (Phase16B.runRoundAux pi r rem idx hist).snd.fst;\n  hOut \u2260 [] \u2227 pi hOut = false \u2227 \u2203 a' fn', Phase16B.Reachable pi A mu phi hOut (k - 1) a' fn' fp \u2227 a' + 1 \u2264 A \u2227 fn' \u2264 mu"
+    },
+    "Phase16B.runRoundAux_ok_trace": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.runRoundAux_ok_trace (pi : Phase16B.CausalPolicy) (A mu phi r rem idx : Nat) (hist : List Bool)\n  (hreach :\n    \u2203 u,\n      Phase16B.Reachable pi A mu phi hist u (Phase16B.countTrue hist - min (Phase16B.countTrue hist) phi) 0\n        (min (Phase16B.countTrue hist) phi))\n  (hbud : Phase16B.countTrue hist + (r - idx) \u2264 A + phi) :\n  let res := Phase16B.runRoundAux pi r rem idx hist;\n  \u2203 u,\n    Phase16B.Reachable pi A mu phi res.snd.fst u\n      (Phase16B.countTrue res.snd.fst - min (Phase16B.countTrue res.snd.fst) phi) 0\n      (min (Phase16B.countTrue res.snd.fst) phi)"
+    },
+    "Phase16B.runRoundAux_props": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.runRoundAux_props (pi : Phase16B.CausalPolicy) (r rem idx : Nat) (hist : List Bool) :\n  let res := Phase16B.runRoundAux pi r rem idx hist;\n  hist.length \u2264 res.snd.fst.length \u2227\n    res.snd.fst.length \u2264 hist.length + rem \u2227\n      res.snd.snd \u2264 r - idx \u2227\n        Phase16B.countTrue res.snd.fst = Phase16B.countTrue hist + res.snd.snd \u2227\n          (res.fst = true \u2192 res.snd.fst \u2260 [] \u2227 pi res.snd.fst = true) \u2227\n            Phase16B.totalResets pi hist \u2264 Phase16B.totalResets pi res.snd.fst \u2227\n              (hist \u2260 [] \u2192\n                pi hist = true \u2192 0 < rem \u2192 Phase16B.totalResets pi hist + 1 \u2264 Phase16B.totalResets pi res.snd.fst)"
+    },
+    "Phase16B.same_width_tail_simulation": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.same_width_tail_simulation (s t : Nat \u2192 Nat) (w j : Nat) (hle : \u2200 (k : Nat), s k \u2264 t k) : s j - w \u2264 t j - w"
+    },
+    "Phase16B.silent_attains": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.silent_attains (N k A mu phi : Nat) (hk : 2 \u2264 k) (hA : k \u2264 A) (hm : k - 1 \u2264 mu) :\n  Phase16B.AttainsValue N k A mu phi ((N - 1) / (k - 1))"
+    },
+    "Phase16B.silent_bound": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.silent_bound (pi : Phase16B.CausalPolicy) (N k A mu phi : Nat) (hk : 2 \u2264 k) (hA : k \u2264 A) (hm : k - 1 \u2264 mu)\n  (safe : Phase16B.PolicySafe pi N k A mu phi) (t : Nat) (ht : t \u2264 N) :\n  Phase16B.silentStreak pi t \u2264 k - 1 \u2227\n    Phase16B.Reachable pi A mu phi (List.replicate t false) (Phase16B.silentStreak pi t) (Phase16B.silentStreak pi t)\n      (Phase16B.silentStreak pi t) 0"
+    },
+    "Phase16B.silent_idle": {
+      "axioms": [
+        "propext"
+      ],
+      "type": "Phase16B.silent_idle (pi : Phase16B.CausalPolicy) (A mu phi t : Nat) :\n  Phase16B.Reachable pi A mu phi (List.replicate t false) 0 0 0 0"
+    },
+    "Phase16B.silent_length": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.silent_length (pi : Phase16B.CausalPolicy) (k t : Nat)\n  (bound : \u2200 (i : Nat), i \u2264 t \u2192 Phase16B.silentStreak pi i \u2264 k - 1) :\n  t \u2264 Phase16B.totalResets pi (List.replicate t false) * (k - 1) + Phase16B.silentStreak pi t"
+    },
+    "Phase16B.simRounds_spec": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.simRounds_spec (pi : Phase16B.CausalPolicy) (N k A mu phi target rem done : Nat) (hist : List Bool)\n  (hk : 2 \u2264 k) (hAk : k \u2264 A) (hmu : mu \u2264 k - 2) (htarg : target \u2264 1 + (A + phi - k) / (k - 1 - mu))\n  (hN_fit : (k - 1) * target < N) (hdone_eq : done + rem = target) (hlen : hist.length \u2264 (k - 1) * done)\n  (hcnt : Phase16B.countTrue hist \u2264 done * (k - 1 - mu))\n  (hreset_cnt : done = 0 \u2227 hist = [] \u2228 0 < done \u2227 hist \u2260 [] \u2227 pi hist = true \u2227 done - 1 \u2264 Phase16B.totalResets pi hist)\n  (hreach :\n    \u2203 u,\n      Phase16B.Reachable pi A mu phi hist u (Phase16B.countTrue hist - min (Phase16B.countTrue hist) phi) 0\n        (min (Phase16B.countTrue hist) phi)) :\n  let out := Phase16B.simRounds pi k (k - 1 - mu) rem hist;\n  (out.fst = true \u2192\n      out.snd.length \u2264 (k - 1) * target \u2227\n        (target = 0 \u2227 out.snd = [] \u2228\n            0 < target \u2227 out.snd \u2260 [] \u2227 pi out.snd = true \u2227 target - 1 \u2264 Phase16B.totalResets pi out.snd) \u2227\n          \u2203 u,\n            Phase16B.Reachable pi A mu phi out.snd u (Phase16B.countTrue out.snd - min (Phase16B.countTrue out.snd) phi)\n              0 (min (Phase16B.countTrue out.snd) phi)) \u2227\n    (out.fst = false \u2192\n      out.snd.length < N \u2227\n        out.snd \u2260 [] \u2227\n          pi out.snd = false \u2227\n            \u2203 a fn fp, Phase16B.Reachable pi A mu phi out.snd (k - 1) a fn fp \u2227 a + 1 \u2264 A \u2227 fn \u2264 mu \u2227 fp \u2264 phi)"
+    },
+    "Phase16B.staticPi_budget": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.staticPi_budget (N k : Nat) (hk : 2 \u2264 k) (h : List Bool) :\n  h.length \u2264 N \u2192 Phase16B.totalResets (Phase16B.staticPi k) h \u2264 (N - 1) / (k - 1)"
+    },
+    "Phase16B.staticPi_safe": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.staticPi_safe (N k A mu phi : Nat) (hk : 2 \u2264 k) : Phase16B.PolicySafe (Phase16B.staticPi k) N k A mu phi"
+    },
+    "Phase16B.staticPi_step_aux": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.staticPi_step_aux (L m : Nat) (hm : 0 < m) (hL : 0 < L) :\n  (L % m = 0 \u2192 (L - 1) % m + 1 = m \u2227 1 + (L - 1) / m = L / m) \u2227\n    (L % m \u2260 0 \u2192 (L - 1) % m + 1 = L % m \u2227 (L - 1) % m + 1 < m \u2227 (L - 1) / m = L / m)"
+    },
+    "Phase16B.static_age_step": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.static_age_step (k : Nat) (h : List Bool) (signal : Bool) (hk : 2 \u2264 k) :\n  (if (h != [] && Phase16B.staticPi k h) = true then 0 else Phase16B.staticAge k h) + 1 =\n    Phase16B.staticAge k (signal :: h)"
+    },
+    "Phase16B.stepAges_ge_one": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.stepAges_ge_one (ages : List Nat) (w y : Nat) : y \u2208 Phase16B.stepAges ages w \u2192 1 \u2264 y"
+    },
+    "Phase16B.stepAges_isDesc": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.stepAges_isDesc (ages : List Nat) (w : Nat) (hdesc : Phase16B.IsDesc ages) :\n  Phase16B.IsDesc (Phase16B.stepAges ages w)"
+    },
+    "Phase16B.stepAges_length": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.stepAges_length (ages : List Nat) (w : Nat) (hw : w \u2264 ages.length) :\n  (Phase16B.stepAges ages w).length = ages.length"
+    },
+    "Phase16B.strict_tail_index": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.strict_tail_index (ages : List Nat) (j : Nat) :\n  Phase16B.sufCount ages (j + 1) = (List.filter (fun age => decide (j < age)) ages).length"
+    },
+    "Phase16B.sufCount_antitone": {
+      "axioms": [
+        "propext"
+      ],
+      "type": "Phase16B.sufCount_antitone (ages : List Nat) {j1 j2 : Nat} (hle : j1 \u2264 j2) :\n  Phase16B.sufCount ages j2 \u2264 Phase16B.sufCount ages j1"
+    },
+    "Phase16B.sufCount_append": {
+      "axioms": [
+        "propext"
+      ],
+      "type": "Phase16B.sufCount_append (xs ys : List Nat) (j : Nat) :\n  Phase16B.sufCount (xs ++ ys) j = Phase16B.sufCount xs j + Phase16B.sufCount ys j"
+    },
+    "Phase16B.sufCount_drop_eq": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.sufCount_drop_eq (ages : List Nat) (w j : Nat) (hdesc : Phase16B.IsDesc ages) :\n  Phase16B.sufCount (List.drop w ages) j = Phase16B.sufCount ages j - w"
+    },
+    "Phase16B.sufCount_le_length": {
+      "axioms": [
+        "propext"
+      ],
+      "type": "Phase16B.sufCount_le_length (ages : List Nat) (j : Nat) : Phase16B.sufCount ages j \u2264 ages.length"
+    },
+    "Phase16B.sufCount_map_succ": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.sufCount_map_succ (xs : List Nat) (j : Nat) :\n  Phase16B.sufCount (List.map (fun x => x + 1) xs) (j + 1) = Phase16B.sufCount xs j"
+    },
+    "Phase16B.sufCount_stepAges_succ": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.sufCount_stepAges_succ (ages : List Nat) (w j : Nat) (hdesc : Phase16B.IsDesc ages) (hj : 1 \u2264 j) :\n  Phase16B.sufCount (Phase16B.stepAges ages w) (j + 1) = Phase16B.sufCount ages j - w"
+    },
+    "Phase16B.sufCount_zero_of_lt": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.sufCount_zero_of_lt {ages : List Nat} {j : Nat} (hdesc : Phase16B.IsDesc ages)\n  (hlt : \u2200 (x : Nat), x \u2208 ages \u2192 x < j) : Phase16B.sufCount ages j = 0"
+    },
+    "Phase16B.theorem13g": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.theorem13g (N k A mu phi : Nat) (hk : 2 \u2264 k) (hN : 1 \u2264 N) :\n  Phase16B.AttainsValue N k A mu phi (Phase16B.minimaxValue N k A mu phi)"
+    },
+    "Phase16B.thresholdPi_totalResets": {
+      "axioms": [
+        "propext"
+      ],
+      "type": "Phase16B.thresholdPi_totalResets (r p : Nat) (h : List Bool) :\n  Phase16B.totalResets (Phase16B.thresholdPi r p) h = (Phase16B.epochTrace r p h).resets"
+    },
+    "Phase16B.totalResets_cons_le": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.totalResets_cons_le (pi : Phase16B.CausalPolicy) (b : Bool) (hist : List Bool) :\n  Phase16B.totalResets pi hist \u2264 Phase16B.totalResets pi (b :: hist)"
+    },
+    "Phase16B.totalResets_cons_reset": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.totalResets_cons_reset (pi : Phase16B.CausalPolicy) (b : Bool) (hist : List Bool) (hne : hist \u2260 [])\n  (hpi : pi hist = true) : Phase16B.totalResets pi hist + 1 \u2264 Phase16B.totalResets pi (b :: hist)"
+    },
+    "Phase16B.unit_cost_nonoptimal_d1": {
+      "axioms": [],
+      "type": "Phase16B.unit_cost_nonoptimal_d1 : 5 + 4 + 4 > 4 + 4 + 4 \u2227 5 + 1 \u2264 6 \u2227 4 + 2 \u2264 6"
+    },
+    "Phase16B.zero_cutoff_final": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "type": "Phase16B.zero_cutoff_final (m b N : Nat) (hb : b \u2264 m) (hN : 1 \u2264 N) :\n  4 * b * N + 4 * (m - b) * (N - 1) + 1 + 2 = 4 * m * N - 4 * (m - b) + 3"
+    }
+  },
+  "audited_count": 69,
+  "claims": {
+    "A1_supplied_schedule": {
+      "declarations": {
+        "Phase16B.indep_set_realizable_step_refresh": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type": "Phase16B.indep_set_realizable_step_refresh {eC : Nat} (N ePrev eCur : Nat) (heP : ePrev \u2264 1) (_heC : eCur \u2264 1)\n  (hN : 1 \u2264 N) : 3 \u2264 4 + eC - ePrev \u2227 4 * (N - 1) \u2264 4 * N"
+        },
+        "Phase16B.indep_set_reduction_exact": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type": "Phase16B.indep_set_reduction_exact (m b N hitsOutsideB : Nat) (hbm : b \u2264 m) (hN : 1 \u2264 N) :\n  let db := 4 * b * N;\n  let q := 4 * m * N - 4 * (m - b) + 3;\n  let mobBound := 4 * (m - b) * (N - 1) + 2 + hitsOutsideB;\n  db + mobBound \u2265 q \u2194 1 \u2264 hitsOutsideB"
+        },
+        "Phase16B.zero_cutoff_final": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "type": "Phase16B.zero_cutoff_final (m b N : Nat) (hb : b \u2264 m) (hN : 1 \u2264 N) :\n  4 * b * N + 4 * (m - b) * (N - 1) + 1 + 2 = 4 * m * N - 4 * (m - b) + 3"
+        }
+      },
+      "scope": "Arithmetic only. Graph realization and complexity reduction are deductive",
+      "status": "auxiliary"
+    },
+    "A2_compact": {
+      "declarations": {
+        "Phase16B.partition_n2_gadget_exact": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type": "Phase16B.partition_n2_gadget_exact (M bL sumIn : Nat) (hsum : sumIn \u2264 2 * M) :\n  let sumOut := 2 * M - sumIn;\n  let db := 2 * bL + sumIn;\n  let c0 := bL + 2 * M;\n  let c1 := M + 1;\n  let mobTau0 := c0 + c1;\n  let mobTau1 := bL + 2 * sumOut + c1;\n  let q := 3 * bL + 4 * M + 1;\n  db + mobTau0 \u2265 q \u2227 db + mobTau1 \u2265 q \u2194 sumIn = M"
+        }
+      },
+      "scope": "Final-cutoff arithmetic. Encoding and complexity are deductive",
+      "status": "auxiliary"
+    },
+    "A4_price": {
+      "declarations": {
+        "Phase16B.gap_async_lower": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "type": "Phase16B.gap_async_lower (M x y z : Nat) (outsideLarge : 2 \u2264 x + y) : 2 \u2264 Phase16B.gapCost M x y z"
+        },
+        "Phase16B.gap_attaining_counts": {
+          "axioms": [
+            "propext"
+          ],
+          "type": "Phase16B.gap_attaining_counts (M : Nat) :\n  2 \u2264 2 + 0 \u2227 Phase16B.gapCost M 2 0 0 = 2 \u2227 Phase16B.gapFeasible 2 1 1 1 \u2227 Phase16B.gapCost M 1 1 1 = M + 2"
+        },
+        "Phase16B.gap_common_lower": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "type": "Phase16B.gap_common_lower (M x y z required : Nat) (hy : y \u2264 1) (hRequired : 2 \u2264 required)\n  (hCommon : Phase16B.gapFeasible required x y z) : M + 2 \u2264 Phase16B.gapCost M x y z"
+        }
+      },
+      "scope": "Domain-count abstraction. Lane-action and cutoff correspondence are deductive and finite SMT checked",
+      "status": "auxiliary"
+    },
+    "M1_age_tail": {
+      "declarations": {
+        "Phase16B.capS_matchLe_iff": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "type": "Phase16B.capS_matchLe_iff (bound K : Nat) (s : Nat \u2192 Nat) (B : Nat) (hBK : B < K) :\n  Phase16B.matchLe bound s B \u2194 Phase16B.matchLe bound (Phase16B.capS K s) B"
+        },
+        "Phase16B.clip_advance": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "type": "Phase16B.clip_advance (cap age : Nat) : min cap (min cap age + 1) = min cap (age + 1)"
+        },
+        "Phase16B.strict_tail_index": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "type": "Phase16B.strict_tail_index (ages : List Nat) (j : Nat) :\n  Phase16B.sufCount ages (j + 1) = (List.filter (fun age => decide (j < age)) ages).length"
+        }
+      },
+      "scope": "Hall deficiency and Python state correspondence are deductive",
+      "status": "auxiliary"
+    },
+    "M2_selection": {
+      "declarations": {
+        "Phase16B.modulo_no_wrap_collision": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "type": "Phase16B.modulo_no_wrap_collision (n i j : Nat) (hij : i \u2264 j) (span : j - i < n) (collision : i % n = j % n) : i = j"
+        },
+        "Phase16B.sufCount_drop_eq": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "type": "Phase16B.sufCount_drop_eq (ages : List Nat) (w j : Nat) (hdesc : Phase16B.IsDesc ages) :\n  Phase16B.sufCount (List.drop w ages) j = Phase16B.sufCount ages j - w"
+        }
+      },
+      "scope": "Requires a descending input. Circular placement and warm exchange remain deductive",
+      "status": "auxiliary"
+    },
+    "M3_induction": {
+      "declarations": {
+        "Phase16B.finite_word_simulation": {
+          "axioms": [],
+          "type": "Phase16B.finite_word_simulation {State Action : Type} (le : State \u2192 State \u2192 Prop) (step : State \u2192 Action \u2192 State \u2192 Prop)\n  (simulate : \u2200 (s t : State) (a : Action) (t' : State), le s t \u2192 step t a t' \u2192 \u2203 s', step s a s' \u2227 le s' t')\n  {word : List Action} {t t' : State} (path : Phase16B.Follows step t word t') (s : State) :\n  le s t \u2192 \u2203 s', Phase16B.Follows step s word s' \u2227 le s' t'"
+        },
+        "Phase16B.one_layer_coverage": {
+          "axioms": [],
+          "type": "Phase16B.one_layer_coverage {State Action : Type} (le : State \u2192 State \u2192 Prop) (step : State \u2192 Action \u2192 State \u2192 Prop)\n  (trans : \u2200 {s t u : State}, le s t \u2192 le t u \u2192 le s u)\n  (simulate : \u2200 (s t : State) (a : Action) (t' : State), le s t \u2192 step t a t' \u2192 \u2203 s', step s a s' \u2227 le s' t')\n  (layer next reach : State \u2192 Prop) (covers : \u2200 (t : State), reach t \u2192 \u2203 s, layer s \u2227 le s t)\n  (retains : \u2200 (s : State) (a : Action) (s' : State), layer s \u2192 step s a s' \u2192 \u2203 u, next u \u2227 le u s') (t : State)\n  (a : Action) (t' : State) : reach t \u2192 step t a t' \u2192 \u2203 u, next u \u2227 le u t'"
+        },
+        "Phase16B.repeated_word_survival": {
+          "axioms": [],
+          "type": "Phase16B.repeated_word_survival {State Action : Type} (le : State \u2192 State \u2192 Prop) (step : State \u2192 Action \u2192 State \u2192 Prop)\n  (refl : \u2200 (s : State), le s s) (trans : \u2200 {s t u : State}, le s t \u2192 le t u \u2192 le s u)\n  (simulate : \u2200 (s t : State) (a : Action) (t' : State), le s t \u2192 step t a t' \u2192 \u2203 s', step s a s' \u2227 le s' t')\n  (start stop : State) (word : List Action) (witness : Phase16B.Follows step start word stop) (closure : le stop start)\n  (n : Nat) : \u2203 next, Phase16B.Follows step start (Phase16B.repeatWord word n) next \u2227 le next start"
+        },
+        "Phase16B.same_width_tail_simulation": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "type": "Phase16B.same_width_tail_simulation (s t : Nat \u2192 Nat) (w j : Nat) (hle : \u2200 (k : Nat), s k \u2264 t k) : s j - w \u2264 t j - w"
+        }
+      },
+      "scope": "Abstract action-wise simulation hypothesis. Slot correspondence remains deductive",
+      "status": "auxiliary"
+    },
+    "M4_unit": {
+      "declarations": {
+        "Phase16B.greedy_dominates_horizon_tv": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "type": "Phase16B.greedy_dominates_horizon_tv (n : Nat) (overlap : Bool) (R S s0 wG wA : Nat \u2192 Nat) (sG sA : Nat \u2192 Nat \u2192 Nat)\n  (hsG0 : sG 0 = s0) (hsA0 : sA 0 = s0) (hstepG : \u2200 (t : Nat), sG (t + 1) = Phase16B.nextS n (sG t) (wG t))\n  (hstepA : \u2200 (t : Nat), sA (t + 1) = Phase16B.nextS n (sA t) (wA t))\n  (hmaxG : \u2200 (t : Nat), Phase16B.isMaxLegal n overlap (R t) (S t) (sG t) (wG t))\n  (hlegA : \u2200 (t : Nat), Phase16B.legalBatch n overlap (R t) (S t) (sA t) (wA t)) (t : Nat) :\n  wA t \u2264 wG t \u2227 \u2200 (j : Nat), sG t j \u2264 sA t j"
+        },
+        "Phase16B.sufCount_stepAges_succ": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "type": "Phase16B.sufCount_stepAges_succ (ages : List Nat) (w j : Nat) (hdesc : Phase16B.IsDesc ages) (hj : 1 \u2264 j) :\n  Phase16B.sufCount (Phase16B.stepAges ages w) (j + 1) = Phase16B.sufCount ages j - w"
+        }
+      },
+      "scope": "The horizon lemma assumes legal maximal sequences. The sharp product condition is deductive",
+      "status": "auxiliary"
+    },
+    "M7_R3": {
+      "declarations": {
+        "Phase16B.multistep_r3_overlap_family_valid": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type": "Phase16B.multistep_r3_overlap_family_valid (d : Nat) (hd : 1 \u2264 d) :\n  let n := 6 * d + 8;\n  let q := 2 * d + 2;\n  let R := q - 2;\n  let S := n - q - 2;\n  let offTotal := 3 * d + 4;\n  R = 2 * d \u2227\n    S = 4 * d + 4 \u2227\n      2 * offTotal = n \u2227 \u2200 (m_out m_all : Nat), m_out \u2264 d \u2192 m_all \u2264 2 * d \u2192 m_all \u2264 R \u2227 offTotal + m_out \u2264 S"
+        },
+        "Phase16B.multistep_r3_revoc_family_valid": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type": "Phase16B.multistep_r3_revoc_family_valid (d : Nat) (hd : 1 \u2264 d) :\n  let n := 4 * d + 8;\n  let q := d + 2;\n  let R := q - 2;\n  let S := n - q - 2;\n  let W := 2 * d + 4;\n  R = d \u2227 S = 3 * d + 4 \u2227 2 * W = n \u2227 \u2200 (m_out : Nat), m_out \u2264 d \u2192 m_out \u2264 R \u2227 W + m_out \u2264 S"
+        }
+      },
+      "scope": "Given stage matching bounds, verifies family arithmetic. Schedule realization and minimality are deductive",
+      "status": "auxiliary"
+    },
+    "T13e": {
+      "declarations": {
+        "Phase16B.canonical_intersection_iff": {
+          "axioms": [],
+          "type": "Phase16B.canonical_intersection_iff {Lane : Type} (outages : (Lane \u2192 Prop) \u2192 Prop) (F : Lane \u2192 Prop) :\n  (\u2200 (Q Q' : Lane \u2192 Prop),\n      Phase16B.canonicalQuorum outages Q \u2192 Phase16B.canonicalQuorum outages Q' \u2192 \u2203 x, Q x \u2227 Q' x \u2227 \u00acF x) \u2194\n    \u2200 (U U' : Lane \u2192 Prop), outages U \u2192 outages U' \u2192 \u2203 x, \u00acU x \u2227 \u00acU' x \u2227 \u00acF x"
+        },
+        "Phase16B.canonical_safety_iff": {
+          "axioms": [],
+          "type": "Phase16B.canonical_safety_iff {Lane : Type} (outages : (Lane \u2192 Prop) \u2192 Prop) (F : Lane \u2192 Prop) :\n  (\u2200 (Q : Lane \u2192 Prop), Phase16B.canonicalQuorum outages Q \u2192 \u2203 x, Q x \u2227 \u00acF x) \u2194\n    \u2200 (U : Lane \u2192 Prop), outages U \u2192 \u2203 x, \u00acU x \u2227 \u00acF x"
+        }
+      },
+      "scope": "Canonical upward closure for a fixed compromise. Lane fixture and deployment scope are separate",
+      "status": "canonical_set_equivalences"
+    },
+    "T13g": {
+      "declarations": {
+        "Phase16B.idle_extension": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "type": "Phase16B.idle_extension (pi : Phase16B.CausalPolicy) (A mu phi : Nat) (h : List Bool) (u a fn fp : Nat)\n  (hr : Phase16B.Reachable pi A mu phi h u a fn fp) (extra : Nat) :\n  \u2203 full, Phase16B.Play pi (h.length + extra) A mu phi full \u2227 Phase16B.totalResets pi h \u2264 Phase16B.totalResets pi full"
+        },
+        "Phase16B.silent_attains": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type": "Phase16B.silent_attains (N k A mu phi : Nat) (hk : 2 \u2264 k) (hA : k \u2264 A) (hm : k - 1 \u2264 mu) :\n  Phase16B.AttainsValue N k A mu phi ((N - 1) / (k - 1))"
+        },
+        "Phase16B.simRounds_spec": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type": "Phase16B.simRounds_spec (pi : Phase16B.CausalPolicy) (N k A mu phi target rem done : Nat) (hist : List Bool)\n  (hk : 2 \u2264 k) (hAk : k \u2264 A) (hmu : mu \u2264 k - 2) (htarg : target \u2264 1 + (A + phi - k) / (k - 1 - mu))\n  (hN_fit : (k - 1) * target < N) (hdone_eq : done + rem = target) (hlen : hist.length \u2264 (k - 1) * done)\n  (hcnt : Phase16B.countTrue hist \u2264 done * (k - 1 - mu))\n  (hreset_cnt : done = 0 \u2227 hist = [] \u2228 0 < done \u2227 hist \u2260 [] \u2227 pi hist = true \u2227 done - 1 \u2264 Phase16B.totalResets pi hist)\n  (hreach :\n    \u2203 u,\n      Phase16B.Reachable pi A mu phi hist u (Phase16B.countTrue hist - min (Phase16B.countTrue hist) phi) 0\n        (min (Phase16B.countTrue hist) phi)) :\n  let out := Phase16B.simRounds pi k (k - 1 - mu) rem hist;\n  (out.fst = true \u2192\n      out.snd.length \u2264 (k - 1) * target \u2227\n        (target = 0 \u2227 out.snd = [] \u2228\n            0 < target \u2227 out.snd \u2260 [] \u2227 pi out.snd = true \u2227 target - 1 \u2264 Phase16B.totalResets pi out.snd) \u2227\n          \u2203 u,\n            Phase16B.Reachable pi A mu phi out.snd u (Phase16B.countTrue out.snd - min (Phase16B.countTrue out.snd) phi)\n              0 (min (Phase16B.countTrue out.snd) phi)) \u2227\n    (out.fst = false \u2192\n      out.snd.length < N \u2227\n        out.snd \u2260 [] \u2227\n          pi out.snd = false \u2227\n            \u2203 a fn fp, Phase16B.Reachable pi A mu phi out.snd (k - 1) a fn fp \u2227 a + 1 \u2264 A \u2227 fn \u2264 mu \u2227 fp \u2264 phi)"
+        },
+        "Phase16B.theorem13g": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type": "Phase16B.theorem13g (N k A mu phi : Nat) (hk : 2 \u2264 k) (hN : 1 \u2264 N) :\n  Phase16B.AttainsValue N k A mu phi (Phase16B.minimaxValue N k A mu phi)"
+        }
+      },
+      "scope": "N \u2265 1, k \u2265 2, deterministic policies, global Nat budgets, reverse signal histories",
+      "status": "complete_within_the_stated_binary_game"
+    }
+  },
+  "kernel": "Lean 4.19.0 / 6caaee842e94",
+  "source": "verification/phase16b/Phase16BProofs.lean",
+  "source_sha256": "1f030589dd50664c1d836eafbe31565a954dc1a5d22510ab50185134be701a2e"
+}

@@ -1,0 +1,31 @@
+{
+  "command": [
+    "z3",
+    "-smt2",
+    "verification/phase16b/obligations.smt2"
+  ],
+  "exit_code": 0,
+  "logic": "QF_LIA",
+  "ordered_checks": [
+    "startup_66_38_time8",
+    "startup_66_38_future_bucket_mutation",
+    "price_async_lower",
+    "price_common_lower",
+    "price_async_attainment",
+    "price_common_attainment",
+    "price_swapped_quantifier"
+  ],
+  "source_sha256": "2e494e504018b45d09a3d1b78ab229ff5843af9ad886ff98e7d82c81d53fe4bc",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "d4275aa3e336dc91a3544cfb6d716ee41177e08e73b209f214b7c10f101bc131",
+  "verdicts": {
+    "price_async_attainment": "unsat",
+    "price_async_lower": "unsat",
+    "price_common_attainment": "unsat",
+    "price_common_lower": "unsat",
+    "price_swapped_quantifier": "sat",
+    "startup_66_38_future_bucket_mutation": "sat",
+    "startup_66_38_time8": "unsat"
+  },
+  "version": "Z3 version 4.16.0 - 64 bit"
+}

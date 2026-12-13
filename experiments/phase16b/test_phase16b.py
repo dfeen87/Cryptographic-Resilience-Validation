@@ -195,6 +195,18 @@ class Phase16B(unittest.TestCase):
                 self.assertFalse(stale.exists())
                 self.assertNotEqual(json.loads((directory/"lean_receipt.json").read_text())["exit_code"],0)
 
+    def test_actual_solver_diagnostic_then_check(self):
+        z3=shutil.which("z3")
+        if z3 is None:
+            if os.environ.get("PHASE16B_REQUIRE_TOOLS") == "1":
+                self.fail("pinned Z3 is required")
+            self.skipTest("Z3 executable not active in this invocation")
+        input_text="(set-logic QF_LIA)\n(assert unknown_symbol)\n(check-sat)\n"
+        result=subprocess.run([z3,"-in","-smt2"],input=input_text,text=True,capture_output=True)
+        self.assertIn("sat",result.stdout)
+        with self.assertRaises(ValueError):
+            module("smt").check_stream(result,{"malformed":"sat"})
+
     def test_unmapped_and_unqualified_claims(self):
         with self.assertRaises(ValueError):
             claim_manifest.checked_manifest({"count":1,"declarations":{"unknown":{"type":"True"}},
