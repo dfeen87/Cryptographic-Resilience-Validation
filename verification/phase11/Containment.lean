@@ -55,7 +55,7 @@ theorem publicUpdate (update : I → W → I) (state copy : I) (signal : W)
     (same : copy = state) : update copy signal = update state signal := by
   rw [same]
 
-/-- In the homogeneous lane model, one common threshold must admit
+/-- In the homogeneous lane model, one common threshold must serve
     legitimate requests under outages and exclude adversarial authority. -/
 theorem quorumWindow (n controlled unavailable visits : Nat) :
     (∃ q : Nat, controlled + visits < q ∧ q + unavailable ≤ n) ↔
