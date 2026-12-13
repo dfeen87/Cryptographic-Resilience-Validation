@@ -29,7 +29,7 @@
 [![Formal verification: SMT-LIB / Z3](https://img.shields.io/badge/Formal_Verification-SMT--LIB%20%2F%20Z3-5b4b8a?style=flat-square)](#what-the-baseline-actually-establishes)
 [![Merged research snapshot: CI passed](https://img.shields.io/badge/Merged_Research_Snapshot-CI_passed-22863a?style=flat-square&logo=githubactions&logoColor=white)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/48933904025)
 
-[Quick start](#quick-start) · [SDK capabilities](#sdk-capabilities) · [Verified SDK results](#verified-sdk-results) · [Research findings](#research-at-a-glance) · [Reproduce the research](#reproduce-the-research) · [Citation](#citation-and-license)
+[Quick start](#quick-start) · [Documentation index](docs/README.md) · [Research findings](#research-at-a-glance) · [Reproduce the research](#reproduce-the-research) · [Repository layout](#repository-organization) · [Citation](#citation-and-license)
 
 [Release v1.4.1](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.4.1) · [Mathematical foundations](CRYPTOGRAPHIC_MIGRATION_RESILIENCE.md) · [Deployment assurance](DEPLOYMENT_ASSURANCE.md) · [SDK guide](docs/PHASE8A_SDK.md) · [Evidence registry](reports/phase7f/evidence_registry.json) · [Research limitations](docs/PHASE7F_RESEARCH_LIMITATIONS.md)
 
@@ -445,45 +445,15 @@ The [routine validation workflow](.github/workflows/validation.yml) checks regre
 
 ## Repository organization
 
-```text
-Cryptographic-Resilience-Validation/
-├── src/crv/                      Installable Python SDK, adapters and contracts
-├── examples/                     Read-only and synthetic SDK demonstrations
-├── docs/                         Scientific specifications and phase reports
-├── experiments/                  Executable experiments, replay and synthesis
-├── reports/                      Archived datasets, proofs, figures and manifests
-├── verification/                 SMT-LIB models and registered obligations
-├── fixtures/                     Frozen historical topology inputs
-├── scripts/                      Reproducibility and cross-runtime checks
-├── archive/                      Pre-Phase 7A exploratory baseline
-│   └── gemini/                   Original supplied artifacts (immutable paths)
-├── .github/workflows/             CI and full-reproduction automation
-├── appendix_bcd_validation_engine.py  Core engine and stable CLI
-├── tests/                        Historical regressions, SDK and live Regtest tests
-├── pyproject.toml                Package build and version metadata
-├── CHANGELOG.md                  Software release history
-├── requirements-figures.txt      Figure rendering dependency
-├── CITATION.cff                  Citation metadata
-├── LICENSE                       MIT license
-└── README.md                     Research entry point
-```
-
-| Directory or file | Purpose |
+| Area | Entry points |
 | --- | --- |
-| [src/crv](src/crv/) | Typed SDK, packaged JSON contracts, read-only adapters, exposure and evidence assessments |
-| [examples](examples/) | Executable synthetic examples and explicit read-only usage |
-| [docs](docs/) | Mathematical specifications, frozen protocols, findings and limitations |
-| [experiments](experiments/) | Registered experiment runners, independent computational references, replay and evidence packaging |
-| [reports](reports/) | Raw synthetic datasets, solver outcomes, counterexamples, figures and provenance |
-| [verification](verification/) | Formal verification models and obligation registries |
-| [fixtures](fixtures/) | Historical model inputs |
-| [scripts](scripts/) | Historical fixture comparison and audit tools |
-| [Pre-Phase 7A exploratory baseline](archive/README.md) | Original supplied simulator and candidate artifacts, retained for provenance rather than treated as corrected reference code |
-| [Validation engine](appendix_bcd_validation_engine.py) | Corrected core engine and established root-level import entry point |
-| [tests](tests/) | Original regression modules, preserved byte for byte; additional SDK and live Regtest suites |
-| [Artifact index](reports/phase7f/artifact_index.json) | File-level integrity inventory for the delivered package |
+| Install or use the SDK | [Python package](src/crv/) · [SDK guide](docs/PHASE8A_SDK.md) · [Examples](examples/) · [Build configuration](pyproject.toml) |
+| Read the research | [Documentation index](docs/README.md) · [Mathematical foundations](CRYPTOGRAPHIC_MIGRATION_RESILIENCE.md) · [Proof index](MATHEMATICAL_PROOFS.md) · [Deployment assurance](DEPLOYMENT_ASSURANCE.md) |
+| Run or reproduce checks | [Experiments](experiments/) · [Formal verification](verification/) · [Tests](tests/README.md) · [Scripts](scripts/) · [CI workflows](.github/workflows/) |
+| Inspect evidence | [Reports](reports/) · [Artifact index](reports/phase7f/artifact_index.json) · [Historical fixtures](fixtures/) · [Exploratory archive](archive/README.md) |
+| Build, cite, or redistribute | [Validation engine and CLI](appendix_bcd_validation_engine.py) · [Source distribution manifest](MANIFEST.in) · [Figure requirements](requirements-figures.txt) · [Changelog](CHANGELOG.md) · [Citation metadata](CITATION.cff) · [MIT license](LICENSE) |
 
-The regression modules are organized in [tests/](tests/README.md). Their historical bytes and original path identities are preserved through the relocation receipt and a temporary compatibility workspace. Use the documented quick/integrity commands rather than direct unittest discovery. The validation engine and original archive paths remain stable for their established imports and provenance.
+The validation engine is a root-level Python module with an established import and CLI. The research documents at the root are part of the source distribution. Historical regression paths are reconstructed through a temporary compatibility workspace. Follow the [replication guide](docs/PHASE7F_REPLICATION_GUIDE.md) to run those checks.
 
 ## Research initiative status
 
