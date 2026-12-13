@@ -1,11 +1,14 @@
 name: Phase 16B scientific verification
 on:
   push:
-    branches: [feat/phase15a-qualification]
+    branches: [feat/phase15a-qualification, main]
+  pull_request:
     paths:
       - 'experiments/phase16b/**'
       - 'verification/phase16b/**'
       - '.github/workflows/phase16b.yml'
+      - 'pyproject.toml'
+      - 'CITATION.cff'
   workflow_dispatch:
 permissions:
   contents: read

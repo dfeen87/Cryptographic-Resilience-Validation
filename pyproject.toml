@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cryptographic-resilience-validation"
-version = "1.4.1"
+version = "1.5.0"
 description = "Local, non-custodial assessment of declared cryptographic resilience models"
 readme = "docs/PHASE8A_SDK.md"
 requires-python = ">=3.11"

@@ -1,8 +1,18 @@
 # Changelog
 
+## v1.5.0 — Distributed Quantum-Threat Containment and Mathematical Qualification
+
+Release candidate; integrate PRs #30–32 and verify the final main commit before tagging or publishing.
+
+- Integrate Phase 10H–10K structural correspondence, branch-local conservation, joint-history attribution and transfer bounds, and Phase 11 distributed containment and information/renewal models.
+- Consolidate the Phase 15A/B evidence and Phase 16A mathematical audit; retain failed verification attempts and counterexamples. Phase 16B qualifies corrected homogeneous maintenance minima, admissible-history reactive optimality, encoding-sensitive asynchronous renewal and positive-price separation.
+- At implementation commit `134bcc006ebc4b8e947fc68ebabd8809cc502a87`, [hosted verification](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49083564693) passed 69 Lean declarations, seven ordered SMT checks, 14 tests and six matching deterministic ledgers. See [qualification report](experiments/phase16b/FINAL_QUALIFICATION_REPORT.md) and [claim manifest](experiments/phase16b/CLAIM_MANIFEST.json) for exact scope. Historical 199,659 comparisons remain reported evidence; original-source replay and full formalization are incomplete.
+- Set SDK distribution and citation version to 1.5.0. All 22 schema contracts remain 1.0.0; no SDK runtime or custody interface changes. Add Paper IV manuscript DOI [10.5281/zenodo.25149424](https://doi.org/10.5281/zenodo.25149424) (author supplied; public resolution unconfirmed), distinct from software identity.
+- Reconcile README and CITATION.cff working-index pins only; keep prior frozen evidence and tags intact. See [release integration record](docs/RELEASE_1_5_0.md).
+
 ## v1.4.1 — Scientific Qualification and Deployment Assurance Refinement
 
-Release candidate; integration and main-branch qualification required before publishing.
+Published v1.4.1 at `57cba86b1dd072c5d6d3c71c355c79fdf8ff4e83`. The entries below describe the historical integration scope.
 
 - Integrate the Phase 10 research harness and evidence-conditioned qualification argument (CSTDAF) into the main release lineage. The historical Phase 10 record maps 45 obligations; it retains authenticated inventory omissions, protocol distinctions, finite checks, same-host fault experiments, journal recovery and chain reversal. Integrated deployment assurance remains unknown.
 - Preserve the original audited mathematical SHA-256 and historical qualification artifacts. Pin the exact editorially revised manuscript separately; verify the proof body and original 26 references are unchanged. Add a regression rejecting modified bytes for every active pinned source.

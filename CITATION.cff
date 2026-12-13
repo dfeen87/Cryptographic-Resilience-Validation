@@ -5,7 +5,7 @@ message: >-
   manuscript when relying on its mathematical framework.
 title: "Cryptographic Resilience Validation"
 type: software
-version: "1.4.1"
+version: "1.5.0"
 authors:
   - family-names: "Feeney"
     given-names: "Don Michael"
@@ -30,6 +30,11 @@ abstract: >-
   No additional runtime dependencies, SDK execution permissions or deployment
   assurance claims follow. Paper III has an author-reserved manuscript DOI;
   publication is not asserted.
+  Version 1.5.0 is the integrated release candidate for Phases 10H–16B,
+  including distributed quantum-threat containment, exact maintenance minima,
+  admissible-history reactive optimality and scoped scientific verification.
+  Paper IV's author-supplied manuscript DOI is 10.5281/zenodo.25149424;
+  public resolution has not been independently confirmed. It is not a software DOI.
   All prospective security results are conditional on their declared models.
 keywords:
   - cryptographic resilience
@@ -69,6 +74,15 @@ references:
     year: 2026
     doi: "10.5281/zenodo.25134613"
     url: "https://doi.org/10.5281/zenodo.25134613"
+  - type: preprint
+    title: "Beyond Cryptographic Failure: Mathematical Foundations of Distributed Quantum-Threat Containment"
+    authors:
+      - family-names: "Feeney"
+        given-names: "Don Michael"
+        name-suffix: "Jr."
+    year: 2026
+    doi: "10.5281/zenodo.25149424"
+    url: "https://doi.org/10.5281/zenodo.25149424"
   - type: software
     title: "AILEE Trust Layer"
     authors:
