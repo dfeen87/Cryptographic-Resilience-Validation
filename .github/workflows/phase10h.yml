@@ -3,11 +3,13 @@ on:
   pull_request:
     paths:
       - 'experiments/phase10h/**'
+      - 'experiments/phase10k/**'
       - '.github/workflows/phase10h.yml'
   push:
     branches: [main]
     paths:
       - 'experiments/phase10h/**'
+      - 'experiments/phase10k/**'
       - '.github/workflows/phase10h.yml'
 permissions:
   contents: read
@@ -33,4 +35,18 @@ jobs:
         with:
           name: phase10h-finite-correspondence
           path: phase10h.json
+          if-no-files-found: error
+      - name: Check branch accounting, evidence consistency and exposure certificates
+        run: python -m unittest discover -s experiments/phase10k -v
+      - name: Replay Phase 10I–K against independent references and checked-in results
+        run: |
+          PYTHONHASHSEED=1 python experiments/phase10k/verify.py > phase10k.json
+          PYTHONHASHSEED=2 python experiments/phase10k/verify.py > phase10k-replay.json
+          cmp phase10k.json phase10k-replay.json
+          cmp phase10k.json experiments/phase10k/RESULTS.json
+          sha256sum phase10k.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase10k-history-correspondence
+          path: phase10k.json
           if-no-files-found: error
