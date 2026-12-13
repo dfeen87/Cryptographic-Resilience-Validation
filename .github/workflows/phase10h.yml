@@ -1,0 +1,36 @@
+name: Phase 10H correspondence verification
+on:
+  pull_request:
+    paths:
+      - 'experiments/phase10h/**'
+      - '.github/workflows/phase10h.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/phase10h/**'
+      - '.github/workflows/phase10h.yml'
+permissions:
+  contents: read
+jobs:
+  finite-correspondence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check transfer, independent oracle and falsification controls
+        run: python -m unittest discover -s experiments/phase10h -v
+      - name: Replay registered campaign and verify hash-seed independence
+        run: |
+          PYTHONHASHSEED=1 python experiments/phase10h/campaign.py > phase10h.json
+          PYTHONHASHSEED=2 python experiments/phase10h/campaign.py > phase10h-replay.json
+          cmp phase10h.json phase10h-replay.json
+          sha256sum phase10h.json
+          python -c 'import json; r=json.load(open("phase10h.json")); print({k:v for k,v in r.items() if k!="rows"})'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase10h-finite-correspondence
+          path: phase10h.json
+          if-no-files-found: error

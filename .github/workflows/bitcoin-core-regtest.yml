@@ -66,7 +66,7 @@ jobs:
   archival-mainnet:
     # Exclude the unrelated archival acquisition on the stacked Phase 10 PR
     # and its integration branch. Preserve the existing main-push census.
-    if: github.head_ref != 'feat/phase10-deployment-assurance' && github.head_ref != 'feat/phase9a-mathematical-foundations'
+    if: github.head_ref != 'feat/phase10-deployment-assurance' && github.head_ref != 'feat/phase9a-mathematical-foundations' && github.head_ref != 'feat/phase10h-correspondence'
     name: Registered archival mainnet census
     needs: bitcoin-core
     runs-on: ubuntu-latest
