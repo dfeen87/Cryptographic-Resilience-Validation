@@ -1,0 +1,36 @@
+{
+  "source": {
+    "head": "642379855a30c3eb20a58edf373c12f19e5dfc77",
+    "base": "34e630cfbe0e3303063d14b783879c3f5d777ffc",
+    "checkout": "44a83c1f01b123defc59f6a457f9afa31066484a",
+    "job": "https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49047802004/job/150869337153",
+    "observed_utc": "2026-12-13T00:50:38.0384713Z"
+  },
+  "aggregate": {
+    "active_successor_sats": 4999990000,
+    "chain": "regtest",
+    "core_mempool_before_after_epoch": [
+      true,
+      true
+    ],
+    "duplicate_vote_accepted": false,
+    "fee_per_active_path_sats": 10000,
+    "missing_witness_accepted": false,
+    "off_chain_decisions": [
+      true,
+      false,
+      false
+    ],
+    "off_chain_votes": 2,
+    "ordinary_wallet_witness": true,
+    "peers": 0,
+    "quantum_operation": false,
+    "restored_at_height": 102,
+    "rolled_back_policy_control": true,
+    "same_signed_bytes_at_heights": [
+      101,
+      103
+    ],
+    "version": 300200
+  }
+}
