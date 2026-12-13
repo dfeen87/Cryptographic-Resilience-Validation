@@ -91,7 +91,7 @@ def maintenance_cases(out):
                        "prefix":prefix,"period":period,"coverage":coverage,"closure":compact_cycle,
                        "verified_steps":len(cycle["steps"]),"centered":m.centered_period(period)})
     write(out/"MINIMUM_EXCLUSIONS.json",all_rows)
-    check_small, pruning = 0,0
+    check_small, pruning, graph_states, graph_edges = 0,0,0,0
     for n,d,ov in product(range(1,6),range(1,4),(False,True)):
         for q in range(1,n+1):
             model = m.Model(n,q,d,3,ov,0,0)
@@ -101,10 +101,13 @@ def maintenance_cases(out):
                 words = {(*prefix,w): nxt for prefix,s in words.items() for w,nxt in m.transitions(model,s)}
                 require(set(words) == oracle[level],f"labeled words {model} depth {level}")
                 check_small += 1
-            a = m.solve(model,max_steps=8,prune=False,use_bounds=False)
-            b = m.solve(model,max_steps=8,prune=True,use_bounds=False)
-            if "unknown" not in {a["status"],b["status"]}:
-                require(a["status"] == b["status"],f"pruning {model}")
+            a = m.solve(model,prune=False,use_bounds=False)
+            b = m.solve(model,prune=True,use_bounds=False)
+            graph=ref.labeled_graph(model)
+            expected="certified_infinite" if graph["survives"] else "proved_empty_layer"
+            require(a["status"] == b["status"] == expected,f"labeled graph and pruning {model}")
+            graph_states+=graph["states"]
+            graph_edges+=graph["edges"]
             pruning += 1
     warm_model = m.Model(30,5,2,3,False,9,1)
     prior = tuple(ref.Lane(start+2 if start < -1 else -4, 1 if start == -1 else None)
@@ -126,7 +129,17 @@ def maintenance_cases(out):
     require(all(l["status"]=="unknown" for l in limits),"truncation is unknown")
     ghost_fixed = m.solve(ghost_case,max_steps=80,use_bounds=False)
     require(ghost_fixed["status"]=="proved_empty_layer","ghost fixed")
+    big=[]
+    for d in (10,1000,10**12):
+        for ov in (False,True):
+            n=(6 if ov else 4)*d+8
+            q=(2 if ov else 1)*d+2
+            model=m.Model(n,q,d,3,ov)
+            require(m.integer_bound(n,d,model.R,model.S),"large integer bound")
+            require(m.exclusion(m.Model(n-1,q,d,3,ov)) is not None,"large lower exclusion")
+            big.append({"d":d,"n":n,"q":q,"R":model.R,"S":model.S,"overlap":ov})
     return {"minima":minima,"66_38":empty,"labeled_word_comparisons":check_small,
+            "large_exact_substitutions":big,"independent_graph_states":graph_states,"independent_graph_edges":graph_edges,
             "pruned_unpruned_cases":pruning,"prewarmed_30":warm,"same_pair_clean":warm_clean,
             "ghost_control":{"historical_reconstruction":historical,"successor":ghost_fixed},
             "limits":limits}
@@ -204,13 +217,12 @@ def renewal_cases(out):
             require(ren.check_plan(model,((),actual["lanes"]))["async"],"attaining cap selection")
         require(ren.zero_two(model)["safe"]==(r==0),"explicit free-action DP")
         comparisons+=1
-    for q in (3,4):
-        model=ren.Explicit(((10**18,),(10**18,),(10**18,)),(1,1),1,q-1 if q==4 else q)
-        require(ren.equal_two(model)["cost"]==3*10**18,"X10 sentinel")
+    for price in (10**18-1,10**18,10**18+1):
+        model=ren.Explicit(((price,),(price,),(price,)),(1,1),1,3)
+        require(ren.equal_two(model)["cost"]==3*price,"X10 sentinel")
     compact=[]
-    for values in [(1,2,3,4),(2,2,3,5),(1,2,3,4),(1,2,3,4)]:
-        if len(compact)>=2:
-            values=tuple(v*10**(40+len(compact)) for v in values)
+    for scale, base in product((1,10**42),((1,2,3,4),(2,2,3,5))):
+        values=tuple(v*scale for v in base)
         model=ren.compact_partition(values)
         record=ren.zero_two(model)
         if len(compact)<2:
@@ -284,6 +296,9 @@ def other_cases(snapshot):
                 "noninjective":qt.check_root_map(("a","b"),("x","extra"),(("a","b"),),(("x",),),{"a":"x","b":"x"},("extra",)),
                 "uncovered":qt.check_root_map(("a","b"),("x","extra"),(("a","b"),),(("extra",),),{"a":"x","b":"x"},("extra",)),
                 "empty":qt.assured([],2),
+                "aligned_paths":qt.history_map({"L":((0,3,1,(("x",5),)),(1,1,2,(("x",5),)))},
+                  {"L2":((0,2,1,(("x",5),)),(1,1,2,(("x",5),)))},{"L":"L2"},2),
+                "branch":qt.branch_stock({"A":(10,5)},[(("A",),{"B":(6,3),"C":(3,2)},(1,0))]),
                 "zero_dwell":qt.assured([[(1,0,[("x",5)]),(2,3,[("x",5)])]],2)}}
 
 

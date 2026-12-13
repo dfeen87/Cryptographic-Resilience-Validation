@@ -144,3 +144,63 @@ def assured(histories, threshold):
         metrics.append({"post_initial_cut": min(post_cut,default=None),
                         "elapsed_below": time,"exposure": total,"alarm": alarm})
     return {"status": "evaluated" if metrics else "inconsistent_or_unknown", "histories": metrics}
+
+
+def history_map(concrete, abstract, images, threshold):
+    """Verify a supplied correspondence between complete finite path catalogs."""
+    if set(images) != set(concrete) or any(name not in abstract for name in images.values()):
+        raise ValueError("each concrete path needs a supplied abstract image")
+    if not concrete or not abstract:
+        return {"status":"inconsistent_or_unknown"}
+    records = []
+
+    def decode(path):
+        if not path:
+            raise ValueError("empty or incomplete path")
+        if any(type(d) is not int or d < 0 for _,_,d,_ in path):
+            raise ValueError("invalid dwell")
+        if any(len(dict(tags)) != len(tags) for _,_,_,tags in path):
+            raise ValueError("ambiguous live tag identity")
+        return [(cut,d,tags) for _,cut,d,tags in path]
+
+    for name, target in images.items():
+        left,right=concrete[name],abstract[target]
+        lmetrics,rmetrics=decode(left),decode(right)
+        if len(left)!=len(right) or any(
+                time_l != time_r or d_l != d_r or dict(tags_l)!=dict(tags_r)
+                for (time_l,_,d_l,tags_l),(time_r,_,d_r,tags_r) in zip(left,right)):
+            raise ValueError("unmatched stages, clocks or assets")
+        for (_,cl,_,_),(_,cr,_,_) in zip(left,right):
+            if cr>cl:
+                return {"status":"failed_cut_order","path":name,"image":target}
+        records.append({"path":name,"image":target,
+                        "concrete":assured([lmetrics],threshold)["histories"][0],
+                        "abstract":assured([rmetrics],threshold)["histories"][0]})
+    return {"status":"verified_for_supplied_paths","records":records}
+
+
+def branch_stock(opening, events):
+    """Apply spending and conserved splits on one explicit history branch."""
+    opening=dict(opening)
+    if any(type(value) is not int or type(tag) is not int or not 0 <= tag <= value
+           for value,tag in opening.values()):
+        raise ValueError("invalid starting accounting units")
+    live=dict(opening)
+    introduced=set(live)
+    spent_total=[0,0]
+    for consumed, created, fees in events:
+        if (len(set(consumed)) != len(consumed) or not set(consumed)<=set(live)
+                or set(created)&introduced):
+            raise ValueError("invalid or sibling spend, or reused item identity")
+        outputs=[*created.values(),fees]
+        if any(type(v) is not int or type(t) is not int or not 0 <= t <= v for v,t in outputs):
+            raise ValueError("missing or invalid tag split")
+        incoming=tuple(map(sum,zip(*(live[u] for u in consumed)))) if consumed else (0,0)
+        if incoming!=tuple(map(sum,zip(*outputs))):
+            raise ValueError("nonconserving transfer")
+        for u in consumed:
+            del live[u]
+        live.update(created)
+        introduced.update(created)
+        spent_total=[a+b for a,b in zip(spent_total,fees)]
+    return {"unspent":live,"fees_and_exits":spent_total}

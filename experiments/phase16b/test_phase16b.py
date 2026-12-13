@@ -1,14 +1,18 @@
 import importlib.util
+import os
+import shutil
 import json
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 
+import claim_manifest
 import information as info
 import maintenance as m
 import maintenance_reference as ref
 import provenance
+import quorums_and_transfer as qt
 import reactive as g
 import renewal as ren
 import run
@@ -138,6 +142,19 @@ class Phase16B(unittest.TestCase):
         self.assertIsInstance(Fraction(result["full_request_fixed_capture_map"]),Fraction)
         self.assertLess(1+1, 2+log2(4/3))
 
+    def test_nonvacuity_and_branch_attribution(self):
+        self.assertEqual(qt.assured([],2)["status"],"inconsistent_or_unknown")
+        a=qt.assured([[(0,0,(("t",5),)),(3,2,(("t",5),))]],2)["histories"][0]
+        self.assertEqual(a,{"post_initial_cut":3,"elapsed_below":0,"exposure":0,"alarm":True})
+        with self.assertRaises(ValueError):
+            qt.history_map({"path":((0,2,0,()),)},{},{},2)
+        with self.assertRaises(ValueError):
+            qt.branch_stock({"A":(10,5)},[(("A",),{"B":(9,5)},(1,0)),(("A",),{"C":(9,5)},(1,0))])
+        with self.assertRaises(ValueError):
+            qt.branch_stock({"A":(10,5)},[(("A",),{"B":(10,0)},(0,0))])
+        self.assertIsNone(qt.route_certificate({"x":(0,)},{"x":{"A"}},(1,),
+                         (("x",0),),discrepancies=((),))["witness"])
+
     def test_strict_lean_receipts(self):
         audit=module("audit")
         name="Phase16B.fixture"
@@ -153,6 +170,38 @@ class Phase16B(unittest.TestCase):
                     "import Std","import Std\ntheorem x : True := by sorry"]:
             with self.assertRaises(ValueError):
                 audit.source_register(bad)
+
+    def test_actual_failed_kernel_and_stale_manifest(self):
+        lean=os.environ.get("PHASE16B_LEAN","lean")
+        if not shutil.which(lean):
+            if os.environ.get("PHASE16B_REQUIRE_TOOLS") == "1":
+                self.fail("pinned Lean is required")
+            self.skipTest("Lean executable not active in this invocation")
+        audit=module("audit")
+        source=(V16B/"Phase16BProofs.lean").read_text()
+        mutations=(
+            source.replace("def staticPi (k : Nat)", "def unusedStaticPi (k : Nat)",1),
+            source.replace("exact Nat.zero_le _","exact Nat.succ_ne_zero _",1),
+        )
+        for mutant in mutations:
+            with TemporaryDirectory() as temp:
+                directory=Path(temp)
+                path=directory/"Mutant.lean"
+                path.write_text(mutant)
+                stale=directory/"lean_declarations.json"
+                stale.write_text('{"count":65}')
+                with self.assertRaises(ValueError):
+                    audit.audit(lean,path,directory)
+                self.assertFalse(stale.exists())
+                self.assertNotEqual(json.loads((directory/"lean_receipt.json").read_text())["exit_code"],0)
+
+    def test_unmapped_and_unqualified_claims(self):
+        with self.assertRaises(ValueError):
+            claim_manifest.checked_manifest({"count":1,"declarations":{"unknown":{"type":"True"}},
+                                             "source_sha256":"sample"})
+        for phrase in claim_manifest.FORBIDDEN:
+            with self.assertRaises(ValueError):
+                claim_manifest.validate_prose(phrase)
 
     def test_strict_smt_and_historical(self):
         smt=module("smt")

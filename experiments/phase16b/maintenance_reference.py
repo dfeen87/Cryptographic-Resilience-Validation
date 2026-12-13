@@ -226,3 +226,44 @@ def check_empty_layers(model, layers):
                 if not any(weakly_younger(r,nxt) for r in grouped.get(shape(nxt),())):
                     raise ValueError("uncovered legal successor in negative certificate")
     return count
+
+
+def labeled_graph(model):
+    """Unpruned finite graph over actual lane IDs, checked by sink peeling."""
+    from collections import deque
+
+    if model.n > 5:
+        raise ValueError("labeled graph oracle is limited to five lanes")
+    initial = (Lane(0),)*model.n
+    queue = deque([initial])
+    seen = {initial}
+    successors = {}
+    predecessors = {}
+    while queue:
+        state = queue.popleft()
+        choices = [i for i,lane in enumerate(state) if lane.returns_at is None]
+        successors[state] = set()
+        for w in range(len(choices)+1):
+            for picked in combinations(choices,w):
+                ok, shifted, _ = stage(model,state,0,picked)
+                if not ok:
+                    continue
+                # A time translation leaves every eligibility window invariant.
+                nxt = tuple(Lane(max(1-model.cap,lane.installed-1),
+                                 None if lane.returns_at is None else lane.returns_at-1)
+                            for lane in shifted)
+                successors[state].add(nxt)
+                predecessors.setdefault(nxt,set()).add(state)
+                if nxt not in seen:
+                    queue.append(nxt)
+                    seen.add(nxt)
+    heads = {s:len(edges) for s,edges in successors.items()}
+    sinks = deque(s for s,count in heads.items() if count == 0)
+    while sinks:
+        dead = sinks.popleft()
+        for pred in predecessors.get(dead,()):
+            heads[pred] -= 1
+            if heads[pred] == 0:
+                sinks.append(pred)
+    return {"survives": heads[initial] > 0,"states":len(seen),
+            "edges":sum(map(len,successors.values()))}

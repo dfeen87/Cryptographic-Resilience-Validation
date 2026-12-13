@@ -15,6 +15,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -34,6 +36,7 @@ jobs:
       - name: Verify tracked digests and execute all Phase 16B suites
         shell: bash
         env:
+          PHASE16B_LEAN: lean
           PYTHONDONTWRITEBYTECODE: '1'
           PHASE16B_REQUIRE_TOOLS: '1'
         run: |
