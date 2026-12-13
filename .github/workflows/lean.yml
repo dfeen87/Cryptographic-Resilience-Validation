@@ -42,3 +42,15 @@ jobs:
             ${{ runner.temp }}/crv-lean-axioms.txt
             ${{ runner.temp }}/crv-lean-verification.json
           if-no-files-found: warn
+      - name: Check Phase 10K scaled certificate and stock lemmas separately
+        working-directory: verification/phase10k
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean -o "$RUNNER_TEMP/Transfer.olean" Transfer.lean 2>&1 | tee "$RUNNER_TEMP/phase10k-axioms.txt"
+          python3 audit.py "$RUNNER_TEMP/phase10k-axioms.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase10k-lean-axioms
+          path: ${{ runner.temp }}/phase10k-axioms.txt
+          if-no-files-found: error
