@@ -1,0 +1,38 @@
+[
+  {
+    "computational_evidence": "46 randomized concrete time-varying checks + pipeline heuristic failures at d=2,3",
+    "deductive_status": "PROVEN_GLOBAL_FEASIBILITY_DOMINANCE (false for unit-cost minimization and false for d >= 2 or myopic 1-step pipeline heuristics)",
+    "hypotheses": "Homogeneous lane costs/capacities, d=1, arbitrary monotone or unsorted initial ages, time-varying (R_t, S_t)",
+    "lean4_scope": "Concrete List Nat <-> sufCount Hall matching, lossless cap K_cap, existence of w*, time-varying horizon dominance",
+    "limitations": "Does not yield cost optimality even at d=1; fails at d>=2.",
+    "theorem": "Greedy Renewal Dominance (d=1 & Time-Varying)",
+    "z3_scope": "d=1 dominance check + d=2 greedy starvation vs [8,0]"
+  },
+  {
+    "computational_evidence": "4140 exhaustive game trees + 10 extreme boundary trees",
+    "deductive_status": "PROVEN_EXACT_EQUALITY (OPT = min(C_static, J) for all N >= 2)",
+    "hypotheses": "N >= 2, k >= 2, A >= k, 0 <= mu <= k - 2, phi >= 0; edge cases A < k -> 0 and mu >= k - 1 -> C_static",
+    "lean4_scope": "BOTH constructive upper bound (staticPi & reactivePi Safe + WithinBudget) AND forcing lower bound + edge regimes A < k, mu >= k - 1",
+    "limitations": "Deterministic binary-signal unit-capture single-reset-per-step abstraction.",
+    "theorem": "Theorem 13g (Exact Finite-Horizon Reactive Optimality)",
+    "z3_scope": "Counterfactual allocation check, unbounded QF_LIA invariant, intermediate horizon exhaustive tree"
+  },
+  {
+    "computational_evidence": "Zero unresolved states across all exhaustive scans; every survivor verified by Kuhn bipartite matching + inductive capped invariant",
+    "deductive_status": "PROVEN_GLOBAL_MINIMA for d=1..4 R3, d=2 R4, and d=3 R4 revoc; PROVEN R>=d (revoc) & R>=2d (overlap); PROVEN infinite R3 families (4d+8, d+2) & (6d+8, 2d+2)",
+    "hypotheses": "Homogeneous d-step oldest-first complete finite-state canonical representation, K_cap = max(R, S) + 1, clean initial state (1,)^n",
+    "lean4_scope": "capS_matchLe_iff lossless truncation + R>=d + R>=2d + general-d R3 cycle survival algebra",
+    "limitations": "General closed-form continuous necessary inequality n <= max_r (1+r/d)(S-r) verified by QF_LRA LP remains an open full deductive proof outside P<=7 / small d; R4 overlap d>=3 minimal search left open.",
+    "theorem": "Multi-Step Maintenance Global Minima & General d (b=1, a=1)",
+    "z3_scope": "QF_LRA LP checks across d=2,3 + [8,0]/[9,1] cycle invariants + refutation witnesses"
+  },
+  {
+    "computational_evidence": "200 N=2 equal-size DP matches vs brute force, 5 realizable IS schedules, 5 M-scaling points",
+    "deductive_status": "PROVEN complexity dichotomy: schedule safety strongly co-NP-complete (even equal s_d = 4N); N=2 unequal-size co-NP-complete; N=2 equal-size in O(n^4) P; unbounded positive-price gap (M+2)/2",
+    "hypotheses": "m disjoint domains, b compromised domains, nonnegative prices, Hall transversal capture capacity",
+    "lean4_scope": "IS arithmetic gadget, Partition N=2 gadget, positive-price [[1,1],[1],[M,M,M]] async=2 vs sync>=M+2 proof",
+    "limitations": "Fixed-b FPT / general N equal-domain optimization complexity remains open.",
+    "theorem": "General Asynchronous Disjoint-Domain Renewal (1 <= b <= m - 2)",
+    "z3_scope": "Positive-price sync/async separation unsatisfiability (< M + 2)"
+  }
+]

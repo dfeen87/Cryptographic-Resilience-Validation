@@ -1,0 +1,529 @@
+{
+  "all_discrepancies": 0,
+  "async_disjoint_domain": {
+    "discrepancies": 0,
+    "n2_equal_domain_dp_agreements": 200,
+    "positive_price_ratios": [
+      {
+        "M": 1,
+        "opt_async": 2,
+        "opt_sync": 3,
+        "ratio": 1.5
+      },
+      {
+        "M": 10,
+        "opt_async": 2,
+        "opt_sync": 12,
+        "ratio": 6.0
+      },
+      {
+        "M": 100,
+        "opt_async": 2,
+        "opt_sync": 102,
+        "ratio": 51.0
+      },
+      {
+        "M": 1000,
+        "opt_async": 2,
+        "opt_sync": 1002,
+        "ratio": 501.0
+      },
+      {
+        "M": 10000,
+        "opt_async": 2,
+        "opt_sync": 10002,
+        "ratio": 5001.0
+      }
+    ],
+    "realizable_is_reduction_graphs": 5
+  },
+  "elapsed_seconds": 106.782,
+  "greedy_dominance": {
+    "concrete_list_time_varying_checks": 46,
+    "d1_unit_cost_horizon3_n12_greedy": {
+      "batches": [
+        5,
+        4,
+        4
+      ],
+      "cost": 13
+    },
+    "d1_unit_cost_horizon3_n12_opt": 12,
+    "discrepancies": 0,
+    "pipeline_policy_failures": {
+      "d2_16_4": {
+        "greedy_max": 1,
+        "greedy_min": 2,
+        "lookahead_1_max": 30,
+        "lookahead_1_min": 2,
+        "min_next_matching": 30
+      },
+      "d2_49_29_revoc": {
+        "greedy_max": 1,
+        "greedy_min": 7,
+        "lookahead_1_max": 11,
+        "lookahead_1_min": 7,
+        "min_next_matching": 11
+      },
+      "d2_53_32_ov": {
+        "greedy_max": 1,
+        "greedy_min": 9,
+        "lookahead_1_max": 13,
+        "lookahead_1_min": 9,
+        "min_next_matching": 13
+      },
+      "d3_20_5_revoc": {
+        "greedy_max": 1,
+        "greedy_min": 3,
+        "lookahead_1_max": 2,
+        "lookahead_1_min": 3,
+        "min_next_matching": 2
+      },
+      "d3_26_8_ov": {
+        "greedy_max": 1,
+        "greedy_min": 6,
+        "lookahead_1_max": 2,
+        "lookahead_1_min": 6,
+        "min_next_matching": 2
+      }
+    }
+  },
+  "multistep_strengthening": {
+    "clean_vs_warm_separation_n30_depth": 4,
+    "discrepancies": 0,
+    "general_d_family_inductive_checks": 10,
+    "global_minima_certified": {
+      "R3_overlap_d1": {
+        "d": 1,
+        "global_minimum": [
+          14,
+          4
+        ],
+        "inductive_witness": {
+          "K_cap": 9,
+          "cycle": [
+            7
+          ],
+          "inductive_loop": [
+            1,
+            2
+          ],
+          "n": 14,
+          "prefix": [
+            7
+          ],
+          "q": 4,
+          "steps_kuhn_verified": 2
+        },
+        "infeasible_pairs_below_min": 91,
+        "max_infeasible_frontier_depth": 6,
+        "overlap": true,
+        "regime": 3,
+        "unresolved": 0
+      },
+      "R3_overlap_d2": {
+        "d": 2,
+        "global_minimum": [
+          20,
+          6
+        ],
+        "inductive_witness": {
+          "K_cap": 13,
+          "cycle": [
+            1,
+            9
+          ],
+          "inductive_loop": [
+            3,
+            5
+          ],
+          "n": 20,
+          "prefix": [
+            9,
+            1,
+            9
+          ],
+          "q": 6,
+          "steps_kuhn_verified": 5
+        },
+        "infeasible_pairs_below_min": 190,
+        "max_infeasible_frontier_depth": 9,
+        "overlap": true,
+        "regime": 3,
+        "unresolved": 0
+      },
+      "R3_overlap_d3": {
+        "d": 3,
+        "global_minimum": [
+          26,
+          8
+        ],
+        "inductive_witness": {
+          "K_cap": 17,
+          "cycle": [
+            1,
+            11,
+            1
+          ],
+          "inductive_loop": [
+            5,
+            8
+          ],
+          "n": 26,
+          "prefix": [
+            11,
+            1,
+            1,
+            11,
+            1
+          ],
+          "q": 8,
+          "steps_kuhn_verified": 8
+        },
+        "infeasible_pairs_below_min": 325,
+        "max_infeasible_frontier_depth": 14,
+        "overlap": true,
+        "regime": 3,
+        "unresolved": 0
+      },
+      "R3_overlap_d4": {
+        "d": 4,
+        "global_minimum": [
+          32,
+          10
+        ],
+        "inductive_witness": {
+          "K_cap": 21,
+          "cycle": [
+            1,
+            13,
+            1,
+            1
+          ],
+          "inductive_loop": [
+            7,
+            11
+          ],
+          "n": 32,
+          "prefix": [
+            13,
+            1,
+            1,
+            1,
+            13,
+            1,
+            1
+          ],
+          "q": 10,
+          "steps_kuhn_verified": 11
+        },
+        "infeasible_pairs_below_min": 496,
+        "max_infeasible_frontier_depth": 18,
+        "overlap": true,
+        "regime": 3,
+        "unresolved": 0
+      },
+      "R3_revoc_d1": {
+        "d": 1,
+        "global_minimum": [
+          12,
+          3
+        ],
+        "inductive_witness": {
+          "K_cap": 8,
+          "cycle": [
+            6
+          ],
+          "inductive_loop": [
+            1,
+            2
+          ],
+          "n": 12,
+          "prefix": [
+            6
+          ],
+          "q": 3,
+          "steps_kuhn_verified": 2
+        },
+        "infeasible_pairs_below_min": 66,
+        "max_infeasible_frontier_depth": 5,
+        "overlap": false,
+        "regime": 3,
+        "unresolved": 0
+      },
+      "R3_revoc_d2": {
+        "d": 2,
+        "global_minimum": [
+          16,
+          4
+        ],
+        "inductive_witness": {
+          "K_cap": 11,
+          "cycle": [
+            0,
+            8
+          ],
+          "inductive_loop": [
+            1,
+            3
+          ],
+          "n": 16,
+          "prefix": [
+            8
+          ],
+          "q": 4,
+          "steps_kuhn_verified": 3
+        },
+        "infeasible_pairs_below_min": 120,
+        "max_infeasible_frontier_depth": 7,
+        "overlap": false,
+        "regime": 3,
+        "unresolved": 0
+      },
+      "R3_revoc_d3": {
+        "d": 3,
+        "global_minimum": [
+          20,
+          5
+        ],
+        "inductive_witness": {
+          "K_cap": 14,
+          "cycle": [
+            0,
+            0,
+            10
+          ],
+          "inductive_loop": [
+            1,
+            4
+          ],
+          "n": 20,
+          "prefix": [
+            10
+          ],
+          "q": 5,
+          "steps_kuhn_verified": 4
+        },
+        "infeasible_pairs_below_min": 190,
+        "max_infeasible_frontier_depth": 9,
+        "overlap": false,
+        "regime": 3,
+        "unresolved": 0
+      },
+      "R3_revoc_d4": {
+        "d": 4,
+        "global_minimum": [
+          24,
+          6
+        ],
+        "inductive_witness": {
+          "K_cap": 17,
+          "cycle": [
+            0,
+            0,
+            0,
+            12
+          ],
+          "inductive_loop": [
+            1,
+            5
+          ],
+          "n": 24,
+          "prefix": [
+            12
+          ],
+          "q": 6,
+          "steps_kuhn_verified": 5
+        },
+        "infeasible_pairs_below_min": 276,
+        "max_infeasible_frontier_depth": 11,
+        "overlap": false,
+        "regime": 3,
+        "unresolved": 0
+      },
+      "R4_overlap_d2": {
+        "d": 2,
+        "global_minimum": [
+          52,
+          31
+        ],
+        "inductive_witness": {
+          "K_cap": 20,
+          "cycle": [
+            6,
+            7
+          ],
+          "inductive_loop": [
+            12,
+            14
+          ],
+          "n": 52,
+          "prefix": [
+            8,
+            9,
+            7,
+            8,
+            6,
+            7,
+            6,
+            7,
+            6,
+            7,
+            6,
+            7
+          ],
+          "q": 31,
+          "steps_kuhn_verified": 14
+        },
+        "infeasible_pairs_below_min": 1326,
+        "max_infeasible_frontier_depth": 21,
+        "overlap": true,
+        "regime": 4,
+        "unresolved": 0
+      },
+      "R4_revoc_d2": {
+        "d": 2,
+        "global_minimum": [
+          48,
+          28
+        ],
+        "inductive_witness": {
+          "K_cap": 19,
+          "cycle": [
+            6
+          ],
+          "inductive_loop": [
+            13,
+            14
+          ],
+          "n": 48,
+          "prefix": [
+            7,
+            9,
+            6,
+            8,
+            5,
+            7,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "q": 28,
+          "steps_kuhn_verified": 14
+        },
+        "infeasible_pairs_below_min": 1128,
+        "max_infeasible_frontier_depth": 18,
+        "overlap": false,
+        "regime": 4,
+        "unresolved": 0
+      },
+      "R4_revoc_d3": {
+        "d": 3,
+        "global_minimum": [
+          67,
+          39
+        ],
+        "inductive_witness": {
+          "K_cap": 27,
+          "cycle": [
+            5,
+            7,
+            5
+          ],
+          "inductive_loop": [
+            23,
+            26
+          ],
+          "n": 67,
+          "prefix": [
+            7,
+            8,
+            8,
+            6,
+            7,
+            7,
+            5,
+            6,
+            6,
+            7,
+            5,
+            6,
+            7,
+            5,
+            5,
+            7,
+            5,
+            5,
+            7,
+            5,
+            5,
+            7,
+            5
+          ],
+          "q": 39,
+          "steps_kuhn_verified": 26
+        },
+        "infeasible_pairs_below_min": 2211,
+        "max_infeasible_frontier_depth": 31,
+        "overlap": false,
+        "regime": 4,
+        "unresolved": 0
+      }
+    },
+    "total_unresolved": 0,
+    "z3_lp_checks": 24,
+    "z3_lp_violations": 0
+  },
+  "phase": "Phase 15B \u2014 Final Mathematical Strengthening and Scientific Qualification",
+  "provenance_and_accounting": {
+    "campaign_a_reconciliation": {
+      "exact_delta": 164,
+      "instances_sum": 15312,
+      "p12_10_circuit_checks": 4676,
+      "reported_comparisons": 19824,
+      "status": "Reconciled to missing campaign_a_containment.py internal counter increment"
+    },
+    "discrepancies": 0,
+    "external_phase14_files_detected": {
+      "PHASE14_COMPUTATIONAL_QUALIFICATION_RESULTS.json": {
+        "matches": true,
+        "path": "/Users/donfeeney/Desktop/PHASE14_COMPUTATIONAL_QUALIFICATION_RESULTS.json",
+        "sha256": "97a361f2187bc96e2003ea057cb82a8586790a3e2be73d1118cbd3f001af8ef3"
+      },
+      "PHASE14_RAW_RECORDS.json": {
+        "matches": true,
+        "path": "/Users/donfeeney/Desktop/PHASE14_RAW_RECORDS.json",
+        "sha256": "cc2e7212c47e640eab8faae77a83967d9a528dc8b0dee8c2998e5fe5189d4a3f"
+      }
+    },
+    "phase11_verified": {
+      "DUAL.json": {
+        "matches": true,
+        "sha256": "633d23d71f14702e68c35a6632f494d18f2d6a970c193a032e5d8b5ce3d12300"
+      },
+      "EXTENSIONS.json": {
+        "matches": true,
+        "sha256": "7e7b5bddbf98074e92e97c864b2c631591fe048a70b6e3b9bfe321a9b9940c23"
+      },
+      "REGTEST.json": {
+        "matches": true,
+        "sha256": "0270eea2da70904422c97e13a17a7a9c02ff9a2b30defdcce4d6dba58642c620"
+      },
+      "RESULTS.json": {
+        "matches": true,
+        "sha256": "889a628c3ba2fd7a28b3b4adb52009215ddf2a69ddaf176b54dbcbe23fdedffb"
+      }
+    },
+    "phase15a_frozen_artifacts_verified": 18
+  },
+  "reactive_optimality": {
+    "constructive_adversarial_trees_verified": 4140,
+    "discrepancies": 0,
+    "extreme_boundary_trees_verified": 10,
+    "intermediate_horizon_exact_cases": 172
+  }
+}

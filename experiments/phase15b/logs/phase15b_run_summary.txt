@@ -1,0 +1,10 @@
+Phase 15B Deterministic Verification Summary
+Elapsed: 106.782s
+Total unresolved states across multi-step scans: 0
+Certified global minima: R3_revoc_d1=(12, 3), R3_overlap_d1=(14, 4), R3_revoc_d2=(16, 4), R3_overlap_d2=(20, 6), R4_revoc_d2=(48, 28), R4_overlap_d2=(52, 31), R3_revoc_d3=(20, 5), R3_overlap_d3=(26, 8), R3_revoc_d4=(24, 6), R3_overlap_d4=(32, 10), R4_revoc_d3=(67, 39)
+Greedy concrete List + time-varying checks: 46
+Reactive constructive + extreme trees verified: 4140 + 10
+N=2 equal-domain DP checks: 200
+Campaign A exact delta: 164
+Frozen Phase 15A artifacts verified: 18
+ALL DISCREPANCIES: 0
