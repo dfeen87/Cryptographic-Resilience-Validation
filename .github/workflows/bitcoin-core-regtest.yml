@@ -63,6 +63,9 @@ jobs:
       - name: Verify journal recovery, value, witness replay and chain reversal
         run: python experiments/phase10/operations.py "$RUNNER_TEMP/bitcoin-30.2/bin/bitcoind"
 
+      - name: Verify external epoch expiry and exact signed-byte replay on disposable Regtest
+        run: python experiments/phase11/regtest_epoch.py "$RUNNER_TEMP/bitcoin-30.2/bin/bitcoind"
+
   archival-mainnet:
     # Exclude the unrelated archival acquisition on the stacked research PRs.
     # Preserve the existing main-push census.
