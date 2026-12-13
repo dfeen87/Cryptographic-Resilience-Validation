@@ -54,3 +54,15 @@ jobs:
           name: phase10k-lean-axioms
           path: ${{ runner.temp }}/phase10k-axioms.txt
           if-no-files-found: error
+      - name: Check Phase 11 containment and renewal results
+        working-directory: verification/phase11
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean -o "$RUNNER_TEMP/Containment.olean" Containment.lean 2>&1 | tee "$RUNNER_TEMP/phase11-axioms.txt"
+          python3 audit.py "$RUNNER_TEMP/phase11-axioms.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase11-lean-axioms
+          path: ${{ runner.temp }}/phase11-axioms.txt
+          if-no-files-found: error
