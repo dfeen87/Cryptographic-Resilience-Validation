@@ -209,7 +209,7 @@ def loop_word(node):
     return None
 
 
-def solve(model, *, max_steps=None, max_frontier=None, prune=True, use_bounds=True):
+def solve(model, *, max_steps=None, max_frontier=None, prune=True, use_bounds=True, keep_layers=False):
     from maintenance_reference import certify_cycle
 
     limits = (max_steps, max_frontier)
@@ -221,6 +221,7 @@ def solve(model, *, max_steps=None, max_frontier=None, prune=True, use_bounds=Tr
     first = clean(model)
     layer = [Node(first)]
     sizes = [1]
+    layers = [[first]] if keep_layers else None
     while layer:
         depth = len(sizes) - 1
         if max_steps is not None and depth >= max_steps:
@@ -254,4 +255,11 @@ def solve(model, *, max_steps=None, max_frontier=None, prune=True, use_bounds=Tr
                 group[state] = node
         layer = [node for group in groups.values() for node in group.values()]
         sizes.append(len(layer))
-    return {"status": "proved_empty_layer", "layer_sizes": sizes}
+        if layers is not None:
+            layers.append([node.state for node in layer])
+    result = {"status": "proved_empty_layer", "layer_sizes": sizes}
+    if layers is not None:
+        from maintenance_reference import check_empty_layers
+        result["checked_successors"] = check_empty_layers(model, layers)
+        result["layers"] = layers
+    return result

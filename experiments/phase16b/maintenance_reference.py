@@ -176,3 +176,53 @@ def circular_coverage(model, prefix, period):
         raise ValueError("startup or steady-state rank budget fails")
     return {"first_offline_totals": first, "first_3d_plus_one_starts": sum(tape[:3*d+1]),
             "four_period_starts": 4 * sum(period)}
+
+
+def check_empty_layers(model, layers):
+    """Regenerate all legal same-width transitions with an independent rank recurrence."""
+    from maintenance import State
+
+    def bounded(ages):
+        used = 0
+        for a in sorted(ages):
+            if a > used:
+                used += 1
+        return used
+
+    def shifted(ages):
+        return tuple(sorted((min(a + 1, model.cap) for a in ages), reverse=True))
+
+    def successors(s):
+        for w in range(len(s.online)+1):
+            tail = s.online[w:]
+            off = model.n - len(tail)
+            if off > model.S or off + bounded(tail) > model.S:
+                continue
+            eligible = s.online + sum(s.slots, ()) if model.overlap else tail
+            if bounded(eligible) > model.R:
+                continue
+            if model.d == 1:
+                fresh, rest = w, ()
+            elif model.overlap:
+                fresh = len(s.slots[0])
+                rest = tuple(map(shifted,s.slots[1:])) + (shifted(s.online[:w]),)
+            else:
+                fresh, *remaining = s.slots
+                rest = (*remaining,w)
+            yield State(shifted(tail) + (1,)*fresh, rest)
+
+    clean_slots = ((),)*(model.d-1) if model.overlap else (0,)*(model.d-1)
+    if not layers or layers[0] != [State((1,)*model.n,clean_slots)] or layers[-1]:
+        raise ValueError("invalid endpoints in negative certificate")
+    count = 0
+    for source, target in zip(layers,layers[1:]):
+        grouped = {}
+        shape = lambda s: (len(s.online), *(len(x) if isinstance(x,tuple) else x for x in s.slots))
+        for s in target:
+            grouped.setdefault(shape(s),[]).append(s)
+        for s in source:
+            for nxt in successors(s):
+                count += 1
+                if not any(weakly_younger(r,nxt) for r in grouped.get(shape(nxt),())):
+                    raise ValueError("uncovered legal successor in negative certificate")
+    return count

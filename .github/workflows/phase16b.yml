@@ -1,0 +1,72 @@
+name: Phase 16B scientific verification
+on:
+  push:
+    branches: [feat/phase15a-qualification]
+    paths:
+      - 'experiments/phase16b/**'
+      - 'verification/phase16b/**'
+      - '.github/workflows/phase16b.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Lean and Z3
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/phase16b-tools"
+          tool_dir="$RUNNER_TEMP/phase16b-tools"
+          test "$(cat verification/phase16b/lean-toolchain)" = "leanprover/lean4:v4.19.0"
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o "$tool_dir/lean.tar.zst"
+          sha256sum "$tool_dir/lean.tar.zst" > "$tool_dir/lean.sha256"
+          tar --zstd -xf "$tool_dir/lean.tar.zst" -C "$tool_dir"
+          echo "$tool_dir/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+          python -m pip install z3-solver==4.16.0.0
+          z3 --version
+      - name: Verify tracked digests and execute all Phase 16B suites
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          PHASE16B_REQUIRE_TOOLS: '1'
+        run: |
+          set -euo pipefail
+          results_dir="$RUNNER_TEMP/phase16b-results"
+          mkdir -p "$results_dir"
+          cp "$RUNNER_TEMP/phase16b-tools/lean.sha256" "$results_dir"
+          printf '%s\n' "$GITHUB_SHA" > "$results_dir/implementation_commit.txt"
+          git rev-parse HEAD^ > "$results_dir/immediate_parent_commit.txt"
+          printf '%s\n' "$GITHUB_RUN_ID" > "$results_dir/run_id.txt"
+          python --version > "$results_dir/python_version.txt"
+          if test -f experiments/phase16b/SHA256SUMS.txt; then
+            sha256sum --strict -c experiments/phase16b/SHA256SUMS.txt | tee "$results_dir/tracked_digests.log"
+          fi
+          python verification/phase16b/audit.py --out "$results_dir" 2>&1 | tee "$results_dir/lean_audit.log"
+          python verification/phase16b/smt.py --out "$results_dir" 2>&1 | tee "$results_dir/z3_audit.log"
+          python -O -m unittest discover -s experiments/phase16b -p 'test_*.py' -v 2>&1 | tee "$results_dir/tests.log"
+          PYTHONHASHSEED=1 python -O experiments/phase16b/run.py --out "$results_dir/replay1" 2>&1 | tee "$results_dir/replay1.log"
+          PYTHONHASHSEED=2 python -O experiments/phase16b/run.py --out "$results_dir/replay2" 2>&1 | tee "$results_dir/replay2.log"
+          diff -qr "$results_dir/replay1" "$results_dir/replay2" | tee "$results_dir/determinism.log"
+          if test -f experiments/phase16b/CLAIM_MANIFEST.json; then
+            python experiments/phase16b/claim_manifest.py --audit "$results_dir/lean_declarations.json"               --check experiments/phase16b/CLAIM_MANIFEST.json | tee "$results_dir/claims.log"
+            for file in "$results_dir"/replay1/*.json; do
+              cmp "$file" "experiments/phase16b/${file##*/}"
+            done
+          fi
+          (
+            cd "$results_dir"
+            find . -type f ! -name artifacts.sha256 -print0 | sort -z | xargs -0 sha256sum > artifacts.sha256
+          )
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase16b-verification-${{ github.run_id }}
+          path: ${{ runner.temp }}/phase16b-results/
+          if-no-files-found: warn
