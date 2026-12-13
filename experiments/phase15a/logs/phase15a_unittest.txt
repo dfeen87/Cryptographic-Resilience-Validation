@@ -1,0 +1,18 @@
+test_campaign_e_ghost_edge_defect (test_phase15a.Phase15AAdversarialTests.test_campaign_e_ghost_edge_defect) ... ok
+test_campaign_h_mixture_and_submodularity (test_phase15a.Phase15AAdversarialTests.test_campaign_h_mixture_and_submodularity) ... ok
+test_greedy_dominance_and_d2_ablation (test_phase15a.Phase15AAdversarialTests.test_greedy_dominance_and_d2_ablation) ... ok
+test_lean4_audit_if_available (test_phase15a.Phase15AAdversarialTests.test_lean4_audit_if_available) ... ok
+test_multistep_d2_witnesses (test_phase15a.Phase15AAdversarialTests.test_multistep_d2_witnesses) ... ok
+test_page38_decoupled_q4_vs_q6_typo (test_phase15a.Phase15AAdversarialTests.test_page38_decoupled_q4_vs_q6_typo) ... ok
+test_prop_a_regime4_parity (test_phase15a.Phase15AAdversarialTests.test_prop_a_regime4_parity) ... ok
+test_reactive_intermediate_horizons (test_phase15a.Phase15AAdversarialTests.test_reactive_intermediate_horizons) ... ok
+test_thm13b_edmonds_certificate_and_edge_cases (test_phase15a.Phase15AAdversarialTests.test_thm13b_edmonds_certificate_and_edge_cases) ... ok
+test_thm13j_zero_load_step (test_phase15a.Phase15AAdversarialTests.test_thm13j_zero_load_step) ... ok
+test_truncated_matroid_bm0_and_non_nested_violation (test_phase15a.Phase15AAdversarialTests.test_truncated_matroid_bm0_and_non_nested_violation) ... ok
+test_u1a_stored_witnesses_and_ms_example (test_phase15a.Phase15AAdversarialTests.test_u1a_stored_witnesses_and_ms_example) ... ok
+test_z3_smt_obligations_if_available (test_phase15a.Phase15AAdversarialTests.test_z3_smt_obligations_if_available) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 5.894s
+
+OK

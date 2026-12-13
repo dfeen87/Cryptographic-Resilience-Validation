@@ -1,0 +1,26 @@
+[A1] Greedy dominance n=6 vs arbitrary non-oldest batch -> expect unsat
+unsat
+[A2a] d=2 greedy w0=9 dies at t=1 (no legal w1) -> expect unsat
+unsat
+[A2b] d=2 non-greedy [8, 0, 8, 0] steady invariant at (n=16,q=4,b=1,a=1,revoc) -> expect sat
+sat
+[B1] General LIA (k=4, mu=1) forcing preconditions across all N>=2, A>=4, phi>=0 -> expect unsat
+unsat
+[B2] Intermediate horizon N=7, k=4, A=6, mu=1, phi=0: <=1 reset without breach -> expect unsat
+unsat
+[C1a] Prop A Regime 4 existence => G + 2H + 3P < n -> expect unsat
+unsat
+[C1b] Prop A Regime 4 G + 2H + 3P < n => q = n - H - P valid -> expect unsat
+unsat
+[D1] Unit-load N=3 infinite gap witness: async achieves cost 0 -> expect sat
+sat
+[D2] Unit-load N=3 infinite gap witness: uniform sync tau fails cost 0 -> expect unsat
+unsat
+[E1a] Multi-step immediate revocation R < d (d=3) with S < n -> expect unsat
+unsat
+[E1b] Multi-step overlap R < 2d (d=2, R=3) with R < n, S < n -> expect unsat
+unsat
+[E2] d=2 (n=16, q=4, b=1, a=1, R=2, S=10) cyclic [8, 0] invariant -> expect sat
+sat
+[E3] n=15, q=4, b=1, a=1, d=2, revoc (R=2, S=9) no 5-step arbitrary schedule -> expect unsat
+unsat

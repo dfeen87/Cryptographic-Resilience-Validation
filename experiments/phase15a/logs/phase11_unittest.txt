@@ -1,0 +1,28 @@
+test_hypothetical_math_controls (test_containment.Boundaries.test_hypothetical_math_controls) ... ok
+test_one_physical_dependency (test_containment.Boundaries.test_one_physical_dependency) ... ok
+test_quantum_alone (test_containment.Boundaries.test_quantum_alone) ... ok
+test_recovery_choke_point (test_containment.Boundaries.test_recovery_choke_point) ... ok
+test_rollback_and_progress (test_containment.Boundaries.test_rollback_and_progress) ... ok
+test_empty_path_and_never (test_containment.JointHistories.test_empty_path_and_never) ... ok
+test_evidence_can_pay_for_the_deficit (test_containment.JointHistories.test_evidence_can_pay_for_the_deficit) ... ok
+test_minimal_time_conflict (test_containment.JointHistories.test_minimal_time_conflict) ... ok
+test_no_unbound_or_future_authority (test_containment.JointHistories.test_no_unbound_or_future_authority) ... ok
+test_one_slot_cannot_pay_twice (test_containment.JointHistories.test_one_slot_cannot_pay_twice) ... ok
+test_repeated_and_expired_delegation (test_containment.JointHistories.test_repeated_and_expired_delegation) ... ok
+test_infeasible_inputs (test_containment.Schedules.test_infeasible_inputs) ... ok
+test_no_reset_can_save_this_slot (test_containment.Schedules.test_no_reset_can_save_this_slot) ... ok
+test_price_and_observation (test_containment.Schedules.test_price_and_observation) ... ok
+test_reuse_floor_does_not_erase_history (test_containment.Schedules.test_reuse_floor_does_not_erase_history) ... ok
+test_all_incidence_budgets (test_information.Information.test_all_incidence_budgets) ... ok
+test_correlated_and_extra_tokens (test_information.Information.test_correlated_and_extra_tokens) ... ok
+test_semantics (test_information.Information.test_semantics) ... ok
+test_branch_fees_and_retained_capability (test_replay.RecordedViews.test_branch_fees_and_retained_capability) ... ok
+test_every_three_lane_plan (test_selective.Selective.test_every_three_lane_plan) ... ok
+test_multislot (test_selective.Selective.test_multislot) ... ok
+test_unit_closed_form (test_selective.Selective.test_unit_closed_form) ... ok
+test_weighted_separation (test_selective.Selective.test_weighted_separation) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 2.054s
+
+OK

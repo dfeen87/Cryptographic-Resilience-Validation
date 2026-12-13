@@ -1,0 +1,247 @@
+{
+  "conjecture_and_extension_separations": [
+    {
+      "classification": "hypothesis_boundary_d_eq_1_required",
+      "finding": "Greedy maximal oldest-first renewal dominates all admissible decisions for homogeneous d=1 maintenance, but FAILS at d=2. Maximal legal renewal at t=0 (w_0=9) leaves only 7 online lanes and starves availability at t=1 (7-1-1-2=3 < q=4), whereas non-greedy [8, 0, 8, 0, ...] survives forever.",
+      "id": "CEX_D2_GREEDY_FAILURE",
+      "minimal_witness": {
+        "a": 1,
+        "b": 1,
+        "d": 2,
+        "greedy_w0": 9,
+        "n": 16,
+        "q": 4,
+        "regime": 3,
+        "semantics": "immediate_revocation",
+        "surviving_schedule": [
+          8,
+          0
+        ]
+      },
+      "target": "Greedy Renewal Dominance (ablation of d=1 assumption)"
+    },
+    {
+      "classification": "constructive_improvement_and_scope_clarification",
+      "finding": "Campaign E's balanced cyclic d=2 constructions (20, 23, 52, 57) are strictly suboptimal relative to irregular/gapped arbitrary schedules (16, 20, 48, 52) at b=a=1.",
+      "id": "CEX_D2_BALANCED_CYCLIC_SUBOPTIMAL",
+      "target": "Multi-step maintenance d=2 (Table 6c vs arbitrary schedules)",
+      "witnesses": {
+        "R3_overlap_d2": {
+          "cycle": [
+            1,
+            9
+          ],
+          "n": 20,
+          "prefix": [
+            9,
+            1,
+            9
+          ],
+          "q": 6
+        },
+        "R3_revoc_d2": {
+          "cycle": [
+            7,
+            1
+          ],
+          "n": 16,
+          "prefix": [
+            7,
+            1
+          ],
+          "q": 4
+        },
+        "R3_revoc_d3": {
+          "cycle": [
+            8,
+            1,
+            1
+          ],
+          "n": 20,
+          "prefix": [
+            8,
+            1,
+            1
+          ],
+          "q": 5
+        },
+        "R4_overlap_d2": {
+          "cycle": [
+            6,
+            7
+          ],
+          "n": 52,
+          "prefix": [
+            8,
+            9,
+            7,
+            8,
+            6,
+            7,
+            6,
+            7,
+            6,
+            7,
+            6,
+            7
+          ],
+          "q": 31
+        },
+        "R4_revoc_d2": {
+          "cycle": [
+            6
+          ],
+          "n": 48,
+          "prefix": [
+            7,
+            9,
+            6,
+            8,
+            5,
+            7,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "q": 28
+        }
+      }
+    },
+    {
+      "classification": "complexity_and_unbounded_separation_result",
+      "finding": "Even at m=3, b=1, N=3 with unit loads, synchronized renewal can suffer an infinite multiplicative penalty over asynchronous renewal (async=0, sync=M). Moreover, checking safety of a given schedule is strongly co-NP-complete (from Independent Set of size b, even with equal domain sizes) and N=2 optimization is co-NP-complete (from Equal-Cardinality Partition).",
+      "id": "CEX_ASYNC_SYNC_INFINITE_GAP_OPEN_REGIME",
+      "minimal_witness": {
+        "async_opt": 0,
+        "b": 1,
+        "domain_prices": [
+          [
+            0,
+            0
+          ],
+          [
+            0
+          ],
+          [
+            100000,
+            100000,
+            100000
+          ]
+        ],
+        "loads": [
+          1,
+          1,
+          1
+        ],
+        "m": 3,
+        "q": 6,
+        "sync_opt": 100000
+      },
+      "target": "Theorem 13i open regime 1 <= b <= m - 2"
+    }
+  ],
+  "hypothesis_ablation_witnesses": [
+    {
+      "finding": "When a submission at t=0 must precede a capture unlocked at t=1 (2 uniform bits, K=2, d*=1), optimal success probability drops from min(1, 2 * 2^-1) = 1 to 3/4.",
+      "id": "ABL_PROP_D_TIME_GATED_CAPTURE",
+      "target": "Proposition D ('all minimizing captures can precede submissions')",
+      "witness": {
+        "K": 2,
+        "bits": 2,
+        "d_star": 1,
+        "gated_opt": "3/4",
+        "ungated_prop_d": "1"
+      }
+    },
+    {
+      "finding": "The 2-distinct-sites monotone policy on sites (4,1,1,1) requires P=0 (no mobile capture); adding P=1 allows 1 compromised site plus 1 mobile lane in another site to reach 2 distinct sites.",
+      "id": "ABL_SITE_4111_MOBILE_CAPTURE",
+      "target": "Section 3.15 Strict threshold separation (4,1,1,1) site example",
+      "witness": {
+        "P_0_safe": true,
+        "P_1_safe": false,
+        "b_sites": 1,
+        "sites": [
+          4,
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "implementation_defects_reproduced": [
+    {
+      "classification": "software_implementation_defect_not_theorem_violation",
+      "finding": "Under state-cap truncation (max_states=400), appending adj[st].append(nxt) before breaking on queue saturation creates ghost zero-outdegree states reachable from pruned states; non-trivial cycle detection then misclassifies infeasible instances as feasible. Reproducing with zero-truncation Pareto frontier yields 0 discrepancies against Theorem 13f.",
+      "id": "DEFECT_CAMPAIGN_E_CAPPED_BFS_GHOST_EDGE",
+      "location": "Phase 14 initial Campaign E bounded-BFS oracle (59 historical discrepancies)",
+      "witness": {
+        "buggy_reports_feasible": true,
+        "corrected_reports_feasible": false,
+        "expanded_nodes": 56,
+        "truncated": true
+      }
+    }
+  ],
+  "manuscript_errata_and_provenance_gaps": [
+    {
+      "classification": "manuscript_parameter_typo_with_json_provenance_omission",
+      "finding": "Under q=4, n=6, b=1 with two 3-lane domains, k_i = 3 - (6 - 4) = 1, so the instance is completely infeasible even at t=0 (3 permanent lanes + 1 mobile capture = 4 >= q; free prefix length is 0). Setting q=6 yields k_i = 3, free prefix length 2, asynchronous optimum 6 + 50 = 56, and synchronized optimum 66.",
+      "id": "ERR_PAGE38_DECOUPLED_Q4_TYPO",
+      "location": "Section 3.18, Page 38 ('Decoupled case and synchronization price')",
+      "manuscript_text": "For two three-lane domains, n=6, q=4, b=1, five unit-load decisions, prices (1,1,100) and (10,10,10), the free prefix has length two. Asynchronous optimal cost is 6+50=56, whereas a common partition costs at least 66.",
+      "witness": {
+        "async_q6": 56,
+        "b": 1,
+        "domain_prices": [
+          [
+            1,
+            1,
+            100
+          ],
+          [
+            10,
+            10,
+            10
+          ]
+        ],
+        "loads": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "q_exact": 6,
+        "q_infeasible": 4,
+        "sync_q6": 66
+      }
+    },
+    {
+      "classification": "json_witness_omission_confirmed_against_manuscript_prose",
+      "finding": "The stored JSON witness omits 'windows': [[0], [0], [], []] (restricting eligibility to the first two coordinates). Without that window restriction, binary_interleaved evaluates to 4/5 instead of the Page 52 manuscript figure 3/5.",
+      "id": "ERR_JSON_PARTIAL_MATCH_WINDOWS_OMISSION",
+      "location": "PHASE14_RAW_RECORDS.json explicit_partial_match_interleaving_witness vs Section 8 (Page 52)",
+      "witness": {
+        "intended_windows": [
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [],
+          []
+        ],
+        "missing_field": "windows",
+        "p_success_with_windows": "3/5",
+        "p_success_without_windows": "4/5"
+      }
+    }
+  ]
+}

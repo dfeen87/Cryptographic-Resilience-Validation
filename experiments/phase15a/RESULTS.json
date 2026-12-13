@@ -1,0 +1,337 @@
+{
+  "all_discrepancies": 0,
+  "clean_room_campaigns": {
+    "A": {
+      "baseline_512_agreements": 512,
+      "baseline_512_hist": {
+        "0": 247,
+        "1": 231,
+        "2": 33,
+        "3": 1
+      },
+      "discrepancies": 0,
+      "hypergraphs_agreements": 4000,
+      "hypergraphs_infeasible": 994,
+      "prop_c_agreements": {
+        "GF(2)": 2000,
+        "GF(3)": 800
+      },
+      "truncation_agreements": 5000,
+      "truncation_bm0_checked": 987,
+      "truncation_strict_lt_failures": 984,
+      "u1a_agreements": 3000,
+      "u1a_naive_terminal_false_positives": 1584,
+      "u1a_stored_witnesses_verified": 5
+    },
+    "B": {
+      "adversarial_edge_cases_passed": 5,
+      "baseline_32768_comparisons": 32768,
+      "baseline_loc_exact": 32606,
+      "baseline_theorem7_histogram": {
+        "0": 567,
+        "1": 3232,
+        "2": 296,
+        "3": 1
+      },
+      "discrepancies": 0,
+      "randomized_gf": {
+        "GF(2)": {
+          "agreements": 600,
+          "glob_exact": 370,
+          "loc_exact": 578
+        },
+        "GF(3)": {
+          "agreements": 400,
+          "glob_exact": 217,
+          "loc_exact": 366
+        },
+        "GF(5)": {
+          "agreements": 300,
+          "glob_exact": 129,
+          "loc_exact": 268
+        }
+      }
+    },
+    "C": {
+      "discrepancies": 0,
+      "explicit_interleaving_witness_verified": true,
+      "partial_match_witnesses_verified": 5,
+      "prop_d_comparisons": 1040,
+      "time_gated_capture_ablation_verified": "3/4"
+    },
+    "D": {
+      "dedekind_n4_evaluations": 1000,
+      "discrepancies": 0,
+      "prop_a_four_regime_checks": 4000,
+      "site_4111_p0_verified": true
+    },
+    "E": {
+      "bfs_ghost_edge_defect_reproduced": {
+        "buggy_reports_feasible": true,
+        "corrected_reports_feasible": false,
+        "expanded_nodes": 56,
+        "truncated": true
+      },
+      "cyclic_witnesses_verified": 6,
+      "discrepancies": 0,
+      "grid_agreements": 11826,
+      "grid_feasible": 1030,
+      "min_architectures": {
+        "R3_overlap": [
+          14,
+          4
+        ],
+        "R3_revoc": [
+          12,
+          3
+        ],
+        "R4_overlap": [
+          32,
+          19
+        ],
+        "R4_revoc": [
+          30,
+          18
+        ]
+      },
+      "quadratic_integrality_gaps": 2846,
+      "threshold_scan_agreements": 1604
+    },
+    "F": {
+      "all_min_cstatic_J_exact": 1512,
+      "baseline_1512_total": 1512,
+      "discrepancies": 0,
+      "phase_transition_points_verified": 13,
+      "theorem_13g_exact_cases": 1402
+    },
+    "G": {
+      "discrepancies": 0,
+      "page38_q4_infeasible_confirmed": true,
+      "page38_q6_matches_66_vs_56": true,
+      "selective_dp_agreements": 300,
+      "thm13h_vc_agreements": 150,
+      "thm13j_reuse_agreements": 500,
+      "thm13j_zero_deficit_pos_exposure": 6
+    },
+    "H": {
+      "discrepancies": 0,
+      "distributions_checked": 1000,
+      "min_entropy_submodularity_violations": 299,
+      "section_3_14_witnesses_verified": 3,
+      "strict_loss_of_sharpness_cases": 202,
+      "subset_checks": 11192
+    }
+  },
+  "constructive_investigations": {
+    "async_disjoint_domain": {
+      "campaign_g_open_witnesses_verified": 5,
+      "discrepancies": 0,
+      "indep_set_strong_conp_cases_verified": 4,
+      "partition_n2_conp_cases_verified": 4,
+      "unit_load_n3_infinite_gap_verified": true
+    },
+    "greedy_dominance": {
+      "d2_greedy_failure_verified": true,
+      "discrepancies": 0,
+      "legal_interval_and_dominance_checks": 1237,
+      "states_per_regime": 462
+    },
+    "multistep": {
+      "balanced_cyclic_vs_arbitrary_improvements": {
+        "R3_overlap_d2": "23 -> 20 (-3 lanes)",
+        "R3_revoc_d2": "20 -> 16 (-4 lanes)",
+        "R4_overlap_d2": "57 -> 52 (-5 lanes)",
+        "R4_revoc_d2": "52 -> 48 (-4 lanes)"
+      },
+      "discovered_arbitrary_minima": {
+        "R3_overlap_d2": {
+          "cycle": [
+            1,
+            9
+          ],
+          "n": 20,
+          "prefix": [
+            9,
+            1,
+            9
+          ],
+          "q": 6
+        },
+        "R3_revoc_d2": {
+          "cycle": [
+            7,
+            1
+          ],
+          "n": 16,
+          "prefix": [
+            7,
+            1
+          ],
+          "q": 4
+        },
+        "R3_revoc_d3": {
+          "cycle": [
+            8,
+            1,
+            1
+          ],
+          "n": 20,
+          "prefix": [
+            8,
+            1,
+            1
+          ],
+          "q": 5
+        },
+        "R4_overlap_d2": {
+          "cycle": [
+            6,
+            7
+          ],
+          "n": 52,
+          "prefix": [
+            8,
+            9,
+            7,
+            8,
+            6,
+            7,
+            6,
+            7,
+            6,
+            7,
+            6,
+            7
+          ],
+          "q": 31
+        },
+        "R4_revoc_d2": {
+          "cycle": [
+            6
+          ],
+          "n": 48,
+          "prefix": [
+            7,
+            9,
+            6,
+            8,
+            5,
+            7,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "q": 28
+        }
+      },
+      "discrepancies": 0
+    },
+    "reactive_optimality": {
+      "discrepancies": 0,
+      "intermediate_horizon_exact_cases": 360,
+      "reactive_games_verified": 10368
+    }
+  },
+  "phase": "Phase 15A \u2014 Independent Scientific Qualification and Adversarial Verification",
+  "phase11_checksum_verification": {
+    "DUAL.json": {
+      "matches_declared": true,
+      "sha256": "633d23d71f14702e68c35a6632f494d18f2d6a970c193a032e5d8b5ce3d12300"
+    },
+    "EXTENSIONS.json": {
+      "matches_declared": true,
+      "sha256": "7e7b5bddbf98074e92e97c864b2c631591fe048a70b6e3b9bfe321a9b9940c23"
+    },
+    "REGTEST.json": {
+      "matches_declared": true,
+      "sha256": "0270eea2da70904422c97e13a17a7a9c02ff9a2b30defdcce4d6dba58642c620"
+    },
+    "RESULTS.json": {
+      "matches_declared": true,
+      "sha256": "889a628c3ba2fd7a28b3b4adb52009215ddf2a69ddaf176b54dbcbe23fdedffb"
+    }
+  },
+  "phase14_reconciliation": {
+    "missing_original_phase14_sources": [
+      "phase14_common.py",
+      "campaign_a_containment.py",
+      "campaign_b_quotient.py",
+      "campaign_c_verification.py",
+      "campaign_d_quorums.py",
+      "campaign_e_maintenance.py",
+      "campaign_f_reactive.py",
+      "campaign_g_optimization.py",
+      "campaign_h_entropy.py",
+      "test_phase14.py",
+      "run_phase14_qualification.py",
+      "requirements_phase14.txt",
+      "SHA256SUMS.txt"
+    ],
+    "raw_records_json_sha256": "cc2e7212c47e640eab8faae77a83967d9a528dc8b0dee8c2998e5fe5189d4a3f",
+    "reconciliation_findings": {
+      "campaign_A": {
+        "decomposition": "512 (baseline) + 4000 (hypergraphs) + 5000 (truncation) + 2800 (Prop C) + 3000 (U1a) = 15312",
+        "extra_comparisons_above_instances": 4512,
+        "note": "Reported 4,676 P12-10 circuit checks differs by 164 from 19,824 - 15,312 = 4,512; exact per-subtask comparison tally requires missing campaign_a_containment.py.",
+        "reported_comparisons": 19824,
+        "reported_instances": 15312
+      },
+      "campaign_B": {
+        "decomposition": "4096 graph/matrix pairs x 8 target subsets (32,768 requests) + 15,000 randomized systems = 47,768",
+        "reported_instances": 47768,
+        "unique_architectures_or_pairs": 19096
+      },
+      "campaign_C": {
+        "decomposition": "1800*4 (GF2 across K=1..4) + 400*3 (GF3 across K=1..3) + 600 (partial feedback) + 1000 (nonlinear) = 10,000",
+        "decomposition_comparisons": "8400 (Prop D GF2/GF3) + 3200 (diagnostic/interleaving/scaling checks) + 2 (witnesses) = 11,602",
+        "reported_comparisons": 11602,
+        "reported_instances": 10000,
+        "unique_configurations": 3800
+      },
+      "campaign_D": {
+        "decomposition_comparisons": "280 + 32000 (Prop A x 4 regimes) + 8000 (Dedekind SA+R4) + 16000 (Sites SA+R4) = 56,280",
+        "decomposition_instances": "280 (placement) + 8000 (Prop A trials) + 8000 (Dedekind SA+R4) + 16000 (Sites SA+R4) = 32,280",
+        "reported_comparisons": 56280,
+        "reported_instances": 32280,
+        "unique_configurations": 20280
+      },
+      "campaign_E": {
+        "decomposition": "1604 (threshold scans: 136+136+666+666) + 6 (cyclic witnesses) + 11826 (657 (n,q) pairs x 18 (b,a,sem) combinations) = 13,436",
+        "historical_discrepancies_preserved": 59,
+        "reported_instances": 13436
+      },
+      "campaign_F": {
+        "decomposition": "1512 (baseline) + 1200 (extended) + 13 (phase curves) = 2,725",
+        "decomposition_comparisons": "2725 + 225 (threshold policy checks on 115+110 reactive baseline cases) = 2,950",
+        "reported_comparisons": 2950,
+        "reported_instances": 2725
+      },
+      "campaign_G": {
+        "decomposition": "1200 (selective) + 150 (13h) + 400 (13i) + 2000 (13j) + 14 (fixtures + unbounded family) = 3,764",
+        "decomposition_comparisons": "3764 + 200 (decoupled b=m-1 checks) = 3,964",
+        "reported_comparisons": 3964,
+        "reported_instances": 3764
+      },
+      "campaign_H": {
+        "decomposition_comparisons": "43832 nonempty target subsets across 4000 distributions (2021 n=3 x 7 + 1979 n=4 x 15 = 43,832) + 3 Section 3.14 witnesses = 43,835",
+        "reported_comparisons": 43835,
+        "reported_instances": 4003,
+        "unique_distributions": 4003
+      }
+    },
+    "results_json_sha256": "97a361f2187bc96e2003ea057cb82a8586790a3e2be73d1118cbd3f001af8ef3",
+    "status": "verified",
+    "totals_reconciled": {
+      "agreements": 199659,
+      "comparisons_performed": 199659,
+      "discrepancies": 0,
+      "infeasible_instances": 24715,
+      "instances_executed": 129288,
+      "instances_generated": 129288
+    }
+  }
+}
