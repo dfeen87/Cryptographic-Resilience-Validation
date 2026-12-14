@@ -1,0 +1,27 @@
+BTC POST-QUANTUM CONTAINMENT — CONDITIONAL FINITE-WORLD WITNESSES (Q: broken secp256k1)
+Scope: Conditional finite-world witnesses under granted failure Q; NOT probability, quantum resistance, or deployment assurance.
+
+1) §4 Route Containment & Max Exposure at b=0 (Thm 1–2; Y_t+Z_t+e_t=Y_0+G_t):
+• Legacy exposed-key (34%): ρ=0, E(0;w)=34% [EXPOSED]
+• Hash-hidden (66%, at rest): ρ=1, E(0;w)=0% [CONTAINED]
+• Hash-hidden (66%, mempool): ρ=0, E(0;w)=66% [EXPOSED]
+• BIP-360 P2MR alone (at rest): ρ=1, E(0;w)=0% [CONTAINED]
+• BIP-360 P2MR alone (mempool): ρ=0, E(0;w)=100% [EXPOSED]
+• Disjunctive secp256k1 ∨ SHRINCS: ρ=0, E(0;w)=100% [EXPOSED]
+• Conjunctive secp256k1 ∧ SHRINCS: ρ=1, E(0;w)=0% [CONTAINED]
+• BIP-361 Phase A (~3y deposit halt): ρ=0, E(0;w)=34% [EXPOSED]
+• BIP-361 Phase B (~5y sunset): ρ=1, E(0;w)=0% [CONTAINED]
+• Type 1 3-of-5 overlay vs Type 2: ρ_Type1=3 (safe b≤2) → ρ_Type1+Type2=0, E(0)=100% [Cor. 1 counterexample]
+• Cohort conservation: baseline=True, Phase-A=True (1.25=1.25)
+
+2) §5 Thm 4 Version Reuse & SHRINCS Rollback (r=max(0,q−g(b)−1), h=(N−dr)⁺):
+• Preprint check (q=3,g(1)=1,d=2,w=(1,4,1,9)): r=1, h=2, OPT=5 (vs naive 2), sched=(0, 0, 0, 1)
+• SHRINCS stateful rollback (N=8, d=4, r=1): h=4 exposed, min E_w=8.5 BTC (naive 7), 4384 B (8×548 B)
+• SHRINCS stateless fallback (d_eff=8): h=0, E_w=0 BTC, 46216 B (8×5777 B, 10.5420×; no state counter)
+
+3) §8 Thm 8 Sunset Minimax (OPT=min(C_static,J), C_static=⌊(N−1)/(k−1)⌋, J=1+⌊(A+φ−k)/(k−1−μ)⌋):
+• k=4, A=6, φ=0, N=100 (C_static=33): OPT(μ=0,1,2)=1,2,3 → μ=3=k−1 cliff: OPT=33 [silent-threat collapse]
+• N=16 (C_static=5): OPT(μ=0..3)=1,2,3,5; N=100, φ=1: OPT(μ=0..3)=2,2,4,33
+
+4) §7.2 Prop. M7 Custodian Sizing (b=a=1, exclusion: n_rev=4d+8 @ q=d+2 vs n_ov=6d+8 @ q=2d+2):
+• d=1: 12(q=3) vs 14(q=4) [+2] | d=2: 16(q=4) vs 20(q=6) [+4] | d=3: 20(q=5) vs 26(q=8) [+6] | d=4: 24(q=6) vs 32(q=10) [+8]
