@@ -1,0 +1,47 @@
+name: Bitcoin PQ Containment Companion
+
+on:
+  pull_request:
+    paths:
+      - "companions/btc_pq_containment/**"
+      - ".github/workflows/btc-pq-companion.yml"
+  push:
+    branches:
+      - "main"
+      - "feat/btc-pq-containment-companion"
+    paths:
+      - "companions/btc_pq_containment/**"
+      - ".github/workflows/btc-pq-companion.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-companion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: companions/btc_pq_containment
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run companion unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Verify dual-seed determinism (PYTHONHASHSEED=1 vs 2)
+        run: |
+          tmp1="$(mktemp -d)"
+          tmp2="$(mktemp -d)"
+          PYTHONHASHSEED=1 python -m btc_pq_containment.runner --single-run --out-dir "$tmp1"
+          PYTHONHASHSEED=2 python -m btc_pq_containment.runner --single-run --out-dir "$tmp2"
+          cmp -s "$tmp1/results.json" "$tmp2/results.json"
+          cmp -s "$tmp1/results.json" "outputs/results.json"
+          cmp -s "$tmp1/summary_unicode.txt" "$tmp2/summary_unicode.txt"
+          cmp -s "$tmp1/summary_unicode.txt" "outputs/summary_unicode.txt"
+          cmp -s "$tmp1/figure.html" "$tmp2/figure.html"
+          cmp -s "$tmp1/figure.html" "outputs/figure.html"
+      - name: Verify companion SHA-256 manifest
+        run: sha256sum -c checksums.sha256

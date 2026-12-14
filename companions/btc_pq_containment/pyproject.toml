@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "btc-pq-containment"
+version = "0.1.0"
+description = "Standalone zero-dependency Python 3.12 companion verification package applying Containment After Classical Signature Failure (Theorems 1, 2, 4, 8 and Proposition M7) to late-2026 Bitcoin post-quantum proposals."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["btc_pq_containment*"]

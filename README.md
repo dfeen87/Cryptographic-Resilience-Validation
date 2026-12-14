@@ -10,8 +10,8 @@
 
 **Python · Dependency hypergraphs · Combinatorial optimization · Bitcoin Core · SMT-LIB / Z3 · Lean 4**
 
-[![SDK v1.4.1 candidate](https://img.shields.io/badge/SDK-v1.4.1_candidate-0f766e?style=flat-square&logo=github)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/pull/29)
-[![Published SDK v1.3.0](https://img.shields.io/badge/Published_SDK-v1.3.0-64748b?style=flat-square)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.3.0)
+[![SDK v1.6.0 candidate](https://img.shields.io/badge/SDK-v1.6.0_candidate-0f766e?style=flat-square&logo=github)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/pull/33)
+[![Historical SDK v1.3.0](https://img.shields.io/badge/Published_SDK-v1.3.0-64748b?style=flat-square)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.3.0)
 [![Python 3.11–3.14](https://img.shields.io/badge/Python-3.11--3.14-3776AB?style=flat-square&logo=python&logoColor=white)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49001723204)
 [![Runtime dependencies: zero](https://img.shields.io/badge/Runtime_dependencies-0-64748b?style=flat-square)](docs/PHASE8A_SDK.md)
 [![130 SDK tests on audited baseline](https://img.shields.io/badge/Baseline_SDK_tests-130_passed-22863a?style=flat-square)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49014232619)
@@ -30,7 +30,7 @@
 
 [Quick start](#quick-start) · [SDK capabilities](#sdk-capabilities) · [Verified SDK results](#verified-sdk-results) · [Research findings](#research-at-a-glance) · [Reproduce the research](#reproduce-the-research) · [Citation](#citation-and-license)
 
-[Release v1.3.0](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.3.0) · [Mathematical foundations](CRYPTOGRAPHIC_MIGRATION_RESILIENCE.md) · [Deployment assurance](DEPLOYMENT_ASSURANCE.md) · [SDK guide](docs/PHASE8A_SDK.md) · [Evidence registry](reports/phase7f/evidence_registry.json) · [Research limitations](docs/PHASE7F_RESEARCH_LIMITATIONS.md)
+[Release v1.5.0](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.5.0) · [Bitcoin PQ companion](companions/btc_pq_containment/README.md) · [Mathematical foundations](CRYPTOGRAPHIC_MIGRATION_RESILIENCE.md) · [Deployment assurance](DEPLOYMENT_ASSURANCE.md) · [SDK guide](docs/PHASE8A_SDK.md) · [Evidence registry](reports/phase7f/evidence_registry.json) · [Research limitations](docs/PHASE7F_RESEARCH_LIMITATIONS.md)
 
 *Don Michael Feeney Jr. · Member of Information Physics Institute*
 
@@ -44,6 +44,8 @@
 
 | Release | Purpose | Evidence |
 | --- | --- | --- |
+| v1.6.0 — Bitcoin Post-Quantum Containment Companion (candidate) | Conditional finite-world verification for BIP-360, SHRINCS and BIP-361; separate Python package | [Companion](companions/btc_pq_containment/README.md) · [PR #33](https://github.com/dfeen87/Cryptographic-Resilience-Validation/pull/33) |
+| [v1.5.0 — Distributed Quantum-Threat Containment and Mathematical Qualification](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.5.0) | Published research release for Phases 10H–16B | [Release record](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.5.0) |
 | v1.4.1 — Scientific Qualification and Deployment Assurance Refinement (candidate) | Phase 10 integration, exact integrity checks and controlled laboratory qualification | [Deployment assurance](DEPLOYMENT_ASSURANCE.md) · [Integration record](experiments/phase10/INTEGRATION_RECORD.json) |
 | [v1.4.0 — release targeting discrepancy](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.4.0) | Published tag resolves to v1.3.0, not Phase 10 | See [correction record](experiments/phase10/INTEGRATION_RECORD.json) |
 | [v1.3.0 — Mathematical Foundations and Scientific Qualification](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.3.0) | Phase 8F cross-layer qualification, Phase 9 CSTRAT and scoped Lean verification | [Mathematical foundations](CRYPTOGRAPHIC_MIGRATION_RESILIENCE.md) · [Phase 8F evidence](docs/PHASE8F_RESULTS.md) |
@@ -53,7 +55,7 @@
 
 The published v1.1.0 tag resolves to [`a4b56c3`](https://github.com/dfeen87/Cryptographic-Resilience-Validation/commit/a4b56c367cd8c070c6363ada3ed12a3ea77c0b71). All three workflows passed for that commit: [SDK installation](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49001723204), [computational/formal validation](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49001723161) and [live Regtest](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49001723239). These are pinned execution records, not a live CI-status claim.
 
-The v1.4.1 candidate preserves existing assessment algorithms and all 22 schema 1.0.0 contracts. The published v1.4.0 and v1.3.0 tags both resolve to `cd894ccaf683fd2076e9ce7e761add4792f768d0` (package 1.3.0, without Phase 10). Use v1.3.0 for the correctly identified published SDK. v1.4.1 is intended to be the first correctly targeted Phase 10 release; its integration and final CI are separate from historical qualification. Neither historical tag has been moved.
+The v1.6.0 candidate preserves existing assessment algorithms and all 22 schema 1.0.0 contracts. The published v1.4.0 and v1.3.0 tags both resolve to `cd894ccaf683fd2076e9ce7e761add4792f768d0` (package 1.3.0, without Phase 10). The historical v1.4.1 integration record addresses that release-targeting discrepancy. The v1.6.0 candidate reconciles SDK distribution metadata previously left at 1.4.1 and introduces the independently versioned companion (0.1.0). Published tags and frozen preprint evidence are not changed.
 
 ### Quick start
 
@@ -80,7 +82,7 @@ from crv.exposure import ExposureEngine
 print(SDK_VERSION, SCHEMA_VERSION)  # 1.3.0, 1.0.0 (published tag)
 ```
 
-See the [SDK guide](docs/PHASE8A_SDK.md) and [worked examples](examples/) for complete inputs. Package version and the 22 JSON contract versions (1.0.0) are independent identities. The v1.4.1 candidate checkout reports SDK_VERSION 1.4.1.
+See the [SDK guide](docs/PHASE8A_SDK.md) and [worked examples](examples/) for complete inputs. Package version and the 22 JSON contract versions (1.0.0) are independent identities. The v1.6.0 candidate checkout reports SDK_VERSION 1.6.0. The separate companion package retains version 0.1.0 and its original computational output identity.
 
 ### SDK capabilities
 
@@ -158,7 +160,7 @@ Within this fixed cohort, conditional exposure was 100% of observed value and th
 
 ## Phase 8E — Migration assessment and robust strategy analysis
 
-The published v1.2.0 SDK extends v1.1.0 with three local assessment interfaces. The v1.4.1 candidate retains these interfaces.
+The published v1.2.0 SDK extends v1.1.0 with three local assessment interfaces. The v1.6.0 candidate retains these interfaces.
 
 | Increment | Capability |
 |---|---|
@@ -490,7 +492,7 @@ The regression modules are organized in [tests/](tests/README.md). Their histori
 | 8E | Migration accounting, goal-aware strategy frontiers, adversarial sensitivity | Published v1.2.0; verified within declared scope |
 | 8F | Integrated, randomized, reference and scaling qualification | Completed at pinned development baseline |
 | 9 | CSTRAT, conditional principles, Lean and scientific audit | Published v1.3.0; written proofs and scoped kernel checks |
-| 10 | Evidence appraisal, protocol and implementation correspondence, controlled operational validation | v1.4.1 integration candidate; prior scoped experiments qualified, final candidate CI pending |
+| 10 | Evidence appraisal, protocol and implementation correspondence, controlled operational validation | Historical v1.4.1 integration record; see the pinned qualification evidence |
 | Future research | Generalized stock-flow lineage, branch-indexed exposure and end-to-end correspondence | Open obligations |
 | Operational assurance | Physical independence, authenticated evidence truth, deployment security and verified recovery | Not established |
 
@@ -528,7 +530,7 @@ This acknowledgment recognizes AI-assisted research tools, not institutional col
 
 **Mathematical manuscript (DOI reserved; publication not yet confirmed):** Feeney Jr., D. M. (2026). *Structural and Temporal Resilience in Cryptographic Migration — Residual Cuts, Asset Exposure, and Conditional Correctness*. Zenodo. [https://doi.org/10.5281/zenodo.25134613](https://doi.org/10.5281/zenodo.25134613).
 
-**Assessment SDK:** Feeney Jr., D. M. (2026). *Cryptographic Resilience Validation* (Version 1.3.0) [Computer software]. GitHub. [v1.3.0 release](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.3.0). Version 1.4.1 is an unpublished integration candidate. See [CITATION.cff](CITATION.cff) and cite the exact commit or verified archived version used. The manuscript DOIs identify their respective manuscripts, not the SDK. No new software DOI is asserted here.
+**Assessment SDK:** Feeney Jr., D. M. (2026). *Cryptographic Resilience Validation* (Version 1.3.0) [Computer software]. GitHub. [v1.3.0 release](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.3.0). The v1.6.0 candidate is not yet a published release. See [CITATION.cff](CITATION.cff) and cite the exact commit or verified archived version used. The manuscript DOIs identify their respective manuscripts, not the SDK. No new software DOI is asserted here.
 
 The software is provided under the [MIT License](https://github.com/dfeen87/Cryptographic-Resilience-Validation/blob/main/LICENSE). It is supplied without warranty and is not suitable for production asset custody.
 

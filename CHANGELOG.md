@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.6.0 — Bitcoin Post-Quantum Containment Companion
+
+Release candidate; qualify the final PR and merged commit before publication.
+
+- Add the isolated, zero-runtime-dependency CPython 3.12 companion for BIP-360, SHRINCS and BIP-361, with deterministic finite-world witnesses, unit tests and a separate CI workflow.
+- Reconcile root SDK package, citation, version assertion and current documentation to 1.6.0. Preserve the companion's independent 0.1.0 package and recorded output identity, all 22 schema 1.0.0 contracts, and existing assessment algorithms.
+- Refresh only the affected README/CITATION entries and enclosing digest of the working Phase 7F artifact index. Preserve frozen commits, published tags and historical scientific evidence.
+- Results remain conditional on the declared failure model; no quantum timeline, hardness proof or deployment assurance is asserted. See the [companion README](companions/btc_pq_containment/README.md) and [PR #33](https://github.com/dfeen87/Cryptographic-Resilience-Validation/pull/33).
+
+## v1.5.0 — Distributed Quantum-Threat Containment and Mathematical Qualification
+
+[Published research release](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.5.0) for Phases 10H–16B. The subsequent v1.6.0 candidate reconciles the inherited SDK metadata; prior releases and frozen artifacts remain unchanged.
+
 ## v1.4.1 — Scientific Qualification and Deployment Assurance Refinement
 
 Release candidate; integration and main-branch qualification required before publishing.

@@ -1,0 +1,1784 @@
+{
+  "modules": {
+    "rollback": {
+      "disclaimer": "CONDITIONAL FINITE-WORLD WITNESSES UNDER GRANTED FAILURE Q: These results establish neither probability nor deployment assurance nor quantum resistance.",
+      "effective_version_sweep": [
+        {
+          "effective_versions_d": 1,
+          "exposed_uses_h": 7,
+          "hard_containment_feasible": false,
+          "optimal_weighted_exposure_btc": {
+            "decimal": "45.5",
+            "denominator": 2,
+            "numerator": 91,
+            "percent": "4550%"
+          }
+        },
+        {
+          "effective_versions_d": 2,
+          "exposed_uses_h": 6,
+          "hard_containment_feasible": false,
+          "optimal_weighted_exposure_btc": {
+            "decimal": "30.5",
+            "denominator": 2,
+            "numerator": 61,
+            "percent": "3050%"
+          }
+        },
+        {
+          "effective_versions_d": 3,
+          "exposed_uses_h": 5,
+          "hard_containment_feasible": false,
+          "optimal_weighted_exposure_btc": {
+            "decimal": "18.5",
+            "denominator": 2,
+            "numerator": 37,
+            "percent": "1850%"
+          }
+        },
+        {
+          "effective_versions_d": 4,
+          "exposed_uses_h": 4,
+          "hard_containment_feasible": false,
+          "optimal_weighted_exposure_btc": {
+            "decimal": "8.5",
+            "denominator": 2,
+            "numerator": 17,
+            "percent": "850%"
+          }
+        },
+        {
+          "effective_versions_d": 5,
+          "exposed_uses_h": 3,
+          "hard_containment_feasible": false,
+          "optimal_weighted_exposure_btc": {
+            "decimal": "4.5",
+            "denominator": 2,
+            "numerator": 9,
+            "percent": "450%"
+          }
+        },
+        {
+          "effective_versions_d": 6,
+          "exposed_uses_h": 2,
+          "hard_containment_feasible": false,
+          "optimal_weighted_exposure_btc": {
+            "decimal": "1.5",
+            "denominator": 2,
+            "numerator": 3,
+            "percent": "150%"
+          }
+        },
+        {
+          "effective_versions_d": 7,
+          "exposed_uses_h": 1,
+          "hard_containment_feasible": false,
+          "optimal_weighted_exposure_btc": {
+            "decimal": "0.5",
+            "denominator": 2,
+            "numerator": 1,
+            "percent": "50%"
+          }
+        },
+        {
+          "effective_versions_d": 8,
+          "exposed_uses_h": 0,
+          "hard_containment_feasible": true,
+          "optimal_weighted_exposure_btc": {
+            "decimal": "0",
+            "denominator": 1,
+            "numerator": 0,
+            "percent": "0%"
+          }
+        }
+      ],
+      "metadata": {
+        "disclaimer": "CONDITIONAL FINITE-WORLD WITNESSES UNDER GRANTED FAILURE Q: These results establish neither probability nor deployment assurance nor quantum resistance.",
+        "establishes_deployment_assurance": false,
+        "establishes_probability": false,
+        "establishes_quantum_resistance": false,
+        "granted_failure_Q": "secp256k1 classical ECDSA/Schnorr signature primitive break",
+        "witness_nature": "conditional_finite_world_witness_under_granted_failure_Q"
+      },
+      "module": "rollback",
+      "preprint_section5_diagnostic": {
+        "N": 4,
+        "attaining_schedule": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "d": 2,
+        "exposed_indices": [
+          1,
+          2
+        ],
+        "g_b": 1,
+        "h": 2,
+        "hard_containment_feasible": false,
+        "naive_all_positions_sum": {
+          "decimal": "2",
+          "denominator": 1,
+          "numerator": 2,
+          "percent": "200%"
+        },
+        "optimal_exposure": {
+          "decimal": "5",
+          "denominator": 1,
+          "numerator": 5,
+          "percent": "500%"
+        },
+        "q": 3,
+        "r": 1,
+        "simulated_exposed_count": 2,
+        "simulated_exposure": {
+          "decimal": "5",
+          "denominator": 1,
+          "numerator": 5,
+          "percent": "500%"
+        },
+        "weights": [
+          {
+            "decimal": "1",
+            "denominator": 1,
+            "numerator": 1,
+            "percent": "100%"
+          },
+          {
+            "decimal": "4",
+            "denominator": 1,
+            "numerator": 4,
+            "percent": "400%"
+          },
+          {
+            "decimal": "1",
+            "denominator": 1,
+            "numerator": 1,
+            "percent": "100%"
+          },
+          {
+            "decimal": "9",
+            "denominator": 1,
+            "numerator": 9,
+            "percent": "900%"
+          }
+        ]
+      },
+      "shrincs_stateful_rollback": {
+        "N": 8,
+        "attaining_schedule": [
+          0,
+          1,
+          0,
+          2,
+          0,
+          0,
+          3,
+          0
+        ],
+        "d": 4,
+        "exposed_indices": [
+          2,
+          4,
+          5,
+          7
+        ],
+        "g_b": 1,
+        "h": 4,
+        "hard_containment_feasible": false,
+        "naive_all_positions_sum": {
+          "decimal": "7",
+          "denominator": 1,
+          "numerator": 7,
+          "percent": "700%"
+        },
+        "optimal_exposure": {
+          "decimal": "8.5",
+          "denominator": 2,
+          "numerator": 17,
+          "percent": "850%"
+        },
+        "q": 3,
+        "r": 1,
+        "reverse_transition_hazard": "Counter rollback across finite effective versions d=4 forces h=4 reused WOTS+C leaf signatures; minimum unavoidable exposure is 8.5 BTC even under optimal oracle placement on cheapest suffix spends.",
+        "simulated_exposed_count": 4,
+        "simulated_exposure": {
+          "decimal": "8.5",
+          "denominator": 2,
+          "numerator": 17,
+          "percent": "850%"
+        },
+        "stateful_mean_sig_bytes": 548.0,
+        "stateful_sig_bytes_min": 548,
+        "stateful_total_witness_bytes": 4384,
+        "weights": [
+          {
+            "decimal": "2.5",
+            "denominator": 2,
+            "numerator": 5,
+            "percent": "250%"
+          },
+          {
+            "decimal": "10",
+            "denominator": 1,
+            "numerator": 10,
+            "percent": "1000%"
+          },
+          {
+            "decimal": "0.5",
+            "denominator": 2,
+            "numerator": 1,
+            "percent": "50%"
+          },
+          {
+            "decimal": "12",
+            "denominator": 1,
+            "numerator": 12,
+            "percent": "1200%"
+          },
+          {
+            "decimal": "4",
+            "denominator": 1,
+            "numerator": 4,
+            "percent": "400%"
+          },
+          {
+            "decimal": "1",
+            "denominator": 1,
+            "numerator": 1,
+            "percent": "100%"
+          },
+          {
+            "decimal": "15",
+            "denominator": 1,
+            "numerator": 15,
+            "percent": "1500%"
+          },
+          {
+            "decimal": "3",
+            "denominator": 1,
+            "numerator": 3,
+            "percent": "300%"
+          }
+        ]
+      },
+      "shrincs_stateless_fallback": {
+        "N": 8,
+        "attaining_schedule": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "byte_overhead_ratio": {
+          "decimal": "10.5420",
+          "denominator": 4384,
+          "numerator": 46216
+        },
+        "d": 8,
+        "exposed_indices": [],
+        "g_b": 1,
+        "h": 0,
+        "hard_containment_feasible": true,
+        "naive_all_positions_sum": {
+          "decimal": "0",
+          "denominator": 1,
+          "numerator": 0,
+          "percent": "0%"
+        },
+        "optimal_exposure": {
+          "decimal": "0",
+          "denominator": 1,
+          "numerator": 0,
+          "percent": "0%"
+        },
+        "q": 3,
+        "r": 1,
+        "simulated_exposed_count": 0,
+        "simulated_exposure": {
+          "decimal": "0",
+          "denominator": 1,
+          "numerator": 0,
+          "percent": "0%"
+        },
+        "stateless_sig_bytes_per_tx": 5777,
+        "stateless_total_witness_bytes": 46216,
+        "table2_reverse_watermark_requirement": "Stateless fallback eliminates leaf-counter reuse exposure (h=0) under Theorem 4, but Table 2 Reverse still requires an external non-rewinding watermark so restored snapshots cannot double-spend returned outputs.",
+        "weights": [
+          {
+            "decimal": "2.5",
+            "denominator": 2,
+            "numerator": 5,
+            "percent": "250%"
+          },
+          {
+            "decimal": "10",
+            "denominator": 1,
+            "numerator": 10,
+            "percent": "1000%"
+          },
+          {
+            "decimal": "0.5",
+            "denominator": 2,
+            "numerator": 1,
+            "percent": "50%"
+          },
+          {
+            "decimal": "12",
+            "denominator": 1,
+            "numerator": 12,
+            "percent": "1200%"
+          },
+          {
+            "decimal": "4",
+            "denominator": 1,
+            "numerator": 4,
+            "percent": "400%"
+          },
+          {
+            "decimal": "1",
+            "denominator": 1,
+            "numerator": 1,
+            "percent": "100%"
+          },
+          {
+            "decimal": "15",
+            "denominator": 1,
+            "numerator": 15,
+            "percent": "1500%"
+          },
+          {
+            "decimal": "3",
+            "denominator": 1,
+            "numerator": 3,
+            "percent": "300%"
+          }
+        ]
+      }
+    },
+    "routes": {
+      "budget_b": 0,
+      "cohort_split": {
+        "baseline_at_rest_exposure": {
+          "budget": 0,
+          "contained": false,
+          "max_exposure": {
+            "decimal": "0.34",
+            "denominator": 50,
+            "numerator": 17,
+            "percent": "34%"
+          },
+          "min_singleton_cost": 0,
+          "min_singleton_cost_display": "0",
+          "per_world": [
+            {
+              "admissible": true,
+              "contained_in_world": false,
+              "max_exposure": {
+                "decimal": "0.34",
+                "denominator": 50,
+                "numerator": 17,
+                "percent": "34%"
+              },
+              "min_singleton_cost": 0,
+              "min_singleton_cost_display": "0",
+              "rho_empty": 0,
+              "rho_empty_display": "0",
+              "witness_cost": 0,
+              "witness_hitting_set": [],
+              "witness_probes": [
+                "spend_legacy_exposed"
+              ],
+              "witness_routes": {
+                "spend_legacy_exposed": "classical_exposed_key"
+              },
+              "world_id": "w_utxo_baseline_at_rest"
+            }
+          ],
+          "rho_empty": 0,
+          "rho_empty_display": "0",
+          "scope_note": "CONDITIONAL FINITE-WORLD WITNESSES UNDER GRANTED FAILURE Q: These results establish neither probability nor deployment assurance nor quantum resistance.",
+          "status": "EXPOSED",
+          "witness_hitting_set": [],
+          "witness_probes": [
+            "spend_legacy_exposed"
+          ],
+          "witness_routes": {
+            "spend_legacy_exposed": "classical_exposed_key"
+          },
+          "witness_world_id": "w_utxo_baseline_at_rest"
+        },
+        "exposed_key": {
+          "decimal": "0.34",
+          "denominator": 50,
+          "numerator": 17,
+          "percent": "34%"
+        },
+        "hash_hidden": {
+          "decimal": "0.66",
+          "denominator": 50,
+          "numerator": 33,
+          "percent": "66%"
+        }
+      },
+      "conservation_checks": {
+        "baseline_at_rest": {
+          "G_inflows": {
+            "decimal": "0",
+            "denominator": 1,
+            "numerator": 0,
+            "percent": "0%"
+          },
+          "Y0_opening_stock": {
+            "decimal": "1",
+            "denominator": 1,
+            "numerator": 1,
+            "percent": "100%"
+          },
+          "Y_live_stock": {
+            "decimal": "1",
+            "denominator": 1,
+            "numerator": 1,
+            "percent": "100%"
+          },
+          "Z_exits": {
+            "decimal": "0",
+            "denominator": 1,
+            "numerator": 0,
+            "percent": "0%"
+          },
+          "conserved": true,
+          "e_fees": {
+            "decimal": "0",
+            "denominator": 1,
+            "numerator": 0,
+            "percent": "0%"
+          },
+          "lhs_Y_plus_Z_plus_e": {
+            "decimal": "1",
+            "denominator": 1,
+            "numerator": 1,
+            "percent": "100%"
+          },
+          "rhs_Y0_plus_G": {
+            "decimal": "1",
+            "denominator": 1,
+            "numerator": 1,
+            "percent": "100%"
+          }
+        },
+        "phase_a_migration": {
+          "G_inflows": {
+            "decimal": "0.25",
+            "denominator": 4,
+            "numerator": 1,
+            "percent": "25%"
+          },
+          "Y0_opening_stock": {
+            "decimal": "1",
+            "denominator": 1,
+            "numerator": 1,
+            "percent": "100%"
+          },
+          "Y_live_stock": {
+            "decimal": "1.04",
+            "denominator": 25,
+            "numerator": 26,
+            "percent": "104%"
+          },
+          "Z_exits": {
+            "decimal": "0.2",
+            "denominator": 5,
+            "numerator": 1,
+            "percent": "20%"
+          },
+          "conserved": true,
+          "e_fees": {
+            "decimal": "0.01",
+            "denominator": 100,
+            "numerator": 1,
+            "percent": "1%"
+          },
+          "lhs_Y_plus_Z_plus_e": {
+            "decimal": "1.25",
+            "denominator": 4,
+            "numerator": 5,
+            "percent": "125%"
+          },
+          "rhs_Y0_plus_G": {
+            "decimal": "1.25",
+            "denominator": 4,
+            "numerator": 5,
+            "percent": "125%"
+          }
+        }
+      },
+      "disclaimer": "CONDITIONAL FINITE-WORLD WITNESSES UNDER GRANTED FAILURE Q: These results establish neither probability nor deployment assurance nor quantum resistance.",
+      "metadata": {
+        "disclaimer": "CONDITIONAL FINITE-WORLD WITNESSES UNDER GRANTED FAILURE Q: These results establish neither probability nor deployment assurance nor quantum resistance.",
+        "establishes_deployment_assurance": false,
+        "establishes_probability": false,
+        "establishes_quantum_resistance": false,
+        "granted_failure_Q": "secp256k1 classical ECDSA/Schnorr signature primitive break",
+        "witness_nature": "conditional_finite_world_witness_under_granted_failure_Q"
+      },
+      "module": "routes",
+      "scenarios": [
+        {
+          "cohort_weight": {
+            "decimal": "0.34",
+            "denominator": 50,
+            "numerator": 17,
+            "percent": "34%"
+          },
+          "exposure": {
+            "budget": 0,
+            "contained": false,
+            "max_exposure": {
+              "decimal": "0.34",
+              "denominator": 50,
+              "numerator": 17,
+              "percent": "34%"
+            },
+            "min_singleton_cost": 0,
+            "min_singleton_cost_display": "0",
+            "per_world": [
+              {
+                "admissible": true,
+                "contained_in_world": false,
+                "max_exposure": {
+                  "decimal": "0.34",
+                  "denominator": 50,
+                  "numerator": 17,
+                  "percent": "34%"
+                },
+                "min_singleton_cost": 0,
+                "min_singleton_cost_display": "0",
+                "rho_empty": 0,
+                "rho_empty_display": "0",
+                "witness_cost": 0,
+                "witness_hitting_set": [],
+                "witness_probes": [
+                  "spend_legacy_exposed"
+                ],
+                "witness_routes": {
+                  "spend_legacy_exposed": "classical_exposed_key"
+                },
+                "world_id": "w_legacy_exposed"
+              }
+            ],
+            "rho_empty": 0,
+            "rho_empty_display": "0",
+            "scope_note": "CONDITIONAL FINITE-WORLD WITNESSES UNDER GRANTED FAILURE Q: These results establish neither probability nor deployment assurance nor quantum resistance.",
+            "status": "EXPOSED",
+            "witness_hitting_set": [],
+            "witness_probes": [
+              "spend_legacy_exposed"
+            ],
+            "witness_routes": {
+              "spend_legacy_exposed": "classical_exposed_key"
+            },
+            "witness_world_id": "w_legacy_exposed"
+          },
+          "hitting_set": [],
+          "label": "Legacy exposed-key (P2PK/P2TR/reused)",
+          "note": "On-chain pubkey in K yields rho=0; full 34% cohort weight exposed at b=0.",
+          "phase_or_window": "At rest",
+          "proposal": "Baseline UTXO cohort",
+          "rho_target": 0,
+          "rho_target_display": "0",
+          "scenario_id": "legacy_exposed_key"
+        },
+        {
+          "cohort_weight": {
+            "decimal": "0.66",
+            "denominator": 50,
+            "numerator": 33,
+            "percent": "66%"
+          },
+          "exposure": {
+            "budget": 0,
+            "contained": true,
+            "max_exposure": {
+              "decimal": "0",
+              "denominator": 1,
+              "numerator": 0,
+              "percent": "0%"
+            },
+            "min_singleton_cost": 1,
+            "min_singleton_cost_display": "1",
+            "per_world": [
+              {
+                "admissible": true,
+                "contained_in_world": true,
+                "max_exposure": {
+                  "decimal": "0",
+                  "denominator": 1,
+                  "numerator": 0,
+                  "percent": "0%"
+                },
+                "min_singleton_cost": 1,
+                "min_singleton_cost_display": "1",
+                "rho_empty": 0,
+                "rho_empty_display": "0",
+                "witness_cost": 0,
+                "witness_hitting_set": [],
+                "witness_probes": [],
+                "witness_routes": {},
+                "world_id": "w_hash_hidden_rest"
+              }
+            ],
+            "rho_empty": 0,
+            "rho_empty_display": "0",
+            "scope_note": "CONDITIONAL FINITE-WORLD WITNESSES UNDER GRANTED FAILURE Q: These results establish neither probability nor deployment assurance nor quantum resistance.",
+            "status": "CONTAINED",
+            "witness_hitting_set": [],
+            "witness_probes": [],
+            "witness_routes": {},
+            "witness_world_id": "w_hash_hidden_rest"
+          },
+          "hitting_set": [
+            "hash160_preimage_root"
+          ],
+          "label": "Hash-hidden (P2PKH/P2WPKH/P2SH/P2WSH, at rest)",
+          "note": "Unrevealed HASH160/SHA256 preimage keeps rho=1 > 0 and E(0; w)=0 at rest.",
+          "phase_or_window": "At rest",
+          "proposal": "Baseline UTXO cohort",
+          "rho_target": 1,
+          "rho_target_display": "1",
+          "scenario_id": "hash_hidden_at_rest"
+        },
+        {
+          "cohort_weight": {
+            "decimal": "0.66",
+            "denominator": 50,
+            "numerator": 33,
+            "percent": "66%"
+          },
+          "exposure": {
+            "budget": 0,
+            "contained": false,
+            "max_exposure": {
+              "decimal": "0.66",
+              "denominator": 50,
+              "numerator": 33,
+              "percent": "66%"
+            },
+            "min_singleton_cost": 0,
+            "min_singleton_cost_display": "0",
+            "per_world": [
+              {
+                "admissible": true,
+                "contained_in_world": false,
+                "max_exposure": {
+                  "decimal": "0.66",
+                  "denominator": 50,
+                  "numerator": 33,
+                  "percent": "66%"
+                },
+                "min_singleton_cost": 0,
+                "min_singleton_cost_display": "0",
+                "rho_empty": 0,
+                "rho_empty_display": "0",
+                "witness_cost": 0,
+                "witness_hitting_set": [],
+                "witness_probes": [
+                  "spend_hash_hidden"
+                ],
+                "witness_routes": {
+                  "spend_hash_hidden": "hash_hidden_mempool_race"
+                },
+                "world_id": "w_hash_hidden_mempool"
+              }
+            ],
+            "rho_empty": 0,
+            "rho_empty_display": "0",
+            "scope_note": "CONDITIONAL FINITE-WORLD WITNESSES UNDER GRANTED FAILURE Q: These results establish neither probability nor deployment assurance nor quantum resistance.",
+            "status": "EXPOSED",
+            "witness_hitting_set": [],
+            "witness_probes": [
+              "spend_hash_hidden"
+            ],
+            "witness_routes": {
+              "spend_hash_hidden": "hash_hidden_mempool_race"
+            },
+            "witness_world_id": "w_hash_hidden_mempool"
+          },
+          "hitting_set": [],
+          "label": "Hash-hidden (mempool spend window)",
+          "note": "Once broadcast, witness pubkey enters K and competing spend achieves rho=0.",
+          "phase_or_window": "Mempool spend window",
+          "proposal": "Baseline UTXO cohort",
+          "rho_target": 0,
+          "rho_target_display": "0",
+          "scenario_id": "hash_hidden_mempool"
+        },
+        {
+          "cohort_weight": {
+            "decimal": "1",
+            "denominator": 1,
+            "numerator": 1,
+            "percent": "100%"
+          },
+          "exposure": {
+            "budget": 0,
+            "contained": true,
+            "max_exposure": {
+              "decimal": "0",
+              "denominator": 1,
+              "numerator": 0,
+              "percent": "0%"
+            },
+            "min_singleton_cost": 1,
+            "min_singleton_cost_display": "1",
+            "per_world": [
+              {
+                "admissible": true,
+                "contained_in_world": true,
+                "max_exposure": {
+                  "decimal": "0",
+                  "denominator": 1,
+                  "numerator": 0,
+                  "percent": "0%"
+                },
+                "min_singleton_cost": 1,
+                "min_singleton_cost_display": "1",
+                "rho_empty": 0,
+                "rho_empty_display": "0",
+                "witness_cost": 0,
+                "witness_hitting_set": [],
+                "witness_probes": [],
+                "witness_routes": {},
+                "world_id": "w_p2mr_rest"
+              }
+            ],
+            "rho_empty": 0,
+            "rho_empty_display": "0",
+            "scope_note": "CONDITIONAL FINITE-WORLD WITNESSES UNDER GRANTED FAILURE Q: These results establish neither probability nor deployment assurance nor quantum resistance.",
+            "status": "CONTAINED",
+            "witness_hitting_set": [],
+            "witness_probes": [],
+            "witness_routes": {},
+            "witness_world_id": "w_p2mr_rest"
+          },
+          "hitting_set": [
+            "sha256_merkle_root"
+          ],
+          "label": "BIP-360 P2MR alone (bc1z, at rest)",
+          "note": "Key-path removal eliminates at-rest pubkey; TapLeaf preimage forces rho=1 > 0.",
+          "phase_or_window": "At rest",
+          "proposal": "BIP-360 P2MR",
+          "rho_target": 1,
+          "rho_target_display": "1",
+          "scenario_id": "p2mr_alone_at_rest"
+        },
+        {
+          "cohort_weight": {
+            "decimal": "1",
+            "denominator": 1,
+            "numerator": 1,
+            "percent": "100%"
+          },
+          "exposure": {
+            "budget": 0,
+            "contained": false,
+            "max_exposure": {
+              "decimal": "1",
+              "denominator": 1,
+              "numerator": 1,
+              "percent": "100%"
+            },
+            "min_singleton_cost": 0,
+            "min_singleton_cost_display": "0",
+            "per_world": [
+              {
+                "admissible": true,
+                "contained_in_world": false,
+                "max_exposure": {
+                  "decimal": "1",
+                  "denominator": 1,
+                  "numerator": 1,
+                  "percent": "100%"
+                },
+                "min_singleton_cost": 0,
+                "min_singleton_cost_display": "0",
+                "rho_empty": 0,
+                "rho_empty_display": "0",
+                "witness_cost": 0,
+                "witness_hitting_set": [],
+                "witness_probes": [
+                  "spend_p2mr_alone"
+                ],
+                "witness_routes": {
+                  "spend_p2mr_alone": "p2mr_classical_witness_mempool"
+                },
+                "world_id": "w_p2mr_mempool"
+              }
+            ],
+            "rho_empty": 0,
+            "rho_empty_display": "0",
+            "scope_note": "CONDITIONAL FINITE-WORLD WITNESSES UNDER GRANTED FAILURE Q: These results establish neither probability nor deployment assurance nor quantum resistance.",
+            "status": "EXPOSED",
+            "witness_hitting_set": [],
+            "witness_probes": [
+              "spend_p2mr_alone"
+            ],
+            "witness_routes": {
+              "spend_p2mr_alone": "p2mr_classical_witness_mempool"
+            },
+            "witness_world_id": "w_p2mr_mempool"
+          },
+          "hitting_set": [],
+          "label": "BIP-360 P2MR (classical leaf, on-spend)",
+          "note": "Spending a classical Tapscript leaf exposes pubkey in mempool; rho=0.",
+          "phase_or_window": "Mempool spend window",
+          "proposal": "BIP-360 P2MR",
+          "rho_target": 0,
+          "rho_target_display": "0",
+          "scenario_id": "p2mr_alone_mempool"
+        },
+        {
+          "cohort_weight": {
+            "decimal": "1",
+            "denominator": 1,
+            "numerator": 1,
+            "percent": "100%"
+          },
+          "exposure": {
+            "budget": 0,
+            "contained": false,
+            "max_exposure": {
+              "decimal": "1",
+              "denominator": 1,
+              "numerator": 1,
+              "percent": "100%"
+            },
+            "min_singleton_cost": 0,
+            "min_singleton_cost_display": "0",
+            "per_world": [
+              {
+                "admissible": true,
+                "contained_in_world": false,
+                "max_exposure": {
+                  "decimal": "1",
+                  "denominator": 1,
+                  "numerator": 1,
+                  "percent": "100%"
+                },
+                "min_singleton_cost": 0,
+                "min_singleton_cost_display": "0",
+                "rho_empty": 0,
+                "rho_empty_display": "0",
+                "witness_cost": 0,
+                "witness_hitting_set": [],
+                "witness_probes": [
+                  "spend_disjunctive"
+                ],
+                "witness_routes": {
+                  "spend_disjunctive": "leaf_classical_secp256k1"
+                },
+                "world_id": "w_disjunctive_or"
+              }
+            ],
+            "rho_empty": 0,
+            "rho_empty_display": "0",
+            "scope_note": "CONDITIONAL FINITE-WORLD WITNESSES UNDER GRANTED FAILURE Q: These results establish neither probability nor deployment assurance nor quantum resistance.",
+            "status": "EXPOSED",
+            "witness_hitting_set": [],
+            "witness_probes": [
+              "spend_disjunctive"
+            ],
+            "witness_routes": {
+              "spend_disjunctive": "leaf_classical_secp256k1"
+            },
+            "witness_world_id": "w_disjunctive_or"
+          },
+          "hitting_set": [],
+          "label": "Disjunctive secp256k1 OR SHRINCS",
+          "note": "Theorem 1 minimizes over routes; enabled classical branch keeps rho=0.",
+          "phase_or_window": "At rest / spend",
+          "proposal": "Hybrid OR leaf / key-path",
+          "rho_target": 0,
+          "rho_target_display": "0",
+          "scenario_id": "disjunctive_secp256k1_or_shrincs"
+        },
+        {
+          "cohort_weight": {
+            "decimal": "1",
+            "denominator": 1,
+            "numerator": 1,
+            "percent": "100%"
+          },
+          "exposure": {
+            "budget": 0,
+            "contained": true,
+            "max_exposure": {
+              "decimal": "0",
+              "denominator": 1,
+              "numerator": 0,
+              "percent": "0%"
+            },
+            "min_singleton_cost": 1,
+            "min_singleton_cost_display": "1",
+            "per_world": [
+              {
+                "admissible": true,
+                "contained_in_world": true,
+                "max_exposure": {
+                  "decimal": "0",
+                  "denominator": 1,
+                  "numerator": 0,
+                  "percent": "0%"
+                },
+                "min_singleton_cost": 1,
+                "min_singleton_cost_display": "1",
+                "rho_empty": 0,
+                "rho_empty_display": "0",
+                "witness_cost": 0,
+                "witness_hitting_set": [],
+                "witness_probes": [],
+                "witness_routes": {},
+                "world_id": "w_conjunctive_mempool"
+              },
+              {
+                "admissible": true,
+                "contained_in_world": true,
+                "max_exposure": {
+                  "decimal": "0",
+                  "denominator": 1,
+                  "numerator": 0,
+                  "percent": "0%"
+                },
+                "min_singleton_cost": 2,
+                "min_singleton_cost_display": "2",
+                "rho_empty": 0,
+                "rho_empty_display": "0",
+                "witness_cost": 0,
+                "witness_hitting_set": [],
+                "witness_probes": [],
+                "witness_routes": {},
+                "world_id": "w_conjunctive_rest"
+              }
+            ],
+            "rho_empty": 0,
+            "rho_empty_display": "0",
+            "scope_note": "CONDITIONAL FINITE-WORLD WITNESSES UNDER GRANTED FAILURE Q: These results establish neither probability nor deployment assurance nor quantum resistance.",
+            "status": "CONTAINED",
+            "witness_hitting_set": [],
+            "witness_probes": [],
+            "witness_routes": {},
+            "witness_world_id": "w_conjunctive_mempool"
+          },
+          "hitting_set": [
+            "sha256_pq_root"
+          ],
+          "label": "Conjunctive secp256k1 AND SHRINCS",
+          "note": "Both routes require sha256_pq_root even in mempool; rho=1 > 0 and E(0; w)=0.",
+          "phase_or_window": "At rest & mempool spend",
+          "proposal": "BIP-360 P2MR + mandatory SHRINCS",
+          "rho_target": 1,
+          "rho_target_display": "1",
+          "scenario_id": "conjunctive_secp256k1_and_shrincs"
+        },
+        {
+          "cohort_weight": {
+            "decimal": "1",
+            "denominator": 1,
+            "numerator": 1,
+            "percent": "100%"
+          },
+          "exposure": {
+            "budget": 0,
+            "contained": false,
+            "max_exposure": {
+              "decimal": "0.34",
+              "denominator": 50,
+              "numerator": 17,
+              "percent": "34%"
+            },
+            "min_singleton_cost": 0,
+            "min_singleton_cost_display": "0",
+            "per_world": [
+              {
+                "admissible": true,
+                "contained_in_world": false,
+                "max_exposure": {
+                  "decimal": "0.34",
+                  "denominator": 50,
+                  "numerator": 17,
+                  "percent": "34%"
+                },
+                "min_singleton_cost": 0,
+                "min_singleton_cost_display": "0",
+                "rho_empty": 0,
+                "rho_empty_display": "0",
+                "witness_cost": 0,
+                "witness_hitting_set": [],
+                "witness_probes": [
+                  "cohort_legacy_exposed"
+                ],
+                "witness_routes": {
+                  "cohort_legacy_exposed": "legacy_exposed_spend"
+                },
+                "world_id": "w_bip361_phase_a"
+              }
+            ],
+            "rho_empty": 0,
+            "rho_empty_display": "0",
+            "scope_note": "CONDITIONAL FINITE-WORLD WITNESSES UNDER GRANTED FAILURE Q: These results establish neither probability nor deployment assurance nor quantum resistance.",
+            "status": "EXPOSED",
+            "witness_hitting_set": [],
+            "witness_probes": [
+              "cohort_legacy_exposed"
+            ],
+            "witness_routes": {
+              "cohort_legacy_exposed": "legacy_exposed_spend"
+            },
+            "witness_world_id": "w_bip361_phase_a"
+          },
+          "hitting_set": [],
+          "label": "BIP-361 Phase A (~3y deposit halt)",
+          "note": "New inflows contained (rho=1), but unmigrated 34% exposed stock stays at rho=0.",
+          "phase_or_window": "Legacy inflows halted; spends active",
+          "proposal": "BIP-361 Phase A",
+          "rho_target": 0,
+          "rho_target_display": "0",
+          "scenario_id": "bip361_phase_a"
+        },
+        {
+          "cohort_weight": {
+            "decimal": "1",
+            "denominator": 1,
+            "numerator": 1,
+            "percent": "100%"
+          },
+          "exposure": {
+            "budget": 0,
+            "contained": true,
+            "max_exposure": {
+              "decimal": "0",
+              "denominator": 1,
+              "numerator": 0,
+              "percent": "0%"
+            },
+            "min_singleton_cost": 1,
+            "min_singleton_cost_display": "1",
+            "per_world": [
+              {
+                "admissible": true,
+                "contained_in_world": true,
+                "max_exposure": {
+                  "decimal": "0",
+                  "denominator": 1,
+                  "numerator": 0,
+                  "percent": "0%"
+                },
+                "min_singleton_cost": 1,
+                "min_singleton_cost_display": "1",
+                "rho_empty": 0,
+                "rho_empty_display": "0",
+                "witness_cost": 0,
+                "witness_hitting_set": [],
+                "witness_probes": [],
+                "witness_routes": {},
+                "world_id": "w_bip361_phase_b"
+              }
+            ],
+            "rho_empty": 0,
+            "rho_empty_display": "0",
+            "scope_note": "CONDITIONAL FINITE-WORLD WITNESSES UNDER GRANTED FAILURE Q: These results establish neither probability nor deployment assurance nor quantum resistance.",
+            "status": "CONTAINED",
+            "witness_hitting_set": [],
+            "witness_probes": [],
+            "witness_routes": {},
+            "witness_world_id": "w_bip361_phase_b"
+          },
+          "hitting_set": [
+            "zk_pq_rescue_root"
+          ],
+          "label": "BIP-361 Phase B (~5y legacy sunset)",
+          "note": "Sunset removes Q-only spend route at final verifier: rho=1, E(0)=0 (freezes unmigrated classical keys).",
+          "phase_or_window": "Consensus sunset at final verifier",
+          "proposal": "BIP-361 Phase B",
+          "rho_target": 1,
+          "rho_target_display": "1",
+          "scenario_id": "bip361_phase_b"
+        },
+        {
+          "cohort_weight": {
+            "decimal": "1",
+            "denominator": 1,
+            "numerator": 1,
+            "percent": "100%"
+          },
+          "exposure": {
+            "budget": 0,
+            "contained": true,
+            "max_exposure": {
+              "decimal": "0",
+              "denominator": 1,
+              "numerator": 0,
+              "percent": "0%"
+            },
+            "min_singleton_cost": 3,
+            "min_singleton_cost_display": "3",
+            "per_world": [
+              {
+                "admissible": true,
+                "contained_in_world": true,
+                "max_exposure": {
+                  "decimal": "0",
+                  "denominator": 1,
+                  "numerator": 0,
+                  "percent": "0%"
+                },
+                "min_singleton_cost": 3,
+                "min_singleton_cost_display": "3",
+                "rho_empty": 0,
+                "rho_empty_display": "0",
+                "witness_cost": 0,
+                "witness_hitting_set": [],
+                "witness_probes": [],
+                "witness_routes": {},
+                "world_id": "w_type1_overlay_3of5"
+              }
+            ],
+            "rho_empty": 0,
+            "rho_empty_display": "0",
+            "scope_note": "CONDITIONAL FINITE-WORLD WITNESSES UNDER GRANTED FAILURE Q: These results establish neither probability nor deployment assurance nor quantum resistance.",
+            "status": "CONTAINED",
+            "witness_hitting_set": [],
+            "witness_probes": [],
+            "witness_routes": {},
+            "witness_world_id": "w_type1_overlay_3of5"
+          },
+          "hitting_set": [
+            "custodian_root_1",
+            "custodian_root_2",
+            "custodian_root_3"
+          ],
+          "label": "Type 1 off-chain 3-of-5 overlay",
+          "note": "Five independent PQ custodian lanes give rho_Type1=3; contained at b=0,1,2.",
+          "phase_or_window": "Overlay-only model",
+          "proposal": "External custody overlay",
+          "rho_target": 3,
+          "rho_target_display": "3",
+          "scenario_id": "type1_overlay_only"
+        },
+        {
+          "cohort_weight": {
+            "decimal": "1",
+            "denominator": 1,
+            "numerator": 1,
+            "percent": "100%"
+          },
+          "exposure": {
+            "budget": 0,
+            "contained": false,
+            "max_exposure": {
+              "decimal": "1",
+              "denominator": 1,
+              "numerator": 1,
+              "percent": "100%"
+            },
+            "min_singleton_cost": 0,
+            "min_singleton_cost_display": "0",
+            "per_world": [
+              {
+                "admissible": true,
+                "contained_in_world": false,
+                "max_exposure": {
+                  "decimal": "1",
+                  "denominator": 1,
+                  "numerator": 1,
+                  "percent": "100%"
+                },
+                "min_singleton_cost": 0,
+                "min_singleton_cost_display": "0",
+                "rho_empty": 0,
+                "rho_empty_display": "0",
+                "witness_cost": 0,
+                "witness_hitting_set": [],
+                "witness_probes": [
+                  "vault_spend"
+                ],
+                "witness_routes": {
+                  "vault_spend": "type2_onchain_classical_settlement"
+                },
+                "world_id": "w_type1_plus_type2_settlement"
+              }
+            ],
+            "rho_empty": 0,
+            "rho_empty_display": "0",
+            "scope_note": "CONDITIONAL FINITE-WORLD WITNESSES UNDER GRANTED FAILURE Q: These results establish neither probability nor deployment assurance nor quantum resistance.",
+            "status": "EXPOSED",
+            "witness_hitting_set": [],
+            "witness_probes": [
+              "vault_spend"
+            ],
+            "witness_routes": {
+              "vault_spend": "type2_onchain_classical_settlement"
+            },
+            "witness_world_id": "w_type1_plus_type2_settlement"
+          },
+          "hitting_set": [],
+          "label": "Type 1 overlay + Type 2 classical route",
+          "note": "Adding classical settlement path drops rho from 3 to 0, refuting governance lifting.",
+          "phase_or_window": "Full Type 2 acceptance rules",
+          "proposal": "Settlement counterexample",
+          "rho_target": 0,
+          "rho_target_display": "0",
+          "scenario_id": "type1_plus_type2_settlement"
+        }
+      ],
+      "type1_vs_type2_counterexample": {
+        "combined_exposure_at_b0": {
+          "decimal": "1",
+          "denominator": 1,
+          "numerator": 1,
+          "percent": "100%"
+        },
+        "corollary1_violation": true,
+        "overlay_max_safe_budget": 2,
+        "rho_type1_overlay_only": 3,
+        "rho_type1_plus_type2_settlement": 0
+      }
+    },
+    "sunset": {
+      "disclaimer": "CONDITIONAL FINITE-WORLD WITNESSES UNDER GRANTED FAILURE Q: These results establish neither probability nor deployment assurance nor quantum resistance.",
+      "metadata": {
+        "disclaimer": "CONDITIONAL FINITE-WORLD WITNESSES UNDER GRANTED FAILURE Q: These results establish neither probability nor deployment assurance nor quantum resistance.",
+        "establishes_deployment_assurance": false,
+        "establishes_probability": false,
+        "establishes_quantum_resistance": false,
+        "granted_failure_Q": "secp256k1 classical ECDSA/Schnorr signature primitive break",
+        "witness_nature": "conditional_finite_world_witness_under_granted_failure_Q"
+      },
+      "module": "sunset",
+      "proposition_m7": {
+        "exact_m3_minimality_certificates": [
+          {
+            "all_thresholds_infeasible": true,
+            "d": 1,
+            "feasible_or_unresolved_qs": [],
+            "n_tested": 11,
+            "overlap": false
+          },
+          {
+            "all_thresholds_infeasible": true,
+            "d": 1,
+            "feasible_or_unresolved_qs": [],
+            "n_tested": 13,
+            "overlap": true
+          },
+          {
+            "all_thresholds_infeasible": true,
+            "d": 2,
+            "feasible_or_unresolved_qs": [],
+            "n_tested": 15,
+            "overlap": false
+          },
+          {
+            "all_thresholds_infeasible": true,
+            "d": 2,
+            "feasible_or_unresolved_qs": [],
+            "n_tested": 19,
+            "overlap": true
+          }
+        ],
+        "formulas": {
+          "immediate_revocation": "n = 4d + 8, q = d + 2",
+          "overlap": "n = 6d + 8, q = 2d + 2",
+          "overlap_premium": "2d lanes"
+        },
+        "sizing_by_duration": [
+          {
+            "a": 1,
+            "b": 1,
+            "d": 1,
+            "immediate_revocation": {
+              "R": 1,
+              "S": 7,
+              "cycle_verified": true,
+              "half_batch_width": 6,
+              "min_service_slack": 0,
+              "n": 12,
+              "q": 3
+            },
+            "overlap": {
+              "R": 2,
+              "S": 8,
+              "cycle_verified": true,
+              "half_batch_width": 7,
+              "min_service_slack": 0,
+              "n": 14,
+              "q": 4
+            },
+            "overlap_premium_lanes": 2
+          },
+          {
+            "a": 1,
+            "b": 1,
+            "d": 2,
+            "immediate_revocation": {
+              "R": 2,
+              "S": 10,
+              "cycle_verified": true,
+              "half_batch_width": 8,
+              "min_service_slack": 0,
+              "n": 16,
+              "q": 4
+            },
+            "overlap": {
+              "R": 4,
+              "S": 12,
+              "cycle_verified": true,
+              "half_batch_width": 10,
+              "min_service_slack": 0,
+              "n": 20,
+              "q": 6
+            },
+            "overlap_premium_lanes": 4
+          },
+          {
+            "a": 1,
+            "b": 1,
+            "d": 3,
+            "immediate_revocation": {
+              "R": 3,
+              "S": 13,
+              "cycle_verified": true,
+              "half_batch_width": 10,
+              "min_service_slack": 0,
+              "n": 20,
+              "q": 5
+            },
+            "overlap": {
+              "R": 6,
+              "S": 16,
+              "cycle_verified": true,
+              "half_batch_width": 13,
+              "min_service_slack": 0,
+              "n": 26,
+              "q": 8
+            },
+            "overlap_premium_lanes": 6
+          },
+          {
+            "a": 1,
+            "b": 1,
+            "d": 4,
+            "immediate_revocation": {
+              "R": 4,
+              "S": 16,
+              "cycle_verified": true,
+              "half_batch_width": 12,
+              "min_service_slack": 0,
+              "n": 24,
+              "q": 6
+            },
+            "overlap": {
+              "R": 8,
+              "S": 20,
+              "cycle_verified": true,
+              "half_batch_width": 16,
+              "min_service_slack": 0,
+              "n": 32,
+              "q": 10
+            },
+            "overlap_premium_lanes": 8
+          }
+        ]
+      },
+      "theorem8": {
+        "belief_dp_verification": [
+          {
+            "A": 6,
+            "N": 10,
+            "belief_dp_opt": 1,
+            "closed_form_opt": 1,
+            "k": 4,
+            "mu": 0,
+            "phi": 0
+          },
+          {
+            "A": 6,
+            "N": 10,
+            "belief_dp_opt": 2,
+            "closed_form_opt": 2,
+            "k": 4,
+            "mu": 1,
+            "phi": 0
+          },
+          {
+            "A": 6,
+            "N": 10,
+            "belief_dp_opt": 3,
+            "closed_form_opt": 3,
+            "k": 4,
+            "mu": 2,
+            "phi": 0
+          },
+          {
+            "A": 6,
+            "N": 10,
+            "belief_dp_opt": 3,
+            "closed_form_opt": 3,
+            "k": 4,
+            "mu": 3,
+            "phi": 0
+          }
+        ],
+        "horizon_N100_k4_A6_phi0": [
+          {
+            "A": 6,
+            "J": 1,
+            "N": 100,
+            "branch": "REACTIVE_BOUNDED",
+            "c_static": 33,
+            "crossover_n_ge": 4,
+            "k": 4,
+            "mu": 0,
+            "opt": 1,
+            "phi": 0,
+            "r": 3,
+            "reactive_strictly_better": true,
+            "strict_savings_n_min": 7
+          },
+          {
+            "A": 6,
+            "J": 2,
+            "N": 100,
+            "branch": "REACTIVE_BOUNDED",
+            "c_static": 33,
+            "crossover_n_ge": 7,
+            "k": 4,
+            "mu": 1,
+            "opt": 2,
+            "phi": 0,
+            "r": 2,
+            "reactive_strictly_better": true,
+            "strict_savings_n_min": 10
+          },
+          {
+            "A": 6,
+            "J": 3,
+            "N": 100,
+            "branch": "REACTIVE_BOUNDED",
+            "c_static": 33,
+            "crossover_n_ge": 10,
+            "k": 4,
+            "mu": 2,
+            "opt": 3,
+            "phi": 0,
+            "r": 1,
+            "reactive_strictly_better": true,
+            "strict_savings_n_min": 13
+          },
+          {
+            "A": 6,
+            "J": null,
+            "N": 100,
+            "branch": "SILENT_THREAT_COLLAPSE",
+            "c_static": 33,
+            "crossover_n_ge": null,
+            "k": 4,
+            "mu": 3,
+            "opt": 33,
+            "phi": 0,
+            "r": 0,
+            "reactive_strictly_better": false,
+            "strict_savings_n_min": null
+          },
+          {
+            "A": 6,
+            "J": null,
+            "N": 100,
+            "branch": "SILENT_THREAT_COLLAPSE",
+            "c_static": 33,
+            "crossover_n_ge": null,
+            "k": 4,
+            "mu": 4,
+            "opt": 33,
+            "phi": 0,
+            "r": 0,
+            "reactive_strictly_better": false,
+            "strict_savings_n_min": null
+          }
+        ],
+        "horizon_N100_k4_A6_phi1": [
+          {
+            "A": 6,
+            "J": 2,
+            "N": 100,
+            "branch": "REACTIVE_BOUNDED",
+            "c_static": 33,
+            "crossover_n_ge": 7,
+            "k": 4,
+            "mu": 0,
+            "opt": 2,
+            "phi": 1,
+            "r": 3,
+            "reactive_strictly_better": true,
+            "strict_savings_n_min": 10
+          },
+          {
+            "A": 6,
+            "J": 2,
+            "N": 100,
+            "branch": "REACTIVE_BOUNDED",
+            "c_static": 33,
+            "crossover_n_ge": 7,
+            "k": 4,
+            "mu": 1,
+            "opt": 2,
+            "phi": 1,
+            "r": 2,
+            "reactive_strictly_better": true,
+            "strict_savings_n_min": 10
+          },
+          {
+            "A": 6,
+            "J": 4,
+            "N": 100,
+            "branch": "REACTIVE_BOUNDED",
+            "c_static": 33,
+            "crossover_n_ge": 13,
+            "k": 4,
+            "mu": 2,
+            "opt": 4,
+            "phi": 1,
+            "r": 1,
+            "reactive_strictly_better": true,
+            "strict_savings_n_min": 16
+          },
+          {
+            "A": 6,
+            "J": null,
+            "N": 100,
+            "branch": "SILENT_THREAT_COLLAPSE",
+            "c_static": 33,
+            "crossover_n_ge": null,
+            "k": 4,
+            "mu": 3,
+            "opt": 33,
+            "phi": 1,
+            "r": 0,
+            "reactive_strictly_better": false,
+            "strict_savings_n_min": null
+          },
+          {
+            "A": 6,
+            "J": null,
+            "N": 100,
+            "branch": "SILENT_THREAT_COLLAPSE",
+            "c_static": 33,
+            "crossover_n_ge": null,
+            "k": 4,
+            "mu": 4,
+            "opt": 33,
+            "phi": 1,
+            "r": 0,
+            "reactive_strictly_better": false,
+            "strict_savings_n_min": null
+          }
+        ],
+        "horizon_N130_bip361_5yr_phi0": [
+          {
+            "A": 6,
+            "J": 1,
+            "N": 130,
+            "branch": "REACTIVE_BOUNDED",
+            "c_static": 43,
+            "crossover_n_ge": 4,
+            "k": 4,
+            "mu": 0,
+            "opt": 1,
+            "phi": 0,
+            "r": 3,
+            "reactive_strictly_better": true,
+            "strict_savings_n_min": 7
+          },
+          {
+            "A": 6,
+            "J": 2,
+            "N": 130,
+            "branch": "REACTIVE_BOUNDED",
+            "c_static": 43,
+            "crossover_n_ge": 7,
+            "k": 4,
+            "mu": 1,
+            "opt": 2,
+            "phi": 0,
+            "r": 2,
+            "reactive_strictly_better": true,
+            "strict_savings_n_min": 10
+          },
+          {
+            "A": 6,
+            "J": 3,
+            "N": 130,
+            "branch": "REACTIVE_BOUNDED",
+            "c_static": 43,
+            "crossover_n_ge": 10,
+            "k": 4,
+            "mu": 2,
+            "opt": 3,
+            "phi": 0,
+            "r": 1,
+            "reactive_strictly_better": true,
+            "strict_savings_n_min": 13
+          },
+          {
+            "A": 6,
+            "J": null,
+            "N": 130,
+            "branch": "SILENT_THREAT_COLLAPSE",
+            "c_static": 43,
+            "crossover_n_ge": null,
+            "k": 4,
+            "mu": 3,
+            "opt": 43,
+            "phi": 0,
+            "r": 0,
+            "reactive_strictly_better": false,
+            "strict_savings_n_min": null
+          },
+          {
+            "A": 6,
+            "J": null,
+            "N": 130,
+            "branch": "SILENT_THREAT_COLLAPSE",
+            "c_static": 43,
+            "crossover_n_ge": null,
+            "k": 4,
+            "mu": 4,
+            "opt": 43,
+            "phi": 0,
+            "r": 0,
+            "reactive_strictly_better": false,
+            "strict_savings_n_min": null
+          }
+        ],
+        "horizon_N16_k4_A6_phi0": [
+          {
+            "A": 6,
+            "J": 1,
+            "N": 16,
+            "branch": "REACTIVE_BOUNDED",
+            "c_static": 5,
+            "crossover_n_ge": 4,
+            "k": 4,
+            "mu": 0,
+            "opt": 1,
+            "phi": 0,
+            "r": 3,
+            "reactive_strictly_better": true,
+            "strict_savings_n_min": 7
+          },
+          {
+            "A": 6,
+            "J": 2,
+            "N": 16,
+            "branch": "REACTIVE_BOUNDED",
+            "c_static": 5,
+            "crossover_n_ge": 7,
+            "k": 4,
+            "mu": 1,
+            "opt": 2,
+            "phi": 0,
+            "r": 2,
+            "reactive_strictly_better": true,
+            "strict_savings_n_min": 10
+          },
+          {
+            "A": 6,
+            "J": 3,
+            "N": 16,
+            "branch": "REACTIVE_BOUNDED",
+            "c_static": 5,
+            "crossover_n_ge": 10,
+            "k": 4,
+            "mu": 2,
+            "opt": 3,
+            "phi": 0,
+            "r": 1,
+            "reactive_strictly_better": true,
+            "strict_savings_n_min": 13
+          },
+          {
+            "A": 6,
+            "J": null,
+            "N": 16,
+            "branch": "SILENT_THREAT_COLLAPSE",
+            "c_static": 5,
+            "crossover_n_ge": null,
+            "k": 4,
+            "mu": 3,
+            "opt": 5,
+            "phi": 0,
+            "r": 0,
+            "reactive_strictly_better": false,
+            "strict_savings_n_min": null
+          },
+          {
+            "A": 6,
+            "J": null,
+            "N": 16,
+            "branch": "SILENT_THREAT_COLLAPSE",
+            "c_static": 5,
+            "crossover_n_ge": null,
+            "k": 4,
+            "mu": 4,
+            "opt": 5,
+            "phi": 0,
+            "r": 0,
+            "reactive_strictly_better": false,
+            "strict_savings_n_min": null
+          }
+        ],
+        "prior_alert_guard_witness": {
+          "A": 4,
+          "N": 5,
+          "applicable": true,
+          "guarded_cost": 1,
+          "k": 4,
+          "mu": 1,
+          "phi": 0,
+          "theorem8_opt": 1,
+          "unguarded_cost": 2,
+          "unguarded_overpays": true
+        },
+        "silent_threat_boundary": "mu >= k - 1"
+      }
+    }
+  },
+  "package": "btc_pq_containment",
+  "preprint": {
+    "author": "Don Michael Feeney Jr.",
+    "date": "2026-12-14",
+    "theorems_applied": [
+      "Theorem 1",
+      "Theorem 2",
+      "Theorem 4",
+      "Theorem 8",
+      "Proposition M7"
+    ],
+    "title": "Containment After Classical Signature Failure: Exact Boundaries for Placement, Renewal, Maintenance and Reactive Defense"
+  },
+  "python_target": "3.12",
+  "version": "0.1.0",
+  "witness_scope": {
+    "disclaimer": "CONDITIONAL FINITE-WORLD WITNESSES UNDER GRANTED FAILURE Q: These results establish neither probability nor deployment assurance nor quantum resistance.",
+    "establishes_deployment_assurance": false,
+    "establishes_probability": false,
+    "establishes_quantum_resistance": false,
+    "granted_failure_Q": "secp256k1 classical ECDSA/Schnorr signature primitive break",
+    "witness_nature": "conditional_finite_world_witness_under_granted_failure_Q"
+  }
+}
