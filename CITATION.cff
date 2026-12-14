@@ -5,7 +5,7 @@ message: >-
   manuscript when relying on its mathematical framework.
 title: "Cryptographic Resilience Validation"
 type: software
-version: "1.4.1"
+version: "1.6.0"
 authors:
   - family-names: "Feeney"
     given-names: "Don Michael"
@@ -27,6 +27,9 @@ abstract: >-
   Version 1.4.1 integrates the separate Phase 10 experimental qualification
   harness and corrects release targeting and editorial integrity pins.
   The v1.4.0 tag points to the v1.3.0 snapshot, without Phase 10.
+  Version 1.6.0 adds a separate deterministic Bitcoin post-quantum
+  containment companion (independent package version 0.1.0), modeling BIP-360,
+  SHRINCS and BIP-361 under stipulated classical signature failure.
   No additional runtime dependencies, SDK execution permissions or deployment
   assurance claims follow. Paper III has an author-reserved manuscript DOI;
   publication is not asserted.
