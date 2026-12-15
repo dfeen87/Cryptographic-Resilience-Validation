@@ -1,0 +1,171 @@
+{
+  "bounded_4step_state_histories": {
+    "A": {
+      "first_init_counterexample": [
+        "revoke",
+        "revoke",
+        "forge_Q",
+        "settle"
+      ],
+      "first_pre_delay_counterexample": [
+        "auth_honest",
+        "auth_honest",
+        "revoke",
+        "settle"
+      ],
+      "first_settle_counterexample": [
+        "auth_honest",
+        "auth_honest",
+        "revoke",
+        "settle"
+      ],
+      "init_correspondence_violations": 346,
+      "late_post_delay_revocation_violations": 1,
+      "pre_delay_revocation_violations": 23,
+      "settle_correspondence_violations": 370,
+      "settled_traces": 657,
+      "total_traces": 2401
+    },
+    "B": {
+      "first_init_counterexample": [
+        "revoke",
+        "revoke",
+        "forge_Q",
+        "settle"
+      ],
+      "first_pre_delay_counterexample": [
+        "auth_honest",
+        "auth_honest",
+        "revoke",
+        "settle"
+      ],
+      "first_settle_counterexample": [
+        "auth_honest",
+        "auth_honest",
+        "revoke",
+        "settle"
+      ],
+      "init_correspondence_violations": 346,
+      "late_post_delay_revocation_violations": 1,
+      "pre_delay_revocation_violations": 23,
+      "settle_correspondence_violations": 370,
+      "settled_traces": 657,
+      "total_traces": 2401
+    },
+    "C1": {
+      "first_init_counterexample": null,
+      "first_pre_delay_counterexample": [
+        "auth_honest",
+        "auth_honest",
+        "revoke",
+        "settle"
+      ],
+      "first_settle_counterexample": [
+        "auth_honest",
+        "auth_honest",
+        "revoke",
+        "settle"
+      ],
+      "init_correspondence_violations": 0,
+      "late_post_delay_revocation_violations": 1,
+      "pre_delay_revocation_violations": 23,
+      "settle_correspondence_violations": 24,
+      "settled_traces": 267,
+      "total_traces": 2401
+    },
+    "C2_stateful": {
+      "first_init_counterexample": null,
+      "first_pre_delay_counterexample": null,
+      "first_settle_counterexample": null,
+      "init_correspondence_violations": 0,
+      "late_post_delay_revocation_violations": 0,
+      "pre_delay_revocation_violations": 0,
+      "settle_correspondence_violations": 0,
+      "settled_traces": 242,
+      "total_traces": 2401
+    },
+    "C2_vault_unmonitored": {
+      "first_init_counterexample": null,
+      "first_pre_delay_counterexample": [
+        "auth_honest",
+        "revoke",
+        "advance_block",
+        "settle"
+      ],
+      "first_settle_counterexample": [
+        "auth_honest",
+        "revoke",
+        "advance_block",
+        "settle"
+      ],
+      "init_correspondence_violations": 0,
+      "late_post_delay_revocation_violations": 1,
+      "pre_delay_revocation_violations": 1,
+      "settle_correspondence_violations": 2,
+      "settled_traces": 24,
+      "total_traces": 2401
+    },
+    "C2_vault_watchtower": {
+      "first_init_counterexample": null,
+      "first_pre_delay_counterexample": null,
+      "first_settle_counterexample": [
+        "auth_honest",
+        "advance_block",
+        "revoke",
+        "settle"
+      ],
+      "init_correspondence_violations": 0,
+      "late_post_delay_revocation_violations": 1,
+      "pre_delay_revocation_violations": 0,
+      "settle_correspondence_violations": 1,
+      "settled_traces": 23,
+      "total_traces": 2401
+    }
+  },
+  "phase": "17",
+  "quorum_regimes": {
+    "honest_benign_mismatches": 0,
+    "honest_byz_mismatches": 0,
+    "max_n": 10,
+    "minimal_intersection_counterexample": {
+      "P": 0,
+      "f": 1,
+      "g": 0,
+      "n": 2
+    },
+    "minimal_withholding_counterexample": {
+      "P": 1,
+      "f": 0,
+      "g": 0,
+      "n": 2
+    },
+    "nominal_mismatches": 0,
+    "nominal_passes_but_intersection_fails": 631,
+    "nominal_passes_but_withholding_fails": 470,
+    "total_tuples_checked": 4355,
+    "withholding_mismatches": 0
+  },
+  "root_dependency_closures": {
+    "additive_whenever_closure_disjoint": true,
+    "collapse_to_1_count": 238,
+    "exact_additive_count": 130,
+    "nominal_disjoint_count": 512,
+    "sample_collapse_witness_2of2": {
+      "mask0": 0,
+      "mask1": 15,
+      "min_a": 1,
+      "min_ab": 1,
+      "min_b": 1,
+      "s0_edges": [],
+      "s1_edges": [
+        "a0",
+        "a1",
+        "b0",
+        "b1"
+      ]
+    },
+    "strictly_subadditive_count": 382,
+    "total_topologies": 512,
+    "transitive_shared_count": 414
+  }
+}

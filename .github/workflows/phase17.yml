@@ -1,0 +1,59 @@
+name: Phase 17 complementary authorization verification
+on:
+  pull_request:
+    paths:
+      - 'experiments/phase17/**'
+      - 'verification/phase17/**'
+      - '.github/workflows/phase17.yml'
+  push:
+    branches: [main, 'feat/phase17-complementary-authorization']
+    paths:
+      - 'experiments/phase17/**'
+      - 'verification/phase17/**'
+      - '.github/workflows/phase17.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-phase17:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Lean 4.19.0 and Z3 4.16.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/phase17-tools"
+          tool_dir="$RUNNER_TEMP/phase17-tools"
+          test "$(cat verification/phase17/lean-toolchain)" = "leanprover/lean4:v4.19.0"
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o "$tool_dir/lean.tar.zst"
+          tar --zstd -xf "$tool_dir/lean.tar.zst" -C "$tool_dir"
+          echo "$tool_dir/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+          sudo apt-get update
+          sudo apt-get install -y z3
+          z3 --version
+      - name: Verify Lean 4, Z3 SMT, dual-seed determinism, and SHA-256 manifest
+        shell: bash
+        env:
+          PHASE17_REQUIRE_TOOLS: '1'
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          results_dir="$RUNNER_TEMP/phase17-results"
+          mkdir -p "$results_dir"
+          python verification/phase17/audit.py --out "$results_dir"
+          python verification/phase17/smt.py --out "$results_dir"
+          python -O -m unittest discover -s experiments/phase17 -p 'test_*.py' -v
+          PYTHONHASHSEED=1 python -O experiments/phase17/run_phase17.py --out "$results_dir/seed1"
+          PYTHONHASHSEED=2 python -O experiments/phase17/run_phase17.py --out "$results_dir/seed2"
+          diff -qr "$results_dir/seed1" "$results_dir/seed2"
+          for f in RESULTS.json EXHAUSTIVE_ENUMERATION.json COUNTEREXAMPLES.json CLAIM_MANIFEST.json; do
+            cmp -s "$results_dir/seed1/$f" "experiments/phase17/$f"
+          done
+          sha256sum --strict -c experiments/phase17/SHA256SUMS.txt

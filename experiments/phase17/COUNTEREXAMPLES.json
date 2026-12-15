@@ -1,0 +1,171 @@
+{
+  "count": 12,
+  "counterexamples": [
+    {
+      "exhaustive_count": 346,
+      "explanation": "Under Q (broken secp256k1), unmodified Bitcoin Type 2 accepts classical-only spends with V1=0.",
+      "id": "CE-01_TYPE2_CLASSICAL_BYPASS",
+      "status": "FALSIFIED_BY_COUNTEREXAMPLE",
+      "target_claim": "V2(T, s) = 1 => V1(x_T, t, s) = 1 for off-chain Type 1 complementary governance",
+      "witness": {
+        "bypassed": true,
+        "conserved": true,
+        "discrepancy_detected": true,
+        "reason": "accepted_p2wpkh_classical",
+        "v1_auth": false,
+        "v2_accept": true
+      }
+    },
+    {
+      "explanation": "If Type 2 checks only Strand B (or classical threshold) without Strand A PQ witness, rogue Strand B settles without L_A.",
+      "id": "CE-02_UNILATERAL_STRAND_B_DECOUPLING",
+      "status": "FALSIFIED_BY_COUNTEREXAMPLE",
+      "target_claim": "Neither strand alone can produce unauthorized settlement when Strand A is off-chain",
+      "witness": {
+        "bypassed": true,
+        "reason": "accepted_p2wpkh_sig",
+        "v1_auth": false,
+        "v2_accept": true
+      }
+    },
+    {
+      "explanation": "Shared transitive infrastructure (HSM vendor firmware, recovery admin, CA) collapses cut from min_a + min_b down to 1.",
+      "id": "CE-03_TRANSITIVE_ROOT_COLLAPSE",
+      "scenario_witness": {
+        "compromised_within_b1": true,
+        "effective_cut": 1,
+        "reason": "accepted_c1_conjunctive_pq",
+        "v2_accept": true
+      },
+      "status": "FALSIFIED_BY_COUNTEREXAMPLE",
+      "target_claim": "Nominal disjointness R_A \u2229 R_B = empty implies additive/independent compromise resistance",
+      "witness": {
+        "mask0": 0,
+        "mask1": 15,
+        "min_a": 1,
+        "min_ab": 1,
+        "min_b": 1,
+        "s0_edges": [],
+        "s1_edges": [
+          "a0",
+          "a1",
+          "b0",
+          "b1"
+        ]
+      }
+    },
+    {
+      "explanation": "When g(b)+P compromised lanes also withhold alongside f benign outages, n=5, q=3 deadlocks; 2(g+P)+f < n is required.",
+      "id": "CE-04_WITHHOLDING_LIVENESS_FAILURE",
+      "scenario_witness": {
+        "liveness_ok": false,
+        "nominal_ineq_holds": true,
+        "reason": "insufficient_quorum_2_of_3"
+      },
+      "status": "FALSIFIED_BY_COUNTEREXAMPLE",
+      "target_claim": "g(b) + P < q <= n - f suffices for safety and availability under Byzantine lanes",
+      "witness": {
+        "P": 1,
+        "f": 0,
+        "g": 0,
+        "n": 2
+      }
+    },
+    {
+      "explanation": "Honest intersection under Byzantine withholding requires 3(g+P)+2f < n (and 2q > n+g+P).",
+      "id": "CE-05_HONEST_INTERSECTION_FAILURE",
+      "status": "FALSIFIED_BY_COUNTEREXAMPLE",
+      "target_claim": "g(b) + P < q <= n - f guarantees honest intersection between two quorums",
+      "witness": {
+        "P": 0,
+        "f": 1,
+        "g": 0,
+        "n": 2
+      }
+    },
+    {
+      "exhaustive_count": 24,
+      "explanation": "Even with conjunctive PQ signatures (C1), stateless Type 2 accepts pre-signed transactions after institutional revocation.",
+      "id": "CE-06_POST_AUTH_STATELESS_REVOCATION_BYPASS",
+      "status": "FALSIFIED_BY_COUNTEREXAMPLE",
+      "target_claim": "Transaction-time revocation ~R(x,t,s) prevents settlement of pre-authorized transactions",
+      "witness": {
+        "post_revocation_bypass": true,
+        "reason": "accepted_c1_conjunctive_pq",
+        "v2_accept": true
+      }
+    },
+    {
+      "explanation": "Strict w_{t+1} > w_t blocks a second legitimate transaction within the same block; requires lexicographic (w_ext, nu).",
+      "id": "CE-07_STRICT_WATERMARK_CONCURRENCY_DEADLOCK",
+      "status": "FALSIFIED_BY_COUNTEREXAMPLE",
+      "target_claim": "Watermark monotonicity w_{t+1} > w_t tied to external block height allows normal execution",
+      "witness": {
+        "tx1_ok": true,
+        "tx2_ok": false,
+        "tx2_reason": "strict_external_same_block_deadlock"
+      }
+    },
+    {
+      "explanation": "An unauthorized classical-break exit Z_t satisfies conservation identically; reconciliation against L_A is required to detect theft.",
+      "id": "CE-08_CONSERVATION_WITHOUT_AUTHORIZATION",
+      "status": "FALSIFIED_BY_COUNTEREXAMPLE",
+      "target_claim": "Asset conservation Y_t + Z_t + e_t = Y_0 + G_t certifies authorization integrity",
+      "witness": {
+        "bypassed": true,
+        "conserved": true,
+        "discrepancy_detected": true,
+        "reason": "accepted_p2wpkh_classical",
+        "v1_auth": false,
+        "v2_accept": true
+      }
+    },
+    {
+      "explanation": "Retaining sibling exits across a chain reorganization violates Y_t + Z_t + e_t = Y_0 + G_t.",
+      "id": "CE-09_REORG_SIBLING_SUM_OVERSTATEMENT",
+      "status": "FALSIFIED_BY_COUNTEREXAMPLE",
+      "target_claim": "Cumulative exits/fees remain valid across reorgs without LCA rewind",
+      "witness": {
+        "Z_sats": 199970000,
+        "conserved": false,
+        "rhs": 100000000
+      }
+    },
+    {
+      "explanation": "Without epoch-bound verification, shares from epoch 1 and epoch 2 combine to reach threshold q.",
+      "id": "CE-10_CROSS_EPOCH_ACCUMULATION",
+      "status": "FALSIFIED_BY_COUNTEREXAMPLE",
+      "target_claim": "Threshold q per committee suffices across rotating epochs without epoch binding",
+      "witness": {
+        "epoch_bound_C1": {
+          "reason": "insufficient_strand_b_pq_1_of_3",
+          "v2_accept": false
+        },
+        "unseparated_shares_mixed": 3
+      }
+    },
+    {
+      "explanation": "Permits appending unauthorized outputs/fees unless total canonical SIGHASH_ALL intent is enforced.",
+      "id": "CE-11_PARTIAL_SIGHASH_INTENT_SUBSTITUTION",
+      "status": "FALSIFIED_BY_COUNTEREXAMPLE",
+      "target_claim": "Partial intent commitments / ANYONECANPAY bind transaction semantics",
+      "witness": {
+        "ambiguity_exploited": true,
+        "reason": "accepted_p2wpkh_sig",
+        "v2_accept": true
+      }
+    },
+    {
+      "explanation": "Under Q, Shor recovers discrete log of any Taproot internal key (including NUMS), bypassing script leaves via key-path (motivating BIP-360 P2MR).",
+      "id": "CE-12_P2TR_NUMS_KEYPATH_Q_BYPASS",
+      "status": "FALSIFIED_BY_COUNTEREXAMPLE",
+      "target_claim": "Taproot script-tree PQ/hash conditions are unavoidable under Q via NUMS internal key",
+      "witness": {
+        "reason": "accepted_p2tr_keypath_Q_bypass",
+        "v1_auth": false,
+        "v2_accept": true
+      }
+    }
+  ],
+  "phase": "17"
+}
