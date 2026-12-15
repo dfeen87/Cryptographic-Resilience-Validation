@@ -524,11 +524,11 @@ Strand A records transaction intent, policy, inventory, external freshness state
 
 The proposed end-to-end property is:
 
-$
+```math
 V_2(T,s)=1 \;\Longrightarrow\; V_1(x_T,t,s)=1
-$
+```
 
-This implication is a **target property, not an established theorem**. The existing classical-route counterexample shows why it fails for vulnerable outputs under the granted failure profile \(Q\). A separate prospective question is whether transaction-bound authorization constructions under existing Bitcoin Script rules can enforce a positive residual cut for specially constructed outputs without a consensus change. No retroactive protection of existing vulnerable UTXOs is asserted.
+This implication is a **target property, not an established theorem**. The existing classical-route counterexample shows why it fails for vulnerable outputs under the granted failure profile $Q$. A separate prospective question is whether transaction-bound authorization constructions under existing Bitcoin Script rules can enforce a positive residual cut for specially constructed outputs without a consensus change. No retroactive protection of existing vulnerable UTXOs is asserted.
 
 The mathematical baseline is the [frozen theoretical verification suite](https://github.com/dfeen87/Cryptographic-Resilience-Validation/tree/3f6caa8919ac279f8e5f0733fb69470b24ea9e86) and the [Bitcoin post-quantum containment companion, v1.6.0](https://github.com/dfeen87/Cryptographic-Resilience-Validation/tree/909dcffaea4825c808e0c4f2bfb61570a504323f/companions/btc_pq_containment). The diagram is an illustrative research design, not evidence of an implementation or a proof of novel cryptographic security. New state-machine, protocol correspondence, root-independence, and adversarial verification obligations remain open under CSTDAF. Independent criticism and counterexamples are welcomed.
 
