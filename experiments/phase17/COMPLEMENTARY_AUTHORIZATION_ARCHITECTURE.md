@@ -2,6 +2,8 @@
 
 **Author:** Don Michael Feeney Jr. · Member of Information Physics Institute  
 **Repository:** [Cryptographic-Resilience-Validation](../../README.md) · Phase 17  
+**Forthcoming Manuscript DOI (Author-Reserved; Publication Not Confirmed):** [`10.5281/zenodo.25250528`](https://doi.org/10.5281/zenodo.25250528) *(distinct from any subsequent `v1.7.0` software archival DOI)*  
+**Provenance Record:** [PROVENANCE_RECORD.md](PROVENANCE_RECORD.md) · [PROVENANCE_RECORD.json](PROVENANCE_RECORD.json)  
 **Engineering Philosophy:** Design Top-Down. Verify Bottom-Up. Iterate Across.
 
 ---

@@ -1,6 +1,8 @@
 # Phase 17 — Final Scientific Qualification and Assessment
 
 **Author:** Don Michael Feeney Jr. · Member of Information Physics Institute  
+**Forthcoming Manuscript DOI (Author-Reserved; Publication Not Confirmed):** [`10.5281/zenodo.25250528`](https://doi.org/10.5281/zenodo.25250528) *(distinct from any subsequent `v1.7.0` software archival DOI and preserved prior DOIs)*  
+**Provenance Record:** [PROVENANCE_RECORD.md](PROVENANCE_RECORD.md) · [PROVENANCE_RECORD.json](PROVENANCE_RECORD.json)  
 **Claim Registry:** [CLAIM_MANIFEST.json](CLAIM_MANIFEST.json)
 
 ---
@@ -51,3 +53,10 @@
    - Reorg-safe external time anchoring and watchtower liveness bounds under adversarial miner censorship (`C2_vault` censorship bounds);
    - Optimal dynamic committee maintenance under heterogeneous lane replacement costs and Byzantine withholding (extending Phase 16B `M1–M8`);
    - Formal extraction/verification connecting Bitcoin Core Script validation semantics directly to the Lean 4 correspondence proofs.
+
+---
+
+## 3. Provenance, Reserved Manuscript DOI, and Release Verification Boundary
+
+- **Reserved Manuscript DOI:** [`10.5281/zenodo.25250528`](https://doi.org/10.5281/zenodo.25250528) is reserved by the author for the forthcoming Phase 17/17B research manuscript until publication is confirmed. It does **not** assert publication, is distinct from any subsequent `v1.7.0` software archival DOI, and preserves all prior manuscript identifiers (`10.5281/zenodo.25109083`, `10.5281/zenodo.25114601`, `10.5281/zenodo.25134613`) and software DOI (`10.5281/zenodo.25015276`).
+- **Provenance & Release Integrity:** Evaluated source revisions, GitHub Actions verification workflow IDs, integrity manifests, and preserved release tag targets (`v1.0.0`–`v1.6.0`) are recorded in [PROVENANCE_RECORD.json](PROVENANCE_RECORD.json) and [PROVENANCE_RECORD.md](PROVENANCE_RECORD.md) without embedding any commit's own hash inside itself. Following authorized merge of PR #35 to `main`, release tagging must verify that `v1.7.0` resolves to the exact merged release commit rather than any pre-merge candidate commit.

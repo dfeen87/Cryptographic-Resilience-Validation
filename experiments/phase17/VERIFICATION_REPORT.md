@@ -3,7 +3,9 @@
 **Author:** Don Michael Feeney Jr. · Member of Information Physics Institute  
 **Research Branch:** `feat/phase17-complementary-authorization`  
 **Base Commit:** `ea65e26a23acc4c9868ed8002a258c87cc9af918` (`origin/main`, v1.6.0 + PR #34)  
-**Theoretical Reference Baseline:** `3f6caa8919ac279f8e5f0733fb69470b24ea9e86` (Phases 11–16B)
+**Theoretical Reference Baseline:** `3f6caa8919ac279f8e5f0733fb69470b24ea9e86` (Phases 11–16B)  
+**Forthcoming Manuscript DOI (Author-Reserved; Publication Not Confirmed):** [`10.5281/zenodo.25250528`](https://doi.org/10.5281/zenodo.25250528) *(distinct from any subsequent `v1.7.0` software archival DOI)*  
+**Provenance Record:** [PROVENANCE_RECORD.md](PROVENANCE_RECORD.md) · [PROVENANCE_RECORD.json](PROVENANCE_RECORD.json)
 
 ---
 
@@ -37,7 +39,9 @@
    - Executed against temporary local disconnected Regtest node (`-networkactive=0 -listen=0 -dnsseed=0`).
    - **Result:** All `5` block-level consensus experiments (`R1`–`R5`, adding `R5_multi_input_all_inputs_consensus`) passed and were archived in [REGTEST_RESULTS.json](REGTEST_RESULTS.json).
 6. **Repository Integrity Index Check (`experiments.phase7f_package verify`):**
-   - Reconciled only `README.md` and `CITATION.cff` entries plus enclosing index digest for `v1.7.0` metadata; all prior frozen releases and historical artifacts remain unmodified.
+   - Reconciled only `README.md` and `CITATION.cff` entries plus enclosing index digest for `v1.7.0` metadata and reserved manuscript DOI `10.5281/zenodo.25250528`; all prior frozen releases, historical hashes, published DOIs, and evidence artifacts remain unmodified.
+7. **Provenance Record (`experiments/phase17/PROVENANCE_RECORD.json`, `PROVENANCE_RECORD.md`):**
+   - Records the evaluated source revision, GitHub Actions workflow run IDs, SHA-256 evidence manifests, preserved tag targets (`v1.0.0`–`v1.6.0`), and scientific qualification without embedding any commit's own hash inside itself. Post-merge `v1.7.0` release verification must confirm `v1.7.0` resolves to the exact merged `main` commit rather than any pre-merge candidate commit.
 
 ---
 
