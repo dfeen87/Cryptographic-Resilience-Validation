@@ -510,6 +510,26 @@ Independent criticism, counterexamples, reproducibility reports and negative res
 
 See the [validation limitations](https://github.com/dfeen87/Cryptographic-Resilience-Validation/blob/51b9a206631f5dc2d6128eb4f4afeb6d4ad6efcc/docs/VALIDATION_SCOPE.md) before interpreting any result.
 
+## Prospective research — complementary authorization architectures
+
+**Proposed research proposition (not yet verified).** Inspired by CRISPR-associated molecular recognition and complementary DNA strands, this direction investigates whether a formally coupled internal ledger (Strand A) and independently rooted wallet execution committee (Strand B) can improve conditional authorization containment through canonical intent pairing, contextual freshness, and selective credential replacement. The biological analogy is conceptual; the actual security obligations are cryptographic, mathematical, physical, and operational.
+
+<p align="center">
+  <img src="docs/figures/complementary-authorization-architecture.svg" width="720" alt="Proposed vertical dual-strand ledger-wallet architecture, independent Bitcoin settlement, classical bypass, and conditional mathematical invariants">
+</p>
+
+Strand A records transaction intent, policy, inventory, external freshness state and discrepancies. Strand B verifies that intent and enforces distributed authorization using separately evidenced trust domains, versioned credentials and selective renewal. Both must be necessary and non-bypassable at the Type 1 initiation boundary. Bitcoin consensus remains an independent Type 2 settlement verifier: if a classical-break spend is still accepted, the off-chain pairing cannot prevent it. Observation and reconciliation may expose unauthorized settlement, subject to complete observation, sound intent matching and bounded latency; value conservation alone does not establish authorization provenance.
+
+The proposed end-to-end property is:
+
+$
+V_2(T,s)=1 \;\Longrightarrow\; V_1(x_T,t,s)=1
+$
+
+This implication is a **target property, not an established theorem**. The existing classical-route counterexample shows why it fails for vulnerable outputs under the granted failure profile \(Q\). A separate prospective question is whether transaction-bound authorization constructions under existing Bitcoin Script rules can enforce a positive residual cut for specially constructed outputs without a consensus change. No retroactive protection of existing vulnerable UTXOs is asserted.
+
+The mathematical baseline is the [frozen theoretical verification suite](https://github.com/dfeen87/Cryptographic-Resilience-Validation/tree/3f6caa8919ac279f8e5f0733fb69470b24ea9e86) and the [Bitcoin post-quantum containment companion, v1.6.0](https://github.com/dfeen87/Cryptographic-Resilience-Validation/tree/909dcffaea4825c808e0c4f2bfb61570a504323f/companions/btc_pq_containment). The diagram is an illustrative research design, not evidence of an implementation or a proof of novel cryptographic security. New state-machine, protocol correspondence, root-independence, and adversarial verification obligations remain open under CSTDAF. Independent criticism and counterexamples are welcomed.
+
 ## Acknowledgments
 
 The author expresses sincere gratitude to the people behind OpenAI's ChatGPT and Google's Gemini. ChatGPT served as an intellectual sounding board for conceptual exploration, critical examination of assumptions, mathematical refinement, and scientific communication. Gemini assisted in translating theoretical concepts into executable computational models and reproducible software. Microsoft Copilot assisted with manuscript formatting and editorial clarity.
