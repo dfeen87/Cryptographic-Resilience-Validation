@@ -510,9 +510,49 @@ Independent criticism, counterexamples, reproducibility reports and negative res
 
 See the [validation limitations](https://github.com/dfeen87/Cryptographic-Resilience-Validation/blob/51b9a206631f5dc2d6128eb4f4afeb6d4ad6efcc/docs/VALIDATION_SCOPE.md) before interpreting any result.
 
+## Prospective research — complementary authorization architectures
+
+**Proposed research proposition (not yet verified).** Inspired by CRISPR-associated molecular recognition and complementary DNA strands, this direction investigates whether a formally coupled internal ledger (Strand A) and independently rooted wallet execution committee (Strand B) can improve conditional authorization containment through canonical intent pairing, contextual freshness, and selective credential replacement. The biological analogy is conceptual; the actual security obligations are cryptographic, mathematical, physical, and operational.
+
+<p align="center">
+  <img src="docs/figures/complementary-authorization-architecture.png" width="720" alt="CRISPR-inspired complementary ledger-wallet authorization research proposition, mathematical invariants and independent Bitcoin settlement">
+</p>
+
+*AI-assisted conceptual illustration of the proposed architecture. Its containment outcomes and end-to-end implication are research objectives or conditional model results, not established guarantees. In particular, the external freshness mechanism and root independence require verification, and a surviving classical settlement route remains a bypass. See also the [scope-qualified vector diagram](docs/figures/complementary-authorization-architecture.svg).*
+
+**Figure interpretation and notation.** The following qualifications govern the illustrative labels above:
+
+**Residual containment (Theorem 2):** For a fixed failure profile $Q$, the declared mobile-acquisition constraints, a nonempty family of unauthorized spend probes $j$, and an observation-consistent model, universal containment at persistent budget $b$ requires the following condition:
+
+$$
+\min_j \rho_Q(\{j\}) > b.
+$$
+
+<br>
+
+The companion route benchmark sets $b=0$ and mobile acquisition capacities to zero. The positive-cut label in the poster refers to the minimum over unauthorized probes, each evaluated across its admissible accepted histories and routes, not a separate per-route security guarantee. If the observation model is inconsistent at the declared budget, no favorable containment verdict follows.
+
+- **Exposure denominators:** The poster's 100% exposed-key UTXO label refers to the modeled opportunity for that individual output or its normalized exposed-key cohort. The companion's 34% figure uses the assumed exposed-key cohort weight relative to the modeled aggregate supply (with 66% hash-hidden); it is not a fresh network-wide census, probability of theft, or realized loss.
+- **Spend-window qualification:** Hash-hidden classical outputs in the companion's model have a positive cut at rest, but the cut becomes zero once a spend reveals the necessary public key and a consensus-accepted classical-only authorization route remains available under $Q$. This is a conditional opportunity, not a claim of inevitable mempool theft. Transaction-bound residual protection at settlement is an open construction and correspondence question, including under existing Script rules.
+- **Lifecycle notation:** The poster uses the watermark symbol to denote external freshness state; in the proposed written model, use $\omega_t$ for that watermark to avoid collision with the maintenance-start notation. Require a nondecreasing watermark, strictly advanced when the freshness protocol requires it. Selective replacement is a lifecycle operation, not an additional transaction-time predicate; its relevant authorization check is $\neg R(x,t,s)$, meaning the credential is not revoked in the applicable state. The formal lifecycle and its enforcement remain verification obligations.
+
+Strand A records transaction intent, policy, inventory, external freshness state and discrepancies. Strand B verifies that intent and enforces distributed authorization using separately evidenced trust domains, versioned credentials and selective renewal. Both must be necessary and non-bypassable at the Type 1 initiation boundary. Under Theorem 1, persistent root independence must be supported by architectural evidence: the proposed design requires disjoint relevant persistent root domains for the ledger/audit and wallet authorization strands if their compromise costs are to be counted independently. Shared firmware, provisioning, administrative or recovery roots must be modeled once through their joint incidence. Disjoint roots alone do not establish a positive containment cut or additive compromise costs; enforcement, route coverage and the remaining modeled assumptions must also hold. Bitcoin consensus remains an independent Type 2 settlement verifier: if a classical-break spend is still accepted, the off-chain pairing cannot prevent it. Observation and reconciliation may expose unauthorized settlement, subject to complete observation, sound intent matching and bounded latency; value conservation alone does not establish authorization provenance.
+
+The proposed end-to-end property is:
+
+$$
+V_2(T,s)=1 \;\Longrightarrow\; V_1(x_T,t,s)=1
+$$
+
+<br>
+
+This implication is a **target property, not an established theorem**. The existing classical-route counterexample shows why it fails for vulnerable outputs under the granted failure profile $Q$. A separate prospective question is whether transaction-bound authorization constructions under existing Bitcoin Script rules can enforce a positive residual cut for specially constructed outputs without a consensus change. No retroactive protection of existing vulnerable UTXOs is asserted.
+
+The mathematical baseline is the [frozen theoretical verification suite](https://github.com/dfeen87/Cryptographic-Resilience-Validation/tree/3f6caa8919ac279f8e5f0733fb69470b24ea9e86) and the [Bitcoin post-quantum containment companion, v1.6.0](https://github.com/dfeen87/Cryptographic-Resilience-Validation/tree/909dcffaea4825c808e0c4f2bfb61570a504323f/companions/btc_pq_containment). The diagram is an illustrative research design, not evidence of an implementation or a proof of novel cryptographic security. New state-machine, protocol correspondence, root-independence, and adversarial verification obligations remain open under CSTDAF. Independent criticism and counterexamples are welcomed.
+
 ## Acknowledgments
 
-The author expresses sincere gratitude to the people behind OpenAI's ChatGPT and Google's Gemini. ChatGPT served as an intellectual sounding board for conceptual exploration, critical examination of assumptions, mathematical refinement, and scientific communication. Gemini assisted in translating theoretical concepts into executable computational models and reproducible software. Microsoft Copilot assisted with manuscript formatting and editorial clarity.
+The author expresses sincere gratitude to the people behind OpenAI's ChatGPT and Google's Gemini. ChatGPT served as an intellectual sounding board for conceptual exploration, critical examination of assumptions, mathematical refinement, and scientific communication. Gemini assisted in translating theoretical concepts into executable computational models and reproducible software.
 
 These technologies have enabled an independent researcher to investigate complex scientific questions, challenge his own reasoning, and turn mathematical ideas into auditable computational research. The author recognizes the ingenuity and dedication of the people who develop them and the possibilities they create for human curiosity and scientific discovery.
 
