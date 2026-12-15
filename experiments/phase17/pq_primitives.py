@@ -7,7 +7,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import hashlib
-from typing import Tuple
+import json
+import os
+from pathlib import Path
+from typing import Any, Tuple
 
 # =========================================================================
 # 1. Domain-Separated Winternitz One-Time Hash Signatures (WOTS-SHA256, w=16)
@@ -268,6 +271,84 @@ class MerkleWotsSignature:
         return node == expected_merkle_root
 
 
+class WotsPersistenceWAL:
+    """Write-ahead monotonic OTS state journal preventing crash/rollback key reuse.
+
+    When wal_path is provided, each leaf reservation is serialized and fsynced
+    via temp+replace before secret-chain signing occurs. Any leaf reserved prior
+    to a crash before broadcast remains permanently orphaned and un-reusable.
+    """
+
+    def __init__(self, wal_path: Path | None = None) -> None:
+        self.wal_path = wal_path
+        self.reserved_next_leaf: dict[bytes, int] = {}
+        self.reserved_digests: dict[tuple[bytes, int], bytes] = {}
+        self.orphaned_leaves: set[tuple[bytes, int]] = set()
+        if wal_path is not None and wal_path.exists():
+            self._load()
+
+    def _load(self) -> None:
+        assert self.wal_path is not None
+        raw = json.loads(self.wal_path.read_text(encoding="utf-8"))
+        self.reserved_next_leaf = {
+            bytes.fromhex(k): int(v) for k, v in raw.get("reserved_next_leaf", {}).items()
+        }
+        self.reserved_digests = {
+            (bytes.fromhex(k.split(":")[0]), int(k.split(":")[1])): bytes.fromhex(v)
+            for k, v in raw.get("reserved_digests", {}).items()
+        }
+        self.orphaned_leaves = {
+            (bytes.fromhex(item[0]), int(item[1])) for item in raw.get("orphaned_leaves", [])
+        }
+
+    def _flush(self) -> None:
+        if self.wal_path is None:
+            return
+        self.wal_path.parent.mkdir(parents=True, exist_ok=True)
+        payload = {
+            "reserved_next_leaf": {k.hex(): v for k, v in self.reserved_next_leaf.items()},
+            "reserved_digests": {
+                f"{k[0].hex()}:{k[1]}": v.hex() for k, v in self.reserved_digests.items()
+            },
+            "orphaned_leaves": sorted([k[0].hex(), k[1]] for k in self.orphaned_leaves),
+        }
+        tmp = self.wal_path.with_suffix(".wal.tmp")
+        with tmp.open("w", encoding="utf-8") as fh:
+            fh.write(json.dumps(payload, sort_keys=True, indent=2) + "\n")
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp, self.wal_path)
+
+    def durable_next_leaf(self, merkle_root: bytes) -> int:
+        return self.reserved_next_leaf.get(merkle_root, 0)
+
+    def reserve_leaf(
+        self,
+        merkle_root: bytes,
+        candidate_leaf: int,
+        num_leaves: int,
+        digest32: bytes,
+    ) -> int:
+        durable_floor = self.reserved_next_leaf.get(merkle_root, 0)
+        if candidate_leaf < durable_floor:
+            raise WotsKeyReuseError(
+                f"WOTS WAL rejected signer rollback: candidate={candidate_leaf} < durable_floor={durable_floor}"
+            )
+        if candidate_leaf >= num_leaves:
+            raise WotsKeyReuseError(f"Merkle WOTS tree exhausted at leaf {candidate_leaf}/{num_leaves}")
+        # Persist increment and bound digest BEFORE any chain preimage is evaluated.
+        self.reserved_next_leaf[merkle_root] = candidate_leaf + 1
+        self.reserved_digests[(merkle_root, candidate_leaf)] = digest32
+        self._flush()
+        return candidate_leaf
+
+    def mark_orphaned(self, merkle_root: bytes, leaf_idx: int) -> None:
+        self.orphaned_leaves.add((merkle_root, leaf_idx))
+        if self.reserved_next_leaf.get(merkle_root, 0) <= leaf_idx:
+            self.reserved_next_leaf[merkle_root] = leaf_idx + 1
+        self._flush()
+
+
 class MerkleWotsTree:
     """Deterministic finite XMSS-style Merkle tree of single-use WOTS leaves."""
 
@@ -280,6 +361,7 @@ class MerkleWotsTree:
         version: int,
         seed_material: bytes,
         height: int = 5,
+        wal: WotsPersistenceWAL | None = None,
     ) -> None:
         if height < 1 or height > 10:
             raise ValueError("Merkle tree height must be in [1, 10]")
@@ -288,6 +370,8 @@ class MerkleWotsTree:
         self.lane_id = lane_id
         self.version = version
         self.height = height
+        self.seed_material = seed_material
+        self.wal = wal
         self.num_leaves = 1 << height
         self._leaves: list[WotsKeypair] = [
             WotsKeypair.generate(
@@ -315,8 +399,9 @@ class MerkleWotsTree:
             self._levels.append(nxt)
             cur = nxt
         self.merkle_root: bytes = self._levels[-1][0]
-        self.next_leaf: int = 0
-        self.consumed_leaves: set[int] = set()
+        durable_floor = wal.durable_next_leaf(self.merkle_root) if wal is not None else 0
+        self.next_leaf: int = durable_floor
+        self.consumed_leaves: set[int] = set(range(durable_floor))
 
     @property
     def public_key_hash(self) -> bytes:
@@ -335,7 +420,43 @@ class MerkleWotsTree:
             idx >>= 1
         return tuple(path)
 
-    def sign_next(self, message_digest32: bytes) -> MerkleWotsSignature:
+    def export_state(self) -> dict[str, Any]:
+        return {
+            "merkle_root": self.merkle_root.hex(),
+            "next_leaf": self.next_leaf,
+            "consumed_leaves": sorted(self.consumed_leaves),
+        }
+
+    def restore_state(
+        self,
+        state: dict[str, Any],
+        *,
+        allow_wal_forward_sync: bool = False,
+    ) -> None:
+        if state.get("merkle_root") != self.merkle_root.hex():
+            raise ValueError("Merkle root mismatch during state restore")
+        snap_next = int(state["next_leaf"])
+        snap_consumed = {int(i) for i in state.get("consumed_leaves", [])}
+        durable_floor = self.wal.durable_next_leaf(self.merkle_root) if self.wal is not None else 0
+        if snap_next < durable_floor:
+            if not allow_wal_forward_sync:
+                raise WotsKeyReuseError(
+                    f"Refusing stale WOTS signer rollback ({snap_next} < WAL durable floor {durable_floor})"
+                )
+            for idx in range(snap_next, durable_floor):
+                if self.wal is not None:
+                    self.wal.mark_orphaned(self.merkle_root, idx)
+            snap_next = durable_floor
+            snap_consumed |= set(range(durable_floor))
+        self.next_leaf = snap_next
+        self.consumed_leaves = snap_consumed
+
+    def sign_next(
+        self,
+        message_digest32: bytes,
+        *,
+        simulate_crash_after_wal_before_release: bool = False,
+    ) -> MerkleWotsSignature:
         if len(message_digest32) != 32:
             raise ValueError("Expected 32-byte digest")
         if self.next_leaf >= self.num_leaves:
@@ -345,9 +466,16 @@ class MerkleWotsTree:
         leaf_idx = self.next_leaf
         if leaf_idx in self.consumed_leaves:
             raise WotsKeyReuseError(f"Merkle leaf {leaf_idx} already consumed")
+        # Write-ahead journal commitment happens strictly BEFORE signature computation.
+        if self.wal is not None:
+            leaf_idx = self.wal.reserve_leaf(self.merkle_root, leaf_idx, self.num_leaves, message_digest32)
         self.consumed_leaves.add(leaf_idx)
-        self.next_leaf += 1
+        self.next_leaf = leaf_idx + 1
         wots_sig = self._leaves[leaf_idx].sign(message_digest32)
+        if simulate_crash_after_wal_before_release:
+            if self.wal is not None:
+                self.wal.mark_orphaned(self.merkle_root, leaf_idx)
+            raise RuntimeError(f"Simulated crash after WAL reservation of orphaned leaf {leaf_idx}")
         return MerkleWotsSignature(
             strand=self.strand,
             epoch=self.epoch,
@@ -365,6 +493,8 @@ class MerkleWotsTree:
             raise IndexError("Leaf index out of range")
         if leaf_idx in self.consumed_leaves:
             raise WotsKeyReuseError(f"Merkle leaf {leaf_idx} already consumed")
+        if self.wal is not None:
+            self.wal.reserve_leaf(self.merkle_root, leaf_idx, self.num_leaves, message_digest32)
         self.consumed_leaves.add(leaf_idx)
         if leaf_idx >= self.next_leaf:
             self.next_leaf = leaf_idx + 1

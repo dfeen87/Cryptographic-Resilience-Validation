@@ -1,7 +1,7 @@
 # Phase 17 — Mathematical Proofs, Qualifications, and Machine-Verified Scope
 
 **Author:** Don Michael Feeney Jr. · Member of Information Physics Institute  
-**Formal Artifacts:** [Phase17Proofs.lean](../../verification/phase17/Phase17Proofs.lean) (31 Lean 4.19.0 declarations) · [obligations.smt2](../../verification/phase17/obligations.smt2) (24 Z3 4.16.0 checks) · [PHASE17B_CORRECTIVE_AUDIT.md](PHASE17B_CORRECTIVE_AUDIT.md)  
+**Formal Artifacts:** [Phase17Proofs.lean](../../verification/phase17/Phase17Proofs.lean) (34 Lean 4.19.0 declarations) · [obligations.smt2](../../verification/phase17/obligations.smt2) (30 Z3 4.16.0 checks) · [PHASE17B_CORRECTIVE_AUDIT.md](PHASE17B_CORRECTIVE_AUDIT.md)  
 
 ---
 
@@ -43,6 +43,12 @@ If $V_2$ admits any spending route $\pi \in \operatorname{Routes}_2(u)$ whose ca
 
 1. **Separation:** Whenever $V_2$ is stateless with respect to institutional revocations $R$, Initiation-Time Correspondence can hold while Settlement-Time Correspondence ($\operatorname{Accept}_2(T,h,t_s) \implies \neg R(x_T, t_s, s_{\text{inst}}(t_s))$) is **false**. Proof by explicit witness: authorize at $t_a = 0$, revoke at $t_r = 1$, settle at $t_s = 1$.
 2. **Delayed Vault Restoration (Pre-Delay Non-Vacuous):** Let $\operatorname{clawbackAt}(t_c)$ be the event that an on-chain clawback swept the triggered vault at time $t_c$. Suppose $V_2^{\text{vault}}$ requires an on-chain trigger at $t_{\text{trig}}$, a mandatory consensus delay $t_s \ge t_{\text{trig}} + \Delta$, and no clawback at any $t_c \le t_s$. If every revocation strictly prior to $t_{\text{trig}} + \Delta$ causes an unbroken PQ recovery key to execute an on-chain clawback sweep ($\exists t_c,\ \operatorname{clawbackAt}(t_c) \land t_c < t_{\text{trig}} + \Delta$), then `revokedBeforeDelay = false`. Non-vacuity is explicitly witnessed at $t_{\text{trig}} = 10, \Delta = 6, t_s = 16$ (`vault_clawback_hypotheses_satisfiable`). Revocations occurring strictly *at or after* $t_{\text{trig}} + \Delta$ remain unprotected unless consensus directly checks $R$ (`vault_late_revocation_unprotected`), as confirmed by `EXHAUSTIVE_ENUMERATION.json`. $\square$
+
+### Theorem 17.4 (Governed Recovery Union & Heterogeneous Policy Transition Soundness)
+*Status: Mathematically proven · Formally machine-verified (`Phase17.complete_history_governance_with_recovery`, `Phase17.recovery_single_admin_cut_collapse`, `Phase17.policy_collapse_without_heterogeneous_check`; Z3 `recovery_governed_history_sound`, `recovery_single_admin_cut_collapse`, `heterogeneous_policy_collapse_bypass`, `authenticated_policy_transition_blocks`).*
+
+1. **Governed Recovery Union:** When Type 2 splits accepted spends into normal conjunctive execution (`verifyA ∧ verifyB`) and emergency recovery execution (`verifyRecovery`), requiring separate recovery authorization provenance (`authorizedRecovery`) preserves complete accepted-history correspondence $\operatorname{Accept}_2 \implies V_1^{\text{normal}} \lor V_1^{\text{recovery}}$, while a single-key administrative recovery path collapses the effective cut across recovery spend probes to `1` (`recovery_single_admin_cut_collapse`).
+2. **Heterogeneous Input Policy Non-Collapse:** Inheriting the policy of `inputs[0]` across heterogeneous governed inputs (`p1 < p2`) strips higher-assurance constraints (`policy_collapse_without_heterogeneous_check`), requiring explicit non-downgrade output `target_policy` validation before acceptance. $\square$
 
 ---
 
@@ -98,4 +104,4 @@ Strict inequality $\omega_{t+1} > \omega_t$ on external block heights deadlocks 
 
 ## 4. Formal Verification Scope Summary
 
-All 31 named theorem declarations in [Phase17Proofs.lean](../../verification/phase17/Phase17Proofs.lean) compiled cleanly under Lean `4.19.0` (`6caaee842e94`, `-DwarningAsError=true`) using only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), and all 24 ordered `QF_LIA` checks in [obligations.smt2](../../verification/phase17/obligations.smt2) matched expected `sat`/`unsat` verdicts under Z3 `4.16.0`. Lean proofs separate arithmetic feasibility bounds, conditional composition theorems, and impossibility/counterexample proofs; Python reference verifier equivalence, physical root independence, SHA-256 collision resistance, and hash-based PQ hardness assumptions remain external to the Lean kernel.
+All 34 named theorem declarations in [Phase17Proofs.lean](../../verification/phase17/Phase17Proofs.lean) compiled cleanly under Lean `4.19.0` (`6caaee842e94`, `-DwarningAsError=true`) using only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), and all 30 ordered `QF_LIA` checks in [obligations.smt2](../../verification/phase17/obligations.smt2) matched expected `sat`/`unsat` verdicts under Z3 `4.16.0`. Lean proofs separate arithmetic feasibility bounds, conditional composition theorems, and impossibility/counterexample proofs; Python reference verifier equivalence, physical root independence, hardware WOTS NV-counter monotonicity against storage rollback, SHA-256 collision resistance, and hash-based PQ hardness assumptions remain external to the Lean kernel.

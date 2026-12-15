@@ -198,6 +198,10 @@
       "finding": "Finding 2: Unauthenticated tx.claimed_watermark trusted over signed intent watermark",
       "id": "CE-B02_UNAUTHENTICATED_CLAIMED_WATERMARK",
       "post_fix_witness": {
+        "future_unanchored_watermark": {
+          "reason": "rejected_c2_future_watermark_exceeds_chain_height",
+          "v2_accept": false
+        },
         "signed_monotonic_watermark": {
           "advanced_chain_wm": [
             101,
@@ -207,7 +211,7 @@
           "v2_accept": true
         },
         "spoofed_wrapper_watermark": {
-          "reason": "rejected_c2_watermark_mismatch",
+          "reason": "rejected_c2_invalid_watermark_seq",
           "v2_accept": false
         },
         "unpinned_recovery_dest": {

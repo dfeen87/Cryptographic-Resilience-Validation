@@ -920,6 +920,22 @@ def run_all_scenarios() -> List[ScenarioOutcome]:
         claimed_watermark=(999, 1),  # spoofed wrapper exceeding chain watermark while signed intent is stale
     )
     ok_wm_spoof, r_wm_spoof = verify_type2_settlement(tx_wm_spoof, w_sf["chain_c2"], architecture="C2")
+    w_sf["chain_c2"].block_height = 101
+    intent_future_wm = _make_intent(w_sf, stype="stateful_c2", wm=(250, 1), req_id="wm_future")
+    sig_a_fut = w_sf["strand_a"].sign_intent(intent_future_wm)
+    _, pq_b_fut, cl_b_fut, _ = w_sf["strand_b"].sign_intent(intent_future_wm, context_first_ok=True)
+    tx_future_wm = BitcoinTx(
+        txid="d4" + "0" * 62,
+        inputs=(("a" * 64, 0),),
+        outputs=intent_future_wm.outputs,
+        fee_sats=intent_future_wm.fee_sats,
+        locktime=0,
+        intent_context=intent_future_wm,
+        classical_sigs=cl_b_fut,
+        strand_a_sig=sig_a_fut,
+        strand_b_sigs=pq_b_fut,
+    )
+    ok_wm_future, r_wm_future = verify_type2_settlement(tx_future_wm, w_sf["chain_c2"], architecture="C2")
     intent_fresh_wm = _make_intent(w_sf, stype="stateful_c2", wm=(101, 1), req_id="wm_fresh")
     sig_a_fw = w_sf["strand_a"].sign_intent(intent_fresh_wm)
     _, pq_b_fw, cl_b_fw, _ = w_sf["strand_b"].sign_intent(intent_fresh_wm, context_first_ok=True)
@@ -955,6 +971,7 @@ def run_all_scenarios() -> List[ScenarioOutcome]:
         "corrective_stateful_recovery",
         {
             "spoofed_wrapper_watermark": {"v2_accept": ok_wm_spoof, "reason": r_wm_spoof},
+            "future_unanchored_watermark": {"v2_accept": ok_wm_future, "reason": r_wm_future},
             "signed_monotonic_watermark": {
                 "v2_accept": ok_wm_fresh,
                 "reason": r_wm_fresh,

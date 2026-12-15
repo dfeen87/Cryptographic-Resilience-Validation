@@ -40,6 +40,15 @@ Every defect confirmed during the Phase 17B audit was reproduced against baselin
 - **`CE-B09` (Unconstrained recovery dest, single-lane `bump_epoch=True`, missing `G_sats`, reorgs):** Pinned `recovery_dest` (`S17`), full committee epoch rotation (`S07`), external inflows in `G_sats` excluding spent overlap (`S20`/`S10`), and chain `reorg_to` (`S18`).
 - **`CE-B10` (Documentation overstatement):** Audited and bounded explicitly across Phase 17 manuscripts (`PHASE17B_CORRECTIVE_AUDIT.md`).
 
+### Release-Candidate Hardening Boundaries (`H1`–`H6`)
+
+Additional counterexamples isolated and blocked during release-candidate hardening (`Phase17Proofs.lean`, `obligations.smt2`, `test_phase17.TestHardeningObligations`):
+- **`H1` Malformation Rejection:** Duplicate inputs (`duplicate_input`), invalid monetary ranges (`<= 0` or `> MAX_MONEY_SATS`), invalid `locktime`/`tx_version`, malformed thresholds, and unsupported architectures/routes.
+- **`H2` Heterogeneous Input Policy Collapse:** Silently inheriting `inputs[0]` policy downgrades higher-assurance inputs (`policy_collapse_without_heterogeneous_check` in Lean; `heterogeneous_policy_collapse_bypass` in Z3); explicit non-downgrade `target_policy` rules reject policy stripping.
+- **`H3` Future Unanchored Watermarks:** Unanchored `wm=(250, 1)` at chain height `101` (`S17`: `future_unanchored_watermark`, Z3 `future_unanchored_watermark_bypass` -> blocked by `AuthenticatedChainAnchor`).
+- **`H4` WOTS WAL & Rollback Boundary:** Atomic `WotsPersistenceWAL` blocks leaf reuse across crashes and stale snapshot restores (`allow_wal_forward_sync=False`), while storage/VM rollback resistance requires hardware monotonic NV-counters beyond software WAL files.
+- **`H5` Governed Recovery Union (`Authorized_1 = V1_normal ∨ V1_recovery`):** Unapproved cold-custody sweeps register `"UNAUTHORIZED"` with `discrepancy=True` until cleared by `authorize_recovery_intent`; single-key recovery cuts collapse to `1` (`recovery_single_admin_cut_collapse`).
+
 ---
 
 ## 2. Bounded 4-Step Exhaustive State-Machine Findings

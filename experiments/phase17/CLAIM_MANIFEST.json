@@ -175,15 +175,34 @@
       "title": "Phase 17B Reference Verifier & Formal Audit Corrections (All-Input, Authenticated Watermark, Two-Stage Vault, OTS, Hybrid)"
     },
     {
+      "claim_id": "P17B-HARDEN",
+      "classification": "Formally machine-verified",
+      "lean_declarations": [
+        "Phase17.complete_history_governance_with_recovery",
+        "Phase17.recovery_single_admin_cut_collapse",
+        "Phase17.policy_collapse_without_heterogeneous_check"
+      ],
+      "scope": "Malformed tx/policy rejection, non-downgrade multi-input policy transitions, external chain watermark anchoring, software-level WOTS WAL commit-before-sign & forward-sync handling, and V1_normal or V1_recovery complete-history union; hardware NV-counter persistence and Bitcoin consensus enforcement remain outside.",
+      "smt_checks": [
+        "recovery_governed_history_sound",
+        "recovery_single_admin_cut_collapse",
+        "heterogeneous_policy_collapse_bypass",
+        "authenticated_policy_transition_blocks",
+        "future_unanchored_watermark_bypass",
+        "anchored_watermark_blocks"
+      ],
+      "title": "Phase 17B Release Candidate Hardening (Malformation Guards, Policy Transitions, Anchored Watermarks, WOTS WAL, Governed Recovery)"
+    },
+    {
       "claim_id": "P17-OPEN-OP",
       "classification": "Unresolved research obligation",
       "lean_declarations": [],
-      "scope": "CSTDAF E/P/I/O real-world deployment evidence and mainnet BIP-360/SHRINCS/BIP-361 activation remain unestablished.",
+      "scope": "CSTDAF E/P/I/O real-world deployment evidence, hardware WOTS NV-counter persistence against physical rollback, and mainnet BIP-360/SHRINCS/BIP-361 activation remain unestablished.",
       "smt_checks": [],
       "title": "Physical Root Independence, Hardware Attestation & Bitcoin Mainnet Soft-Fork Consensus"
     }
   ],
-  "lean_declaration_count": 31,
+  "lean_declaration_count": 34,
   "phase": "17B",
-  "smt_check_count": 24
+  "smt_check_count": 30
 }

@@ -32,7 +32,7 @@ abstract: >-
   SHRINCS and BIP-361 under stipulated classical signature failure.
   Version 1.7.0 adds the Phase 17 and Phase 17B complementary authorization
   investigation (`experiments/phase17`), establishing formal impossibility and
-  conditional correspondence boundaries (`31` Lean 4.19.0 declarations, `24` Z3
+  conditional correspondence boundaries (`34` Lean 4.19.0 declarations, `30` Z3
   4.16.0 checks, `20` scenarios, and `5` isolated Bitcoin Core 30.2.0 Regtest
   consensus experiments) while preserving all existing SDK contracts (`1.0.0`)
   and companion package (`0.1.0`) behavior.

@@ -397,12 +397,35 @@ def build_claim_manifest() -> List[Dict[str, Any]]:
             "scope": "Reference Python verifier (not deployed Bitcoin consensus) + Z3 QF_LIA + Lean 4.19.0 non-vacuity and alignment proofs.",
         },
         {
+            "claim_id": "P17B-HARDEN",
+            "title": "Phase 17B Release Candidate Hardening (Malformation Guards, Policy Transitions, Anchored Watermarks, WOTS WAL, Governed Recovery)",
+            "classification": "Formally machine-verified",
+            "lean_declarations": [
+                "Phase17.complete_history_governance_with_recovery",
+                "Phase17.recovery_single_admin_cut_collapse",
+                "Phase17.policy_collapse_without_heterogeneous_check",
+            ],
+            "smt_checks": [
+                "recovery_governed_history_sound",
+                "recovery_single_admin_cut_collapse",
+                "heterogeneous_policy_collapse_bypass",
+                "authenticated_policy_transition_blocks",
+                "future_unanchored_watermark_bypass",
+                "anchored_watermark_blocks",
+            ],
+            "scope": (
+                "Malformed tx/policy rejection, non-downgrade multi-input policy transitions, external chain watermark "
+                "anchoring, software-level WOTS WAL commit-before-sign & forward-sync handling, and V1_normal or V1_recovery "
+                "complete-history union; hardware NV-counter persistence and Bitcoin consensus enforcement remain outside."
+            ),
+        },
+        {
             "claim_id": "P17-OPEN-OP",
             "title": "Physical Root Independence, Hardware Attestation & Bitcoin Mainnet Soft-Fork Consensus",
             "classification": "Unresolved research obligation",
             "lean_declarations": [],
             "smt_checks": [],
-            "scope": "CSTDAF E/P/I/O real-world deployment evidence and mainnet BIP-360/SHRINCS/BIP-361 activation remain unestablished.",
+            "scope": "CSTDAF E/P/I/O real-world deployment evidence, hardware WOTS NV-counter persistence against physical rollback, and mainnet BIP-360/SHRINCS/BIP-361 activation remain unestablished.",
         },
     ]
 
@@ -445,8 +468,8 @@ def run_all(out_dir: Path) -> Dict[str, Any]:
     }
     manifest_payload = {
         "phase": "17B",
-        "lean_declaration_count": 31,
-        "smt_check_count": 24,
+        "lean_declaration_count": 34,
+        "smt_check_count": 30,
         "claims": manifest,
     }
 

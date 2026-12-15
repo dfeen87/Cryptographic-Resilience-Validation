@@ -30,6 +30,12 @@ EXPECTED: dict[str, str] = {
     "unconstrained_recovery_dest_bypass": "sat",
     "pinned_recovery_dest_blocks": "unsat",
     "strand_desync_without_alignment": "sat",
+    "recovery_governed_history_sound": "unsat",
+    "recovery_single_admin_cut_collapse": "sat",
+    "heterogeneous_policy_collapse_bypass": "sat",
+    "authenticated_policy_transition_blocks": "unsat",
+    "future_unanchored_watermark_bypass": "sat",
+    "anchored_watermark_blocks": "unsat",
 }
 
 
@@ -386,6 +392,92 @@ def smt_script() -> str:
             "(= slotA 0)",
             "(= slotB 1)",
             "(not (= slotA slotB))",
+        ],
+    )
+
+    # 25-26: Complete-history recovery governance & single-admin collapse (Obligation 5)
+    lines.extend([
+        "(declare-const accept_total Bool)",
+        "(declare-const accept_normal Bool)",
+        "(declare-const accept_recover Bool)",
+        "(declare-const v1_normal Bool)",
+        "(declare-const v1_recovery Bool)",
+        "(declare-const cold_dest_ok Bool)",
+        "(declare-const normal_cut Int)",
+        "(declare-const rec_cut Int)",
+    ])
+    query(
+        "recovery_governed_history_sound",
+        [
+            "(=> accept_total (or accept_normal accept_recover))",
+            "(=> accept_normal v1_normal)",
+            "(=> accept_recover (and v1_recovery cold_dest_ok))",
+            "accept_total",
+            "(not v1_normal)",
+            "(not (and v1_recovery cold_dest_ok))",
+        ],
+    )
+    query(
+        "recovery_single_admin_cut_collapse",
+        [
+            "(>= normal_cut 4)",
+            "(= rec_cut 1)",
+            "(= budget 1)",
+            "(<= rec_cut budget)",
+        ],
+    )
+
+    # 27-28: Heterogeneous input policy collapse vs non-downgrade output policy (Obligation 2)
+    lines.extend([
+        "(declare-const in0_delay Int)",
+        "(declare-const in1_delay Int)",
+        "(declare-const out_delay Int)",
+        "(declare-const policy_checked Bool)",
+    ])
+    query(
+        "heterogeneous_policy_collapse_bypass",
+        [
+            "(= in0_delay 0)",
+            "(= in1_delay 6)",
+            "(= out_delay in0_delay)",
+            "(< out_delay in1_delay)",
+        ],
+    )
+    query(
+        "authenticated_policy_transition_blocks",
+        [
+            "(= in0_delay 0)",
+            "(= in1_delay 6)",
+            "(=> policy_checked (and (>= out_delay in0_delay) (>= out_delay in1_delay)))",
+            "policy_checked",
+            "(< out_delay in1_delay)",
+        ],
+    )
+
+    # 29-30: Future unanchored watermark bypass vs authenticated chain-height anchor (Obligation 3)
+    lines.extend([
+        "(declare-const chain_height Int)",
+        "(declare-const anchor_wm_ext Int)",
+        "(declare-const future_wm_accept Bool)",
+        "(declare-const anchored_wm_accept Bool)",
+    ])
+    query(
+        "future_unanchored_watermark_bypass",
+        [
+            "(= chain_height 100)",
+            "(= chain_wm 100)",
+            "(> signed_wm chain_height)",
+            "(= future_wm_accept (> signed_wm chain_wm))",
+            "future_wm_accept",
+        ],
+    )
+    query(
+        "anchored_watermark_blocks",
+        [
+            "(= chain_height 100)",
+            "(> signed_wm chain_height)",
+            "(=> anchored_wm_accept (<= signed_wm chain_height))",
+            "anchored_wm_accept",
         ],
     )
 
