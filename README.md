@@ -515,8 +515,10 @@ See the [validation limitations](https://github.com/dfeen87/Cryptographic-Resili
 **Proposed research proposition (not yet verified).** Inspired by CRISPR-associated molecular recognition and complementary DNA strands, this direction investigates whether a formally coupled internal ledger (Strand A) and independently rooted wallet execution committee (Strand B) can improve conditional authorization containment through canonical intent pairing, contextual freshness, and selective credential replacement. The biological analogy is conceptual; the actual security obligations are cryptographic, mathematical, physical, and operational.
 
 <p align="center">
-  <img src="docs/figures/complementary-authorization-architecture.svg" width="720" alt="Proposed vertical dual-strand ledger-wallet architecture, independent Bitcoin settlement, classical bypass, and conditional mathematical invariants">
+  <img src="docs/figures/complementary-authorization-architecture.png" width="720" alt="CRISPR-inspired complementary ledger-wallet authorization research proposition, mathematical invariants and independent Bitcoin settlement">
 </p>
+
+*AI-assisted conceptual illustration of the proposed architecture. Its containment outcomes and end-to-end implication are research objectives or conditional model results, not established guarantees. In particular, the external freshness mechanism and root independence require verification, and a surviving classical settlement route remains a bypass. See also the [scope-qualified vector diagram](docs/figures/complementary-authorization-architecture.svg).*
 
 Strand A records transaction intent, policy, inventory, external freshness state and discrepancies. Strand B verifies that intent and enforces distributed authorization using separately evidenced trust domains, versioned credentials and selective renewal. Both must be necessary and non-bypassable at the Type 1 initiation boundary. Bitcoin consensus remains an independent Type 2 settlement verifier: if a classical-break spend is still accepted, the off-chain pairing cannot prevent it. Observation and reconciliation may expose unauthorized settlement, subject to complete observation, sound intent matching and bounded latency; value conservation alone does not establish authorization provenance.
 
