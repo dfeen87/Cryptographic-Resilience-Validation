@@ -1,8 +1,17 @@
 # Changelog
 
+## v1.7.1 — Formal Verification Refinement and SMT Qualification
+
+Release candidate; new results require hosted verification and author approval.
+
+- Refine weak SMT constraints, preserve baseline identifiers, append constructive quorum sufficiency, alignment, cut and non-vacuity checks (48 total proposed obligations).
+- Isolate declarations, add a classification manifest and deterministic receipt schema 2 with actual execution metadata and explicit local solver override.
+- Preserve published v1.7.0 and Phase 17B historical results; transition-system verification and implementation refinement remain open.
+- Keep JSON contract schema 1.0.0 and independent companion version 0.1.0 unchanged. See [Phase 17C audit](experiments/phase17/SMT_VERIFICATION_AUDIT.md).
+
 ## v1.7.0 — Complementary Authorization Architecture and Quantum Containment Boundaries
 
-Release candidate; qualify the final PR and merged commit before publication.
+Published at commit `71b2375b8c65eeff136626c520d4b7cbce11fe65`.
 
 - Add the Phase 17 and Phase 17B corrective audit investigation of the CRISPR-inspired Complementary Authorization Architecture ([principal report](experiments/phase17/COMPLEMENTARY_AUTHORIZATION_ARCHITECTURE.md), [corrective audit](experiments/phase17/PHASE17B_CORRECTIVE_AUDIT.md)), with `34` scoped Lean 4.19.0 declarations, `30` ordered Z3 4.16.0 `QF_LIA` checks, `20` controlled comparative and corrective scenarios, exhaustive finite bounds (`512` closure topologies, `4,355` quorum tuples, `2,401` 4-step traces), and `5` isolated Bitcoin Core `v30.2.0` Regtest consensus experiments (`R1`–`R5`).
 - Establish explicit mathematical separation between off-chain Type 1 governance (`B`), stateless conjunctive hybrid+PQ reference enforcement (`C1`), and two-stage delayed vault / consensus-stateful revocation (`C2`), preserving baseline counterexamples `CE-01`–`CE-12` alongside adjudicated baseline defects `CE-B01`–`CE-B10` and release-candidate hardening controls `H1`–`H6`.

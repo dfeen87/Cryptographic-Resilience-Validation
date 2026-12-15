@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "phase": "17C",
+  "scope": "Static QF_LIA abstractions; no implementation refinement or transition-system verification is claimed.",
+  "obligations": {
+    "conjunctive_soundness_blocked": {
+      "expected": "unsat",
+      "classification": [
+        "specification consistency"
+      ],
+      "scope": "Declared static abstraction only; no implementation or full history proof."
+    },
+    "classical_bypass_counterexample": {
+      "expected": "sat",
+      "classification": [
+        "explicit adversarial counterexample"
+      ],
+      "scope": "Declared static abstraction only; no implementation or full history proof."
+    },
+    "transitive_shared_root_collapse": {
+      "expected": "sat",
+      "classification": [
+        "arithmetic or combinatorial theorem",
+        "explicit adversarial counterexample"
+      ],
+      "scope": "Finite unit-cost incidence model; not evidence of physical independence."
+    },
+    "disjoint_closure_blocks_single_root": {
+      "expected": "unsat",
+      "classification": [
+        "arithmetic or combinatorial theorem"
+      ],
+      "scope": "Finite unit-cost incidence model; not evidence of physical independence."
+    },
+    "quorum_nominal_passes_withholding_fails": {
+      "expected": "sat",
+      "classification": [
+        "arithmetic or combinatorial theorem",
+        "explicit adversarial counterexample"
+      ],
+      "scope": "Nonnegative integer static threshold constraints."
+    },
+    "quorum_byzantine_intersection_exact": {
+      "expected": "unsat",
+      "classification": [
+        "arithmetic or combinatorial theorem"
+      ],
+      "scope": "Nonnegative integer static threshold constraints."
+    },
+    "cross_epoch_accumulation_unseparated": {
+      "expected": "sat",
+      "classification": [
+        "explicit adversarial counterexample"
+      ],
+      "scope": "Declared static abstraction only; no implementation or full history proof."
+    },
+    "epoch_separation_blocks_accumulation": {
+      "expected": "unsat",
+      "classification": [
+        "specification consistency"
+      ],
+      "scope": "Declared static abstraction only; no implementation or full history proof."
+    },
+    "strict_same_block_watermark_deadlock": {
+      "expected": "unsat",
+      "classification": [
+        "arithmetic or combinatorial theorem"
+      ],
+      "scope": "Declared static abstraction only; no implementation or full history proof."
+    },
+    "lexicographic_same_block_concurrency": {
+      "expected": "sat",
+      "classification": [
+        "arithmetic or combinatorial theorem",
+        "explicit adversarial counterexample"
+      ],
+      "scope": "Declared static abstraction only; no implementation or full history proof."
+    },
+    "stateless_post_revocation_bypass": {
+      "expected": "sat",
+      "classification": [
+        "explicit adversarial counterexample"
+      ],
+      "scope": "Declared static abstraction only; no implementation or full history proof."
+    },
+    "vault_clawback_prevents_revoked_settlement": {
+      "expected": "unsat",
+      "classification": [
+        "specification consistency"
+      ],
+      "scope": "Single-event integer-time abstraction; pre-delay clawback liveness is assumed, not derived."
+    },
+    "conservation_without_authorization_sat": {
+      "expected": "sat",
+      "classification": [
+        "arithmetic or combinatorial theorem",
+        "explicit adversarial counterexample"
+      ],
+      "scope": "Declared static abstraction only; no implementation or full history proof."
+    },
+    "vault_clawback_hypotheses_satisfiable": {
+      "expected": "sat",
+      "classification": [
+        "non-vacuity witness"
+      ],
+      "scope": "Single-event integer-time abstraction; pre-delay clawback liveness is assumed, not derived."
+    },
+    "vault_late_revocation_sat": {
+      "expected": "sat",
+      "classification": [
+        "explicit adversarial counterexample"
+      ],
+      "scope": "Single-event integer-time abstraction; pre-delay clawback liveness is assumed, not derived."
+    },
+    "multi_input_primary_only_bypass": {
+      "expected": "sat",
+      "classification": [
+        "explicit adversarial counterexample"
+      ],
+      "scope": "Declared static abstraction only; no implementation or full history proof."
+    },
+    "multi_input_all_checked_blocks": {
+      "expected": "unsat",
+      "classification": [
+        "specification consistency"
+      ],
+      "scope": "Declared static abstraction only; no implementation or full history proof."
+    },
+    "unauthenticated_watermark_bypass": {
+      "expected": "sat",
+      "classification": [
+        "explicit adversarial counterexample"
+      ],
+      "scope": "Declared static abstraction only; no implementation or full history proof."
+    },
+    "authenticated_watermark_blocks": {
+      "expected": "unsat",
+      "classification": [
+        "specification consistency"
+      ],
+      "scope": "Declared static abstraction only; no implementation or full history proof."
+    },
+    "caller_trigger_bypass": {
+      "expected": "sat",
+      "classification": [
+        "explicit adversarial counterexample"
+      ],
+      "scope": "Declared static abstraction only; no implementation or full history proof."
+    },
+    "stateful_trigger_blocks": {
+      "expected": "unsat",
+      "classification": [
+        "specification consistency"
+      ],
+      "scope": "Declared static abstraction only; no implementation or full history proof."
+    },
+    "unconstrained_recovery_dest_bypass": {
+      "expected": "sat",
+      "classification": [
+        "explicit adversarial counterexample"
+      ],
+      "scope": "Declared static abstraction only; no implementation or full history proof."
+    },
+    "pinned_recovery_dest_blocks": {
+      "expected": "unsat",
+      "classification": [
+        "specification consistency"
+      ],
+      "scope": "Declared static abstraction only; no implementation or full history proof."
+    },
+    "strand_desync_without_alignment": {
+      "expected": "sat",
+      "classification": [
+        "explicit adversarial counterexample"
+      ],
+      "scope": "Abstract issuance and common-slot predicates, not signature verification."
+    },
+    "recovery_governed_history_sound": {
+      "expected": "unsat",
+      "classification": [
+        "specification consistency"
+      ],
+      "scope": "Declared static abstraction only; no implementation or full history proof."
+    },
+    "recovery_single_admin_cut_collapse": {
+      "expected": "sat",
+      "classification": [
+        "arithmetic or combinatorial theorem",
+        "explicit adversarial counterexample"
+      ],
+      "scope": "Finite unit-cost incidence model; not evidence of physical independence."
+    },
+    "heterogeneous_policy_collapse_bypass": {
+      "expected": "sat",
+      "classification": [
+        "explicit adversarial counterexample"
+      ],
+      "scope": "Declared static abstraction only; no implementation or full history proof."
+    },
+    "authenticated_policy_transition_blocks": {
+      "expected": "unsat",
+      "classification": [
+        "specification consistency"
+      ],
+      "scope": "Declared static abstraction only; no implementation or full history proof."
+    },
+    "future_unanchored_watermark_bypass": {
+      "expected": "sat",
+      "classification": [
+        "explicit adversarial counterexample"
+      ],
+      "scope": "Declared static abstraction only; no implementation or full history proof."
+    },
+    "anchored_watermark_blocks": {
+      "expected": "unsat",
+      "classification": [
+        "specification consistency"
+      ],
+      "scope": "Declared static abstraction only; no implementation or full history proof."
+    },
+    "quorum_byzantine_constructive_sufficiency": {
+      "expected": "unsat",
+      "classification": [
+        "arithmetic or combinatorial theorem"
+      ],
+      "scope": "Nonnegative integer static threshold constraints."
+    },
+    "quorum_byzantine_regime_nonvacuous": {
+      "expected": "sat",
+      "classification": [
+        "non-vacuity witness"
+      ],
+      "scope": "Nonnegative integer static threshold constraints."
+    },
+    "strand_common_slot_blocks_desync": {
+      "expected": "unsat",
+      "classification": [
+        "specification consistency"
+      ],
+      "scope": "Abstract issuance and common-slot predicates, not signature verification."
+    },
+    "strand_common_slot_nonvacuous": {
+      "expected": "sat",
+      "classification": [
+        "non-vacuity witness"
+      ],
+      "scope": "Abstract issuance and common-slot predicates, not signature verification."
+    },
+    "recovery_combined_cut_lower_bound": {
+      "expected": "unsat",
+      "classification": [
+        "arithmetic or combinatorial theorem"
+      ],
+      "scope": "Finite unit-cost incidence model; not evidence of physical independence."
+    },
+    "normal_route_four_root_lower_bound": {
+      "expected": "unsat",
+      "classification": [
+        "arithmetic or combinatorial theorem"
+      ],
+      "scope": "Finite unit-cost incidence model; not evidence of physical independence."
+    },
+    "normal_route_four_root_witness": {
+      "expected": "sat",
+      "classification": [
+        "arithmetic or combinatorial theorem",
+        "explicit adversarial counterexample"
+      ],
+      "scope": "Finite unit-cost incidence model; not evidence of physical independence."
+    },
+    "anchored_watermark_nonvacuous": {
+      "expected": "sat",
+      "classification": [
+        "non-vacuity witness"
+      ],
+      "scope": "Declared static abstraction only; no implementation or full history proof."
+    },
+    "conjunctive_soundness_nonvacuous": {
+      "expected": "sat",
+      "classification": [
+        "non-vacuity witness"
+      ],
+      "scope": "Declared static abstraction only; no implementation or full history proof."
+    },
+    "disjoint_closure_two_root_witness": {
+      "expected": "sat",
+      "classification": [
+        "non-vacuity witness"
+      ],
+      "scope": "Finite unit-cost incidence model; not evidence of physical independence."
+    },
+    "epoch_separation_nonvacuous": {
+      "expected": "sat",
+      "classification": [
+        "non-vacuity witness"
+      ],
+      "scope": "Declared static abstraction only; no implementation or full history proof."
+    },
+    "strict_watermark_progress_nonvacuous": {
+      "expected": "sat",
+      "classification": [
+        "non-vacuity witness"
+      ],
+      "scope": "Declared static abstraction only; no implementation or full history proof."
+    },
+    "all_inputs_nonvacuous": {
+      "expected": "sat",
+      "classification": [
+        "non-vacuity witness"
+      ],
+      "scope": "Declared static abstraction only; no implementation or full history proof."
+    },
+    "authenticated_watermark_nonvacuous": {
+      "expected": "sat",
+      "classification": [
+        "non-vacuity witness"
+      ],
+      "scope": "Declared static abstraction only; no implementation or full history proof."
+    },
+    "stateful_trigger_nonvacuous": {
+      "expected": "sat",
+      "classification": [
+        "non-vacuity witness"
+      ],
+      "scope": "Declared static abstraction only; no implementation or full history proof."
+    },
+    "pinned_recovery_nonvacuous": {
+      "expected": "sat",
+      "classification": [
+        "non-vacuity witness"
+      ],
+      "scope": "Declared static abstraction only; no implementation or full history proof."
+    },
+    "governed_recovery_nonvacuous": {
+      "expected": "sat",
+      "classification": [
+        "non-vacuity witness"
+      ],
+      "scope": "Declared static abstraction only; no implementation or full history proof."
+    },
+    "policy_transition_nonvacuous": {
+      "expected": "sat",
+      "classification": [
+        "non-vacuity witness"
+      ],
+      "scope": "Declared static abstraction only; no implementation or full history proof."
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "phase": "17C",
+  "release_candidate": "1.7.1",
+  "published_baseline": "v1.7.0",
+  "published_commit": "71b2375b8c65eeff136626c520d4b7cbce11fe65",
+  "working_parent": "2d040e6819eb3a57177eda6ca0787bb18b4c3545",
+  "manuscript_reserved_doi": "10.5281/zenodo.25250528",
+  "historical_evidence": "PROVENANCE_RECORD.json (Phase 17B only)",
+  "status": "candidate; pinned hosted verification pending",
+  "proposed_static_obligations": 48,
+  "transition_verification": "deferred",
+  "source_sha256": "863ae62c6699537438bace2b90b049304da5339d851695f3f9a3a6755a7e3683",
+  "classification_manifest_sha256": "7ce71783faac88efee668af759a570198be7c60fd63851e36334b08ba07a62d1",
+  "release_identity": "record exact merged commit and tag externally after CI and authorization"
+}

@@ -5,7 +5,7 @@ message: >-
   manuscript when relying on its mathematical framework.
 title: "Cryptographic Resilience Validation"
 type: software
-version: "1.7.0"
+version: "1.7.1"
 authors:
   - family-names: "Feeney"
     given-names: "Don Michael"
@@ -40,6 +40,8 @@ abstract: >-
   assurance claims follow. Paper III (`10.5281/zenodo.25134613`) and the
   forthcoming Phase 17/17B research manuscript (`10.5281/zenodo.25250528`) carry
   author-reserved Zenodo DOIs pending confirmed publication; these manuscript
+  Version 1.7.1 is a candidate static SMT verification and receipt refinement;
+  new results require pinned hosted qualification. Prior evidence is preserved.
   DOIs are distinct from any subsequent v1.7.0 software archival DOI. All
   prospective security results are conditional on their declared models.
 keywords:
