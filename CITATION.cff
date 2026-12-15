@@ -5,7 +5,7 @@ message: >-
   manuscript when relying on its mathematical framework.
 title: "Cryptographic Resilience Validation"
 type: software
-version: "1.6.0"
+version: "1.7.0"
 authors:
   - family-names: "Feeney"
     given-names: "Don Michael"
@@ -30,10 +30,18 @@ abstract: >-
   Version 1.6.0 adds a separate deterministic Bitcoin post-quantum
   containment companion (independent package version 0.1.0), modeling BIP-360,
   SHRINCS and BIP-361 under stipulated classical signature failure.
+  Version 1.7.0 adds the Phase 17 and Phase 17B complementary authorization
+  investigation (`experiments/phase17`), establishing formal impossibility and
+  conditional correspondence boundaries (`34` Lean 4.19.0 declarations, `30` Z3
+  4.16.0 checks, `20` scenarios, and `5` isolated Bitcoin Core 30.2.0 Regtest
+  consensus experiments) while preserving all existing SDK contracts (`1.0.0`)
+  and companion package (`0.1.0`) behavior.
   No additional runtime dependencies, SDK execution permissions or deployment
-  assurance claims follow. Paper III has an author-reserved manuscript DOI;
-  publication is not asserted.
-  All prospective security results are conditional on their declared models.
+  assurance claims follow. Paper III (`10.5281/zenodo.25134613`) and the
+  forthcoming Phase 17/17B research manuscript (`10.5281/zenodo.25250528`) carry
+  author-reserved Zenodo DOIs pending confirmed publication; these manuscript
+  DOIs are distinct from any subsequent v1.7.0 software archival DOI. All
+  prospective security results are conditional on their declared models.
 keywords:
   - cryptographic resilience
   - post-quantum cryptography
@@ -72,6 +80,16 @@ references:
     year: 2026
     doi: "10.5281/zenodo.25134613"
     url: "https://doi.org/10.5281/zenodo.25134613"
+  - type: preprint
+    title: "Complementary Authorization Architecture for Bitcoin: Mathematical Audit, Formal Verification, and Protocol-Level Investigation (Forthcoming Phase 17/17B Manuscript — DOI Reserved, Publication Not Confirmed)"
+    authors:
+      - family-names: "Feeney"
+        given-names: "Don Michael"
+        name-suffix: "Jr."
+    year: 2026
+    doi: "10.5281/zenodo.25250528"
+    url: "https://doi.org/10.5281/zenodo.25250528"
+    notes: "Author-reserved Zenodo DOI for the forthcoming Phase 17/17B research manuscript until publication is confirmed; distinct from any subsequent v1.7.0 software archival DOI."
   - type: software
     title: "AILEE Trust Layer"
     authors:

@@ -1,0 +1,54 @@
+{
+  "bitcoind_version": 300200,
+  "chain": "regtest",
+  "experiments": [
+    {
+      "block_accepted": true,
+      "blockhash": "73ff7abec33c31ca5ae8271f7bd9868a38d225cb4c6327bde95a3228bbf302bc",
+      "confirmations": 1,
+      "experiment": "R1_offchain_revocation_bypass",
+      "institutional_type1_revoked": true
+    },
+    {
+      "blockhash": "116eabaedfd18159ccd44f1e5a69931ec2756a003a34ca53d5896e189602b0c3",
+      "bypassed_tapscript_hash_lock_without_preimage": true,
+      "confirmations": 1,
+      "experiment": "R2_p2tr_keypath_Q_bypass",
+      "p2tr_address": "bcrt1plwvqa9mac0fyfelfmpae9rcq6mp3eeq5c03z0x8mv0nmyjlxtd3srsp9p7"
+    },
+    {
+      "at_rest_Q_blocked": true,
+      "at_rest_error": "RPC generateblock error: {'code': -25, 'message': 'TestBlockValidity failed: block-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation), input 0 of f29be8946347760709bfa77bfe539c5b3ce19070b3affc7db5b38c31912bbc6e (wtxid 55aefd04632c46835649e2c7e1b97630789a08d96f61c455497c3a10c4b7e1e9), spending 6bd2f8e561b468671f70b75aecef0812e11ba1e13209258784d2f14dcc65fb13:0'}",
+      "blockhash": "645d885917ed55bfd4d627c833312c668d03665bd715a94dcf191fd167e12d31",
+      "experiment": "R3_p2wsh_static_hash_mempool_substitution",
+      "hijacked_block_accepted": true,
+      "hijacked_confirmed": true,
+      "hijacked_txid": "776448aeaea2de7e105e57c8e715110ea501c03459de7c6105d8e7dd0c41831f",
+      "honest_confirmed": false,
+      "honest_mempool_txid": "719a2f18306dcd4efe0e8168791ee7deedf02f7f52cd289953eda23a6c3f2d4e"
+    },
+    {
+      "clawback_before_delay_accepted": true,
+      "clawback_utxo_erased_on_reorg": true,
+      "early_csv_error": "RPC generateblock error: {'code': -25, 'message': 'TestBlockValidity failed: bad-txns-nonfinal, contains a non-BIP68-final transaction 7a3631f23311132a77cdc50694992f03ae8b20a67fa4154017be6836ef1a1a32'}",
+      "early_csv_spend_blocked": true,
+      "experiment": "R4_csv_vault_clawback_and_reorg_replay",
+      "post_reorg_delayed_tx_accepted": true,
+      "post_reorg_delayed_tx_confirmed": true,
+      "reorg_blockhash": "4a9ff138217f7adaece29a0cebc59e2a601c7586e2fc5520ae6441b1ac5cc56a",
+      "reorg_invalidated_clawback_block": "237eb251d71224721378098c18f9c636355b7181d82d9280025b3b37066713e0"
+    },
+    {
+      "blockhash": "65f8b9b5c9aec6b40070f8a4a4850f82a220b3b7c88151bdbbf5ccf109168f04",
+      "early_rejection_error": "RPC generateblock error: {'code': -25, 'message': 'TestBlockValidity failed: bad-txns-nonfinal, contains a non-BIP68-final transaction a0fb8d61ff5f5a3846b4520e0800fdd9c2475a40e362a70ac8295b89f42705a4'}",
+      "experiment": "R5_multi_input_all_inputs_consensus",
+      "input0_mature_valid_early": true,
+      "input1_csv_delay": 6,
+      "mature_confirmed": true,
+      "multi_input_early_rejected": true,
+      "multi_input_mature_accepted": true
+    }
+  ],
+  "networkactive": false,
+  "subversion": "/Satoshi:30.2.0/"
+}

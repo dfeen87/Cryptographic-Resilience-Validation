@@ -1,0 +1,208 @@
+{
+  "claims": [
+    {
+      "claim_id": "P17-THM-01",
+      "classification": "Formally machine-verified",
+      "lean_declarations": [
+        "Phase17.complementary_initiation_soundness",
+        "Phase17.complementary_initiation_soundness_satisfiable",
+        "Phase17.strand_desync_without_common_context_refutation"
+      ],
+      "scope": "Conditional composition: unavoidable conjunctive Type 2 + separate Strand A/B PQ unforgeability + independent slot/epoch alignment => prior V1(t_a).",
+      "smt_checks": [
+        "conjunctive_soundness_blocked",
+        "strand_desync_without_alignment"
+      ],
+      "title": "Conditional Complementary Initiation-Time Correspondence (Per-Strand Provenance + Slot Alignment)"
+    },
+    {
+      "claim_id": "P17-THM-02",
+      "classification": "Formally machine-verified",
+      "lean_declarations": [
+        "Phase17.classical_route_bypass_refutes_correspondence"
+      ],
+      "scope": "Any governed UTXO retaining a classical-only spending path (P2PK, P2PKH, P2WPKH, P2TR key-path) fails V2 => V1 under Q.",
+      "smt_checks": [
+        "classical_bypass_counterexample"
+      ],
+      "title": "Classical-Route Bypass Impossibility under Q"
+    },
+    {
+      "claim_id": "P17-THM-03",
+      "classification": "Formally machine-verified",
+      "lean_declarations": [
+        "Phase17.symmetric_non_unilateralism",
+        "Phase17.unilateral_strand_decoupling_refutation",
+        "Phase17.domain_separation_prevents_cross_strand_replay"
+      ],
+      "scope": "Both strands must supply domain-separated unavoidable witnesses at Type 2; off-chain Strand A fails against Strand-B-only Type 2.",
+      "smt_checks": [],
+      "title": "Symmetric Non-Unilateralism & Unilateral Decoupling Refutation"
+    },
+    {
+      "claim_id": "P17-THM-04",
+      "classification": "Formally machine-verified",
+      "lean_declarations": [
+        "Phase17.stateless_post_revocation_separation",
+        "Phase17.vault_clawback_restores_settlement_correspondence",
+        "Phase17.vault_clawback_hypotheses_satisfiable",
+        "Phase17.vault_late_revocation_unprotected"
+      ],
+      "scope": "Stateless Type 2 cannot enforce post-authorization revocation; CSV delay + responsive PQ clawback restores pre-delay non-revocation only.",
+      "smt_checks": [
+        "stateless_post_revocation_bypass",
+        "vault_clawback_prevents_revoked_settlement",
+        "vault_clawback_hypotheses_satisfiable",
+        "vault_late_revocation_sat"
+      ],
+      "title": "Stateless Revocation Separation & Delayed Vault Clawback Restoration (Non-Vacuous)"
+    },
+    {
+      "claim_id": "P17-THM-05",
+      "classification": "Formally machine-verified",
+      "lean_declarations": [
+        "Phase17.canonical_intent_ambiguity_refutation"
+      ],
+      "scope": "Non-injective intent projection (e.g., ANYONECANPAY/partial outputs) enables unauthorized transaction substitution.",
+      "smt_checks": [],
+      "title": "Canonical Intent Bijection Requirement"
+    },
+    {
+      "claim_id": "P17-THM-06",
+      "classification": "Formally machine-verified",
+      "lean_declarations": [
+        "Phase17.nominal_disjointness_insufficient_on_closure",
+        "Phase17.filter_partition_eq",
+        "Phase17.disjoint_closure_additive_cut"
+      ],
+      "scope": "R_A \u2229 R_B = empty on declared labels collapses to cost 1 under shared transitive roots; closure disjointness preserves additive hitting cuts.",
+      "smt_checks": [
+        "transitive_shared_root_collapse",
+        "disjoint_closure_blocks_single_root"
+      ],
+      "title": "Nominal Root Disjointness Insufficiency & Closure-Disjoint Additivity"
+    },
+    {
+      "claim_id": "P17-THM-07",
+      "classification": "Formally machine-verified",
+      "lean_declarations": [
+        "Phase17.quorum_nominal_feasibility_iff",
+        "Phase17.quorum_withholding_feasibility_iff",
+        "Phase17.quorum_withholding_counterexample",
+        "Phase17.quorum_honest_intersection_benign_iff",
+        "Phase17.quorum_honest_intersection_byzantine_iff",
+        "Phase17.cross_epoch_accumulation_split_horizon",
+        "Phase17.epoch_separation_prevents_accumulation"
+      ],
+      "scope": "Complete iff bounds for static/single-epoch regimes; multi-epoch maintenance bounds (4d+8, 6d+8) referenced from Phase 16B.",
+      "smt_checks": [
+        "quorum_nominal_passes_withholding_fails",
+        "quorum_byzantine_intersection_exact",
+        "cross_epoch_accumulation_unseparated",
+        "epoch_separation_blocks_accumulation"
+      ],
+      "title": "Exact Threshold Feasibility Across Benign, Withholding, Intersection & Epoch Regimes"
+    },
+    {
+      "claim_id": "P17-THM-08",
+      "classification": "Formally machine-verified",
+      "lean_declarations": [
+        "Phase17.branch_conservation_step",
+        "Phase17.reorg_sibling_sum_overstatement",
+        "Phase17.conservation_without_authorization"
+      ],
+      "scope": "Y_t + Z_t + e_t = Y_0 + G_t holds along each branch prefix via LCA rewind, even for unauthorized classical-theft spends.",
+      "smt_checks": [
+        "conservation_without_authorization_sat"
+      ],
+      "title": "Branch-Local Asset Conservation & Accounting-Authorization Orthogonality"
+    },
+    {
+      "claim_id": "P17-THM-09",
+      "classification": "Formally machine-verified",
+      "lean_declarations": [
+        "Phase17.residual_containment_iff",
+        "Phase17.vacuous_empty_history_trap"
+      ],
+      "scope": "Singleton containment min_j rho_Q({j}) > b holds iff rhoEmpty <= b and all unauthorized probes exceed b.",
+      "smt_checks": [],
+      "title": "Residual Containment Boundary & Vacuous Consistency Guard"
+    },
+    {
+      "claim_id": "P17-THM-10",
+      "classification": "Formally machine-verified",
+      "lean_declarations": [
+        "Phase17.strict_same_block_watermark_deadlock",
+        "Phase17.lexicographic_watermark_allows_concurrency",
+        "Phase17.lexicographic_watermark_rejects_replay",
+        "Phase17.lexicographic_watermark_strict_transitive"
+      ],
+      "scope": "Replaces naive w_{t+1} > w_t with composite lexicographic (w_ext, nu) preserving concurrency and replay rejection.",
+      "smt_checks": [
+        "strict_same_block_watermark_deadlock",
+        "lexicographic_same_block_concurrency"
+      ],
+      "title": "Strict Watermark Deadlock vs Lexicographic Watermark Pair"
+    },
+    {
+      "claim_id": "P17-EXP-REGTEST",
+      "classification": "Experimentally demonstrated",
+      "lean_declarations": [],
+      "scope": "Isolated Regtest node observations (R1-R5) with synthetic keys; demonstrates current Bitcoin consensus enforcement boundaries.",
+      "smt_checks": [],
+      "title": "Bitcoin Core 30.2.0 Consensus Bypass, Taproot Key-Path, Static Hash-Lock, CSV Reorg & Multi-Input All-Inputs Verification"
+    },
+    {
+      "claim_id": "P17B-CORR",
+      "classification": "Formally machine-verified",
+      "lean_declarations": [
+        "Phase17.complementary_initiation_soundness_satisfiable",
+        "Phase17.strand_desync_without_common_context_refutation",
+        "Phase17.vault_clawback_hypotheses_satisfiable",
+        "Phase17.vault_late_revocation_unprotected"
+      ],
+      "scope": "Reference Python verifier (not deployed Bitcoin consensus) + Z3 QF_LIA + Lean 4.19.0 non-vacuity and alignment proofs.",
+      "smt_checks": [
+        "multi_input_primary_only_bypass",
+        "multi_input_all_checked_blocks",
+        "unauthenticated_watermark_bypass",
+        "authenticated_watermark_blocks",
+        "caller_trigger_bypass",
+        "stateful_trigger_blocks",
+        "unconstrained_recovery_dest_bypass",
+        "pinned_recovery_dest_blocks"
+      ],
+      "title": "Phase 17B Reference Verifier & Formal Audit Corrections (All-Input, Authenticated Watermark, Two-Stage Vault, OTS, Hybrid)"
+    },
+    {
+      "claim_id": "P17B-HARDEN",
+      "classification": "Formally machine-verified",
+      "lean_declarations": [
+        "Phase17.complete_history_governance_with_recovery",
+        "Phase17.recovery_single_admin_cut_collapse",
+        "Phase17.policy_collapse_without_heterogeneous_check"
+      ],
+      "scope": "Malformed tx/policy rejection, non-downgrade multi-input policy transitions, external chain watermark anchoring, software-level WOTS WAL commit-before-sign & forward-sync handling, and V1_normal or V1_recovery complete-history union; hardware NV-counter persistence and Bitcoin consensus enforcement remain outside.",
+      "smt_checks": [
+        "recovery_governed_history_sound",
+        "recovery_single_admin_cut_collapse",
+        "heterogeneous_policy_collapse_bypass",
+        "authenticated_policy_transition_blocks",
+        "future_unanchored_watermark_bypass",
+        "anchored_watermark_blocks"
+      ],
+      "title": "Phase 17B Release Candidate Hardening (Malformation Guards, Policy Transitions, Anchored Watermarks, WOTS WAL, Governed Recovery)"
+    },
+    {
+      "claim_id": "P17-OPEN-OP",
+      "classification": "Unresolved research obligation",
+      "lean_declarations": [],
+      "scope": "CSTDAF E/P/I/O real-world deployment evidence, hardware WOTS NV-counter persistence against physical rollback, and mainnet BIP-360/SHRINCS/BIP-361 activation remain unestablished.",
+      "smt_checks": [],
+      "title": "Physical Root Independence, Hardware Attestation & Bitcoin Mainnet Soft-Fork Consensus"
+    }
+  ],
+  "lean_declaration_count": 34,
+  "phase": "17B",
+  "smt_check_count": 30
+}

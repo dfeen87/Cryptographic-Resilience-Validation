@@ -10,7 +10,7 @@
 
 **Python · Dependency hypergraphs · Combinatorial optimization · Bitcoin Core · SMT-LIB / Z3 · Lean 4**
 
-[![SDK v1.6.0 candidate](https://img.shields.io/badge/SDK-v1.6.0_candidate-0f766e?style=flat-square&logo=github)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/pull/33)
+[![SDK v1.7.0 candidate](https://img.shields.io/badge/SDK-v1.7.0_candidate-0f766e?style=flat-square&logo=github)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/pull/35)
 [![Historical SDK v1.3.0](https://img.shields.io/badge/Published_SDK-v1.3.0-64748b?style=flat-square)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.3.0)
 [![Python 3.11–3.14](https://img.shields.io/badge/Python-3.11--3.14-3776AB?style=flat-square&logo=python&logoColor=white)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49001723204)
 [![Runtime dependencies: zero](https://img.shields.io/badge/Runtime_dependencies-0-64748b?style=flat-square)](docs/PHASE8A_SDK.md)
@@ -21,6 +21,7 @@
 [![Paper I DOI](https://img.shields.io/badge/Paper_I_DOI-10.5281%2Fzenodo.25109083-0b7285?style=flat-square&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25109083)
 [![Paper II DOI](https://img.shields.io/badge/Paper_II_DOI-10.5281%2Fzenodo.25114601-0b7285?style=flat-square&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25114601)
 [![Paper III reserved DOI](https://img.shields.io/badge/Paper_III_DOI-10.5281%2Fzenodo.25134613-0b7285?style=flat-square&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25134613)
+[![Phase 17 manuscript reserved DOI](https://img.shields.io/badge/Phase_17_DOI-10.5281%2Fzenodo.25250528-0b7285?style=flat-square&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25250528)
 [![Research status: Proposed / Modeled](https://img.shields.io/badge/Research-Proposed%20%2F%20Modeled-64748b?style=flat-square)](https://github.com/dfeen87/Cryptographic-Resilience-Validation/pull/1)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2563eb?style=flat-square)](LICENSE)
 
@@ -44,7 +45,8 @@
 
 | Release | Purpose | Evidence |
 | --- | --- | --- |
-| v1.6.0 — Bitcoin Post-Quantum Containment Companion (candidate) | Conditional finite-world verification for BIP-360, SHRINCS and BIP-361; separate Python package | [Companion](companions/btc_pq_containment/README.md) · [PR #33](https://github.com/dfeen87/Cryptographic-Resilience-Validation/pull/33) |
+| v1.7.0 — Complementary Authorization Architecture and Quantum Containment Boundaries (candidate) | Phase 17 & 17B audit: 34 Lean 4.19.0 declarations, 30 Z3 4.16.0 checks, 20 scenarios, Regtest R1–R5 | [Phase 17 report](experiments/phase17/COMPLEMENTARY_AUTHORIZATION_ARCHITECTURE.md) · [Phase 17B audit](experiments/phase17/PHASE17B_CORRECTIVE_AUDIT.md) · [PR #35](https://github.com/dfeen87/Cryptographic-Resilience-Validation/pull/35) |
+| v1.6.0 — Bitcoin Post-Quantum Containment Companion | Conditional finite-world verification for BIP-360, SHRINCS and BIP-361; separate Python package (`0.1.0`) | [Companion](companions/btc_pq_containment/README.md) · [PR #33](https://github.com/dfeen87/Cryptographic-Resilience-Validation/pull/33) |
 | [v1.5.0 — Distributed Quantum-Threat Containment and Mathematical Qualification](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.5.0) | Published research release for Phases 10H–16B | [Release record](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.5.0) |
 | v1.4.1 — Scientific Qualification and Deployment Assurance Refinement (candidate) | Phase 10 integration, exact integrity checks and controlled laboratory qualification | [Deployment assurance](DEPLOYMENT_ASSURANCE.md) · [Integration record](experiments/phase10/INTEGRATION_RECORD.json) |
 | [v1.4.0 — release targeting discrepancy](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.4.0) | Published tag resolves to v1.3.0, not Phase 10 | See [correction record](experiments/phase10/INTEGRATION_RECORD.json) |
@@ -55,7 +57,7 @@
 
 The published v1.1.0 tag resolves to [`a4b56c3`](https://github.com/dfeen87/Cryptographic-Resilience-Validation/commit/a4b56c367cd8c070c6363ada3ed12a3ea77c0b71). All three workflows passed for that commit: [SDK installation](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49001723204), [computational/formal validation](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49001723161) and [live Regtest](https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49001723239). These are pinned execution records, not a live CI-status claim.
 
-The v1.6.0 candidate preserves existing assessment algorithms and all 22 schema 1.0.0 contracts. The published v1.4.0 and v1.3.0 tags both resolve to `cd894ccaf683fd2076e9ce7e761add4792f768d0` (package 1.3.0, without Phase 10). The historical v1.4.1 integration record addresses that release-targeting discrepancy. The v1.6.0 candidate reconciles SDK distribution metadata previously left at 1.4.1 and introduces the independently versioned companion (0.1.0). Published tags and frozen preprint evidence are not changed.
+The v1.7.0 candidate preserves existing assessment algorithms, all 22 schema 1.0.0 contracts, and the independent companion package (`0.1.0`). The published v1.4.0 and v1.3.0 tags both resolve to `cd894ccaf683fd2076e9ce7e761add4792f768d0` (package 1.3.0, without Phase 10). The historical v1.4.1 integration record addresses that release-targeting discrepancy; v1.6.0 added the independently versioned companion (`0.1.0`), and v1.7.0 integrates the Phase 17/17B complementary authorization audit. Published tags and frozen preprint evidence are not changed.
 
 ### Quick start
 
@@ -82,7 +84,7 @@ from crv.exposure import ExposureEngine
 print(SDK_VERSION, SCHEMA_VERSION)  # 1.3.0, 1.0.0 (published tag)
 ```
 
-See the [SDK guide](docs/PHASE8A_SDK.md) and [worked examples](examples/) for complete inputs. Package version and the 22 JSON contract versions (1.0.0) are independent identities. The v1.6.0 candidate checkout reports SDK_VERSION 1.6.0. The separate companion package retains version 0.1.0 and its original computational output identity.
+See the [SDK guide](docs/PHASE8A_SDK.md) and [worked examples](examples/) for complete inputs. Package version and the 22 JSON contract versions (1.0.0) are independent identities. The v1.7.0 candidate checkout reports SDK_VERSION 1.7.0. The separate companion package retains version 0.1.0 and its original computational output identity.
 
 ### SDK capabilities
 
@@ -160,7 +162,7 @@ Within this fixed cohort, conditional exposure was 100% of observed value and th
 
 ## Phase 8E — Migration assessment and robust strategy analysis
 
-The published v1.2.0 SDK extends v1.1.0 with three local assessment interfaces. The v1.6.0 candidate retains these interfaces.
+The published v1.2.0 SDK extends v1.1.0 with three local assessment interfaces. The v1.7.0 candidate retains these interfaces.
 
 | Increment | Capability |
 |---|---|
@@ -246,6 +248,16 @@ All Phase 7A–7F results are Proposed / Modeled. Manuscript hypotheses H01–H0
 
 ## Research publications
 
+### Phase 17/17B Manuscript — Complementary Authorization Architecture (DOI Reserved; Publication Not Yet Confirmed)
+
+*Complementary Authorization Architecture for Bitcoin: Mathematical Audit, Formal Verification, and Protocol-Level Investigation*
+
+**Don Michael Feeney Jr. · 2026 · Forthcoming research manuscript accompanying Phase 17/17B**
+
+**Reserved Manuscript DOI (author-reserved; publication not yet confirmed):** [10.5281/zenodo.25250528](https://doi.org/10.5281/zenodo.25250528)
+
+Accompanies the [Phase 17 report](experiments/phase17/COMPLEMENTARY_AUTHORIZATION_ARCHITECTURE.md), [Phase 17B corrective and hardening audit](experiments/phase17/PHASE17B_CORRECTIVE_AUDIT.md), [scientific qualification](experiments/phase17/FINAL_SCIENTIFIC_QUALIFICATION.md), and [provenance record](experiments/phase17/PROVENANCE_RECORD.md). This DOI is reserved strictly for the forthcoming research manuscript until publication is confirmed and is **distinct from any subsequent `v1.7.0` software archival DOI** as well as from Paper I, Paper II, and Paper III.
+
 ### Paper III — Structural and Temporal Resilience in Cryptographic Migration
 
 *Structural and Temporal Resilience in Cryptographic Migration — Residual Cuts, Asset Exposure, and Conditional Correctness*
@@ -282,7 +294,7 @@ Companion research to the frozen Version 5 manuscript:
 | Appendix C — adversarial extensions | Byzantine checkpoint restoration, adaptive failure trajectories, typed roots, open-world uncertainty and persistent containment |
 | Appendix D — dual-boundary architecture | Authorization-path completeness, architectural ablation, asset-weighted exposure and conjunctive acceptance |
 
-The separate [AILEE Trust Layer v10.8.0 software release](https://github.com/dfeen87/AILEE-Trust-Layer/releases/tag/v10.8.0) is referenced by [DOI 10.5281/zenodo.25015276](https://doi.org/10.5281/zenodo.25015276). This is the **software DOI**, distinct from the [Version 5 manuscript DOI](https://doi.org/10.5281/zenodo.25109083). The three manuscript DOIs identify the respective research manuscripts, not this companion validation software.
+The separate [AILEE Trust Layer v10.8.0 software release](https://github.com/dfeen87/AILEE-Trust-Layer/releases/tag/v10.8.0) is referenced by [DOI 10.5281/zenodo.25015276](https://doi.org/10.5281/zenodo.25015276). This is the **software DOI**, distinct from the [Version 5 manuscript DOI](https://doi.org/10.5281/zenodo.25109083). The research manuscript DOIs—including reserved DOIs pending publication (`10.5281/zenodo.25134613` and `10.5281/zenodo.25250528`)—identify the respective manuscripts, not this companion validation software or any subsequent `v1.7.0` software archival DOI.
 
 The frozen manuscript and archived AILEE v10.8.0 Observed artifacts are not modified by this initiative.
 
@@ -493,7 +505,9 @@ The regression modules are organized in [tests/](tests/README.md). Their histori
 | 8F | Integrated, randomized, reference and scaling qualification | Completed at pinned development baseline |
 | 9 | CSTRAT, conditional principles, Lean and scientific audit | Published v1.3.0; written proofs and scoped kernel checks |
 | 10 | Evidence appraisal, protocol and implementation correspondence, controlled operational validation | Historical v1.4.1 integration record; see the pinned qualification evidence |
-| Future research | Generalized stock-flow lineage, branch-indexed exposure and end-to-end correspondence | Open obligations |
+| 11–16B | Distributed quantum-threat containment, proactive/reactive maintenance bounds, Bitcoin PQ companion | Published v1.5.0 & v1.6.0 (`companions/btc_pq_containment` `0.1.0`); frozen baseline verified |
+| 17 / 17B | Complementary authorization architecture audit, formal boundaries, and release-candidate hardening | Candidate v1.7.0 (`34` Lean, `30` Z3, `20` scenarios, `5` Regtest checks); conditional findings verified; hardware NV-counter persistence & mainnet consensus open |
+| Future research | Hardware NV-counter attestation, STARK multi-lane PQ witness aggregation, Bitcoin consensus soft forks (`BIP-360`/`OP_CAT`/`OP_VAULT`), Lean-to-C++ extraction | Open obligations |
 | Operational assurance | Physical independence, authenticated evidence truth, deployment security and verified recovery | Not established |
 
 The merged Phase 7A–7F research package is documented in the [final validation report](docs/PHASE7F_FINAL_VALIDATION_REPORT.md). The report records the original Phase 7F snapshot; subsequent metadata reconciliation is reflected in the current artifact index. Independent external replication, production assurance and manuscript hypotheses H01–H06 remain unestablished.
@@ -512,7 +526,7 @@ See the [validation limitations](https://github.com/dfeen87/Cryptographic-Resili
 
 ## Prospective research — complementary authorization architectures
 
-**Proposed research proposition (not yet verified).** Inspired by CRISPR-associated molecular recognition and complementary DNA strands, this direction investigates whether a formally coupled internal ledger (Strand A) and independently rooted wallet execution committee (Strand B) can improve conditional authorization containment through canonical intent pairing, contextual freshness, and selective credential replacement. The biological analogy is conceptual; the actual security obligations are cryptographic, mathematical, physical, and operational.
+**Architectural hypothesis evaluated in Phase 17/17B (conditional results verified; forthcoming manuscript DOI [10.5281/zenodo.25250528](https://doi.org/10.5281/zenodo.25250528) reserved pending publication).** Inspired by CRISPR-associated molecular recognition and complementary DNA strands, this direction investigates whether a formally coupled internal ledger (Strand A) and independently rooted wallet execution committee (Strand B) can contain the consequences of classical signature failure ($Q$) through canonical intent pairing, contextual freshness, and selective credential replacement. The biological analogy is strictly conceptual (biological mismatch tolerance does not apply); the actual security obligations are cryptographic, mathematical, physical, and protocol-level.
 
 <p align="center">
   <img src="docs/figures/complementary-authorization-architecture.png" width="720" alt="CRISPR-inspired complementary ledger-wallet authorization research proposition, mathematical invariants and independent Bitcoin settlement">
@@ -546,9 +560,11 @@ $$
 
 <br>
 
-This implication is a **target property, not an established theorem**. The existing classical-route counterexample shows why it fails for vulnerable outputs under the granted failure profile $Q$. A separate prospective question is whether transaction-bound authorization constructions under existing Bitcoin Script rules can enforce a positive residual cut for specially constructed outputs without a consensus change. No retroactive protection of existing vulnerable UTXOs is asserted.
+This implication is a **sharp conditional boundary established in Phase 17/17B** ([COMPLEMENTARY_AUTHORIZATION_ARCHITECTURE.md](experiments/phase17/COMPLEMENTARY_AUTHORIZATION_ARCHITECTURE.md), [PHASE17B_CORRECTIVE_AUDIT.md](experiments/phase17/PHASE17B_CORRECTIVE_AUDIT.md), [FINAL_SCIENTIFIC_QUALIFICATION.md](experiments/phase17/FINAL_SCIENTIFIC_QUALIFICATION.md), [PROVENANCE_RECORD.md](experiments/phase17/PROVENANCE_RECORD.md)):
+- **What Phase 17/17B establishes conditionally (`34` Lean 4.19.0 declarations, `30` Z3 4.16.0 checks, `20` scenarios, `5` Bitcoin Core `30.2.0` Regtest tests):** Off-chain Type 1 pairing (`B`) and classical/Taproot key-path spending routes (`CE-01`/`CE-02`/`CE-12`, Regtest `R1`–`R3`) fail under $Q$. Unavoidable conjunctive PQ+hybrid checking over all inputs (`C1` Python reference model) bound to canonical `SIGHASH_ALL` commitments under closure-disjoint roots ($\operatorname{cl}(\mathcal R_A)\cap \operatorname{cl}(\mathcal R_B)=\varnothing$) proves **initiation-time correspondence**, while **settlement-time revocation** requires either two-stage relative-timelock vaults with destination-pinned PQ clawback (`C2_vault`, pre-delay only; Regtest `R4`) or consensus-stateful accumulators (`C2_stateful`), plus emergency recovery governed as a separate transition ($\operatorname{Authorized}_1 = V_1^{\text{normal}} \lor V_1^{\text{recovery}}$), non-downgrade heterogeneous policy transitions, chain-anchored watermarks, and all-input validation (`R5`).
+- **What remains open and unestablished:** Reference verifiers `C1`/`C2` are executable Python research models rather than deployed Bitcoin Core consensus rules (mainnet Bitcoin lacks `BIP-360` P2MR, `OP_CAT` `BIP-347`, `SHRINCS`, and `OP_VAULT` `BIP-345`); physical root independence (`CSTDAF` $E$) and hardware enclave attestation remain open; software WOTS WAL files (`WotsPersistenceWAL`) prevent application-level reuse across restarts/crashes but do not defend against external storage/VM snapshot rollback without monotonic hardware NV-counters; multi-lane PQ witness aggregation economics (`STARK`/batching) and Lean-to-C++ Script extraction remain open; and no retroactive protection of existing vulnerable UTXOs is asserted.
 
-The mathematical baseline is the [frozen theoretical verification suite](https://github.com/dfeen87/Cryptographic-Resilience-Validation/tree/3f6caa8919ac279f8e5f0733fb69470b24ea9e86) and the [Bitcoin post-quantum containment companion, v1.6.0](https://github.com/dfeen87/Cryptographic-Resilience-Validation/tree/909dcffaea4825c808e0c4f2bfb61570a504323f/companions/btc_pq_containment). The diagram is an illustrative research design, not evidence of an implementation or a proof of novel cryptographic security. New state-machine, protocol correspondence, root-independence, and adversarial verification obligations remain open under CSTDAF. Independent criticism and counterexamples are welcomed.
+The mathematical baseline is the [frozen theoretical verification suite](https://github.com/dfeen87/Cryptographic-Resilience-Validation/tree/3f6caa8919ac279f8e5f0733fb69470b24ea9e86) and the [Bitcoin post-quantum containment companion, v1.6.0](https://github.com/dfeen87/Cryptographic-Resilience-Validation/tree/909dcffaea4825c808e0c4f2bfb61570a504323f/companions/btc_pq_containment). The poster diagram illustrates the original conceptual design prior to the [Phase 17 corrected specification](experiments/phase17/COMPLEMENTARY_AUTHORIZATION_ARCHITECTURE.md#6-corrected-architectural-specification-poster-revision-guide), not a deployment guarantee. Independent criticism and counterexamples remain welcome.
 
 ## Acknowledgments
 
@@ -570,7 +586,9 @@ This acknowledgment recognizes AI-assisted research tools, not institutional col
 
 **Mathematical manuscript (DOI reserved; publication not yet confirmed):** Feeney Jr., D. M. (2026). *Structural and Temporal Resilience in Cryptographic Migration — Residual Cuts, Asset Exposure, and Conditional Correctness*. Zenodo. [https://doi.org/10.5281/zenodo.25134613](https://doi.org/10.5281/zenodo.25134613).
 
-**Assessment SDK:** Feeney Jr., D. M. (2026). *Cryptographic Resilience Validation* (Version 1.3.0) [Computer software]. GitHub. [v1.3.0 release](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.3.0). The v1.6.0 candidate is not yet a published release. See [CITATION.cff](CITATION.cff) and cite the exact commit or verified archived version used. The manuscript DOIs identify their respective manuscripts, not the SDK. No new software DOI is asserted here.
+**Complementary authorization manuscript (DOI reserved; publication not yet confirmed):** Feeney Jr., D. M. (2026). *Complementary Authorization Architecture for Bitcoin: Mathematical Audit, Formal Verification, and Protocol-Level Investigation* (forthcoming manuscript accompanying Phase 17/17B). Zenodo. [https://doi.org/10.5281/zenodo.25250528](https://doi.org/10.5281/zenodo.25250528).
+
+**Assessment SDK:** Feeney Jr., D. M. (2026). *Cryptographic Resilience Validation* (Version 1.3.0) [Computer software]. GitHub. [v1.3.0 release](https://github.com/dfeen87/Cryptographic-Resilience-Validation/releases/tag/v1.3.0). The v1.7.0 candidate is not yet a published release. See [CITATION.cff](CITATION.cff) and cite the exact commit or verified archived version used. All manuscript DOIs—including author-reserved DOIs pending publication (`10.5281/zenodo.25134613` and `10.5281/zenodo.25250528`)—identify their respective research manuscripts, not the SDK and not any subsequent `v1.7.0` software archival DOI.
 
 The software is provided under the [MIT License](https://github.com/dfeen87/Cryptographic-Resilience-Validation/blob/main/LICENSE). It is supplied without warranty and is not suitable for production asset custody.
 

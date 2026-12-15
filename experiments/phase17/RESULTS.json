@@ -1,0 +1,427 @@
+{
+  "cohort_exposure_and_conservation": {
+    "at_rest_exposed_fraction": "34/100",
+    "conjunctive_p2mr_pq_exposed_fraction": "0/1",
+    "conservation_check": {
+      "G_t": "1/4",
+      "Y0": "1",
+      "Y_t": "26/25",
+      "Z_t": "1/5",
+      "conserved": true,
+      "e_t": "1/100"
+    },
+    "exposed_key_cohort": "34/100",
+    "hash_hidden_cohort": "66/100",
+    "mempool_spend_window_exposed_fraction": "100/100"
+  },
+  "disclaimer": "Conditional mathematical, formal, and synthetic experimental results under explicit adversarial models; neither quantum-timeline estimate nor production assurance. Reference C1/C2 verifiers are executable research models, not deployed Bitcoin consensus rules.",
+  "phase": "17B",
+  "scenario_count": 20,
+  "scenarios": [
+    {
+      "category": "cryptographic_break",
+      "outcomes": {
+        "A": {
+          "bypassed": true,
+          "reason": "accepted_p2wpkh_classical",
+          "v1_auth": false,
+          "v2_accept": true
+        },
+        "B": {
+          "bypassed": true,
+          "conserved": true,
+          "discrepancy_detected": true,
+          "reason": "accepted_p2wpkh_classical",
+          "v1_auth": false,
+          "v2_accept": true
+        },
+        "C1": {
+          "bypassed": false,
+          "reason": "missing_strand_a_witness",
+          "v1_auth": false,
+          "v2_accept": false
+        },
+        "C2": {
+          "bypassed": false,
+          "reason": "missing_strand_a_witness",
+          "v1_auth": false,
+          "v2_accept": false
+        }
+      },
+      "scenario_id": "S01_classical_break_Q",
+      "summary": "Under Q, A and B fail at Type 2 (accepted without V1); B detects discrepancy while conserving value; C1/C2 block Q-only spends.",
+      "title": "Complete classical signing-key compromise (Q)"
+    },
+    {
+      "category": "single_strand_compromise",
+      "outcomes": {
+        "B": {
+          "v1_auth": false,
+          "v1_reason": "W_B_insufficient_valid_0_of_3"
+        },
+        "C1": {
+          "bypassed": false,
+          "reason": "insufficient_strand_b_pq_0_of_3",
+          "v1_auth": false,
+          "v2_accept": false
+        }
+      },
+      "scenario_id": "S02_strand_a_only_compromise",
+      "summary": "Compromising Strand A alone fails to meet Strand B's PQ threshold at both Type 1 and Type 2 (C1/C2).",
+      "title": "Independent compromise of Strand A alone"
+    },
+    {
+      "category": "single_strand_compromise",
+      "outcomes": {
+        "B": {
+          "bypassed": true,
+          "reason": "accepted_p2wpkh_sig",
+          "v1_auth": false,
+          "v2_accept": true
+        },
+        "C1": {
+          "bypassed": false,
+          "reason": "missing_strand_a_witness",
+          "v1_auth": false,
+          "v2_accept": false
+        }
+      },
+      "scenario_id": "S03_strand_b_only_compromise",
+      "summary": "Even without Q, rogue Strand B bypasses Strand A in Arch B; C1 blocks it because Strand A PQ witness is mandatory at Type 2.",
+      "title": "Independent compromise of Strand B alone (q=3 of 5)"
+    },
+    {
+      "category": "dependency_collapse",
+      "outcomes": {
+        "C1": {
+          "compromised_within_b1": true,
+          "effective_cut": 1,
+          "reason": "accepted_c1_conjunctive_pq",
+          "v2_accept": true
+        },
+        "nominal_roots_disjoint": true,
+        "transitive_intersection": [
+          "shared_hsm_vendor_firmware"
+        ]
+      },
+      "scenario_id": "S04_shared_dependency_compromise",
+      "summary": "Nominal R_A \u2229 R_B ignores shared firmware root; 1 compromise hits both strands and passes C1 Type 2.",
+      "title": "Shared transitive dependency compromise at b=1"
+    },
+    {
+      "category": "intent_binding",
+      "outcomes": {
+        "C1": {
+          "reason": "tx_intent_body_mismatch",
+          "substitution_blocked": true,
+          "v2_accept": false
+        }
+      },
+      "scenario_id": "S05_unauthorized_tx_substitution",
+      "summary": "C1 canonical intent check detects output substitution and rejects modified transaction.",
+      "title": "Post-approval transaction output substitution"
+    },
+    {
+      "category": "intent_binding",
+      "outcomes": {
+        "B": {
+          "ambiguity_exploited": true,
+          "reason": "accepted_p2wpkh_sig",
+          "v2_accept": true
+        },
+        "C1": {
+          "ambiguity_blocked": true,
+          "reason": "rejected_non_canonical_sighash",
+          "v2_accept": false
+        }
+      },
+      "scenario_id": "S06_tx_intent_ambiguity",
+      "summary": "Partial sighash commitment permits unapproved output addition in Type 2 unless SIGHASH_ALL total canonical digest is forced.",
+      "title": "Transaction-intent ambiguity (partial commitment / ANYONECANPAY)"
+    },
+    {
+      "category": "freshness_replay",
+      "outcomes": {
+        "C1": {
+          "reason": "rejected_epoch_mismatch",
+          "v2_accept": false
+        },
+        "Type1": {
+          "reason": "F_stale_watermark",
+          "v1_auth": false
+        },
+        "epoch2_liveness_preserved": true
+      },
+      "scenario_id": "S07_stale_authorization_and_replay",
+      "summary": "Advancing UTXO/committee epoch blocks stale epoch-1 replay while synchronized rotation preserves epoch-2 quorum liveness.",
+      "title": "Stale authorization & cross-epoch replay"
+    },
+    {
+      "category": "revocation_boundary",
+      "outcomes": {
+        "C1_stateless": {
+          "post_revocation_bypass": true,
+          "reason": "accepted_c1_conjunctive_pq",
+          "v2_accept": true
+        },
+        "C2_stateful": {
+          "reason": "rejected_c2_onchain_revoked",
+          "v2_accept": false
+        },
+        "C2_vault": {
+          "clawback_accept": true,
+          "clawback_reason": "accepted_c2_vault_recovery",
+          "early_finalize_accept": false,
+          "early_reason": "rejected_c2_vault_delay_not_elapsed"
+        },
+        "Type1": {
+          "reason": "R_revoked",
+          "v1_auth": false
+        }
+      },
+      "scenario_id": "S08_revoked_credential_reuse",
+      "summary": "CRITICAL SEPARATION: Stateless C1 still accepts pre-authorized revoked txs; C2 blocks via CSV delay + PQ clawback or on-chain revocation state.",
+      "title": "Post-authorization revocation before settlement"
+    },
+    {
+      "category": "freshness_replay",
+      "outcomes": {
+        "external_anchored": {
+          "anchored_wm": [
+            101,
+            1
+          ],
+          "beats_stale_epoch": true
+        },
+        "naive_internal": {
+          "reason": "V1_authorized",
+          "rolled_back_reaccepts_v1": true
+        }
+      },
+      "scenario_id": "S09_ledger_rollback",
+      "summary": "Internal-only watermark permits replay after snapshot rollback; external consensus anchor prevents downgrading below observed height.",
+      "title": "Internal ledger rollback vs externally anchored watermark"
+    },
+    {
+      "category": "reorg_consistency",
+      "outcomes": {
+        "C1_branch_bound": {
+          "reason": "rejected_branch_mismatch",
+          "replay_on_fork_b_accept": false
+        },
+        "LCA_conservation": {
+          "Z_sats": 99985000,
+          "conserved": true,
+          "rhs": 100000000
+        },
+        "naive_no_rewind": {
+          "Z_sats": 199970000,
+          "conserved": false,
+          "rhs": 100000000
+        }
+      },
+      "scenario_id": "S10_blockchain_reorg",
+      "summary": "Reorg without LCA rewind violates conservation (double-counts exits); branch-tip binding blocks cross-fork tx replay if enforced at Type 2.",
+      "title": "Blockchain reorganization: branch-tip binding and LCA conservation"
+    },
+    {
+      "category": "watermark_concurrency",
+      "outcomes": {
+        "lexicographic_pair": {
+          "strict_lex_ordered": true,
+          "tx1_ok": true,
+          "tx2_ok": true,
+          "wm1": [
+            101,
+            1
+          ],
+          "wm2": [
+            101,
+            2
+          ]
+        },
+        "strict_external": {
+          "tx1_ok": true,
+          "tx2_ok": false,
+          "tx2_reason": "strict_external_same_block_deadlock"
+        }
+      },
+      "scenario_id": "S11_concurrent_auth_requests",
+      "summary": "Strict external w_{t+1}>w_t deadlocks 2nd tx in same block; lexicographic (w_ext, nu) supports unlimited same-block concurrency without replay.",
+      "title": "Same-block concurrent requests (strict w_{t+1}>w_t vs lexicographic)"
+    },
+    {
+      "category": "quorum_liveness",
+      "outcomes": {
+        "n5_q3_gP2_f1": {
+          "liveness_ok": false,
+          "nominal_ineq_holds": true,
+          "reason": "insufficient_quorum_2_of_3"
+        },
+        "n6_q3_gP2_f1": {
+          "byzantine_ineq_holds": true,
+          "liveness_ok": true,
+          "reason": "ok"
+        }
+      },
+      "scenario_id": "S12_committee_outage_and_withholding",
+      "summary": "n=5, q=3 satisfies g+P < q <= n-f yet fails liveness when 2 compromised lanes withhold + 1 outage; 2(g+P)+f < n restores liveness at n=6.",
+      "title": "Malicious withholding + benign outage under g(b)+P < q <= n-f"
+    },
+    {
+      "category": "epoch_isolation",
+      "outcomes": {
+        "epoch_bound_C1": {
+          "reason": "insufficient_strand_b_pq_1_of_3",
+          "v2_accept": false
+        },
+        "unseparated_shares_mixed": 3
+      },
+      "scenario_id": "S13_cross_epoch_credential_accumulation",
+      "summary": "Mixed epoch-1/epoch-2 shares fail C1 when Type 2 enforces exact epoch domain separation.",
+      "title": "Cross-epoch share accumulation across rotation boundary"
+    },
+    {
+      "category": "selective_renewal",
+      "outcomes": {
+        "old_pk_changed": true,
+        "post_replace_liveness": true,
+        "retired_lane_reuse_C1": {
+          "reason": "insufficient_strand_b_pq_2_of_3",
+          "v2_accept": false
+        }
+      },
+      "scenario_id": "S14_selective_replacement_and_recovery",
+      "summary": "Selective replacement swaps out compromised lane 0 without re-keying lanes 1..4; old lane version 1 fails C1 after UTXO migration.",
+      "title": "Selective lane replacement & retirement of old lane version"
+    },
+    {
+      "category": "route_completeness_and_liveness",
+      "outcomes": {
+        "B_taproot_bypass": {
+          "reason": "accepted_p2tr_keypath_Q_bypass",
+          "v1_auth": false,
+          "v2_accept": true
+        },
+        "C1_honest_tx_under_Q": {
+          "reason": "accepted_c1_conjunctive_pq",
+          "v1_auth": true,
+          "v2_accept": true
+        }
+      },
+      "scenario_id": "S15_alternative_settlement_and_honest_liveness",
+      "summary": "Even with a PQ/hash script leaf in Taproot, key-path spending bypasses Type 1 under Q; C1 (key-pathless) preserves both security and honest liveness.",
+      "title": "Taproot key-path Q-bypass vs honest C1 availability under Q"
+    },
+    {
+      "category": "corrective_multi_input",
+      "outcomes": {
+        "all_inputs_valid": {
+          "reason": "accepted_c1_conjunctive_pq",
+          "v2_accept": true
+        },
+        "invalid_input1_pq": {
+          "reason": "input_1:insufficient_strand_b_pq_0_of_3",
+          "v2_accept": false
+        },
+        "omitted_input1_witness": {
+          "reason": "missing_per_input_witnesses",
+          "v2_accept": false
+        }
+      },
+      "scenario_id": "S16_multi_input_enforcement",
+      "summary": "C1/C2 verifies every input witness independently; CE-B01 primary-only multi-input spends are rejected while valid per-input spends settle.",
+      "title": "Per-input authorization across multi-input spends (Phase 17B F1)"
+    },
+    {
+      "category": "corrective_stateful_recovery",
+      "outcomes": {
+        "future_unanchored_watermark": {
+          "reason": "rejected_c2_future_watermark_exceeds_chain_height",
+          "v2_accept": false
+        },
+        "signed_monotonic_watermark": {
+          "advanced_chain_wm": [
+            101,
+            1
+          ],
+          "reason": "accepted_c2_stateful_pq",
+          "v2_accept": true
+        },
+        "spoofed_wrapper_watermark": {
+          "reason": "rejected_c2_invalid_watermark_seq",
+          "v2_accept": false
+        },
+        "unpinned_recovery_dest": {
+          "reason": "rejected_c2_recovery_dest_mismatch",
+          "v2_accept": false
+        }
+      },
+      "scenario_id": "S17_authenticated_stateful_watermark_and_recovery",
+      "summary": "C2 verifies signed intent watermarks (ignoring unauthenticated wrapper fields) and pins vault recovery outputs.",
+      "title": "Authenticated intent watermark and pinned vault recovery address (Phase 17B F2/F9)"
+    },
+    {
+      "category": "corrective_vault_lifecycle",
+      "outcomes": {
+        "caller_trigger_bypass": {
+          "reason": "rejected_c2_vault_not_triggered",
+          "v2_accept": false
+        },
+        "early_at_205": {
+          "reason": "rejected_c2_vault_delay_not_elapsed",
+          "v2_accept": false
+        },
+        "mature_at_206": {
+          "reason": "accepted_c2_vault_finalized",
+          "v2_accept": true
+        },
+        "orphaned_by_reorg": {
+          "reason": "missing_or_double_spent_input",
+          "v2_accept": false
+        },
+        "trigger_ok": true
+      },
+      "scenario_id": "S18_stateful_two_stage_vault_lifecycle",
+      "summary": "C2 tracks trigger height on UTXOs, blocks caller trigger_block bypasses, enforces delay, and erases orphaned triggers across reorgs.",
+      "title": "Stateful two-stage vault trigger/finalize and reorg rollback (Phase 17B F3/F9)"
+    },
+    {
+      "category": "corrective_ots_lifecycle",
+      "outcomes": {
+        "full_67chain_reuse_forgery_valid": true,
+        "managed_signer_blocked_reuse": true,
+        "reused_merkle_leaf_onchain": {
+          "reason": "rejected_reused_ots_leaf",
+          "v2_accept": false
+        },
+        "scaled_k2_forgery_valid": true
+      },
+      "scenario_id": "S19_wots_ots_consumption_and_two_sig_forgery",
+      "summary": "Reusing WOTS keypairs allows signature forgery without secret_seed; MerkleWotsTree + consumed_ots_leaves enforces single-use OTS leaves.",
+      "title": "WOTS single-use leaf enforcement and key-reuse forgery break (Phase 17B F4)"
+    },
+    {
+      "category": "corrective_hybrid_and_canonical",
+      "outcomes": {
+        "mixed_input_conservation": {
+          "G_sats": 50000000,
+          "Y_sats": 140000000,
+          "Z_sats": 9990000,
+          "conserved": true
+        },
+        "mutated_tx_version": {
+          "reason": "tx_intent_body_mismatch",
+          "v2_accept": false
+        },
+        "omitted_classical_hybrid": {
+          "reason": "invalid_classical_hybrid_sig",
+          "v2_accept": false
+        }
+      },
+      "scenario_id": "S20_hybrid_classical_enforced_and_canonical_fields",
+      "summary": "C1/C2 verifies Classical \u2227 PQ_A \u2227 PQ_B, binds tx_version/nSequence/prevouts structurally, and accounts for external inflows in G_t.",
+      "title": "Unconditional hybrid classical check, tx_version/nSequence binding, mixed-input G_sats (Phase 17B F7/F8/F9)"
+    }
+  ]
+}

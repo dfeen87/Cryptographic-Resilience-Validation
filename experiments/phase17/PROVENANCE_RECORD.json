@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "record_role": "Pre-merge Phase 17 / 17B research provenance record (non-self-referential; final merged main release commit and v1.7.0 tag resolution recorded externally post-merge)",
+  "target_release": "v1.7.0",
+  "target_release_title": "v1.7.0 — Complementary Authorization Architecture and Quantum Containment Boundaries",
+  "release_state": "candidate only; PR #35 open; no merge or tag v1.7.0 authorized yet",
+  "pull_request": {
+    "number": 35,
+    "branch": "feat/phase17-complementary-authorization",
+    "base_branch": "main",
+    "url": "https://github.com/dfeen87/Cryptographic-Resilience-Validation/pull/35"
+  },
+  "historical_baselines_preserved": {
+    "origin_main_base": "ea65e26a23acc4c9868ed8002a258c87cc9af918",
+    "frozen_theoretical_suite": "3f6caa8919ac279f8e5f0733fb69470b24ea9e86",
+    "phase17a_baseline": "e95aa694fc92c240a39ab231ccdad1ccceff0859",
+    "phase17b_corrective_audit": "9c3ef955d299b0cfb07dc89d4aaa11521523c1fb",
+    "preserved_tags": {
+      "v1.0.0": "27be36c85e197b404ad38891461cc07306869d08",
+      "v1.1.0": "a4b56c367cd8c070c6363ada3ed12a3ea77c0b71",
+      "v1.2.0": "bdc45ae745567d0884680a1bf6ae3ca79bbc859a",
+      "v1.3.0": "cd894ccaf683fd2076e9ce7e761add4792f768d0",
+      "v1.4.0": "cd894ccaf683fd2076e9ce7e761add4792f768d0",
+      "v1.4.1": "57cba86b1dd072c5d6d3c71c355c79fdf8ff4e83",
+      "v1.5.0": "cce80b561312a125a9a5801b938712e0ab596f36",
+      "v1.6.0": "909dcffaea4825c808e0c4f2bfb61570a504323f"
+    }
+  },
+  "manuscript_and_software_dois": {
+    "phase17_manuscript_doi": {
+      "doi": "10.5281/zenodo.25250528",
+      "url": "https://doi.org/10.5281/zenodo.25250528",
+      "status": "author-reserved for forthcoming Phase 17/17B research manuscript; publication not confirmed",
+      "distinct_from_software_doi": "Distinct from any subsequent v1.7.0 software archival DOI"
+    },
+    "preserved_prior_dois": {
+      "paper_i_manuscript": "10.5281/zenodo.25109083",
+      "paper_ii_manuscript": "10.5281/zenodo.25114601",
+      "paper_iii_manuscript_reserved": "10.5281/zenodo.25134613",
+      "ailee_trust_layer_software": "10.5281/zenodo.25015276"
+    },
+    "v1_7_0_software_archival_doi": "none asserted in repository; distinct from reserved manuscript DOI 10.5281/zenodo.25250528"
+  },
+  "package_and_contract_versions": {
+    "repository_release_target": "1.7.0",
+    "sdk_version": "1.7.0",
+    "json_schema_version": "1.0.0",
+    "companion_btc_pq_containment_version": "0.1.0"
+  },
+  "evaluated_source_revision": {
+    "git_commit": "12d12a35d8dd536489200e553efcaa43597ef94f",
+    "note": "Hardened Phase 17/17B code, Lean 4.19.0 proofs, Z3 4.16.0 SMT obligations, deterministic JSON ledgers, unit tests, and v1.7.0 package metadata; subsequent documentation/DOI/provenance commit hashes are never embedded in their own commit.",
+    "ci_status": "all 6 GitHub Actions workflow runs (13 check jobs) succeeded on 12d12a35d8dd536489200e553efcaa43597ef94f",
+    "workflow_runs": [
+      {
+        "workflow": "Phase 17 complementary authorization verification",
+        "event": "pull_request",
+        "run_id": 49614966664,
+        "conclusion": "success",
+        "url": "https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49614966664"
+      },
+      {
+        "workflow": "Phase 17 complementary authorization verification",
+        "event": "push",
+        "run_id": 49614956335,
+        "conclusion": "success",
+        "url": "https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49614956335"
+      },
+      {
+        "workflow": "SDK contracts and installation",
+        "run_id": 49614966849,
+        "conclusion": "success",
+        "url": "https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49614966849"
+      },
+      {
+        "workflow": "Lean 4 mathematical proof verification",
+        "run_id": 49614966457,
+        "conclusion": "success",
+        "url": "https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49614966457"
+      },
+      {
+        "workflow": "Prospective computational validation",
+        "run_id": 49614966388,
+        "conclusion": "success",
+        "url": "https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49614966388"
+      },
+      {
+        "workflow": "Bitcoin Core 30.2 live Regtest",
+        "run_id": 49614966511,
+        "conclusion": "success",
+        "url": "https://github.com/dfeen87/Cryptographic-Resilience-Validation/actions/runs/49614966511"
+      }
+    ]
+  },
+  "verified_evidence_manifests_sha256": {
+    "experiments/phase17/RESULTS.json": "d7a078f077580b82f1c2fbd32e885e806fc1595e11d1a033ebff5927684b36b9",
+    "experiments/phase17/EXHAUSTIVE_ENUMERATION.json": "6bf6e309fa8f23ba9f2b27268bfe2d1ce083b91673f0f988056cf17d74834311",
+    "experiments/phase17/COUNTEREXAMPLES.json": "d9dc49a4a6fd5179c4d3ad76306fe041b77abe7115103ddae80f6c8f5a8697f0",
+    "experiments/phase17/CLAIM_MANIFEST.json": "49aa4511c0d226473bfcf32802fc6b67dc58cc0393a7043589b4a5d203e279d5",
+    "experiments/phase17/REGTEST_RESULTS.json": "aabf71ea4094fda63f71de5895143825100aede14f1b96e15f083fba89226a29",
+    "verification/phase17/Phase17Proofs.lean": "b93666678b053277f2085ff97f34fb4ca9ee34abdf8528712be14b50295a2fe0",
+    "verification/phase17/obligations.smt2": "78d3c277ccb35ade53a9e9b1714e3e6c33ecc668385611cb19ab4b86a1178ed1"
+  },
+  "integrity_manifests": {
+    "phase17_sha256sums": "experiments/phase17/SHA256SUMS.txt",
+    "phase7f_artifact_index": "reports/phase7f/artifact_index.json",
+    "phase7f_provenance": "reports/phase7f/provenance.json"
+  },
+  "scientific_qualification": {
+    "overall_classification": "Conditional architectural synthesis, formal enforcement-boundary characterization, and reproducible falsification framework",
+    "verified_counts": {
+      "lean4_declarations_phase17": 34,
+      "z3_qf_lia_checks_phase17": 30,
+      "comparative_and_corrective_scenarios": 20,
+      "root_closure_topologies_scanned": 512,
+      "quorum_tuples_scanned_n_le_10": 4355,
+      "bounded_4step_traces_per_variant": 2401,
+      "phase17_unit_tests": 14,
+      "bitcoin_core_30_2_regtest_experiments": 5,
+      "sdk_unit_tests": 130,
+      "legacy_lean_declarations": 25,
+      "phase10k_lean_declarations": 11
+    },
+    "conditional_feasibility": [
+      "Unavoidable conjunctive PQ+hybrid per-input enforcement (C1 reference model) over canonical SIGHASH_ALL commitments on key-pathless P2MR-style outputs with closure-disjoint roots proves Initiation-Time Correspondence.",
+      "Pre-delay revocation enforcement (C2_vault) requires on-chain two-stage relative timelock delays triggered onchain plus destination-pinned PQ clawback.",
+      "Arbitrary post-authorization Settlement-Time Correspondence (C2_stateful) requires consensus-stateful revocation and chain-height anchored lexicographic watermarks.",
+      "Emergency recovery reconciliation preserves complete accepted history only when modeled as a separately governed transition (Authorized_1 = V1_normal OR V1_recovery)."
+    ],
+    "remaining_open_limitations": [
+      "Reference verifiers C1 and C2 are executable Python research models, not deployed Bitcoin Core consensus rules.",
+      "Bitcoin Core v30.2.0 mainnet/consensus lacks BIP-360 P2MR, BIP-347 OP_CAT, SHRINCS, and BIP-345 OP_VAULT.",
+      "Physical root independence (CSTDAF E) and hardware enclave attestation remain unverified in deployment.",
+      "Software WotsPersistenceWAL files prevent application-level OTS leaf reuse across crashes/restarts but do not prevent external VM/storage snapshot rollback without hardware monotonic NV-counters.",
+      "Multi-lane PQ witness aggregation economics (STARK/batching), watchtower censorship bounds, and formal Lean-to-Python/C++ Script extraction remain open."
+    ]
+  },
+  "post_merge_release_obligation": "After authorized merge of PR #35 to main, verify git rev-parse v1.7.0^{commit} == git rev-parse origin/main and record the immutable merged release commit hash externally in GitHub Release / separate release receipt."
+}

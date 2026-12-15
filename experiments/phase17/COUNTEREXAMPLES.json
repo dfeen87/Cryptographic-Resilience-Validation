@@ -1,0 +1,372 @@
+{
+  "count": 12,
+  "counterexamples": [
+    {
+      "exhaustive_count": 346,
+      "explanation": "Under Q (broken secp256k1), unmodified Bitcoin Type 2 accepts classical-only spends with V1=0.",
+      "id": "CE-01_TYPE2_CLASSICAL_BYPASS",
+      "status": "FALSIFIED_BY_COUNTEREXAMPLE",
+      "target_claim": "V2(T, s) = 1 => V1(x_T, t, s) = 1 for off-chain Type 1 complementary governance",
+      "witness": {
+        "bypassed": true,
+        "conserved": true,
+        "discrepancy_detected": true,
+        "reason": "accepted_p2wpkh_classical",
+        "v1_auth": false,
+        "v2_accept": true
+      }
+    },
+    {
+      "explanation": "If Type 2 checks only Strand B (or classical threshold) without Strand A PQ witness, rogue Strand B settles without L_A.",
+      "id": "CE-02_UNILATERAL_STRAND_B_DECOUPLING",
+      "status": "FALSIFIED_BY_COUNTEREXAMPLE",
+      "target_claim": "Neither strand alone can produce unauthorized settlement when Strand A is off-chain",
+      "witness": {
+        "bypassed": true,
+        "reason": "accepted_p2wpkh_sig",
+        "v1_auth": false,
+        "v2_accept": true
+      }
+    },
+    {
+      "explanation": "Shared transitive infrastructure (HSM vendor firmware, recovery admin, CA) collapses cut from min_a + min_b down to 1.",
+      "id": "CE-03_TRANSITIVE_ROOT_COLLAPSE",
+      "scenario_witness": {
+        "compromised_within_b1": true,
+        "effective_cut": 1,
+        "reason": "accepted_c1_conjunctive_pq",
+        "v2_accept": true
+      },
+      "status": "FALSIFIED_BY_COUNTEREXAMPLE",
+      "target_claim": "Nominal disjointness R_A \u2229 R_B = empty implies additive/independent compromise resistance",
+      "witness": {
+        "mask0": 0,
+        "mask1": 15,
+        "min_a": 1,
+        "min_ab": 1,
+        "min_b": 1,
+        "s0_edges": [],
+        "s1_edges": [
+          "a0",
+          "a1",
+          "b0",
+          "b1"
+        ]
+      }
+    },
+    {
+      "explanation": "When g(b)+P compromised lanes also withhold alongside f benign outages, n=5, q=3 deadlocks; 2(g+P)+f < n is required.",
+      "id": "CE-04_WITHHOLDING_LIVENESS_FAILURE",
+      "scenario_witness": {
+        "liveness_ok": false,
+        "nominal_ineq_holds": true,
+        "reason": "insufficient_quorum_2_of_3"
+      },
+      "status": "FALSIFIED_BY_COUNTEREXAMPLE",
+      "target_claim": "g(b) + P < q <= n - f suffices for safety and availability under Byzantine lanes",
+      "witness": {
+        "P": 1,
+        "f": 0,
+        "g": 0,
+        "n": 2
+      }
+    },
+    {
+      "explanation": "Honest intersection under Byzantine withholding requires 3(g+P)+2f < n (and 2q > n+g+P).",
+      "id": "CE-05_HONEST_INTERSECTION_FAILURE",
+      "status": "FALSIFIED_BY_COUNTEREXAMPLE",
+      "target_claim": "g(b) + P < q <= n - f guarantees honest intersection between two quorums",
+      "witness": {
+        "P": 0,
+        "f": 1,
+        "g": 0,
+        "n": 2
+      }
+    },
+    {
+      "exhaustive_count": 24,
+      "explanation": "Even with conjunctive PQ signatures (C1), stateless Type 2 accepts pre-signed transactions after institutional revocation.",
+      "id": "CE-06_POST_AUTH_STATELESS_REVOCATION_BYPASS",
+      "status": "FALSIFIED_BY_COUNTEREXAMPLE",
+      "target_claim": "Transaction-time revocation ~R(x,t,s) prevents settlement of pre-authorized transactions",
+      "witness": {
+        "post_revocation_bypass": true,
+        "reason": "accepted_c1_conjunctive_pq",
+        "v2_accept": true
+      }
+    },
+    {
+      "explanation": "Strict w_{t+1} > w_t blocks a second legitimate transaction within the same block; requires lexicographic (w_ext, nu).",
+      "id": "CE-07_STRICT_WATERMARK_CONCURRENCY_DEADLOCK",
+      "status": "FALSIFIED_BY_COUNTEREXAMPLE",
+      "target_claim": "Watermark monotonicity w_{t+1} > w_t tied to external block height allows normal execution",
+      "witness": {
+        "tx1_ok": true,
+        "tx2_ok": false,
+        "tx2_reason": "strict_external_same_block_deadlock"
+      }
+    },
+    {
+      "explanation": "An unauthorized classical-break exit Z_t satisfies conservation identically; reconciliation against L_A is required to detect theft.",
+      "id": "CE-08_CONSERVATION_WITHOUT_AUTHORIZATION",
+      "status": "FALSIFIED_BY_COUNTEREXAMPLE",
+      "target_claim": "Asset conservation Y_t + Z_t + e_t = Y_0 + G_t certifies authorization integrity",
+      "witness": {
+        "bypassed": true,
+        "conserved": true,
+        "discrepancy_detected": true,
+        "reason": "accepted_p2wpkh_classical",
+        "v1_auth": false,
+        "v2_accept": true
+      }
+    },
+    {
+      "explanation": "Retaining sibling exits across a chain reorganization violates Y_t + Z_t + e_t = Y_0 + G_t.",
+      "id": "CE-09_REORG_SIBLING_SUM_OVERSTATEMENT",
+      "status": "FALSIFIED_BY_COUNTEREXAMPLE",
+      "target_claim": "Cumulative exits/fees remain valid across reorgs without LCA rewind",
+      "witness": {
+        "Z_sats": 199970000,
+        "conserved": false,
+        "rhs": 100000000
+      }
+    },
+    {
+      "explanation": "Without epoch-bound verification, shares from epoch 1 and epoch 2 combine to reach threshold q.",
+      "id": "CE-10_CROSS_EPOCH_ACCUMULATION",
+      "status": "FALSIFIED_BY_COUNTEREXAMPLE",
+      "target_claim": "Threshold q per committee suffices across rotating epochs without epoch binding",
+      "witness": {
+        "epoch_bound_C1": {
+          "reason": "insufficient_strand_b_pq_1_of_3",
+          "v2_accept": false
+        },
+        "unseparated_shares_mixed": 3
+      }
+    },
+    {
+      "explanation": "Permits appending unauthorized outputs/fees unless total canonical SIGHASH_ALL intent is enforced.",
+      "id": "CE-11_PARTIAL_SIGHASH_INTENT_SUBSTITUTION",
+      "status": "FALSIFIED_BY_COUNTEREXAMPLE",
+      "target_claim": "Partial intent commitments / ANYONECANPAY bind transaction semantics",
+      "witness": {
+        "ambiguity_exploited": true,
+        "reason": "accepted_p2wpkh_sig",
+        "v2_accept": true
+      }
+    },
+    {
+      "explanation": "Under Q, Shor recovers discrete log of any Taproot internal key (including NUMS), bypassing script leaves via key-path (motivating BIP-360 P2MR).",
+      "id": "CE-12_P2TR_NUMS_KEYPATH_Q_BYPASS",
+      "status": "FALSIFIED_BY_COUNTEREXAMPLE",
+      "target_claim": "Taproot script-tree PQ/hash conditions are unavoidable under Q via NUMS internal key",
+      "witness": {
+        "reason": "accepted_p2tr_keypath_Q_bypass",
+        "v1_auth": false,
+        "v2_accept": true
+      }
+    }
+  ],
+  "phase": "17B",
+  "phase17b_corrective_defects": [
+    {
+      "adjudication": "CONFIRMED_AND_CORRECTED",
+      "finding": "Finding 1: Primary-UTXO-only verification in Type 2 verifier",
+      "id": "CE-B01_MULTI_INPUT_PRIMARY_ONLY",
+      "post_fix_witness": {
+        "all_inputs_valid": {
+          "reason": "accepted_c1_conjunctive_pq",
+          "v2_accept": true
+        },
+        "invalid_input1_pq": {
+          "reason": "input_1:insufficient_strand_b_pq_0_of_3",
+          "v2_accept": false
+        },
+        "omitted_input1_witness": {
+          "reason": "missing_per_input_witnesses",
+          "v2_accept": false
+        }
+      },
+      "pre_fix_counterexample": "(True, 'accepted_c1_conjunctive_pq') on 2-input tx without input 1 witness",
+      "smt_checks": [
+        "multi_input_primary_only_bypass",
+        "multi_input_all_checked_blocks"
+      ]
+    },
+    {
+      "adjudication": "CONFIRMED_AND_CORRECTED",
+      "finding": "Finding 2: Unauthenticated tx.claimed_watermark trusted over signed intent watermark",
+      "id": "CE-B02_UNAUTHENTICATED_CLAIMED_WATERMARK",
+      "post_fix_witness": {
+        "future_unanchored_watermark": {
+          "reason": "rejected_c2_future_watermark_exceeds_chain_height",
+          "v2_accept": false
+        },
+        "signed_monotonic_watermark": {
+          "advanced_chain_wm": [
+            101,
+            1
+          ],
+          "reason": "accepted_c2_stateful_pq",
+          "v2_accept": true
+        },
+        "spoofed_wrapper_watermark": {
+          "reason": "rejected_c2_invalid_watermark_seq",
+          "v2_accept": false
+        },
+        "unpinned_recovery_dest": {
+          "reason": "rejected_c2_recovery_dest_mismatch",
+          "v2_accept": false
+        }
+      },
+      "pre_fix_counterexample": "(True, 'accepted_c2_stateful_pq') with stale signed intent + spoofed wrapper",
+      "smt_checks": [
+        "unauthenticated_watermark_bypass",
+        "authenticated_watermark_blocks"
+      ]
+    },
+    {
+      "adjudication": "CONFIRMED_AND_CORRECTED",
+      "finding": "Finding 3: Caller-controlled tx.trigger_block bypassing two-stage vault state",
+      "id": "CE-B03_CALLER_CONTROLLED_TRIGGER_BLOCK",
+      "post_fix_witness": {
+        "caller_trigger_bypass": {
+          "reason": "rejected_c2_vault_not_triggered",
+          "v2_accept": false
+        },
+        "early_at_205": {
+          "reason": "rejected_c2_vault_delay_not_elapsed",
+          "v2_accept": false
+        },
+        "mature_at_206": {
+          "reason": "accepted_c2_vault_finalized",
+          "v2_accept": true
+        },
+        "orphaned_by_reorg": {
+          "reason": "missing_or_double_spent_input",
+          "v2_accept": false
+        },
+        "trigger_ok": true
+      },
+      "pre_fix_counterexample": "(True, 'accepted_c2_vault_finalized') on armed vault with caller trigger_block=0",
+      "smt_checks": [
+        "caller_trigger_bypass",
+        "stateful_trigger_blocks"
+      ]
+    },
+    {
+      "adjudication": "CONFIRMED_AND_CORRECTED",
+      "finding": "Finding 4: Unenforced WOTS single-use consumption across multiple digests",
+      "id": "CE-B04_WOTS_KEY_REUSE_UNENFORCED",
+      "post_fix_witness": {
+        "full_67chain_reuse_forgery_valid": true,
+        "managed_signer_blocked_reuse": true,
+        "reused_merkle_leaf_onchain": {
+          "reason": "rejected_reused_ots_leaf",
+          "v2_accept": false
+        },
+        "scaled_k2_forgery_valid": true
+      },
+      "pre_fix_counterexample": "Same WotsKeypair signed two+ digests (true); forged valid sig without secret_seed",
+      "smt_checks": []
+    },
+    {
+      "adjudication": "CONFIRMED_AND_CORRECTED",
+      "finding": "Finding 5: Unconditional noClawbackBefore in vault_clawback_restores_settlement_correspondence",
+      "id": "CE-B05_VACUOUS_VAULT_CLAWBACK_HYPOTHESES",
+      "post_fix_witness": {
+        "lean": [
+          "Phase17.vault_clawback_restores_settlement_correspondence",
+          "Phase17.vault_clawback_hypotheses_satisfiable",
+          "Phase17.vault_late_revocation_unprotected"
+        ],
+        "smt": [
+          "vault_clawback_hypotheses_satisfiable",
+          "vault_late_revocation_sat"
+        ]
+      },
+      "pre_fix_counterexample": "noClawbackBefore at t_c=0 derived False whenever t_trig + delta > 0",
+      "smt_checks": [
+        "vault_clawback_hypotheses_satisfiable",
+        "vault_late_revocation_sat"
+      ]
+    },
+    {
+      "adjudication": "CONFIRMED_AND_CORRECTED",
+      "finding": "Finding 6: Combined pqUnforgeable directly assumed V1Pred without per-strand/slot derivation",
+      "id": "CE-B06_CIRCULAR_INITIATION_PROVENANCE",
+      "post_fix_witness": {
+        "lean": [
+          "Phase17.complementary_initiation_soundness",
+          "Phase17.complementary_initiation_soundness_satisfiable",
+          "Phase17.strand_desync_without_common_context_refutation"
+        ],
+        "smt": [
+          "strand_desync_without_alignment"
+        ]
+      },
+      "pre_fix_counterexample": "Combined pqUnforgeable directly yielded V1Pred without proving t_a=t_b alignment",
+      "smt_checks": [
+        "strand_desync_without_alignment"
+      ]
+    },
+    {
+      "adjudication": "CONFIRMED_AND_CORRECTED",
+      "finding": "Finding 7: C1/C2 docstring claimed Classical AND PQ while skipping classical Schnorr check",
+      "id": "CE-B07_OMITTED_CLASSICAL_HYBRID_CHECK",
+      "post_fix_witness": {
+        "reason": "invalid_classical_hybrid_sig",
+        "v2_accept": false
+      },
+      "pre_fix_counterexample": "(True, 'accepted_c1_conjunctive_pq') with classical_sigs=()",
+      "smt_checks": []
+    },
+    {
+      "adjudication": "CONFIRMED_AND_CORRECTED",
+      "finding": "Finding 8: tx_body_digest32 omitted tx_version/nSequence/prevouts and docs conflated injection with SHA-256 CR",
+      "id": "CE-B08_INCOMPLETE_TX_FIELDS_AND_CR_WORDING",
+      "post_fix_witness": {
+        "reason": "tx_intent_body_mismatch",
+        "v2_accept": false
+      },
+      "pre_fix_counterexample": "Mutated tx_version accepted when outputs/inputs matched; prose conflated SHA-256 digest with bijection",
+      "smt_checks": []
+    },
+    {
+      "adjudication": "CONFIRMED_AND_CORRECTED",
+      "finding": "Finding 9: Unconstrained recovery_dest, single-lane epoch bump deadlock, and missing mixed-input G_t",
+      "id": "CE-B09_RECOVERY_DEST_ROTATION_AND_INFLOW",
+      "post_fix_witness": {
+        "epoch_rotation_liveness": true,
+        "mixed_input_conservation": {
+          "G_sats": 50000000,
+          "Y_sats": 140000000,
+          "Z_sats": 9990000,
+          "conserved": true
+        },
+        "recovery_dest": {
+          "reason": "rejected_c2_recovery_dest_mismatch",
+          "v2_accept": false
+        },
+        "reorg_vault": {
+          "reason": "missing_or_double_spent_input",
+          "v2_accept": false
+        }
+      },
+      "pre_fix_counterexample": "(True, 'accepted_c2_vault_recovery') to arbitrary dest; bump_epoch=True left n-1 lanes on old epoch",
+      "smt_checks": [
+        "unconstrained_recovery_dest_bypass",
+        "pinned_recovery_dest_blocks"
+      ]
+    },
+    {
+      "adjudication": "CONFIRMED_AND_CORRECTED",
+      "finding": "Finding 10: Consolidated qualification separating arithmetic lemmas, conditional composition, reference verifier, and Bitcoin consensus",
+      "id": "CE-B10_DOCUMENTATION_SCOPE_QUALIFICATION",
+      "post_fix_witness": "PHASE17B_CORRECTIVE_AUDIT.md and updated Phase 17 manuscripts",
+      "pre_fix_counterexample": "Documentation prose omitted non-vacuity caveats, SHA-256 CR assumption, and hybrid classical gap",
+      "smt_checks": []
+    }
+  ],
+  "phase17b_corrective_defects_count": 10
+}
