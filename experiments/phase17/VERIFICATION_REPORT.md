@@ -84,4 +84,4 @@ python3 -m experiments.phase7f_package verify
 
 ## Phase 17C qualification boundary
 
-The counts and successful executions above refer to the frozen Phase 17B baseline. The v1.7.1 candidate proposes 48 scoped static SMT obligations and receipt schema 2; see [SMT_VERIFICATION_AUDIT.md](SMT_VERIFICATION_AUDIT.md). New results require pinned hosted CI; no dynamic or implementation-refinement proof is asserted.
+The counts and successful executions above refer to the frozen Phase 17B baseline. The v1.7.1 candidate proposes 48 scoped static SMT obligations, 17 separate abstract transition obligations and receipt schema 2; see [SMT_VERIFICATION_AUDIT.md](SMT_VERIFICATION_AUDIT.md). New results require pinned hosted CI; no full dynamic or implementation-refinement proof is asserted. See [transition model scope](TRANSITION_MODEL_QUALIFICATION.md).

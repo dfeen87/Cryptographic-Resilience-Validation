@@ -48,6 +48,7 @@ jobs:
           mkdir -p "$results_dir"
           python verification/phase17/audit.py --out "$results_dir"
           python verification/phase17/smt.py --out "$results_dir"
+          python -m verification.phase17.transition_model --out "$results_dir"
           python -O -m unittest discover -s experiments/phase17 -p 'test_*.py' -v
           PYTHONHASHSEED=1 python -O experiments/phase17/run_phase17.py --out "$results_dir/seed1"
           PYTHONHASHSEED=2 python -O experiments/phase17/run_phase17.py --out "$results_dir/seed2"
@@ -56,6 +57,14 @@ jobs:
             cmp -s "$results_dir/seed1/$f" "experiments/phase17/$f"
           done
           sha256sum --strict -c experiments/phase17/SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase17-formal-receipts
+          path: |
+            ${{ runner.temp }}/phase17-results/z3_receipt.json
+            ${{ runner.temp }}/phase17-results/transition_receipt.json
+          if-no-files-found: error
 
   regtest-phase17:
     runs-on: ubuntu-24.04

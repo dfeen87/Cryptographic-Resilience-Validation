@@ -63,4 +63,4 @@
 
 ## Phase 17C clarification
 
-The preceding evidence counts refer to the published v1.7.0 baseline. The v1.7.1 candidate refines static SMT constraints and execution receipts. Assumed implications are specification consistency checks, not independent implementation-security proofs. See [SMT_VERIFICATION_AUDIT.md](SMT_VERIFICATION_AUDIT.md) for classification, new obligations pending hosted verification and open transition-system work.
+The preceding evidence counts refer to the published v1.7.0 baseline. The v1.7.1 candidate refines static SMT constraints and execution receipts. Assumed implications are specification consistency checks, not independent implementation-security proofs. See [SMT_VERIFICATION_AUDIT.md](SMT_VERIFICATION_AUDIT.md) for classification, new obligations pending hosted verification and [separate abstract transition model](TRANSITION_MODEL_QUALIFICATION.md) and unresolved full transition-system and implementation-refinement work.

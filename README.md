@@ -300,7 +300,7 @@ The frozen manuscript and archived AILEE v10.8.0 Observed artifacts are not modi
 
 ## Phase 17C — SMT verification refinement (v1.7.1 candidate)
 
-The published v1.7.0 research baseline remains immutable. Phase 17C proposes 48 scoped QF_LIA checks (30 retained identifiers and 18 additions), explicit verification classifications and deterministic receipt evidence. See the [SMT audit](experiments/phase17/SMT_VERIFICATION_AUDIT.md). New verdicts remain pending hosted qualification; no transition-system or implementation-refinement proof is claimed. Historical Phase 17/17B evidence counts below refer to v1.7.0.
+The published v1.7.0 research baseline remains immutable. Phase 17C proposes 48 scoped QF_LIA checks (30 retained identifiers and 18 additions), explicit verification classifications and deterministic receipt evidence. See the [SMT audit](experiments/phase17/SMT_VERIFICATION_AUDIT.md). A separate single-intent abstract transition model proposes 17 induction, reachability and mutation obligations ([scope](experiments/phase17/TRANSITION_MODEL_QUALIFICATION.md)). New verdicts remain pending hosted qualification; no implementation-refinement proof is claimed. Historical Phase 17/17B evidence counts below refer to v1.7.0.
 
 ## Dual-boundary research model
 

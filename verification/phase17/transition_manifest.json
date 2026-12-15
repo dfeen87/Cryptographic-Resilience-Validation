@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "scope": "single-intent abstract model; not implementation refinement",
+  "timeout_seconds": 60,
+  "maximum_bmc_horizon": 6,
+  "obligations": {
+    "initial_state_satisfiable": {
+      "expected": "sat",
+      "classification": "non-vacuity witness",
+      "horizon": 0,
+      "mutation": 0
+    },
+    "induction_base": {
+      "expected": "unsat",
+      "classification": "inductive base",
+      "horizon": 0,
+      "mutation": 0
+    },
+    "induction_step": {
+      "expected": "unsat",
+      "classification": "inductive step",
+      "horizon": 1,
+      "mutation": 0
+    },
+    "watermark_epoch_monotonic_step": {
+      "expected": "unsat",
+      "classification": "one-step invariant",
+      "horizon": 1,
+      "mutation": 0
+    },
+    "legitimate_stateful_settlement": {
+      "expected": "sat",
+      "classification": "bounded reachability witness",
+      "horizon": 2,
+      "mutation": 0
+    },
+    "stateful_revoked_settlement_blocked": {
+      "expected": "unsat",
+      "classification": "bounded safety challenge",
+      "horizon": 3,
+      "mutation": 0
+    },
+    "mutation_no_revocation_guard": {
+      "expected": "sat",
+      "classification": "bounded mutation counterexample",
+      "horizon": 3,
+      "mutation": 2
+    },
+    "late_vault_revocation_can_settle": {
+      "expected": "sat",
+      "classification": "bounded reachability witness",
+      "horizon": 6,
+      "mutation": 0
+    },
+    "pre_delay_recovery_reachable": {
+      "expected": "sat",
+      "classification": "bounded reachability witness",
+      "horizon": 4,
+      "mutation": 0
+    },
+    "pre_delay_vault_settlement_blocked": {
+      "expected": "unsat",
+      "classification": "bounded safety challenge",
+      "horizon": 6,
+      "mutation": 0
+    },
+    "mutation_no_deadline_preemption": {
+      "expected": "sat",
+      "classification": "bounded mutation counterexample",
+      "horizon": 6,
+      "mutation": 1
+    },
+    "stale_epoch_settlement_blocked": {
+      "expected": "unsat",
+      "classification": "bounded safety challenge",
+      "horizon": 3,
+      "mutation": 0
+    },
+    "mutation_no_epoch_guard": {
+      "expected": "sat",
+      "classification": "bounded mutation counterexample",
+      "horizon": 3,
+      "mutation": 3
+    },
+    "future_watermark_blocked": {
+      "expected": "unsat",
+      "classification": "bounded safety challenge",
+      "horizon": 1,
+      "mutation": 0
+    },
+    "mutation_no_anchor_guard": {
+      "expected": "sat",
+      "classification": "bounded mutation counterexample",
+      "horizon": 1,
+      "mutation": 4
+    },
+    "wrong_recovery_destination_blocked": {
+      "expected": "unsat",
+      "classification": "bounded safety challenge",
+      "horizon": 1,
+      "mutation": 0
+    },
+    "mutation_no_recovery_destination_guard": {
+      "expected": "sat",
+      "classification": "bounded mutation counterexample",
+      "horizon": 1,
+      "mutation": 5
+    }
+  }
+}

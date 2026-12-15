@@ -9,8 +9,11 @@
   "historical_evidence": "PROVENANCE_RECORD.json (Phase 17B only)",
   "status": "candidate; pinned hosted verification pending",
   "proposed_static_obligations": 48,
-  "transition_verification": "deferred",
+  "transition_verification": "single-intent abstract model; pinned hosted verification pending; full history/refinement open",
   "source_sha256": "863ae62c6699537438bace2b90b049304da5339d851695f3f9a3a6755a7e3683",
   "classification_manifest_sha256": "211dae0b12d72285eec8979e38386763e30119c38bec4f12ae0140c7d953963e",
-  "release_identity": "record exact merged commit and tag externally after CI and authorization"
+  "release_identity": "record exact merged commit and tag externally after CI and authorization",
+  "proposed_transition_obligations": 17,
+  "transition_source_sha256": "015931c6c38ca7dde61b023b6c147c69cf1f1dfad70526285ed3e63b1f925d8f",
+  "transition_manifest_sha256": "c656837d2455736ecffc01d0ede8df41b7b0cd195fc210519325837da3221f61"
 }

@@ -6,7 +6,7 @@ Release candidate; new results require hosted verification and author approval.
 
 - Refine weak SMT constraints, preserve baseline identifiers, append constructive quorum sufficiency, alignment, cut and non-vacuity checks (48 total proposed obligations).
 - Isolate declarations, add a classification manifest and deterministic receipt schema 2 with actual execution metadata and explicit local solver override.
-- Preserve published v1.7.0 and Phase 17B historical results; transition-system verification and implementation refinement remain open.
+- Add a separate single-intent abstract transition model (17 proposed obligations) with explicit induction, bounded traces and guard mutations; full dynamic verification and implementation refinement remain open. Preserve published v1.7.0 and Phase 17B historical results.
 - Keep JSON contract schema 1.0.0 and independent companion version 0.1.0 unchanged. See [Phase 17C audit](experiments/phase17/SMT_VERIFICATION_AUDIT.md).
 
 ## v1.7.0 — Complementary Authorization Architecture and Quantum Containment Boundaries
