@@ -522,15 +522,16 @@ See the [validation limitations](https://github.com/dfeen87/Cryptographic-Resili
 
 **Figure interpretation and notation.** The following qualifications govern the illustrative labels above:
 
-- **Residual containment (Theorem 2):** For a fixed failure profile $Q$, the declared mobile-acquisition constraints, a nonempty family of unauthorized spend probes $j$, and an observation-consistent model, universal containment at persistent budget $b$ requires the following condition:
+**Residual containment (Theorem 2):** For a fixed failure profile $Q$, the declared mobile-acquisition constraints, a nonempty family of unauthorized spend probes $j$, and an observation-consistent model, universal containment at persistent budget $b$ requires the following condition:
 
-  ```math
-  \min_j \rho_Q(\{j\}) > b.
-  ```
+$$
+\min_j \rho_Q(\{j\}) > b.
+$$
 
-  <br>
+<br>
 
-  The companion route benchmark sets $b=0$ and mobile acquisition capacities to zero. The positive-cut label in the poster refers to the minimum over unauthorized probes, each evaluated across its admissible accepted histories and routes, not a separate per-route security guarantee. If the observation model is inconsistent at the declared budget, no favorable containment verdict follows.
+The companion route benchmark sets $b=0$ and mobile acquisition capacities to zero. The positive-cut label in the poster refers to the minimum over unauthorized probes, each evaluated across its admissible accepted histories and routes, not a separate per-route security guarantee. If the observation model is inconsistent at the declared budget, no favorable containment verdict follows.
+
 - **Exposure denominators:** The poster's 100% exposed-key UTXO label refers to the modeled opportunity for that individual output or its normalized exposed-key cohort. The companion's 34% figure uses the assumed exposed-key cohort weight relative to the modeled aggregate supply (with 66% hash-hidden); it is not a fresh network-wide census, probability of theft, or realized loss.
 - **Spend-window qualification:** Hash-hidden classical outputs in the companion's model have a positive cut at rest, but the cut becomes zero once a spend reveals the necessary public key and a consensus-accepted classical-only authorization route remains available under $Q$. This is a conditional opportunity, not a claim of inevitable mempool theft. Transaction-bound residual protection at settlement is an open construction and correspondence question, including under existing Script rules.
 - **Lifecycle notation:** The poster uses the watermark symbol to denote external freshness state; in the proposed written model, use $\omega_t$ for that watermark to avoid collision with the maintenance-start notation. Require a nondecreasing watermark, strictly advanced when the freshness protocol requires it. Selective replacement is a lifecycle operation, not an additional transaction-time predicate; its relevant authorization check is $\neg R(x,t,s)$, meaning the credential is not revoked in the applicable state. The formal lifecycle and its enforcement remain verification obligations.
@@ -539,9 +540,9 @@ Strand A records transaction intent, policy, inventory, external freshness state
 
 The proposed end-to-end property is:
 
-```math
+$$
 V_2(T,s)=1 \;\Longrightarrow\; V_1(x_T,t,s)=1
-```
+$$
 
 <br>
 
