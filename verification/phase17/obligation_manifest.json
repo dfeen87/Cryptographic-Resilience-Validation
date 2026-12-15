@@ -57,7 +57,7 @@
     "epoch_separation_blocks_accumulation": {
       "expected": "unsat",
       "classification": [
-        "specification consistency"
+        "arithmetic or combinatorial theorem"
       ],
       "scope": "Declared static abstraction only; no implementation or full history proof."
     },
@@ -72,7 +72,7 @@
       "expected": "sat",
       "classification": [
         "arithmetic or combinatorial theorem",
-        "explicit adversarial counterexample"
+        "non-vacuity witness"
       ],
       "scope": "Declared static abstraction only; no implementation or full history proof."
     },
@@ -264,7 +264,7 @@
       "expected": "sat",
       "classification": [
         "arithmetic or combinatorial theorem",
-        "explicit adversarial counterexample"
+        "non-vacuity witness"
       ],
       "scope": "Finite unit-cost incidence model; not evidence of physical independence."
     },

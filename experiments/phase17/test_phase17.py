@@ -718,7 +718,8 @@ class TestComparativeScenariosAndEnumerations(unittest.TestCase):
             rows = lean_audit.audit(lean_bin, ROOT / "verification/phase17/Phase17Proofs.lean", tpath / "lean_ok")
             self.assertEqual(len(rows), 34)
             verdicts = smt_mod.run(z3_bin, ROOT / "verification/phase17/obligations.smt2", tpath / "z3_ok")
-            self.assertEqual(len(verdicts), 30)
+            self.assertEqual(list(verdicts), list(smt_mod.EXPECTED))
+            self.assertEqual(len(verdicts), 48)
 
             # Mutation 1: Inject sorry in Lean source -> MUST reject
             bad_lean = tpath / "Bad.lean"

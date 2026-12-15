@@ -54,6 +54,16 @@ class TestSMTReceipts(unittest.TestCase):
             with self.assertRaises(ValueError):
                 smt.check_manifest(manifest)
 
+    def test_verified_source_change_changes_digest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            base = self.invoke(root / "base", "/opt/z3")
+            changed_script = smt.smt_script() + "; qualified source revision\n"
+            with patch.object(smt, "smt_script", return_value=changed_script):
+                changed = self.invoke(root / "changed", "/opt/z3")
+            self.assertNotEqual(base["source_sha256"], changed["source_sha256"])
+            self.assertNotEqual(base["evidence_sha256"], changed["evidence_sha256"])
+
     def test_rejects_mutated_artifact_and_stale_receipt(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

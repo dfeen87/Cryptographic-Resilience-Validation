@@ -11,6 +11,6 @@
   "proposed_static_obligations": 48,
   "transition_verification": "deferred",
   "source_sha256": "863ae62c6699537438bace2b90b049304da5339d851695f3f9a3a6755a7e3683",
-  "classification_manifest_sha256": "7ce71783faac88efee668af759a570198be7c60fd63851e36334b08ba07a62d1",
+  "classification_manifest_sha256": "211dae0b12d72285eec8979e38386763e30119c38bec4f12ae0140c7d953963e",
   "release_identity": "record exact merged commit and tag externally after CI and authorization"
 }
