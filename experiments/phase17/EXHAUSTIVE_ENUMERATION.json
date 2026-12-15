@@ -122,7 +122,7 @@
       "total_traces": 2401
     }
   },
-  "phase": "17",
+  "phase": "17B",
   "quorum_regimes": {
     "honest_benign_mismatches": 0,
     "honest_byz_mismatches": 0,

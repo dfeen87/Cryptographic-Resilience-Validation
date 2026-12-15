@@ -5,7 +5,7 @@ message: >-
   manuscript when relying on its mathematical framework.
 title: "Cryptographic Resilience Validation"
 type: software
-version: "1.6.0"
+version: "1.7.0"
 authors:
   - family-names: "Feeney"
     given-names: "Don Michael"
@@ -30,6 +30,12 @@ abstract: >-
   Version 1.6.0 adds a separate deterministic Bitcoin post-quantum
   containment companion (independent package version 0.1.0), modeling BIP-360,
   SHRINCS and BIP-361 under stipulated classical signature failure.
+  Version 1.7.0 adds the Phase 17 and Phase 17B complementary authorization
+  investigation (`experiments/phase17`), establishing formal impossibility and
+  conditional correspondence boundaries (`31` Lean 4.19.0 declarations, `24` Z3
+  4.16.0 checks, `20` scenarios, and `5` isolated Bitcoin Core 30.2.0 Regtest
+  consensus experiments) while preserving all existing SDK contracts (`1.0.0`)
+  and companion package (`0.1.0`) behavior.
   No additional runtime dependencies, SDK execution permissions or deployment
   assurance claims follow. Paper III has an author-reserved manuscript DOI;
   publication is not asserted.

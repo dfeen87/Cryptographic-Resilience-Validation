@@ -19,6 +19,17 @@ EXPECTED: dict[str, str] = {
     "stateless_post_revocation_bypass": "sat",
     "vault_clawback_prevents_revoked_settlement": "unsat",
     "conservation_without_authorization_sat": "sat",
+    "vault_clawback_hypotheses_satisfiable": "sat",
+    "vault_late_revocation_sat": "sat",
+    "multi_input_primary_only_bypass": "sat",
+    "multi_input_all_checked_blocks": "unsat",
+    "unauthenticated_watermark_bypass": "sat",
+    "authenticated_watermark_blocks": "unsat",
+    "caller_trigger_bypass": "sat",
+    "stateful_trigger_blocks": "unsat",
+    "unconstrained_recovery_dest_bypass": "sat",
+    "pinned_recovery_dest_blocks": "unsat",
+    "strand_desync_without_alignment": "sat",
 }
 
 
@@ -185,6 +196,8 @@ def smt_script() -> str:
         "(declare-const revoked_at_ts Bool)",
         "(declare-const stateless_v2_accept Bool)",
         "(declare-const vault_accept Bool)",
+        "(declare-const clawback_occurred Bool)",
+        "(declare-const revoked_before_delay Bool)",
     ])
     query(
         "stateless_post_revocation_bypass",
@@ -200,12 +213,13 @@ def smt_script() -> str:
     query(
         "vault_clawback_prevents_revoked_settlement",
         [
+            "(>= t_trig 0)",
             "(>= delta 1)",
             "(<= (+ t_trig delta) t_s)",
-            "(=> revoked_at_ts (< t_claw (+ t_trig delta)))",
-            "(=> vault_accept (not (< t_claw (+ t_trig delta))))",
+            "(=> (and vault_accept clawback_occurred) (not (<= t_claw t_s)))",
+            "(=> revoked_before_delay (and clawback_occurred (< t_claw (+ t_trig delta))))",
             "vault_accept",
-            "revoked_at_ts",
+            "revoked_before_delay",
         ],
     )
 
@@ -226,6 +240,152 @@ def smt_script() -> str:
             "(= (+ Y_t Z_t e_t) (+ Y0 G_t))",
             "(> Z_t 0)",
             "(not authorized)",
+        ],
+    )
+
+    # 14-15: Vault clawback non-vacuity and late-revocation boundary (Phase 17B F5)
+    query(
+        "vault_clawback_hypotheses_satisfiable",
+        [
+            "(>= t_trig 0)",
+            "(>= delta 1)",
+            "(<= (+ t_trig delta) t_s)",
+            "(=> (and vault_accept clawback_occurred) (not (<= t_claw t_s)))",
+            "(=> revoked_before_delay (and clawback_occurred (< t_claw (+ t_trig delta))))",
+            "vault_accept",
+            "(not revoked_before_delay)",
+        ],
+    )
+    query(
+        "vault_late_revocation_sat",
+        [
+            "(>= t_trig 0)",
+            "(>= delta 1)",
+            "(<= (+ t_trig delta) t_s)",
+            "(>= t_r (+ t_trig delta))",
+            "(<= t_r t_s)",
+            "vault_accept",
+            "revoked_at_ts",
+        ],
+    )
+
+    # 16-17: Multi-input primary-only bypass vs all-input verification (Phase 17B F1)
+    lines.extend([
+        "(declare-const in0_valid Bool)",
+        "(declare-const in1_valid Bool)",
+        "(declare-const primary_only_accept Bool)",
+        "(declare-const all_inputs_accept Bool)",
+    ])
+    query(
+        "multi_input_primary_only_bypass",
+        [
+            "(= primary_only_accept in0_valid)",
+            "in0_valid",
+            "(not in1_valid)",
+            "primary_only_accept",
+            "(not (and in0_valid in1_valid))",
+        ],
+    )
+    query(
+        "multi_input_all_checked_blocks",
+        [
+            "(= all_inputs_accept (and in0_valid in1_valid))",
+            "(not in1_valid)",
+            "all_inputs_accept",
+        ],
+    )
+
+    # 18-19: Unauthenticated tx watermark bypass vs signed-intent watermark (Phase 17B F2)
+    lines.extend([
+        "(declare-const chain_wm Int)",
+        "(declare-const signed_wm Int)",
+        "(declare-const unauth_wm Int)",
+        "(declare-const unauth_wm_accept Bool)",
+        "(declare-const auth_wm_accept Bool)",
+    ])
+    query(
+        "unauthenticated_watermark_bypass",
+        [
+            "(<= signed_wm chain_wm)",
+            "(> unauth_wm chain_wm)",
+            "(= unauth_wm_accept (> unauth_wm chain_wm))",
+            "unauth_wm_accept",
+        ],
+    )
+    query(
+        "authenticated_watermark_blocks",
+        [
+            "(<= signed_wm chain_wm)",
+            "(= auth_wm_accept (> signed_wm chain_wm))",
+            "auth_wm_accept",
+        ],
+    )
+
+    # 20-21: Caller-controlled trigger height vs chain-stateful trigger (Phase 17B F3)
+    lines.extend([
+        "(declare-const chain_triggered Bool)",
+        "(declare-const chain_t_trig Int)",
+        "(declare-const caller_t_trig Int)",
+        "(declare-const caller_trigger_accept Bool)",
+        "(declare-const stateful_trigger_accept Bool)",
+    ])
+    query(
+        "caller_trigger_bypass",
+        [
+            "(not chain_triggered)",
+            "(<= (+ caller_t_trig delta) t_s)",
+            "(>= delta 1)",
+            "(= caller_trigger_accept (<= (+ caller_t_trig delta) t_s))",
+            "caller_trigger_accept",
+        ],
+    )
+    query(
+        "stateful_trigger_blocks",
+        [
+            "(not chain_triggered)",
+            "(= stateful_trigger_accept (and chain_triggered (<= (+ chain_t_trig delta) t_s)))",
+            "stateful_trigger_accept",
+        ],
+    )
+
+    # 22-23: Unconstrained recovery destination vs pinned recovery script (Phase 17B F9)
+    lines.extend([
+        "(declare-const tx_dest Int)",
+        "(declare-const pinned_dest Int)",
+        "(declare-const open_recovery_accept Bool)",
+        "(declare-const pinned_recovery_accept Bool)",
+    ])
+    query(
+        "unconstrained_recovery_dest_bypass",
+        [
+            "open_recovery_accept",
+            "(not (= tx_dest pinned_dest))",
+        ],
+    )
+    query(
+        "pinned_recovery_dest_blocks",
+        [
+            "(=> pinned_recovery_accept (= tx_dest pinned_dest))",
+            "(not (= tx_dest pinned_dest))",
+            "pinned_recovery_accept",
+        ],
+    )
+
+    # 24: Strand slot/epoch desynchronization without common intent binding (Phase 17B F6)
+    lines.extend([
+        "(declare-const slotA Int)",
+        "(declare-const slotB Int)",
+        "(declare-const verifyA_ok Bool)",
+        "(declare-const verifyB_ok Bool)",
+    ])
+    query(
+        "strand_desync_without_alignment",
+        [
+            "verifyA_ok",
+            "verifyB_ok",
+            "(= slotA 0)",
+            "(= slotB 1)",
+            "(not (= slotA slotB))",
         ],
     )
 

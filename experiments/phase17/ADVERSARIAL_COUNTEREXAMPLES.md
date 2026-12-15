@@ -1,7 +1,7 @@
 # Phase 17 — Adversarial Counterexamples and Exhaustive Falsification Boundaries
 
 **Author:** Don Michael Feeney Jr. · Member of Information Physics Institute  
-**Machine-Readable Evidence:** [COUNTEREXAMPLES.json](COUNTEREXAMPLES.json) · [EXHAUSTIVE_ENUMERATION.json](EXHAUSTIVE_ENUMERATION.json) · [REGTEST_RESULTS.json](REGTEST_RESULTS.json)
+**Machine-Readable Evidence:** [COUNTEREXAMPLES.json](COUNTEREXAMPLES.json) · [EXHAUSTIVE_ENUMERATION.json](EXHAUSTIVE_ENUMERATION.json) · [REGTEST_RESULTS.json](REGTEST_RESULTS.json) · [PHASE17B_CORRECTIVE_AUDIT.md](PHASE17B_CORRECTIVE_AUDIT.md)
 
 ---
 
@@ -22,7 +22,23 @@ Every material counterexample discovered during Phase 17 is preserved below with
 | `CE-09_REORG_SIBLING_SUM_OVERSTATEMENT` | Ledger balances remain valid across reorgs without LCA rewind. | Sibling exit sum gives `Z_sats = 199,970,000 > rhs = 100,000,000` (`conserved=False`). | `S10`, Lean `reorg_sibling_sum_overstatement` |
 | `CE-10_CROSS_EPOCH_ACCUMULATION` | Threshold $q$ resists accumulation across rotating epochs. | Capturing `2` shares in epoch 1 and `1` in epoch 2 reaches `q=3` without epoch separation. | `S13`, Lean `cross_epoch_accumulation_split_horizon`, SMT `cross_epoch_accumulation_unseparated` |
 | `CE-11_PARTIAL_SIGHASH_INTENT_SUBSTITUTION` | Partial tx commitments / `ANYONECANPAY` bind settlement. | Appending `49,980,000` sats attacker output passes `SIGHASH_ANYONECANPAY` in Arch B. | `S06`, Lean `canonical_intent_ambiguity_refutation` |
-| `CE-12_P2TR_NUMS_KEYPATH_Q_BYPASS` | Taproot script-tree conditions survive $Q$ via NUMS internal key. | Shor recovers `dlog(P)` for internal key $P$, computing tweaked key $Q_{\text{tap}}$ and spending via key-path, bypassing `<hashA>` leaf. | `S15`, Regtest `R2` (`bcrt1plwvqa9...`) |
+| `CE-12_P2TR_NUMS_KEYPATH_Q_BYPASS` | Taproot script-tree conditions survive $Q$ via NUMS internal key. | Shor recovers `dlog(P)` for internal key $P$, computing tweaked key $Q_{\text{tap}}$ and spending via key-path, bypassing `<hashA>` leaf. | `S15`, Regtest `R2` |
+
+---
+
+## 1B. Preserved Phase 17B Audit Counterexamples & Verified Fixes (`CE-B01` through `CE-B10`)
+
+Every defect confirmed during the Phase 17B audit was reproduced against baseline `e95aa69` prior to remediation, verified rejected by the corrected artifacts, and archived in [COUNTEREXAMPLES.json](COUNTEREXAMPLES.json) (`S16`–`S20`, [PHASE17B_CORRECTIVE_AUDIT.md](PHASE17B_CORRECTIVE_AUDIT.md)):
+
+- **`CE-B01` (Multi-input primary-only bypass):** Unverified 2nd input accepted in Phase 17A -> rejected (`missing_per_input_witnesses` / `input_1:...`, `S16`, Z3 `multi_input_*`, Regtest `R5`).
+- **`CE-B02` (Unauthenticated wrapper watermark):** Stale signed intent paired with spoofed `claimed_watermark=(999,1)` -> rejected (`rejected_c2_watermark_mismatch`, `S17`, Z3 `authenticated_watermark_blocks`).
+- **`CE-B03` (Caller `trigger_block` bypass):** Untriggered vault finalized with caller `trigger_block=0` -> rejected (`rejected_c2_vault_not_triggered`, `S18`, Z3 `stateful_trigger_blocks`).
+- **`CE-B04` (WOTS key reuse):** Repeated distinct signings on same `WotsKeypair` + two-signature / multi-sig forgery without `secret_seed` -> blocked via `ManagedWotsSigner`, `MerkleWotsTree`, and `consumed_ots_leaves` (`S19`).
+- **`CE-B05` / `CE-B06` (Lean vacuity & circular provenance):** Unconditional `noClawbackBefore` derived `False`; combined `pqUnforgeable` skipped per-strand/slot proof -> fixed with non-vacuity and desync Lean theorems (`Phase17Proofs.lean`).
+- **`CE-B07` (Omitted classical hybrid check):** Empty `classical_sigs` accepted in `C1`/`C2` -> rejected (`invalid_classical_hybrid_sig`, `S20`).
+- **`CE-B08` (Missing `tx_version` / `nSequence` / prevout binding):** Fixed via structural injective `encode_*_bytes()` + SHA-256 (`S20`, unit regression).
+- **`CE-B09` (Unconstrained recovery dest, single-lane `bump_epoch=True`, missing `G_sats`, reorgs):** Pinned `recovery_dest` (`S17`), full committee epoch rotation (`S07`), external inflows in `G_sats` excluding spent overlap (`S20`/`S10`), and chain `reorg_to` (`S18`).
+- **`CE-B10` (Documentation overstatement):** Audited and bounded explicitly across Phase 17 manuscripts (`PHASE17B_CORRECTIVE_AUDIT.md`).
 
 ---
 

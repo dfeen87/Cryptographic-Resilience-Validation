@@ -519,12 +519,66 @@ def run_regtest_experiments(bitcoind_path: Path) -> Dict[str, Any]:
         }
         assert (not r4_early_ok) and r4_claw_ok and r4_reorg_replay_ok and r4_reorg_utxo is not None and r4_claw_after_reorg is None
 
+        # ------------------------------------------------------------------
+        # R5: Multi-Input Consensus Enforcement Across Inputs[0:] (Finding 1 Contrast)
+        # ------------------------------------------------------------------
+        m0_priv = 0x7777777777777777777777777777777777777777777777777777777777777777
+        m1_priv = 0x8888888888888888888888888888888888888888888888888888888888888888
+        pk_m0 = compressed_pubkey_from_priv(m0_priv)
+        pk_m1 = compressed_pubkey_from_priv(m1_priv)
+        # Input 0: immediately spendable P2WSH (<pk_m0> OP_CHECKSIG)
+        wscript_r5_0 = b"\x21" + pk_m0 + b"\xac"
+        # Input 1: BIP-68 6-block CSV P2WSH (<6> OP_CSV OP_DROP <pk_m1> OP_CHECKSIG)
+        wscript_r5_1 = b"\x56\xb2\x75\x21" + pk_m1 + b"\xac"
+        addr_r5_0 = encode_segwit_address("bcrt", 0, sha256(wscript_r5_0))
+        addr_r5_1 = encode_segwit_address("bcrt", 0, sha256(wscript_r5_1))
+        txid_f5_0 = call("sendtoaddress", [addr_r5_0, "1.00000000"], wallet="p17")
+        txid_f5_1 = call("sendtoaddress", [addr_r5_1, "2.00000000"], wallet="p17")
+        call("generatetoaddress", [1, mine])
+        dec_f5_0 = call("decoderawtransaction", [call("gettransaction", [txid_f5_0, False, True], wallet="p17")["hex"]])
+        dec_f5_1 = call("decoderawtransaction", [call("gettransaction", [txid_f5_1, False, True], wallet="p17")["hex"]])
+        vout_f5_0 = next(o["n"] for o in dec_f5_0["vout"] if o["scriptPubKey"].get("address") == addr_r5_0)
+        vout_f5_1 = next(o["n"] for o in dec_f5_1["vout"] if o["scriptPubKey"].get("address") == addr_r5_1)
+
+        inputs_r5 = [
+            (bytes.fromhex(txid_f5_0)[::-1], vout_f5_0, 0xFFFFFFFD),
+            (bytes.fromhex(txid_f5_1)[::-1], vout_f5_1, 6),
+        ]
+        out_r5 = [(299_990_000, honest_spk)]
+        sh_r5_0 = _bip143_sighash(2, inputs_r5, 0, wscript_r5_0, 100_000_000, out_r5)
+        sh_r5_1 = _bip143_sighash(2, inputs_r5, 1, wscript_r5_1, 200_000_000, out_r5)
+        sig_r5_0 = ecdsa_sign_der(sh_r5_0, m0_priv) + b"\x01"
+        sig_r5_1 = ecdsa_sign_der(sh_r5_1, m1_priv) + b"\x01"
+        tx_r5 = _serialize_witness_tx(2, inputs_r5, out_r5, [[sig_r5_0, wscript_r5_0], [sig_r5_1, wscript_r5_1]])
+        txid_r5 = call("decoderawtransaction", [tx_r5.hex()])["txid"]
+
+        # At depth 1: Input 0 is valid/mature, but Input 1 (CSV=6) is immature -> block MUST REJECT!
+        r5_early_ok, r5_early_err = _try_generate_block(call, mine, tx_r5.hex())
+        assert not r5_early_ok
+
+        # Mine 5 empty blocks to reach depth 6 -> Input 1 matures -> block MUST ACCEPT!
+        for _ in range(5):
+            call("generateblock", [mine, []])
+        r5_mature_ok, r5_mature_block = _try_generate_block(call, mine, tx_r5.hex())
+        r5_utxo = call("gettxout", [txid_r5, 0, False])
+        r5_res = {
+            "experiment": "R5_multi_input_all_inputs_consensus",
+            "input0_mature_valid_early": True,
+            "input1_csv_delay": 6,
+            "multi_input_early_rejected": not r5_early_ok,
+            "early_rejection_error": r5_early_err,
+            "multi_input_mature_accepted": r5_mature_ok,
+            "mature_confirmed": r5_utxo is not None and r5_utxo["confirmations"] == 1,
+            "blockhash": r5_mature_block if r5_mature_ok else None,
+        }
+        assert (not r5_early_ok) and r5_mature_ok and r5_utxo is not None
+
         return {
             "bitcoind_version": info["version"],
             "subversion": info["subversion"],
             "chain": "regtest",
             "networkactive": info["networkactive"],
-            "experiments": [r1_res, r2_res, r3_res, r4_res],
+            "experiments": [r1_res, r2_res, r3_res, r4_res, r5_res],
         }
 
 

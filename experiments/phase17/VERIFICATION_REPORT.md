@@ -22,22 +22,22 @@
 
 1. **Lean 4.19.0 Kernel Proof Audit (`verification/phase17/audit.py`):**
    - Compiled [Phase17Proofs.lean](../../verification/phase17/Phase17Proofs.lean) with `-DwarningAsError=true` and `import Std` only.
-   - **Result:** `27` named theorem declarations compiled and audited cleanly; zero `sorry`/`axiom`/`admit`/`native_decide`; transitive axioms strictly within `{propext, Classical.choice, Quot.sound}`.
+   - **Result:** `31` named theorem declarations compiled and audited cleanly; zero `sorry`/`axiom`/`admit`/`native_decide`; transitive axioms strictly within `{propext, Classical.choice, Quot.sound}`. Includes Phase 17B non-circular initiation correspondence, slot alignment, and non-vacuous vault clawback proofs ([PHASE17B_CORRECTIVE_AUDIT.md](PHASE17B_CORRECTIVE_AUDIT.md)).
 2. **Z3 4.16.0 SMT-LIB2 Verification (`verification/phase17/smt.py`):**
    - Verified [obligations.smt2](../../verification/phase17/obligations.smt2) (`QF_LIA`, byte-identical to generator `smt_script()`).
-   - **Result:** `13` ordered `sat`/`unsat` verdicts matched expected values with exit code `0` and empty stderr.
+   - **Result:** `24` ordered `sat`/`unsat` verdicts matched expected values with exit code `0` and empty stderr (13 baseline + 11 Phase 17B corrective/non-vacuity obligations).
 3. **Deterministic Dual-Seed Simulation & Exhaustive Enumeration (`experiments/phase17/run_phase17.py`):**
-   - Executed under `PYTHONHASHSEED=1` and `PYTHONHASHSEED=2` and verified exact byte identity via `diff -qr`.
+   - Executed under `PYTHONHASHSEED=1` and `PYTHONHASHSEED=2` and verified exact byte identity via `diff -u`.
    - **Result:** Identical SHA-256 digests across seeds for [RESULTS.json](RESULTS.json), [EXHAUSTIVE_ENUMERATION.json](EXHAUSTIVE_ENUMERATION.json), [COUNTEREXAMPLES.json](COUNTEREXAMPLES.json), and [CLAIM_MANIFEST.json](CLAIM_MANIFEST.json).
-   - **Coverage:** 15 comparative adversarial scenarios across Architectures A, B, C1, C2; `512` bounded root-closure topologies; `4,355` quorum parameter tuples ($n \le 10$); `2,401` bounded 4-step traces per architecture variant (`6` variants).
+   - **Coverage:** `20` comparative/corrective scenarios (`S01`–`S15` core + `S16`–`S20` Phase 17B regressions across Architectures A, B, C1, C2); `512` bounded root-closure topologies; `4,355` quorum parameter tuples ($n \le 10$); `2,401` bounded 4-step traces per architecture variant (`6` variants).
 4. **Automated Unit & Tool-Mutation Tests (`experiments/phase17/test_phase17.py`):**
-   - Executed with `PHASE17_REQUIRE_TOOLS=1 python3 -O -m unittest discover -s experiments/phase17 -p 'test_*.py' -v`.
-   - **Result:** `7` test methods passed (`OK`), including negative mutation tests rejecting injected Lean `sorry`, tampered SMT files, and manifest mismatches.
+   - Executed with `PHASE17_REQUIRE_TOOLS=1 python3 -m unittest experiments.phase17.test_phase17 -v`.
+   - **Result:** `9` test methods passed (`OK`), covering WOTS lifecycle reuse prevention (`ManagedWotsSigner` / `MerkleWotsTree` + `k=2` scaled & `k=24` full 67-chain forgery without `secret_seed`), canonical field binding, all 20 scenarios, and negative mutation tests rejecting injected Lean `sorry`, tampered SMT files, and manifest mismatches.
 5. **Isolated Bitcoin Core `v30.2.0` Regtest Consensus Experiments (`experiments/phase17/regtest_experiments.py`):**
    - Executed against temporary local disconnected Regtest node (`-networkactive=0 -listen=0 -dnsseed=0`).
-   - **Result:** All `4` block-level consensus experiments (`R1`–`R4`) passed and were archived in [REGTEST_RESULTS.json](REGTEST_RESULTS.json).
+   - **Result:** All `5` block-level consensus experiments (`R1`–`R5`, adding `R5_multi_input_all_inputs_consensus`) passed and were archived in [REGTEST_RESULTS.json](REGTEST_RESULTS.json).
 6. **Repository Integrity Index Check (`experiments.phase7f_package verify`):**
-   - **Result:** `Verified consolidated index 151 evidence entries 11 catalogue entries 294`. Historical Phase 7F–16B artifacts and `v1.6.0` companion files remain unmodified.
+   - Reconciled only `README.md` and `CITATION.cff` entries plus enclosing index digest for `v1.7.0` metadata; all prior frozen releases and historical artifacts remain unmodified.
 
 ---
 

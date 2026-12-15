@@ -1,7 +1,7 @@
 # Phase 17 — Mathematical Proofs, Qualifications, and Machine-Verified Scope
 
 **Author:** Don Michael Feeney Jr. · Member of Information Physics Institute  
-**Formal Artifacts:** [Phase17Proofs.lean](../../verification/phase17/Phase17Proofs.lean) (27 Lean 4.19.0 declarations) · [obligations.smt2](../../verification/phase17/obligations.smt2) (13 Z3 4.16.0 checks)  
+**Formal Artifacts:** [Phase17Proofs.lean](../../verification/phase17/Phase17Proofs.lean) (31 Lean 4.19.0 declarations) · [obligations.smt2](../../verification/phase17/obligations.smt2) (24 Z3 4.16.0 checks) · [PHASE17B_CORRECTIVE_AUDIT.md](PHASE17B_CORRECTIVE_AUDIT.md)  
 
 ---
 
@@ -14,23 +14,24 @@ Let $\mathcal R$ be a finite universe of dependency roots equipped with a transi
 - A mobile acquisition schedule $(X_s)_{s \ge 0}$ with $|X_s| \le c_s$ and peak active window compromise $P$;
 - Institutional state trajectory $s_{\text{inst}}(t)$ and blockchain state trajectory $s_{\text{btc}}(t)$.
 
-Define canonical total transaction-intent correspondence $\operatorname{Canon}(T, \kappa)$ mapping a transaction $T$ and context $\kappa = (\text{domain}, \text{network}, \text{policy\_digest}, \text{epoch}, \omega_{\text{ext}}, \nu, \text{branch\_tip})$ deterministically and injectively (`SIGHASH_ALL` over all input outpoints, input amounts, input scripts, sequences, outputs, fee, locktime, and context).
+Define canonical total transaction-intent serialization mapping $(T, \kappa)$ with $\kappa = (\text{domain}, \text{network}, \text{policy\_digest}, \text{tx\_version}, \text{epoch}, \omega_{\text{ext}}, \nu, \text{branch\_tip})$ deterministically via a **structurally injective** length-prefixed encoding `encode_canonical_bytes` (covering all input outpoints, prevout amounts and script types, per-input `nSequence`, outputs, fee, locktime, and context) hashed with SHA-256 (`digest32`), explicitly separating structural serialization injectivity from computational SHA-256 collision resistance and Bitcoin's BIP-143/341 binary sighashes.
 
 ---
 
 ## 2. Correspondence Theorems (§4)
 
-### Theorem 17.1 (Conditional Complementary Initiation-Time Correspondence)
-*Status: Mathematically proven · Formally machine-verified (`Phase17.complementary_initiation_soundness`, Z3 `conjunctive_soundness_blocked`).*
+### Theorem 17.1 (Conditional Complementary Initiation-Time Correspondence — Composition)
+*Status: Mathematically proven · Formally machine-verified (`Phase17.complementary_initiation_soundness`, `Phase17.complementary_initiation_soundness_satisfiable`, `Phase17.strand_desync_without_common_context_refutation`; Z3 `conjunctive_soundness_blocked`, `strand_desync_without_alignment`).*
 
 **Hypotheses:**
-1. *(Unavoidable conjunctive Type 2 enforcement)* For every $h \in \mathcal H_b$, settlement time $t_s$, and governed transaction $T \in \mathcal T_G$, $\operatorname{Accept}_2(T, h, t_s)$ implies existence of valid witnesses $(w_A, w_B)$ verifying against $\operatorname{Canon}(T, \kappa_{h,t_s})$ under domain-separated predicates $\operatorname{Verify}_A$ and $\operatorname{Verify}_B$.
-2. *(PQ unforgeability & context-first signing)* Within budget $b$ and mobile capacity $P$, no history $h \in \mathcal H_b$ produces valid $(w_A, w_B)$ on $x = \operatorname{Canon}(T, \kappa)$ unless there existed an initiation time $t_a \le t_s$ at which $V_1(x, t_a, s_{\text{inst}}(t_a)) = 1$.
+1. *(Unavoidable conjunctive Type 2 enforcement)* For every $h \in \mathcal H_b$, settlement time $t_s$, and governed transaction $T \in \mathcal T_G$, $\operatorname{Accept}_2(T, h, t_s)$ implies existence of valid witnesses $(w_A, w_B)$ verifying against $x = \operatorname{Canon}(T, \kappa_{h,t_s})$ under chain-context-indexed domain-separated predicates $\operatorname{Verify}_A$ and $\operatorname{Verify}_B$.
+2. *(Separate per-strand PQ unforgeability)* Each verifying witness separately implies an honest issuance event (`issuedA` at some $t_a \le t_s$ and `issuedB` at some $t_b \le t_s$).
+3. *(Honest provenance & independent slot binding)* `issuedA` establishes $L_A \land F_A \land \neg R_A$ and binds $t_a = \operatorname{slot}(x)$; `issuedB` establishes $W_B \land C_{AB} \land F_B \land \neg R_B$ and binds $t_b = \operatorname{slot}(x)$.
 
 **Conclusion:**
 $$\forall h \in \mathcal H_b,\ \forall t_s,\ \forall T \in \mathcal T_G:\quad \operatorname{Accept}_2(T, h, t_s) \implies \exists t_a \le t_s:\ V_1(\operatorname{Canon}(T, \kappa_{h,t_s}), t_a, s_{\text{inst}}(t_a)) = 1.$$
 
-*Proof:* Immediate composition of Hypotheses 1 and 2; any acceptance at $t_s$ yields verified witnesses on the canonical intent, whose unforgeability forces a prior honest Type-1 authorization event at some $t_a \le t_s$. $\square$
+*Proof:* Unavoidable conjunction extracts $(w_A, w_B)$; independent unforgeability yields $t_a$ and $t_b$; independent slot binding gives $t_a = \operatorname{slot}(x) = t_b$; provenance at unified index $t_a$ composes $V_1$. Note that this is a **conditional composition theorem**: dropping `slotBindA`/`slotBindB` allows strand desynchronization (`strand_desync_without_common_context_refutation`), and concrete construction (`complementary_initiation_soundness_satisfiable`) rules out vacuity. $\square$
 
 ### Theorem 17.2 (Classical-Route Bypass Impossibility under $Q$)
 *Status: Mathematically proven · Formally machine-verified (`Phase17.classical_route_bypass_refutes_correspondence`, Z3 `classical_bypass_counterexample`).*
@@ -38,10 +39,10 @@ $$\forall h \in \mathcal H_b,\ \forall t_s,\ \forall T \in \mathcal T_G:\quad \o
 If $V_2$ admits any spending route $\pi \in \operatorname{Routes}_2(u)$ whose capability requirement $\operatorname{Req}(\pi) \subseteq K_0(Q)$ (e.g., P2PK, P2PKH, P2WPKH, or P2TR key-path under Shor recovery of internal key $P$), then $\operatorname{Accept}_2(T, h, t_s) = 1$ holds for unauthenticated transactions $T$ with $\forall t,\ V_1(x_T, t, s) = 0$. $\square$
 
 ### Theorem 17.3 (Stateless Revocation Separation & Vault Clawback Restoration)
-*Status: Mathematically proven · Formally machine-verified (`Phase17.stateless_post_revocation_separation`, `Phase17.vault_clawback_restores_settlement_correspondence`; Z3 `stateless_post_revocation_bypass`, `vault_clawback_prevents_revoked_settlement`).*
+*Status: Mathematically proven · Formally machine-verified (`Phase17.stateless_post_revocation_separation`, `Phase17.vault_clawback_restores_settlement_correspondence`, `Phase17.vault_clawback_hypotheses_satisfiable`, `Phase17.vault_late_revocation_unprotected`; Z3 `stateless_post_revocation_bypass`, `vault_clawback_prevents_revoked_settlement`, `vault_clawback_hypotheses_satisfiable`, `vault_late_revocation_sat`).*
 
 1. **Separation:** Whenever $V_2$ is stateless with respect to institutional revocations $R$, Initiation-Time Correspondence can hold while Settlement-Time Correspondence ($\operatorname{Accept}_2(T,h,t_s) \implies \neg R(x_T, t_s, s_{\text{inst}}(t_s))$) is **false**. Proof by explicit witness: authorize at $t_a = 0$, revoke at $t_r = 1$, settle at $t_s = 1$.
-2. **Delayed Vault Restoration:** Suppose $V_2^{\text{vault}}$ requires an on-chain trigger at $t_{\text{trig}}$, a mandatory consensus delay $t_s \ge t_{\text{trig}} + \Delta$, and no prior sweep of the UTXO before $t_s$. If every revocation occurring prior to $t_{\text{trig}} + \Delta$ causes an unbroken PQ recovery key to execute an on-chain clawback sweep at some $t_{\text{claw}} < t_{\text{trig}} + \Delta$, then $\operatorname{Accept}_2^{\text{vault}}(T, h, t_s)$ implies no pre-delay revocation occurred. Proof: if revoked, $t_{\text{claw}} < t_{\text{trig}} + \Delta \le t_s$, contradicting unspent status at $t_s$. (Note: revocations occurring strictly *after* $t_{\text{trig}} + \Delta$ remain unprotected unless consensus directly checks $R$, as confirmed by `EXHAUSTIVE_ENUMERATION.json`.) $\square$
+2. **Delayed Vault Restoration (Pre-Delay Non-Vacuous):** Let $\operatorname{clawbackAt}(t_c)$ be the event that an on-chain clawback swept the triggered vault at time $t_c$. Suppose $V_2^{\text{vault}}$ requires an on-chain trigger at $t_{\text{trig}}$, a mandatory consensus delay $t_s \ge t_{\text{trig}} + \Delta$, and no clawback at any $t_c \le t_s$. If every revocation strictly prior to $t_{\text{trig}} + \Delta$ causes an unbroken PQ recovery key to execute an on-chain clawback sweep ($\exists t_c,\ \operatorname{clawbackAt}(t_c) \land t_c < t_{\text{trig}} + \Delta$), then `revokedBeforeDelay = false`. Non-vacuity is explicitly witnessed at $t_{\text{trig}} = 10, \Delta = 6, t_s = 16$ (`vault_clawback_hypotheses_satisfiable`). Revocations occurring strictly *at or after* $t_{\text{trig}} + \Delta$ remain unprotected unless consensus directly checks $R$ (`vault_late_revocation_unprotected`), as confirmed by `EXHAUSTIVE_ENUMERATION.json`. $\square$
 
 ---
 
@@ -97,4 +98,4 @@ Strict inequality $\omega_{t+1} > \omega_t$ on external block heights deadlocks 
 
 ## 4. Formal Verification Scope Summary
 
-All 27 theorems in [Phase17Proofs.lean](../../verification/phase17/Phase17Proofs.lean) compiled cleanly under Lean `4.19.0` (`6caaee842e94`, `-DwarningAsError=true`) using only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), and all 13 ordered `QF_LIA` checks in [obligations.smt2](../../verification/phase17/obligations.smt2) matched expected `sat`/`unsat` verdicts under Z3 `4.16.0`. Lean proofs verify the mathematical abstractions and invariants; Python implementation equivalence, physical root independence, and NIST/hash-based PQ hardness assumptions remain external to the Lean kernel.
+All 31 named theorem declarations in [Phase17Proofs.lean](../../verification/phase17/Phase17Proofs.lean) compiled cleanly under Lean `4.19.0` (`6caaee842e94`, `-DwarningAsError=true`) using only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), and all 24 ordered `QF_LIA` checks in [obligations.smt2](../../verification/phase17/obligations.smt2) matched expected `sat`/`unsat` verdicts under Z3 `4.16.0`. Lean proofs separate arithmetic feasibility bounds, conditional composition theorems, and impossibility/counterexample proofs; Python reference verifier equivalence, physical root independence, SHA-256 collision resistance, and hash-based PQ hardness assumptions remain external to the Lean kernel.

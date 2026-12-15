@@ -1,13 +1,17 @@
 # Changelog
 
-## v1.6.0 — Bitcoin Post-Quantum Containment Companion
+## v1.7.0 — Complementary Authorization Architecture and Quantum Containment Boundaries
 
 Release candidate; qualify the final PR and merged commit before publication.
 
-- Add the isolated, zero-runtime-dependency CPython 3.12 companion for BIP-360, SHRINCS and BIP-361, with deterministic finite-world witnesses, unit tests and a separate CI workflow.
-- Reconcile root SDK package, citation, version assertion and current documentation to 1.6.0. Preserve the companion's independent 0.1.0 package and recorded output identity, all 22 schema 1.0.0 contracts, and existing assessment algorithms.
-- Refresh only the affected README/CITATION entries and enclosing digest of the working Phase 7F artifact index. Preserve frozen commits, published tags and historical scientific evidence.
-- Results remain conditional on the declared failure model; no quantum timeline, hardness proof or deployment assurance is asserted. See the [companion README](companions/btc_pq_containment/README.md) and [PR #33](https://github.com/dfeen87/Cryptographic-Resilience-Validation/pull/33).
+- Add the Phase 17 and Phase 17B corrective audit investigation of the CRISPR-inspired Complementary Authorization Architecture ([principal report](experiments/phase17/COMPLEMENTARY_AUTHORIZATION_ARCHITECTURE.md), [corrective audit](experiments/phase17/PHASE17B_CORRECTIVE_AUDIT.md)), with `31` scoped Lean 4.19.0 declarations, `24` ordered Z3 4.16.0 `QF_LIA` checks, `20` controlled comparative and corrective scenarios, exhaustive finite bounds (`512` closure topologies, `4,355` quorum tuples, `2,401` 4-step traces), and `5` isolated Bitcoin Core `v30.2.0` Regtest consensus experiments (`R1`–`R5`).
+- Establish explicit mathematical separation between off-chain Type 1 governance (`B`), stateless conjunctive hybrid+PQ reference enforcement (`C1`), and two-stage delayed vault / consensus-stateful revocation (`C2`), preserving baseline counterexamples `CE-01`–`CE-12` alongside adjudicated baseline defects `CE-B01`–`CE-B10`.
+- Reconcile root SDK package, citation, version assertion, and current documentation to `1.7.0`. Preserve all `22` JSON schema `1.0.0` contracts, existing assessment algorithms, companion `btc_pq_containment` package version `0.1.0`, and all prior frozen releases and historical receipts.
+- Refresh only the affected `README.md`/`CITATION.cff` entries and enclosing index digest of the working Phase 7F artifact index. Experimental reference verifiers (`C1`/`C2`) are research models, not deployed Bitcoin consensus rules. See [PR #35](https://github.com/dfeen87/Cryptographic-Resilience-Validation/pull/35).
+
+## v1.6.0 — Bitcoin Post-Quantum Containment Companion
+
+Release record; see [PR #33](https://github.com/dfeen87/Cryptographic-Resilience-Validation/pull/33) and the [companion README](companions/btc_pq_containment/README.md). Prior releases and frozen artifacts remain unchanged.
 
 ## v1.5.0 — Distributed Quantum-Threat Containment and Mathematical Qualification
 

@@ -123,15 +123,127 @@ def build_counterexamples(
     ]
 
 
+def build_phase17b_corrective_defects(scenarios: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    by_id = {s["scenario_id"]: s["outcomes"] for s in scenarios}
+    return [
+        {
+            "id": "CE-B01_MULTI_INPUT_PRIMARY_ONLY",
+            "finding": "Finding 1: Primary-UTXO-only verification in Type 2 verifier",
+            "adjudication": "CONFIRMED_AND_CORRECTED",
+            "pre_fix_counterexample": "(True, 'accepted_c1_conjunctive_pq') on 2-input tx without input 1 witness",
+            "post_fix_witness": by_id["S16_multi_input_enforcement"],
+            "smt_checks": ["multi_input_primary_only_bypass", "multi_input_all_checked_blocks"],
+        },
+        {
+            "id": "CE-B02_UNAUTHENTICATED_CLAIMED_WATERMARK",
+            "finding": "Finding 2: Unauthenticated tx.claimed_watermark trusted over signed intent watermark",
+            "adjudication": "CONFIRMED_AND_CORRECTED",
+            "pre_fix_counterexample": "(True, 'accepted_c2_stateful_pq') with stale signed intent + spoofed wrapper",
+            "post_fix_witness": by_id["S17_authenticated_stateful_watermark_and_recovery"],
+            "smt_checks": ["unauthenticated_watermark_bypass", "authenticated_watermark_blocks"],
+        },
+        {
+            "id": "CE-B03_CALLER_CONTROLLED_TRIGGER_BLOCK",
+            "finding": "Finding 3: Caller-controlled tx.trigger_block bypassing two-stage vault state",
+            "adjudication": "CONFIRMED_AND_CORRECTED",
+            "pre_fix_counterexample": "(True, 'accepted_c2_vault_finalized') on armed vault with caller trigger_block=0",
+            "post_fix_witness": by_id["S18_stateful_two_stage_vault_lifecycle"],
+            "smt_checks": ["caller_trigger_bypass", "stateful_trigger_blocks"],
+        },
+        {
+            "id": "CE-B04_WOTS_KEY_REUSE_UNENFORCED",
+            "finding": "Finding 4: Unenforced WOTS single-use consumption across multiple digests",
+            "adjudication": "CONFIRMED_AND_CORRECTED",
+            "pre_fix_counterexample": "Same WotsKeypair signed two+ digests (true); forged valid sig without secret_seed",
+            "post_fix_witness": by_id["S19_wots_ots_consumption_and_two_sig_forgery"],
+            "smt_checks": [],
+        },
+        {
+            "id": "CE-B05_VACUOUS_VAULT_CLAWBACK_HYPOTHESES",
+            "finding": "Finding 5: Unconditional noClawbackBefore in vault_clawback_restores_settlement_correspondence",
+            "adjudication": "CONFIRMED_AND_CORRECTED",
+            "pre_fix_counterexample": "noClawbackBefore at t_c=0 derived False whenever t_trig + delta > 0",
+            "post_fix_witness": {
+                "lean": [
+                    "Phase17.vault_clawback_restores_settlement_correspondence",
+                    "Phase17.vault_clawback_hypotheses_satisfiable",
+                    "Phase17.vault_late_revocation_unprotected",
+                ],
+                "smt": ["vault_clawback_hypotheses_satisfiable", "vault_late_revocation_sat"],
+            },
+            "smt_checks": ["vault_clawback_hypotheses_satisfiable", "vault_late_revocation_sat"],
+        },
+        {
+            "id": "CE-B06_CIRCULAR_INITIATION_PROVENANCE",
+            "finding": "Finding 6: Combined pqUnforgeable directly assumed V1Pred without per-strand/slot derivation",
+            "adjudication": "CONFIRMED_AND_CORRECTED",
+            "pre_fix_counterexample": "Combined pqUnforgeable directly yielded V1Pred without proving t_a=t_b alignment",
+            "post_fix_witness": {
+                "lean": [
+                    "Phase17.complementary_initiation_soundness",
+                    "Phase17.complementary_initiation_soundness_satisfiable",
+                    "Phase17.strand_desync_without_common_context_refutation",
+                ],
+                "smt": ["strand_desync_without_alignment"],
+            },
+            "smt_checks": ["strand_desync_without_alignment"],
+        },
+        {
+            "id": "CE-B07_OMITTED_CLASSICAL_HYBRID_CHECK",
+            "finding": "Finding 7: C1/C2 docstring claimed Classical AND PQ while skipping classical Schnorr check",
+            "adjudication": "CONFIRMED_AND_CORRECTED",
+            "pre_fix_counterexample": "(True, 'accepted_c1_conjunctive_pq') with classical_sigs=()",
+            "post_fix_witness": by_id["S20_hybrid_classical_enforced_and_canonical_fields"]["omitted_classical_hybrid"],
+            "smt_checks": [],
+        },
+        {
+            "id": "CE-B08_INCOMPLETE_TX_FIELDS_AND_CR_WORDING",
+            "finding": "Finding 8: tx_body_digest32 omitted tx_version/nSequence/prevouts and docs conflated injection with SHA-256 CR",
+            "adjudication": "CONFIRMED_AND_CORRECTED",
+            "pre_fix_counterexample": "Mutated tx_version accepted when outputs/inputs matched; prose conflated SHA-256 digest with bijection",
+            "post_fix_witness": by_id["S20_hybrid_classical_enforced_and_canonical_fields"]["mutated_tx_version"],
+            "smt_checks": [],
+        },
+        {
+            "id": "CE-B09_RECOVERY_DEST_ROTATION_AND_INFLOW",
+            "finding": "Finding 9: Unconstrained recovery_dest, single-lane epoch bump deadlock, and missing mixed-input G_t",
+            "adjudication": "CONFIRMED_AND_CORRECTED",
+            "pre_fix_counterexample": "(True, 'accepted_c2_vault_recovery') to arbitrary dest; bump_epoch=True left n-1 lanes on old epoch",
+            "post_fix_witness": {
+                "recovery_dest": by_id["S17_authenticated_stateful_watermark_and_recovery"]["unpinned_recovery_dest"],
+                "epoch_rotation_liveness": by_id["S07_stale_authorization_and_replay"]["epoch2_liveness_preserved"],
+                "reorg_vault": by_id["S18_stateful_two_stage_vault_lifecycle"]["orphaned_by_reorg"],
+                "mixed_input_conservation": by_id["S20_hybrid_classical_enforced_and_canonical_fields"]["mixed_input_conservation"],
+            },
+            "smt_checks": ["unconstrained_recovery_dest_bypass", "pinned_recovery_dest_blocks"],
+        },
+        {
+            "id": "CE-B10_DOCUMENTATION_SCOPE_QUALIFICATION",
+            "finding": "Finding 10: Consolidated qualification separating arithmetic lemmas, conditional composition, reference verifier, and Bitcoin consensus",
+            "adjudication": "CONFIRMED_AND_CORRECTED",
+            "pre_fix_counterexample": "Documentation prose omitted non-vacuity caveats, SHA-256 CR assumption, and hybrid classical gap",
+            "post_fix_witness": "PHASE17B_CORRECTIVE_AUDIT.md and updated Phase 17 manuscripts",
+            "smt_checks": [],
+        },
+    ]
+
+
 def build_claim_manifest() -> List[Dict[str, Any]]:
     return [
         {
             "claim_id": "P17-THM-01",
-            "title": "Conditional Complementary Initiation-Time Correspondence",
+            "title": "Conditional Complementary Initiation-Time Correspondence (Per-Strand Provenance + Slot Alignment)",
             "classification": "Formally machine-verified",
-            "lean_declarations": ["Phase17.complementary_initiation_soundness"],
-            "smt_checks": ["conjunctive_soundness_blocked"],
-            "scope": "Unavoidable conjunctive Type 2 enforcement + canonical injective digest + PQ unforgeability within budget b.",
+            "lean_declarations": [
+                "Phase17.complementary_initiation_soundness",
+                "Phase17.complementary_initiation_soundness_satisfiable",
+                "Phase17.strand_desync_without_common_context_refutation",
+            ],
+            "smt_checks": [
+                "conjunctive_soundness_blocked",
+                "strand_desync_without_alignment",
+            ],
+            "scope": "Conditional composition: unavoidable conjunctive Type 2 + separate Strand A/B PQ unforgeability + independent slot/epoch alignment => prior V1(t_a).",
         },
         {
             "claim_id": "P17-THM-02",
@@ -155,17 +267,21 @@ def build_claim_manifest() -> List[Dict[str, Any]]:
         },
         {
             "claim_id": "P17-THM-04",
-            "title": "Stateless Revocation Separation & Delayed Vault Clawback Restoration",
+            "title": "Stateless Revocation Separation & Delayed Vault Clawback Restoration (Non-Vacuous)",
             "classification": "Formally machine-verified",
             "lean_declarations": [
                 "Phase17.stateless_post_revocation_separation",
                 "Phase17.vault_clawback_restores_settlement_correspondence",
+                "Phase17.vault_clawback_hypotheses_satisfiable",
+                "Phase17.vault_late_revocation_unprotected",
             ],
             "smt_checks": [
                 "stateless_post_revocation_bypass",
                 "vault_clawback_prevents_revoked_settlement",
+                "vault_clawback_hypotheses_satisfiable",
+                "vault_late_revocation_sat",
             ],
-            "scope": "Stateless Type 2 cannot enforce post-authorization revocation; CSV delay + responsive PQ clawback restores pre-delay non-revocation.",
+            "scope": "Stateless Type 2 cannot enforce post-authorization revocation; CSV delay + responsive PQ clawback restores pre-delay non-revocation only.",
         },
         {
             "claim_id": "P17-THM-05",
@@ -252,11 +368,33 @@ def build_claim_manifest() -> List[Dict[str, Any]]:
         },
         {
             "claim_id": "P17-EXP-REGTEST",
-            "title": "Bitcoin Core 30.2.0 Consensus Bypass, Taproot Key-Path, Static Hash-Lock & CSV Reorg",
+            "title": "Bitcoin Core 30.2.0 Consensus Bypass, Taproot Key-Path, Static Hash-Lock, CSV Reorg & Multi-Input All-Inputs Verification",
             "classification": "Experimentally demonstrated",
             "lean_declarations": [],
             "smt_checks": [],
-            "scope": "Isolated Regtest node observations with synthetic keys; demonstrates current Bitcoin consensus enforcement boundaries.",
+            "scope": "Isolated Regtest node observations (R1-R5) with synthetic keys; demonstrates current Bitcoin consensus enforcement boundaries.",
+        },
+        {
+            "claim_id": "P17B-CORR",
+            "title": "Phase 17B Reference Verifier & Formal Audit Corrections (All-Input, Authenticated Watermark, Two-Stage Vault, OTS, Hybrid)",
+            "classification": "Formally machine-verified",
+            "lean_declarations": [
+                "Phase17.complementary_initiation_soundness_satisfiable",
+                "Phase17.strand_desync_without_common_context_refutation",
+                "Phase17.vault_clawback_hypotheses_satisfiable",
+                "Phase17.vault_late_revocation_unprotected",
+            ],
+            "smt_checks": [
+                "multi_input_primary_only_bypass",
+                "multi_input_all_checked_blocks",
+                "unauthenticated_watermark_bypass",
+                "authenticated_watermark_blocks",
+                "caller_trigger_bypass",
+                "stateful_trigger_blocks",
+                "unconstrained_recovery_dest_bypass",
+                "pinned_recovery_dest_blocks",
+            ],
+            "scope": "Reference Python verifier (not deployed Bitcoin consensus) + Z3 QF_LIA + Lean 4.19.0 non-vacuity and alignment proofs.",
         },
         {
             "claim_id": "P17-OPEN-OP",
@@ -278,32 +416,37 @@ def run_all(out_dir: Path) -> Dict[str, Any]:
     state_enum = enumerate_bounded_state_histories()
     cohort_check = cross_check_exposure_cohorts()
     counterexamples = build_counterexamples(scenarios, root_enum, quorum_enum, state_enum)
+    p17b_defects = build_phase17b_corrective_defects(scenarios)
     manifest = build_claim_manifest()
 
     results_payload = {
-        "phase": "17",
+        "phase": "17B",
         "disclaimer": (
             "Conditional mathematical, formal, and synthetic experimental results under "
-            "explicit adversarial models; neither quantum-timeline estimate nor production assurance."
+            "explicit adversarial models; neither quantum-timeline estimate nor production assurance. "
+            "Reference C1/C2 verifiers are executable research models, not deployed Bitcoin consensus rules."
         ),
+        "scenario_count": len(scenarios),
         "scenarios": scenarios,
         "cohort_exposure_and_conservation": cohort_check,
     }
     enum_payload = {
-        "phase": "17",
+        "phase": "17B",
         "root_dependency_closures": root_enum,
         "quorum_regimes": quorum_enum,
         "bounded_4step_state_histories": state_enum,
     }
     ce_payload = {
-        "phase": "17",
+        "phase": "17B",
         "count": len(counterexamples),
         "counterexamples": counterexamples,
+        "phase17b_corrective_defects_count": len(p17b_defects),
+        "phase17b_corrective_defects": p17b_defects,
     }
     manifest_payload = {
-        "phase": "17",
-        "lean_declaration_count": 27,
-        "smt_check_count": 13,
+        "phase": "17B",
+        "lean_declaration_count": 31,
+        "smt_check_count": 24,
         "claims": manifest,
     }
 
