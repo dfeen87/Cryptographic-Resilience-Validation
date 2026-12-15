@@ -60,3 +60,7 @@
 
 - **Reserved Manuscript DOI:** [`10.5281/zenodo.25250528`](https://doi.org/10.5281/zenodo.25250528) is reserved by the author for the forthcoming Phase 17/17B research manuscript until publication is confirmed. It does **not** assert publication, is distinct from any subsequent `v1.7.0` software archival DOI, and preserves all prior manuscript identifiers (`10.5281/zenodo.25109083`, `10.5281/zenodo.25114601`, `10.5281/zenodo.25134613`) and software DOI (`10.5281/zenodo.25015276`).
 - **Provenance & Release Integrity:** Evaluated source revisions, GitHub Actions verification workflow IDs, integrity manifests, and preserved release tag targets (`v1.0.0`–`v1.6.0`) are recorded in [PROVENANCE_RECORD.json](PROVENANCE_RECORD.json) and [PROVENANCE_RECORD.md](PROVENANCE_RECORD.md) without embedding any commit's own hash inside itself. Following authorized merge of PR #35 to `main`, release tagging must verify that `v1.7.0` resolves to the exact merged release commit rather than any pre-merge candidate commit.
+
+## Phase 17C clarification
+
+The preceding evidence counts refer to the published v1.7.0 baseline. The v1.7.1 candidate refines static SMT constraints and execution receipts. Assumed implications are specification consistency checks, not independent implementation-security proofs. See [SMT_VERIFICATION_AUDIT.md](SMT_VERIFICATION_AUDIT.md) for classification, new obligations pending hosted verification and [separate abstract transition model](TRANSITION_MODEL_QUALIFICATION.md) and unresolved full transition-system and implementation-refinement work.

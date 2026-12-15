@@ -334,7 +334,7 @@ class MigrationTests(unittest.TestCase):
 
 class WireAndEvidenceTests(unittest.TestCase):
     def test_packaged_schemas_are_detached_and_versioned(self):
-        self.assertEqual(SDK_VERSION, "1.7.0")
+        self.assertEqual(SDK_VERSION, "1.7.1")
         self.assertEqual(SCHEMA_VERSION, "1.0.0")
         for name in ("dependency_inventory", "asset_migration", "adversarial_trajectory", "assessment_result",
                      "bitcoin_core_observation", "cryptographic_evidence", "cryptographic_threat_model",

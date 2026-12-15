@@ -81,3 +81,7 @@ python3 -m experiments.phase7f_package verify
 - **No Production Key Custody or Mainnet Interaction:** All scripts, WOTS-SHA256 keys, and secp256k1 keys are disposable synthetic research artifacts.
 - **Python-to-Lean & Hardware WOTS NV-Counter Refinement:** Lean proofs formalize mathematical abstractions; formal extraction/refinement from Lean to Python or Bitcoin Core C++ remains unverified, and defending WOTS OTS signers against physical storage/VM snapshot rollback requires hardware monotonic NV-counters / HSM enforcement beyond software WAL files.
 - **External Peer Review & Physical Custody Audits:** Independent cryptographer review, physical root isolation audits, and Bitcoin consensus activation studies remain open.
+
+## Phase 17C qualification boundary
+
+The counts and successful executions above refer to the frozen Phase 17B baseline. The v1.7.1 candidate proposes 48 scoped static SMT obligations, 17 separate abstract transition obligations and receipt schema 2; see [SMT_VERIFICATION_AUDIT.md](SMT_VERIFICATION_AUDIT.md). New results require pinned hosted CI; no full dynamic or implementation-refinement proof is asserted. See [transition model scope](TRANSITION_MODEL_QUALIFICATION.md).
