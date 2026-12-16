@@ -1,0 +1,268 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "19A",
+  "classification": "Proposed / Modeled — Separately Implemented Supplementary Campaign",
+  "provenance_note": "Track B is a separately implemented supplementary computational campaign with its own population denominators, H=6/M=10 horizon and claim counts, w in {1..4} weights, and stochastic regimes; it is NOT an exact reproduction of earlier exploratory Gemini experiments.",
+  "scope": "Supplementary Phase 19A computational qualification outside frozen Phase 17C/18 baselines and outside Two-Strand Ledger-Wallet Pairing V4.2 Appendix A Table 19 stdlib checks.",
+  "milp_campaign": {
+    "objective": "maximize_migrated_claim_count",
+    "base_slot_capacity": 5,
+    "horizon": 6,
+    "num_claims": 10,
+    "runs_per_capacity": 100,
+    "nominal_runs_per_capacity": 50,
+    "congested_runs_per_capacity": 50,
+    "total_runs": 600,
+    "nominal_retention_target": 0.6,
+    "weight_range": [1, 4],
+    "release_range": [1, 4],
+    "levels": [
+      {
+        "label": "kappa_5",
+        "kappa": 5,
+        "congestion_kappa": 3,
+        "actual_headroom_ratio": 1.0,
+        "actual_congestion_retention_ratio": 0.6
+      },
+      {
+        "label": "kappa_8",
+        "kappa": 8,
+        "congestion_kappa": 5,
+        "actual_headroom_ratio": 1.6,
+        "actual_congestion_retention_ratio": 0.625
+      },
+      {
+        "label": "kappa_9",
+        "kappa": 9,
+        "congestion_kappa": 5,
+        "actual_headroom_ratio": 1.8,
+        "actual_congestion_retention_ratio": 0.5555555556
+      },
+      {
+        "label": "kappa_10",
+        "kappa": 10,
+        "congestion_kappa": 6,
+        "actual_headroom_ratio": 2.0,
+        "actual_congestion_retention_ratio": 0.6
+      },
+      {
+        "label": "kappa_11",
+        "kappa": 11,
+        "congestion_kappa": 7,
+        "actual_headroom_ratio": 2.2,
+        "actual_congestion_retention_ratio": 0.6363636364
+      },
+      {
+        "label": "kappa_12",
+        "kappa": 12,
+        "congestion_kappa": 7,
+        "actual_headroom_ratio": 2.4,
+        "actual_congestion_retention_ratio": 0.5833333333
+      }
+    ]
+  },
+  "ablation_campaign": {
+    "normative_reference": "Theorem A.4 (Two-Strand Ledger-Wallet Pairing V4.2)",
+    "total_runs": 2200,
+    "runs_per_configuration": 200,
+    "obligations": [
+      "O1_checkpoint_and_initial_ownership",
+      "O2_final_boundary_exclusion",
+      "O3_state_correspondence",
+      "O4_timely_migration_and_intervention",
+      "O5_operational_liveness"
+    ],
+    "separated_failure_modes": [
+      "checkpoint_corrupted",
+      "ownership_ambiguity",
+      "authorization_violation",
+      "state_integrity_violation",
+      "deadline_failure",
+      "intervention_failure",
+      "operational_freeze"
+    ],
+    "configurations": [
+      {
+        "name": "baseline_nominal",
+        "p_checkpoint_corrupt": 0.005,
+        "p_ownership_ambig": 0.015,
+        "p_auth_viol": 0.010,
+        "p_state_drift": 0.015,
+        "p_slot_capacity_shortfall": 0.010,
+        "p_intervention_spike": 0.015,
+        "p_signer_loss": 0.010,
+        "p_escrow_freeze": 0.010
+      },
+      {
+        "name": "checkpoint_and_ownership_stress",
+        "p_checkpoint_corrupt": 0.090,
+        "p_ownership_ambig": 0.120,
+        "p_auth_viol": 0.015,
+        "p_state_drift": 0.020,
+        "p_slot_capacity_shortfall": 0.015,
+        "p_intervention_spike": 0.020,
+        "p_signer_loss": 0.010,
+        "p_escrow_freeze": 0.010
+      },
+      {
+        "name": "final_boundary_auth_stress",
+        "p_checkpoint_corrupt": 0.010,
+        "p_ownership_ambig": 0.015,
+        "p_auth_viol": 0.160,
+        "p_state_drift": 0.025,
+        "p_slot_capacity_shortfall": 0.015,
+        "p_intervention_spike": 0.020,
+        "p_signer_loss": 0.010,
+        "p_escrow_freeze": 0.010
+      },
+      {
+        "name": "state_correspondence_drift",
+        "p_checkpoint_corrupt": 0.010,
+        "p_ownership_ambig": 0.015,
+        "p_auth_viol": 0.020,
+        "p_state_drift": 0.200,
+        "p_slot_capacity_shortfall": 0.015,
+        "p_intervention_spike": 0.020,
+        "p_signer_loss": 0.010,
+        "p_escrow_freeze": 0.010
+      },
+      {
+        "name": "deadline_congestion_stress",
+        "p_checkpoint_corrupt": 0.010,
+        "p_ownership_ambig": 0.015,
+        "p_auth_viol": 0.015,
+        "p_state_drift": 0.020,
+        "p_slot_capacity_shortfall": 0.170,
+        "p_intervention_spike": 0.040,
+        "p_signer_loss": 0.010,
+        "p_escrow_freeze": 0.010
+      },
+      {
+        "name": "intervention_delay_stress",
+        "p_checkpoint_corrupt": 0.010,
+        "p_ownership_ambig": 0.015,
+        "p_auth_viol": 0.015,
+        "p_state_drift": 0.020,
+        "p_slot_capacity_shortfall": 0.025,
+        "p_intervention_spike": 0.210,
+        "p_signer_loss": 0.010,
+        "p_escrow_freeze": 0.015
+      },
+      {
+        "name": "operational_liveness_freeze_stress",
+        "p_checkpoint_corrupt": 0.010,
+        "p_ownership_ambig": 0.015,
+        "p_auth_viol": 0.015,
+        "p_state_drift": 0.020,
+        "p_slot_capacity_shortfall": 0.015,
+        "p_intervention_spike": 0.020,
+        "p_signer_loss": 0.110,
+        "p_escrow_freeze": 0.120
+      },
+      {
+        "name": "coupled_ownership_and_auth",
+        "p_checkpoint_corrupt": 0.060,
+        "p_ownership_ambig": 0.090,
+        "p_auth_viol": 0.110,
+        "p_state_drift": 0.030,
+        "p_slot_capacity_shortfall": 0.020,
+        "p_intervention_spike": 0.025,
+        "p_signer_loss": 0.015,
+        "p_escrow_freeze": 0.015
+      },
+      {
+        "name": "coupled_state_and_migration",
+        "p_checkpoint_corrupt": 0.010,
+        "p_ownership_ambig": 0.020,
+        "p_auth_viol": 0.020,
+        "p_state_drift": 0.150,
+        "p_slot_capacity_shortfall": 0.100,
+        "p_intervention_spike": 0.110,
+        "p_signer_loss": 0.015,
+        "p_escrow_freeze": 0.020
+      },
+      {
+        "name": "adversarial_multi_strand",
+        "p_checkpoint_corrupt": 0.060,
+        "p_ownership_ambig": 0.070,
+        "p_auth_viol": 0.090,
+        "p_state_drift": 0.120,
+        "p_slot_capacity_shortfall": 0.080,
+        "p_intervention_spike": 0.100,
+        "p_signer_loss": 0.070,
+        "p_escrow_freeze": 0.070
+      },
+      {
+        "name": "hardened_headroom",
+        "p_checkpoint_corrupt": 0.002,
+        "p_ownership_ambig": 0.004,
+        "p_auth_viol": 0.004,
+        "p_state_drift": 0.005,
+        "p_slot_capacity_shortfall": 0.004,
+        "p_intervention_spike": 0.005,
+        "p_signer_loss": 0.003,
+        "p_escrow_freeze": 0.003
+      }
+    ]
+  },
+  "stochastic_campaign": {
+    "total_runs": 1500,
+    "clusters_per_regime": 30,
+    "runs_per_cluster": 10,
+    "cvar_alpha": 0.95,
+    "bootstrap_resamples": 10000,
+    "permutation_resamples": 10000,
+    "regimes": [
+      {
+        "name": "baseline",
+        "delta_preempt": 120.0,
+        "base_delay": 34.0,
+        "jitter_max": 24.0,
+        "spike_prob": 0.12,
+        "spike_delay": 72.0,
+        "shared_root_prob": 0.03,
+        "shared_root_loss": 0.5
+      },
+      {
+        "name": "moderate_congestion",
+        "delta_preempt": 120.0,
+        "base_delay": 42.0,
+        "jitter_max": 30.0,
+        "spike_prob": 0.18,
+        "spike_delay": 76.0,
+        "shared_root_prob": 0.05,
+        "shared_root_loss": 0.5
+      },
+      {
+        "name": "severe_congestion",
+        "delta_preempt": 120.0,
+        "base_delay": 52.0,
+        "jitter_max": 36.0,
+        "spike_prob": 0.35,
+        "spike_delay": 84.0,
+        "shared_root_prob": 0.10,
+        "shared_root_loss": 0.6
+      },
+      {
+        "name": "shared_root_tail",
+        "delta_preempt": 120.0,
+        "base_delay": 36.0,
+        "jitter_max": 24.0,
+        "spike_prob": 0.15,
+        "spike_delay": 72.0,
+        "shared_root_prob": 0.12,
+        "shared_root_loss": 0.75
+      },
+      {
+        "name": "hardened_headroom",
+        "delta_preempt": 144.0,
+        "base_delay": 30.0,
+        "jitter_max": 20.0,
+        "spike_prob": 0.06,
+        "spike_delay": 60.0,
+        "shared_root_prob": 0.01,
+        "shared_root_loss": 0.25
+      }
+    ]
+  }
+}

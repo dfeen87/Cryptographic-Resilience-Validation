@@ -1,0 +1,43 @@
+name: Phase 19 legacy-network continuity qualification
+on:
+  push:
+    branches: [main]
+    paths: ['experiments/phase19/**', '.github/workflows/phase19.yml', 'tests/sdk/test_phase19.py']
+  pull_request:
+    paths: ['experiments/phase19/**', '.github/workflows/phase19.yml', 'tests/sdk/test_phase19.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  track-a-stdlib:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify Phase 19 SHA256SUMS manifest
+        run: sha256sum -c experiments/phase19/SHA256SUMS.txt
+      - name: Replay Track A with zero third-party dependencies
+        run: python3 experiments/phase19/replay.py
+
+  track-b-phase19a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify Phase 19 and Phase 19A SHA256SUMS manifests
+        run: |
+          sha256sum -c experiments/phase19/SHA256SUMS.txt
+          sha256sum -c experiments/phase19/phase19a/SHA256SUMS.txt
+      - name: Install isolated pinned Phase 19A dependencies and run full replay.py --with-phase19a
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/phase19a-venv"
+          py="$RUNNER_TEMP/phase19a-venv/bin/python"
+          "$py" -m pip install -r experiments/phase19/phase19a/requirements.txt
+          "$py" experiments/phase19/replay.py --with-phase19a

@@ -1,0 +1,41 @@
+{
+  "phase": "19",
+  "candidate_version": "1.9.0",
+  "normative_manuscript": "Two-Strand Ledger-Wallet Pairing V4.2",
+  "classification": "Proposed / Modeled",
+  "frozen_baselines": {
+    "phase17c": {
+      "version": "1.7.1",
+      "commit": "d339002fced187a5980116421450bad8b8cf4e3b"
+    },
+    "phase18": {
+      "version": "1.8.0",
+      "release_commit": "8b7f4fc9c41287136bc9679c8bfe0b3b0cfeaa12",
+      "candidate_commit": "e24fca5ac72c7be8242d46997a5b847964b3524d",
+      "sha256sums_digest": "a014dbfb502d24bffec140407c656d90c808707b4bb97230dca14b719b58963a"
+    }
+  },
+  "tracks": {
+    "track_a": {
+      "path": "experiments/phase19/phase19_appendix_checks.py",
+      "evidence": "experiments/phase19/phase19_appendix_evidence.json",
+      "manuscript_table": "V4.2 Appendix A Table 19",
+      "dependencies": "Python standard library only (zero third-party runtime dependencies)"
+    },
+    "track_b": {
+      "path": "experiments/phase19/phase19a/",
+      "provenance": "Separately implemented supplementary computational campaign; NOT an exact reproduction of earlier exploratory Gemini experiments",
+      "qualifications": {
+        "theorem_a4_ablation": "Bounded state-based diagnostic model (distinguishing single-snapshot quorum availability from eventual finalization); O1/O3/O5 benign cases are architectural redundancy witnesses, O2 is a non-adversarial execution witness, and O4 is a valid w_max slack non-necessity counterexample",
+        "milp_campaign": "Solver-reported optimality under pinned HiGHS (scipy==1.12.0, mip_rel_gap=0.0), supported by independent schedule feasibility on 600/600 runs and 100/100 fresh DP-vs-HiGHS checks on smaller instances; no formal optimality certificate log for M=10",
+        "stochastic_campaign": "1,500 i.i.d. runs grouped into 30 statistical clusters per regime without a common cluster-level random variable (zero within-cluster correlation)"
+      },
+      "requirements": "experiments/phase19/phase19a/requirements.txt",
+      "evidence": "experiments/phase19/phase19a/evidence_phase19.json",
+      "verifier": "experiments/phase19/phase19a/phase19_diff_verify.py"
+    }
+  },
+  "final_qualification_report": "experiments/phase19/FINAL_QUALIFICATION_REPORT.md",
+  "scope": "Bounded legacy-network continuity qualification; does not establish specification completeness, temporal-liveness verification, Tier E7 Bitcoin Core implementation correspondence, native Layer-1 post-quantum security, or production custody assurance.",
+  "hosted_status": "pending final candidate CI and author approval"
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "19A",
+  "provenance_note": "Registered PRNG registry for the separately implemented Phase 19A supplementary computational campaign (NOT a replay of earlier exploratory Gemini runs).",
+  "rng_backend": "numpy.random.Generator(PCG64(seed))",
+  "seeds": [
+    {
+      "seed": 17081,
+      "purpose": "MILP congestion and headroom sweep (600 runs: 6 capacities x 100 runs)",
+      "per_run_draw_order": [
+        "1: weights = rng.integers(1, 5, size=10)",
+        "2: releases = rng.integers(1, 5, size=10)",
+        "3: deadlines = rng.integers(releases, 7)"
+      ]
+    },
+    {
+      "seed": 19003,
+      "purpose": "Theorem A.4 5-obligation mechanistic ablation suite (2,200 runs: 11 configurations x 200 runs)",
+      "per_run_draw_order": [
+        "1: u = rng.random(10) generating concrete checkpoint, ownership, final-boundary authorization/destination, ledger/wallet digest-epoch-sats, migration window/capacity/delay, and post-migration quorum/freeze execution states"
+      ]
+    },
+    {
+      "seed": 19004,
+      "purpose": "Stochastic cluster simulation (1,500 runs: 5 regimes x 30 clusters x 10 runs)",
+      "per_run_draw_order": [
+        "1: u1 = rng.random() (triangular jitter component 1)",
+        "2: u2 = rng.random() (triangular jitter component 2)",
+        "3: u_spike = rng.random() (congestion/pinning Bernoulli event)",
+        "4: u_shared = rng.random() (shared-root exposure event)"
+      ]
+    },
+    {
+      "seed": 19005,
+      "purpose": "Randomized ownership minimax LP & partial distinguishability robustness suite (100 instances)",
+      "per_run_draw_order": [
+        "1: p_row_1 = rng.dirichlet([2.0, 2.0, 2.0])",
+        "2: p_row_2 = rng.dirichlet([2.0, 2.0, 2.0])",
+        "3: refusal_r = round(float(rng.uniform(0.0, 0.5)), 4)"
+      ]
+    },
+    {
+      "seed": 19006,
+      "purpose": "Randomized w_max slack sufficiency and EDF vs MILP validation (500 instances)",
+      "per_run_draw_order": [
+        "1: H = int(rng.integers(2, 7))",
+        "2: M = int(rng.integers(2, 9))",
+        "3: weights = rng.integers(1, 6, size=M)",
+        "4: deadlines = rng.integers(1, H + 1, size=M)",
+        "5: kappa = rng.integers(0, 13, size=H)"
+      ]
+    },
+    {
+      "seed": 19007,
+      "purpose": "Unrestricted Conjecture C.1 and C.2 counterexample search and verification (200 trials)",
+      "per_run_draw_order": [
+        "1: c1_weights = rng.integers(2, 5, size=4)",
+        "2: c1_deadlines = rng.integers(1, 4, size=4)",
+        "3: c2_v = rng.dirichlet([1.5, 1.5, 1.5])"
+      ]
+    },
+    {
+      "seed": 19008,
+      "purpose": "10,000-permutation two-sample hypothesis test RNG",
+      "per_run_draw_order": [
+        "1: perm = rng.permutation(pooled) across 10,000 resamples per regime-pair test"
+      ]
+    },
+    {
+      "seed": 19009,
+      "purpose": "10,000-resample cluster bootstrap 95% CI RNG",
+      "per_run_draw_order": [
+        "1: idx = rng.integers(0, n_clusters, size=(10000, n_clusters)) per regime"
+      ]
+    }
+  ]
+}
