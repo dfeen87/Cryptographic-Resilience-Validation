@@ -1,0 +1,267 @@
+{
+  "canonical_sha256": "ad228342f4c84657d2102f71b433f58dbd79ddf509d1fdb65ad2c35597ee232b",
+  "checks": {
+    "1_unit_deadline_profiles_exhaustive": {
+      "H": 3,
+      "M": 4,
+      "feasible": 27,
+      "infeasible": 54,
+      "kappa": [
+        1,
+        1,
+        2
+      ],
+      "three_way_agreements": 81,
+      "total_profiles": 81
+    },
+    "2_weighted_interval_cuts_theorem_a9": {
+      "feasible": 188,
+      "infeasible": 312,
+      "instances": 500,
+      "mismatches": 0,
+      "seed": 191216
+    },
+    "3_unit_release_windows": {
+      "feasible": 332,
+      "infeasible": 168,
+      "instances": 500,
+      "seed": 191216,
+      "three_way_mismatches": 0
+    },
+    "4_weight_slack_sufficiency_theorem_a10": {
+      "candidates": 500,
+      "completion_rate_on_premise": 1.0,
+      "edf_asc_violations": 0,
+      "edf_desc_violations": 0,
+      "premise_satisfying_clipped": 164,
+      "premise_satisfying_unclipped": 137,
+      "seed": 191217,
+      "unclipped_violations": 0
+    },
+    "5_indivisibility_edf_and_empty_window": {
+      "CE1_integrality_gap": {
+        "deadlines": [
+          2,
+          2,
+          2
+        ],
+        "divisible_feasible": true,
+        "divisible_weight_routed": "6/6",
+        "indivisible_feasible": false,
+        "indivisible_max_claims": 2,
+        "interval_cuts_pass": true,
+        "kappa": [
+          3,
+          3
+        ],
+        "releases": [
+          1,
+          1,
+          1
+        ],
+        "total_claims": 3,
+        "weights": [
+          2,
+          2,
+          2
+        ]
+      },
+      "CE2_simultaneous_edf_failure": {
+        "deadlines": [
+          3,
+          2,
+          2,
+          3,
+          2,
+          2
+        ],
+        "edf_asc_completed": 5,
+        "edf_desc_completed": 5,
+        "exhaustive_feasible_count": 2,
+        "exhaustive_feasible_schedules": [
+          [
+            3,
+            1,
+            2,
+            1,
+            2,
+            2
+          ],
+          [
+            3,
+            2,
+            2,
+            1,
+            1,
+            2
+          ]
+        ],
+        "kappa": [
+          7,
+          7,
+          7
+        ],
+        "releases": [
+          2,
+          1,
+          2,
+          1,
+          1,
+          2
+        ],
+        "total_claims": 6,
+        "weights": [
+          4,
+          2,
+          2,
+          4,
+          2,
+          2
+        ]
+      },
+      "empty_effective_window": {
+        "Delta_i": 2,
+        "c_fin_i": 1,
+        "d_mig_i": 1,
+        "r_i": 2,
+        "rejected_as_infeasible": true,
+        "window_valid": false
+      }
+    },
+    "6_exact_rational_witnesses": {
+      "prop_a11_static_vs_scenario_wise": {
+        "coordinatewise_min": [
+          0,
+          0
+        ],
+        "coordinatewise_min_feasible": false,
+        "scenario_feasible": [
+          true,
+          true
+        ],
+        "scenarios": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "window": [
+          1,
+          2
+        ]
+      },
+      "prop_a8_partial_distinguishability": {
+        "P1": [
+          "4/5",
+          "1/5"
+        ],
+        "P2": [
+          "2/5",
+          "3/5"
+        ],
+        "TV": "2/5",
+        "TV_bound": "7/10",
+        "dual_prior": [
+          "1/3",
+          "2/3"
+        ],
+        "dual_value": "2/3",
+        "exact_minimax": "2/3",
+        "primal_z": [
+          [
+            "5/6",
+            "0"
+          ],
+          [
+            "1/6",
+            "1"
+          ]
+        ],
+        "r": "0"
+      },
+      "section_a10_exact_rationals": {
+        "shared_root_cvar": {
+          "beta": "19/20",
+          "p": "3/100",
+          "s": "1/2",
+          "value": "3/10"
+        },
+        "triangular_jitter_mixture": {
+          "formula": "0.8*(25/720) + 0.2*(0.45)",
+          "value": "53/450"
+        }
+      },
+      "theorem_a5_counterexamples": {
+        "case1_uniform_pair": {
+          "C_val_wc": "1/2",
+          "positive": true,
+          "v_bar": [
+            "1/2",
+            "1/2"
+          ]
+        },
+        "case2_gateway_flaw": {
+          "C_val_wc": "3/10",
+          "U_pers": [
+            0
+          ],
+          "equals_one_minus_p_val": true,
+          "p_val": "7/10",
+          "v_bar": [
+            "7/10",
+            "3/10"
+          ]
+        }
+      },
+      "theorem_a7_triangle_overlap": {
+        "V_star_formula": "2/3*(1-r)",
+        "deterministic_max": "0",
+        "nu_star": "3/2",
+        "r_samples": {
+          "0": {
+            "V_star": "2/3",
+            "wrongful_recovery_W": [
+              "1/3",
+              "1/3",
+              "1/3"
+            ]
+          },
+          "1": {
+            "V_star": "0",
+            "wrongful_recovery_W": [
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          "1/2": {
+            "V_star": "1/3",
+            "wrongful_recovery_W": [
+              "1/6",
+              "1/6",
+              "1/6"
+            ]
+          },
+          "1/4": {
+            "V_star": "1/2",
+            "wrongful_recovery_W": [
+              "1/4",
+              "1/4",
+              "1/4"
+            ]
+          }
+        },
+        "tau_star": "3/2"
+      }
+    }
+  },
+  "classification": "Proposed / Modeled",
+  "phase": "19",
+  "schema_version": "1.0.0",
+  "scope": "Zero-dependency Python stdlib checks for Appendix A Table 19; does not establish Tier E7 Bitcoin Core correspondence or production assurance.",
+  "track": "Track A \u2014 Zero-Dependency Appendix A Bounded Checks"
+}
