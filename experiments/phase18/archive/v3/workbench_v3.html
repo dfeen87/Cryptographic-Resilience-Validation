@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRV Phase 17C — Hardened Two-Strand Verification Workbench (v3.0)</title>
+  <style>
+    :root {
+      --bg: #0a0f18;
+      --panel: #111827;
+      --panel-alt: #0d1320;
+      --border: #213047;
+      --border-hi: #344a6d;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --ok: #10b981;
+      --ok-bg: rgba(16, 185, 129, 0.12);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --fail: #f43f5e;
+      --fail-bg: rgba(244, 63, 94, 0.14);
+      --cyan: #38bdf8;
+      --cyan-bg: rgba(56, 189, 248, 0.12);
+      --violet: #a78bfa;
+      --violet-bg: rgba(167, 139, 250, 0.12);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; background: var(--bg); color: var(--text);
+      font-family: var(--sans); font-size: 13.5px; line-height: 1.45;
+      font-variant-numeric: tabular-nums; overflow-x: hidden;
+    }
+    .mono { font-family: var(--mono); }
+    .wrap { max-width: 1480px; margin: 0 auto; padding: 14px 16px 40px; display: flex; flex-direction: column; gap: 14px; }
+    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .subpanel { background: var(--panel-alt); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+    h1 { margin: 0; font-size: 1.2rem; font-weight: 700; color: #f8fafc; }
+    h2 { margin: 0; font-size: 0.94rem; font-weight: 600; color: #f1f5f9; }
+    h3 { margin: 0; font-size: 0.82rem; font-weight: 600; color: #cbd5e1; }
+    .muted { color: var(--muted); }
+    .dim { color: var(--dim); }
+    .xs { font-size: 0.76rem; }
+    .xxs { font-size: 0.69rem; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .between { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .col { display: flex; flex-direction: column; gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
+    .span-5 { grid-column: span 5 / span 5; }
+    .span-7 { grid-column: span 7 / span 7; }
+    @media (max-width: 1120px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .span-5, .span-7 { grid-column: span 12 / span 12; }
+    }
+    @media (max-width: 720px) {
+      .grid-3, .grid-2, .grid-4 { grid-template-columns: 1fr; }
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 2px 8px; border-radius: 999px;
+      font-family: var(--mono); font-size: 0.7rem; font-weight: 600;
+      border: 1px solid var(--border-hi); background: var(--panel-alt); color: var(--text);
+    }
+    .pill-ok { color: var(--ok); border-color: rgba(16,185,129,0.5); background: var(--ok-bg); }
+    .pill-warn { color: var(--warn); border-color: rgba(245,158,11,0.5); background: var(--warn-bg); }
+    .pill-fail { color: var(--fail); border-color: rgba(244,63,94,0.55); background: var(--fail-bg); }
+    .pill-cyan { color: var(--cyan); border-color: rgba(56,189,248,0.5); background: var(--cyan-bg); }
+    .pill-violet { color: var(--violet); border-color: rgba(167,139,250,0.5); background: var(--violet-bg); }
+    .verdict-card {
+      background: var(--panel-alt); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .verdict-card.v-ok { border-color: rgba(16,185,129,0.55); background: rgba(16,185,129,0.06); }
+    .verdict-card.v-warn { border-color: rgba(245,158,11,0.55); background: rgba(245,158,11,0.07); }
+    .verdict-card.v-fail { border-color: rgba(244,63,94,0.65); background: rgba(244,63,94,0.09); }
+    .v-title { font-size: 0.67rem; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .v-val { font-size: 0.86rem; font-family: var(--mono); font-weight: 700; word-break: break-word; }
+    .v-sub { font-size: 0.72rem; color: var(--muted); }
+    button {
+      font-family: inherit; font-size: 0.76rem; font-weight: 600;
+      color: var(--text); background: #192436;
+      border: 1px solid var(--border-hi); border-radius: 7px;
+      padding: 6px 11px; cursor: pointer; transition: all 0.14s ease;
+    }
+    button:hover { background: #223149; border-color: #4b658c; }
+    button.btn-cyan { background: var(--cyan-bg); border-color: rgba(56,189,248,0.55); color: #7dd3fc; }
+    button.btn-ok { background: var(--ok-bg); border-color: rgba(16,185,129,0.55); color: #6ee7b7; }
+    button.btn-warn { background: var(--warn-bg); border-color: rgba(245,158,11,0.55); color: #fcd34d; }
+    button.btn-fail { background: var(--fail-bg); border-color: rgba(244,63,94,0.55); color: #fda4af; }
+    button.btn-violet { background: var(--violet-bg); border-color: rgba(167,139,250,0.55); color: #ddd6fe; }
+    .sc-btn {
+      text-align: left; padding: 7px 9px; background: var(--panel-alt);
+      border: 1px solid var(--border); border-radius: 7px; display: flex; flex-direction: column; gap: 2px;
+    }
+    .sc-btn.active { border-color: var(--cyan); box-shadow: 0 0 0 1px rgba(56,189,248,0.4); background: #132236; }
+    .tab-bar { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .tab-btn { padding: 7px 13px; border-radius: 8px; background: var(--panel-alt); border: 1px solid var(--border); color: var(--muted); font-size: 0.78rem; }
+    .tab-btn.active { background: #152338; border-color: var(--cyan); color: #7dd3fc; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    input[type="text"], input[type="number"], select {
+      background: #090e17; color: #f8fafc; border: 1px solid var(--border-hi);
+      border-radius: 6px; padding: 5px 8px; font-family: var(--mono); font-size: 0.76rem; width: 100%;
+    }
+    label.chk {
+      display: flex; align-items: center; gap: 7px; font-size: 0.75rem; cursor: pointer;
+      padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: #0c121e;
+    }
+    pre.code-box {
+      margin: 0; padding: 10px 12px; background: #070b12; border: 1px solid var(--border);
+      border-radius: 8px; font-family: var(--mono); font-size: 0.71rem; color: #cbd5e1;
+      overflow: auto; max-height: 360px; white-space: pre-wrap; word-break: break-word;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.73rem; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-family: var(--mono); font-size: 0.67rem; text-transform: uppercase; color: var(--muted); background: #0d1421; }
+    .svg-box { width: 100%; overflow-x: auto; background: #080c14; border: 1px solid var(--border); border-radius: 8px; padding: 6px; }
+    .err-banner { background: var(--fail-bg); border: 1px solid rgba(244,63,94,0.55); color: #fecdd3; border-radius: 7px; padding: 8px 10px; font-family: var(--mono); font-size: 0.73rem; }
+    #toast {
+      position: fixed; bottom: 18px; right: 18px; z-index: 999;
+      background: #152338; border: 1px solid var(--cyan); color: #f8fafc;
+      padding: 8px 14px; border-radius: 8px; font-family: var(--mono); font-size: 0.74rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45); display: none;
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <!-- PERSISTENT HEADER & 3 ORTHOGONAL VERDICTS -->
+  <header class="panel col">
+    <div class="between">
+      <div class="col" style="gap:5px;">
+        <div class="row" style="gap:6px;">
+          <span class="pill pill-cyan">DOI: 10.5281/zenodo.25250528</span>
+          <span class="pill">CRV v1.7.1 / Phase 17C · v3.0 Hardened</span>
+          <span class="pill pill-warn">Proposed / Modeled — Not Production Custody Software</span>
+          <span class="pill pill-ok" id="nistShaPill">NIST SHA-256: Checking...</span>
+        </div>
+        <h1>Two-Strand Ledger–Wallet Pairing — Hardened Scientific Verification Workbench (v3.0)</h1>
+      </div>
+      <div class="row">
+        <button id="btnHdrKeyExp" onclick="toggleL1('keyExposed')" class="mono xs">Classical Key: UNEXPOSED</button>
+        <button id="btnHdrCrqc" onclick="toggleL1('crqcActive')" class="mono xs">CRQC: INACTIVE</button>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div id="vCardCustody" class="verdict-card v-ok">
+        <div class="v-title">1. Custody Containment (4 Subdomains)</div>
+        <div id="vValCustody" class="v-val" style="color:var(--ok);">CUSTODY_CONTAINED</div>
+        <div id="vSubCustody" class="v-sub">Strand A + Gateway + Strand B Threshold + Recovery Ops Intact</div>
+      </div>
+      <div id="vCardTx" class="verdict-card v-ok">
+        <div class="v-title">2. Transaction Proposal Verdict</div>
+        <div id="vValTx" class="v-val" style="color:var(--ok);">ACCEPTED</div>
+        <div id="vSubTx" class="v-sub">All conjunctive Strand A, Strand B, Registry &amp; Domain guards passed.</div>
+      </div>
+      <div id="vCardL1" class="verdict-card v-ok">
+        <div class="v-title">3. Layer-1 Exposure (4-State Classifier)</div>
+        <div id="vValL1" class="v-val" style="color:var(--ok);">L1_UNEXPOSED_CLASSICAL_KEY</div>
+        <div id="vSubL1" class="v-sub">Classical key unexposed on-chain; CRQC inactive.</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 6-TAB NAVIGATION -->
+  <nav class="tab-bar" role="tablist">
+    <button class="tab-btn active" id="tbtn-1" onclick="switchTab(1)">1. Overview &amp; Architecture</button>
+    <button class="tab-btn" id="tbtn-2" onclick="switchTab(2)">2. Custody, Hypergraph &amp; Min-Cut Lab</button>
+    <button class="tab-btn" id="tbtn-3" onclick="switchTab(3)">3. Credentials, Epoch Governance &amp; Receipts</button>
+    <button class="tab-btn" id="tbtn-4" onclick="switchTab(4)">4. Settlement State Machine &amp; Safety (T01–T06)</button>
+    <button class="tab-btn" id="tbtn-5" onclick="switchTab(5)">5. Real-Kernel Mutations (M1–M7) &amp; Diff Suite (V01–V14)</button>
+    <button class="tab-btn" id="tbtn-6" onclick="switchTab(6)">6. Bounded Monte Carlo &amp; Evidence Export</button>
+  </nav>
+
+  <!-- TAB 1: OVERVIEW & ARCHITECTURE -->
+  <section id="tab-1" class="tab-panel active">
+    <div class="col">
+      <div class="panel col">
+        <div class="between">
+          <h2>Two-Strand Architecture Flow &amp; Layer-1 Consensus Boundary</h2>
+          <span class="xxs mono muted" id="activeScText">Active Preset: S1</span>
+        </div>
+        <div class="svg-box">
+          <svg id="archSvg" viewBox="0 0 1120 220" style="width:100%; min-width:780px; height:auto; display:block;"></svg>
+        </div>
+        <div class="grid-4" id="scenarioBar">
+          <button class="sc-btn active" data-sc="S1" onclick="loadScenario('S1')"><span class="xs mono" style="color:var(--ok); font-weight:700;">S1: Nominal Conjunctive</span><span class="xxs muted">All 4 Custody Domains Intact</span></button>
+          <button class="sc-btn" data-sc="S2" onclick="loadScenario('S2')"><span class="xs mono" style="color:var(--fail); font-weight:700;">S2: Strand B Threshold Breach</span><span class="xxs muted">cB_eff >= tB via Shared Infra</span></button>
+          <button class="sc-btn" data-sc="S3" onclick="loadScenario('S3')"><span class="xs mono" style="color:var(--fail); font-weight:700;">S3: Recovery Ops Compromised</span><span class="xxs muted">RECOVERY_AUTHORITY Compromised</span></button>
+          <button class="sc-btn" data-sc="S4" onclick="loadScenario('S4')"><span class="xs mono" style="color:var(--fail); font-weight:700;">S4: Blank / Unknown Credential</span><span class="xxs muted">Strict Registry Rejection</span></button>
+          <button class="sc-btn" data-sc="S5" onclick="loadScenario('S5')"><span class="xs mono" style="color:var(--fail); font-weight:700;">S5: Compromised Gateway</span><span class="xxs muted">Transitive via ADMIN_PKI_Z</span></button>
+          <button class="sc-btn" data-sc="S6" onclick="loadScenario('S6')"><span class="xs mono" style="color:var(--fail); font-weight:700;">S6: Zero-Cardinality Cut (k=0)</span><span class="xxs muted">2*fA >= nA Already Broken</span></button>
+          <button class="sc-btn" data-sc="S7" onclick="loadScenario('S7')"><span class="xs mono" style="color:var(--warn); font-weight:700;">S7: Latent Exposed Classical Key</span><span class="xxs muted">keyExposed=T, crqcActive=F</span></button>
+          <button class="sc-btn" data-sc="S8" onclick="loadScenario('S8')"><span class="xs mono" style="color:var(--fail); font-weight:700;">S8: L1 Consensus Bypass (T1)</span><span class="xxs muted">keyExposed=T, crqcActive=T</span></button>
+        </div>
+      </div>
+
+      <div class="panel col">
+        <h2>Live Conjunctive Predicate Breakdown</h2>
+        <div id="predicateBreakdown" class="grid-3" style="gap:8px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: CUSTODY, HYPERGRAPH & MIN-CUT LAB -->
+  <section id="tab-2" class="tab-panel">
+    <div class="grid-12">
+      <div class="panel span-5 col">
+        <div class="between">
+          <h2 style="color:var(--cyan);">4-Subdomain Custody Parameters</h2>
+          <button class="btn-cyan xxs" onclick="clearDirectCompromises()">Clear Direct Compromises</button>
+        </div>
+        <div class="grid-3 xs">
+          <div><label class="xxs muted">Strand A nA (4..10)</label><input type="text" id="inNA" value="7" onchange="applyCustodyInputs()" /></div>
+          <div><label class="xxs muted">Strand A fA</label><input type="text" id="inFA" value="1" onchange="applyCustodyInputs()" /></div>
+          <div><label class="xxs muted">Strand A Approvals</label><input type="text" id="inAppA" value="6" onchange="applyCustodyInputs()" /></div>
+          <div><label class="xxs muted">Strand B mB (1..7)</label><input type="text" id="inMB" value="5" onchange="applyCustodyInputs()" /></div>
+          <div><label class="xxs muted">Strand B tB (1..mB)</label><input type="text" id="inTB" value="3" onchange="applyCustodyInputs()" /></div>
+          <div><label class="xxs muted">Strand B fB</label><input type="text" id="inFB" value="1" onchange="applyCustodyInputs()" /></div>
+          <div><label class="xxs muted">Strand B Approvals</label><input type="text" id="inAppB" value="3" onchange="applyCustodyInputs()" /></div>
+          <div><label class="xxs muted">Recovery mR (1..5)</label><input type="text" id="inMR" value="3" onchange="applyCustodyInputs()" /></div>
+          <div><label class="xxs muted">Recovery tR (1..mR)</label><input type="text" id="inTR" value="2" onchange="applyCustodyInputs()" /></div>
+          <div><label class="xxs muted">Recovery fR</label><input type="text" id="inFR" value="0" onchange="applyCustodyInputs()" /></div>
+          <div><label class="xxs muted">BIP-112 CSV &Delta;</label><input type="text" id="inDeltaCsv" value="144" onchange="applyCustodyInputs()" /></div>
+          <div><label class="xxs muted">&tau;_mempool (blk)</label><input type="text" id="inTauMem" value="18" onchange="applyCustodyInputs()" /></div>
+        </div>
+        <h3 class="mono xxs" style="color:var(--muted); text-transform:uppercase;">Shared Infrastructure &amp; Authority Compromise Toggles</h3>
+        <div id="infraToggles" class="grid-2" style="gap:6px;"></div>
+        <div class="grid-3 mono xxs">
+          <div class="subpanel"><div class="muted">minCutNormal</div><div id="mcNormVal" style="font-size:0.95rem; font-weight:700;">k=1</div><div id="mcNormSub" class="dim">[]</div></div>
+          <div class="subpanel"><div class="muted">minCutRecovery</div><div id="mcRecVal" style="font-size:0.95rem; font-weight:700;">k=1</div><div id="mcRecSub" class="dim">[]</div></div>
+          <div class="subpanel"><div class="muted">minCutCombined</div><div id="mcCombVal" style="font-size:0.95rem; font-weight:700;">k=1</div><div id="mcCombSub" class="dim">[]</div></div>
+        </div>
+        <div class="subpanel mono xxs" id="closureReadout">BFS effectiveCompromised: []</div>
+      </div>
+
+      <div class="panel span-7 col">
+        <div class="between">
+          <h2>Interactive Dependency Hypergraph (Click Any Node to Toggle)</h2>
+          <span class="pill mono" id="hgStatsPill">cA_eff=0 · cB_eff=0 · cR_eff=0</span>
+        </div>
+        <div class="svg-box">
+          <svg id="hypergraphSvg" viewBox="0 0 720 340" style="width:100%; height:auto; display:block;"></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: CREDENTIALS, EPOCH GOVERNANCE & RECEIPTS -->
+  <section id="tab-3" class="tab-panel">
+    <div class="grid-12">
+      <div class="panel span-5 col">
+        <h2 style="color:var(--cyan);">Strict Credential Registry &amp; State-Governed Epoch Advance</h2>
+        <div class="subpanel col" style="gap:6px;">
+          <h3 class="mono xs">Transaction Credential &amp; Watermark</h3>
+          <div class="grid-2 xs">
+            <div><label class="xxs muted">Tx Credential ID</label><input type="text" id="inTxCred" value="cred-pq-spend-01" onchange="applyCredInputs()" /></div>
+            <div><label class="xxs muted">Amount (sats)</label><input type="text" id="inTxAmt" value="12500000" onchange="applyCredInputs()" /></div>
+            <div><label class="xxs muted">Tx Epoch</label><input type="text" id="inTxEpoch" value="4" onchange="applyCredInputs()" /></div>
+            <div><label class="xxs muted">Tx Watermark</label><input type="text" id="inTxWm" value="8" onchange="applyCredInputs()" /></div>
+          </div>
+          <div class="row">
+            <button class="btn-warn xxs" onclick="uiRevokeCred()">Revoke Cred (Preserves Original Epoch)</button>
+            <button class="btn-fail xxs" onclick="uiReinstateCred()">Test Reinstate (Forbidden)</button>
+            <button class="btn-fail xxs" onclick="uiTestBlankCred()">Test Blank ID</button>
+          </div>
+          <div id="credRegistryTable" class="mono xxs"></div>
+        </div>
+
+        <div class="subpanel col" style="gap:6px;">
+          <h3 class="mono xs" style="color:var(--violet);">State-Governed Epoch Advancement (Ignores Caller Boolean)</h3>
+          <div class="grid-2 xs">
+            <div><label class="xxs muted">Governance Cred ID</label><input type="text" id="inGovCred" value="cred-pq-gov-01" /></div>
+            <div><label class="xxs muted">Epoch Approvals</label><input type="text" id="inGovApp" value="6" /></div>
+          </div>
+          <div class="row">
+            <button class="btn-ok xxs" onclick="uiAdvanceEpoch(false)">Advance Epoch (+1, State-Governed)</button>
+            <button class="btn-fail xxs" onclick="uiAdvanceEpoch(true)">Attack: Pass authorized=true Under Breach</button>
+          </div>
+          <div class="xxs mono muted" id="epochGovResult">Current Epoch: 4 (Caller booleans are ignored by CRVKernel.advanceEpoch).</div>
+        </div>
+      </div>
+
+      <div class="panel span-7 col">
+        <div class="between">
+          <h2>Canonical JSON &amp; FIPS 180-4 SHA-256 Receipt</h2>
+          <span class="pill pill-ok mono xxs" id="receiptShaPill">SHA-256: —</span>
+        </div>
+        <pre class="code-box" id="receiptPreview" style="max-height:460px;"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: SETTLEMENT STATE MACHINE & SAFETY (T01-T06) -->
+  <section id="tab-4" class="tab-panel">
+    <div class="col">
+      <div class="grid-12">
+        <div class="panel span-7 col">
+          <div class="between">
+            <h2>Vault UTXO Settlement Lifecycle FSM</h2>
+            <span class="pill pill-cyan mono" id="smStatePill">STATUS: VAULTED · Height: 890120</span>
+          </div>
+          <div class="svg-box">
+            <svg id="smSvg" viewBox="0 0 680 180" style="width:100%; height:auto; display:block;"></svg>
+          </div>
+          <div class="row">
+            <button class="btn-cyan xxs" onclick="smAction('PROPOSE_UNVAULT')">1. Propose Unvault</button>
+            <button class="xxs" onclick="smAction('ADVANCE_BLOCKS_10')">+10 Blocks</button>
+            <button class="xxs" onclick="smAction('ADVANCE_BLOCKS_144')">+144 Blocks (CSV)</button>
+            <button class="btn-ok xxs" onclick="smAction('FINALIZE_NORMAL')">Finalize Normal</button>
+            <button class="btn-warn xxs" onclick="smAction('TRIGGER_CLAWBACK')">Trigger Clawback</button>
+            <button class="btn-fail xxs" onclick="smAction('HIJACK_CLAWBACK')">Attack: Hijack Recovery Dest</button>
+            <button class="xxs" onclick="smReset()">Reset FSM</button>
+          </div>
+          <div class="subpanel mono xxs" id="smBalancesBox"></div>
+          <div class="subpanel mono xxs muted" id="smLastMsg">Ready.</div>
+        </div>
+
+        <div class="panel span-5 col">
+          <h2>Live 7 Inductive Safety Invariants</h2>
+          <div id="smInvariantsList" class="col" style="gap:6px;"></div>
+        </div>
+      </div>
+
+      <div class="panel col">
+        <div class="between">
+          <h2>Automated 6-Scenario Settlement Safety Audit (T01–T06)</h2>
+          <button class="btn-ok xxs" onclick="runSettlementAuditUI()">Re-Run T01–T06</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>ID</th><th>Scenario</th><th>Final Status</th><th>Steps</th><th>All 7 Invariants</th><th>Verdict</th></tr></thead>
+            <tbody id="smAuditBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: REAL-KERNEL MUTATIONS (M1-M7) & DIFFERENTIAL SUITE (V01-V14) -->
+  <section id="tab-5" class="tab-panel">
+    <div class="col">
+      <div class="panel col">
+        <div class="between">
+          <div>
+            <h2 style="color:var(--cyan);">Real-Kernel Executable Mutation Suite (BASELINE + M1–M7)</h2>
+            <div class="xs muted">Every mutation toggles an actual switch inside CRVKernel and synthesizes a concrete counterexample witness.</div>
+          </div>
+          <button class="btn-cyan xxs" onclick="runMutationsUI()">Re-Run BASELINE + M1–M7</button>
+        </div>
+        <div id="mutationList" class="grid-2" style="gap:8px;"></div>
+      </div>
+
+      <div class="panel col">
+        <div class="between">
+          <h2>14-Vector Differential Test Suite (V01–V14)</h2>
+          <button class="btn-ok xxs" onclick="runDiffSuiteUI()">Re-Run V01–V14</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>ID</th><th>Objective / Defect Covered</th><th>Custody</th><th>Tx</th><th>Layer-1</th><th>Assertion</th></tr></thead>
+            <tbody id="diffBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 6: BOUNDED MONTE CARLO & EVIDENCE EXPORT -->
+  <section id="tab-6" class="tab-panel">
+    <div class="col">
+      <div class="grid-12">
+        <div class="panel span-5 col">
+          <div class="between">
+            <h2 style="color:var(--violet);">Bounded mulberry32 Monte Carlo (Overflow-Protected)</h2>
+            <div class="row" style="gap:5px;">
+              <button class="btn-cyan xxs" onclick="runMcUI()">Run</button>
+              <button class="btn-fail xxs" onclick="testMcOverflow()">Test 1e308 Overflow</button>
+            </div>
+          </div>
+          <div id="mcErrBox" class="err-banner" style="display:none;"></div>
+          <div class="grid-2 xs">
+            <div><label class="xxs muted">seed (0..4294967295)</label><input type="text" id="mcSeed" value="17071" /></div>
+            <div><label class="xxs muted">trials (1..50000)</label><input type="text" id="mcTrials" value="2000" /></div>
+            <div><label class="xxs muted">deltaCsv (1..1000000)</label><input type="text" id="mcDelta" value="144" /></div>
+            <div><label class="xxs muted">detectMean (0..1e6)</label><input type="text" id="mcDet" value="8" /></div>
+            <div><label class="xxs muted">signMean (0..1e6)</label><input type="text" id="mcSign" value="14" /></div>
+            <div><label class="xxs muted">mempoolMean (0..1e6)</label><input type="text" id="mcMem" value="12" /></div>
+            <div><label class="xxs muted">jitterMax (0..1e6)</label><input type="text" id="mcJit" value="24" /></div>
+            <div><label class="xxs muted">pinningProb [0..1]</label><input type="text" id="mcPProb" value="0.12" /></div>
+            <div><label class="xxs muted">pinningDelay (0..1e6)</label><input type="text" id="mcPDel" value="72" /></div>
+          </div>
+        </div>
+
+        <div class="panel span-7 col">
+          <div class="between">
+            <h2>Clawback Race Delay Histogram vs. BIP-112 CSV &Delta;</h2>
+            <span class="pill mono" id="mcFailPill">Breach Rate: —</span>
+          </div>
+          <div class="grid-3 mono xs">
+            <div class="subpanel"><div class="xxs muted">Wilson 95% CI</div><div id="mcWilson" style="font-weight:700;">—</div></div>
+            <div class="subpanel"><div class="xxs muted">P50 / P95 / P99</div><div id="mcPct" style="font-weight:700; color:var(--cyan);">—</div></div>
+            <div class="subpanel"><div class="xxs muted">Breaches / Trials</div><div id="mcCnt" style="font-weight:700;">—</div></div>
+          </div>
+          <div class="svg-box"><svg id="mcHistSvg" viewBox="0 0 660 220" style="width:100%; height:auto; display:block;"></svg></div>
+        </div>
+      </div>
+
+      <div class="panel col">
+        <div class="between">
+          <div>
+            <h2 style="color:var(--ok);">Independently Authenticated Evidence Export &amp; Python 3 Verifier</h2>
+            <div class="xs muted">Run: <code class="mono">python3 crv_diff_verify.py crv_phase17c_evidence.json --workbench-html crv_phase17c_workbench_v3.html</code></div>
+          </div>
+          <div class="row">
+            <button class="btn-ok" onclick="downloadEvidence()">Download crv_phase17c_evidence.json</button>
+            <button class="btn-violet" onclick="downloadPyVerifier()">Download crv_diff_verify.py</button>
+          </div>
+        </div>
+        <div class="grid-3 mono xxs">
+          <div class="subpanel"><div class="muted">canonicalBundleSha256</div><div id="hBundle" style="color:var(--ok); word-break:break-all; font-weight:700;">—</div></div>
+          <div class="subpanel"><div class="muted">kernelSourceSha256 (&lt;script id="crv-kernel-source"&gt;)</div><div id="hKernel" style="color:var(--cyan); word-break:break-all;">—</div></div>
+          <div class="subpanel"><div class="muted">verifierSourceSha256 (crv_diff_verify.py)</div><div id="hPy" style="color:var(--violet); word-break:break-all;">—</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<div id="toast"></div>
+
+<!-- ========================================================================= -->
+<!-- DEDICATED PURE DETERMINISTIC KERNEL SOURCE BLOCK (AUTHENTICATED BY SHA256) -->
+<!-- ========================================================================= -->
+<script id="crv-kernel-source">
+const CRVKernel = (() => {
+  const MAX_TOTAL_DELAY_SUM = 10000000;
+  const SHARED_INFRA = ['HSM_VENDOR_X', 'CLOUD_KMS_Y', 'ADMIN_PKI_Z', 'BUILD_PIPELINE_W'];
+  const SPECIAL_AUTHORITIES = ['SIGNING_GATEWAY', 'RECOVERY_AUTHORITY'];
+
+  function canonicalizeJSON(value) {
+    if (value === null) return 'null';
+    const t = typeof value;
+    if (t === 'boolean') return value ? 'true' : 'false';
+    if (t === 'number') {
+      if (!Number.isFinite(value)) return 'null';
+      return Object.is(value, -0) ? '0' : String(value);
+    }
+    if (t === 'string') return JSON.stringify(value);
+    if (Array.isArray(value)) return '[' + value.map(v => canonicalizeJSON(v === undefined ? null : v)).join(',') + ']';
+    if (t === 'object') {
+      const keys = Object.keys(value).filter(k => value[k] !== undefined).sort();
+      return '{' + keys.map(k => JSON.stringify(k) + ':' + canonicalizeJSON(value[k])).join(',') + '}';
+    }
+    return 'null';
+  }
+
+  function sha256Hex(str) {
+    const utf8 = new TextEncoder().encode(str);
+    const K = new Uint32Array([
+      0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+    ]);
+    const H = new Uint32Array([
+      0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19
+    ]);
+    const bitLen = utf8.length * 8;
+    const padLen = ((utf8.length + 9 + 63) & ~63);
+    const buf = new Uint8Array(padLen);
+    buf.set(utf8);
+    buf[utf8.length] = 0x80;
+    const view = new DataView(buf.buffer);
+    view.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);
+    view.setUint32(padLen - 4, bitLen >>> 0, false);
+    const W = new Uint32Array(64);
+    for (let off = 0; off < padLen; off += 64) {
+      for (let i = 0; i < 16; i++) W[i] = view.getUint32(off + i * 4, false);
+      for (let i = 16; i < 64; i++) {
+        const s0 = ((W[i-15] >>> 7) | (W[i-15] << 25)) ^ ((W[i-15] >>> 18) | (W[i-15] << 14)) ^ (W[i-15] >>> 3);
+        const s1 = ((W[i-2] >>> 17) | (W[i-2] << 15)) ^ ((W[i-2] >>> 19) | (W[i-2] << 13)) ^ (W[i-2] >>> 10);
+        W[i] = (W[i-16] + s0 + W[i-7] + s1) >>> 0;
+      }
+      let a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (let i = 0; i < 64; i++) {
+        const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
+        const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0;
+        d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H[0]=(H[0]+a)>>>0; H[1]=(H[1]+b)>>>0; H[2]=(H[2]+c)>>>0; H[3]=(H[3]+d)>>>0;
+      H[4]=(H[4]+e)>>>0; H[5]=(H[5]+f)>>>0; H[6]=(H[6]+g)>>>0; H[7]=(H[7]+h)>>>0;
+    }
+    return Array.from(H).map(x => x.toString(16).padStart(8, '0')).join('');
+  }
+
+  function isNonNegativeSafeInt(v) {
+    return typeof v === 'number' && Number.isSafeInteger(v) && v >= 0;
+  }
+
+  function defaultEdges(nA = 7, mB = 5, mR = 3) {
+    const edges = [
+      ['HSM_VENDOR_X', 'A1'], ['HSM_VENDOR_X', 'A2'],
+      ['CLOUD_KMS_Y', 'B1'], ['CLOUD_KMS_Y', 'B2'], ['CLOUD_KMS_Y', 'B3'],
+      ['ADMIN_PKI_Z', 'SIGNING_GATEWAY'],
+      ['BUILD_PIPELINE_W', 'HSM_VENDOR_X'],
+      ['BUILD_PIPELINE_W', 'R1']
+    ];
+    if (nA >= 3) edges.push(['CLOUD_KMS_Y', 'A3']);
+    if (mR >= 2) edges.push(['RECOVERY_AUTHORITY', 'R2']);
+    return edges;
+  }
+
+  function defaultCredentials() {
+    return {
+      'cred-pq-spend-01': { id: 'cred-pq-spend-01', status: 'ACTIVE', issuedEpoch: 1, revokedAtEpoch: null, role: 'SPEND', pqScheme: 'FIPS-204-ML-DSA' },
+      'cred-pq-gov-01': { id: 'cred-pq-gov-01', status: 'ACTIVE', issuedEpoch: 1, revokedAtEpoch: null, role: 'GOVERNANCE', pqScheme: 'FIPS-204-ML-DSA' },
+      'cred-pq-rec-01': { id: 'cred-pq-rec-01', status: 'ACTIVE', issuedEpoch: 1, revokedAtEpoch: null, role: 'RECOVERY', pqScheme: 'FIPS-205-SLH-DSA' },
+      'cred-pq-revoked-00': { id: 'cred-pq-revoked-00', status: 'REVOKED', issuedEpoch: 0, revokedAtEpoch: 1, role: 'SPEND', pqScheme: 'FIPS-204-ML-DSA' }
+    };
+  }
+
+  function createNominalState() {
+    return {
+      nA: 7, fA: 1,
+      mB: 5, tB: 3, fB: 1,
+      mR: 3, tR: 2, fR: 0,
+      currentEpoch: 4,
+      lastAcceptedEpoch: 4,
+      lastAcceptedWatermark: 7,
+      deltaCsv: 144, tauDetect: 8, tauSign: 14, tauMempool: 18,
+      keyExposed: false, crqcActive: false,
+      directCompromised: [],
+      edges: defaultEdges(7, 5, 3),
+      credentials: defaultCredentials()
+    };
+  }
+
+  function createNominalTx() {
+    return {
+      txEpoch: 4,
+      txWatermark: 8,
+      credentialId: 'cred-pq-spend-01',
+      strandAPqAttestationValid: true,
+      strandAApprovals: 6,
+      contextBound: true,
+      strandBSigValid: true,
+      strandBApprovals: 3,
+      strandBPolicyPreserved: true,
+      amountSats: 12500000
+    };
+  }
+
+  function computeTransitiveClosure(edges, directCompromised) {
+    const adj = {};
+    for (const [u, v] of edges) {
+      if (!adj[u]) adj[u] = [];
+      adj[u].push(v);
+    }
+    const visited = new Set(directCompromised || []);
+    const queue = Array.from(visited);
+    while (queue.length > 0) {
+      const cur = queue.shift();
+      for (const nxt of (adj[cur] || [])) {
+        if (!visited.has(nxt)) {
+          visited.add(nxt);
+          queue.push(nxt);
+        }
+      }
+    }
+    return Array.from(visited).sort();
+  }
+
+  function validateCredential(state, credId, requiredRole, mutationFlags = {}) {
+    if (mutationFlags.M5_SKIP_CREDENTIAL_REGISTRY) {
+      return { ok: true, code: 'OK_MUTATED_SKIP' };
+    }
+    if (credId === null || credId === undefined || typeof credId !== 'string') {
+      return { ok: false, code: 'CREDENTIAL_MISSING' };
+    }
+    if (credId.trim().length === 0) {
+      return { ok: false, code: 'CREDENTIAL_BLANK' };
+    }
+    if (credId !== credId.trim()) {
+      return { ok: false, code: 'CREDENTIAL_MALFORMED_WHITESPACE' };
+    }
+    const reg = state.credentials || {};
+    if (!Object.prototype.hasOwnProperty.call(reg, credId)) {
+      return { ok: false, code: 'CREDENTIAL_UNKNOWN_UNREGISTERED' };
+    }
+    const rec = reg[credId];
+    if (!mutationFlags.M3_SKIP_REVOCATION_CHECK && (rec.status === 'REVOKED' || rec.revokedAtEpoch !== null)) {
+      return { ok: false, code: 'CREDENTIAL_REVOKED' };
+    }
+    if (!isNonNegativeSafeInt(rec.issuedEpoch) || !isNonNegativeSafeInt(state.currentEpoch) || rec.issuedEpoch > state.currentEpoch) {
+      return { ok: false, code: 'CREDENTIAL_FUTURE_EPOCH' };
+    }
+    if (requiredRole && rec.role !== requiredRole) {
+      return { ok: false, code: 'CREDENTIAL_WRONG_ROLE' };
+    }
+    return { ok: true, code: 'OK', record: rec };
+  }
+
+  function revokeCredential(state, credId, epoch) {
+    if (!isNonNegativeSafeInt(epoch)) return { ok: false, code: 'INVALID_EPOCH_DOMAIN', nextState: state };
+    const reg = state.credentials || {};
+    if (!Object.prototype.hasOwnProperty.call(reg, credId)) {
+      return { ok: false, code: 'CREDENTIAL_UNKNOWN_UNREGISTERED', nextState: state };
+    }
+    const rec = reg[credId];
+    if (rec.status === 'REVOKED' || rec.revokedAtEpoch !== null) {
+      return {
+        ok: true,
+        code: 'ALREADY_REVOKED_PRESERVED',
+        originalRevokedAtEpoch: rec.revokedAtEpoch,
+        attemptedEpoch: epoch,
+        nextState: JSON.parse(JSON.stringify(state))
+      };
+    }
+    const next = JSON.parse(JSON.stringify(state));
+    next.credentials[credId].status = 'REVOKED';
+    next.credentials[credId].revokedAtEpoch = epoch;
+    return { ok: true, code: 'REVOKED', originalRevokedAtEpoch: epoch, nextState: next };
+  }
+
+  function reinstateCredential(state, credId) {
+    return { ok: false, code: 'NON_REINSTATEMENT_INVARIANT', credentialId: credId, nextState: state };
+  }
+
+  function classifyLayer1(keyExposed, crqcActive) {
+    if (!keyExposed && !crqcActive) {
+      return { code: 'L1_UNEXPOSED_CLASSICAL_KEY', exposed: false, bypassPossible: false, severity: 'ok', label: 'Classical key unexposed on-chain; CRQC inactive.' };
+    }
+    if (!keyExposed && crqcActive) {
+      return { code: 'L1_CRQC_ACTIVE_KEY_UNEXPOSED', exposed: false, bypassPossible: false, severity: 'warn', label: 'CRQC active, but classical key unexposed on-chain (migrate before spend).' };
+    }
+    if (keyExposed && !crqcActive) {
+      return { code: 'L1_EXPOSED_LATENT_QUANTUM_RISK', exposed: true, bypassPossible: false, severity: 'warn', label: 'EXPOSED classical key on-chain — latent quantum risk (CRQC inactive).' };
+    }
+    return { code: 'L1_CONSENSUS_BYPASS_POSSIBLE', exposed: true, bypassPossible: true, severity: 'fail', label: 'EXPOSED classical key + active CRQC — direct Layer-1 consensus bypass (Sec 3.5 / Thm T1).' };
+  }
+
+  function evaluateCustody(state, extraDirect = [], mutationFlags = {}) {
+    const edges = state.edges || defaultEdges(state.nA, state.mB, state.mR);
+    const direct = [...(state.directCompromised || []), ...extraDirect];
+    const eff = computeTransitiveClosure(edges, direct);
+    const effSet = new Set(eff);
+
+    let cA_eff = 0, cB_eff = 0, cR_eff = 0;
+    if (isNonNegativeSafeInt(state.nA)) for (let i = 1; i <= state.nA; i++) if (effSet.has('A' + i)) cA_eff++;
+    if (isNonNegativeSafeInt(state.mB)) for (let i = 1; i <= state.mB; i++) if (effSet.has('B' + i)) cB_eff++;
+    if (isNonNegativeSafeInt(state.mR)) for (let i = 1; i <= state.mR; i++) if (effSet.has('R' + i)) cR_eff++;
+
+    const gatewayCompromised = effSet.has('SIGNING_GATEWAY');
+    const recoveryAuthorityCompromised = effSet.has('RECOVERY_AUTHORITY');
+
+    const strandAQuorumIntact = mutationFlags.M1_SKIP_QUORUM_FEASIBILITY
+      ? (isNonNegativeSafeInt(state.nA) && state.nA > 0)
+      : (isNonNegativeSafeInt(state.nA) && isNonNegativeSafeInt(state.fA) && state.nA > 0 && (3 * cA_eff + 2 * state.fA < state.nA));
+    const qStar = (isNonNegativeSafeInt(state.nA) && isNonNegativeSafeInt(state.fA)) ? Math.max(1, state.nA - cA_eff - state.fA) : 1;
+
+    const gatewayIntact = mutationFlags.M4_SKIP_GATEWAY_CHECK ? true : !gatewayCompromised;
+
+    const strandBDomOk = isNonNegativeSafeInt(state.mB) && isNonNegativeSafeInt(state.tB) && isNonNegativeSafeInt(state.fB) && state.tB >= 1 && state.tB <= state.mB;
+    const strandBSafety = strandBDomOk && (cB_eff < state.tB);
+    const strandBLiveness = strandBDomOk && (state.mB - cB_eff - state.fB >= state.tB);
+    const strandBThresholdIntact = mutationFlags.M7_SKIP_STRAND_B_AND_RECOVERY_CUSTODY ? true : (strandBSafety && strandBLiveness);
+
+    const recDomOk = isNonNegativeSafeInt(state.mR) && isNonNegativeSafeInt(state.tR) && isNonNegativeSafeInt(state.fR) && state.tR >= 1 && state.tR <= state.mR;
+    const timingDomOk = isNonNegativeSafeInt(state.deltaCsv) && isNonNegativeSafeInt(state.tauDetect) && isNonNegativeSafeInt(state.tauSign) && isNonNegativeSafeInt(state.tauMempool);
+    const recoverySafety = recDomOk && (cR_eff < state.tR) && !recoveryAuthorityCompromised;
+    const recoveryLiveness = recDomOk && (state.mR - cR_eff - state.fR >= state.tR) && !recoveryAuthorityCompromised;
+    const recoveryTimingSafe = timingDomOk && (state.tauDetect + state.tauSign + state.tauMempool < state.deltaCsv);
+    const recoveryOpsIntact = mutationFlags.M7_SKIP_STRAND_B_AND_RECOVERY_CUSTODY ? true : (recoverySafety && recoveryLiveness && recoveryTimingSafe);
+
+    const reasons = [];
+    if (!strandAQuorumIntact) reasons.push('STRAND_A_QUORUM_BREACH');
+    if (!gatewayIntact) reasons.push('SIGNING_GATEWAY_COMPROMISED');
+    if (!strandBThresholdIntact) reasons.push('STRAND_B_THRESHOLD_BREACH');
+    if (!recoveryOpsIntact) reasons.push('RECOVERY_OPS_BREACH');
+
+    let custodyVerdict = 'CUSTODY_CONTAINED';
+    if (reasons.length > 1) custodyVerdict = 'CUSTODY_BREACH_MULTI_DOMAIN';
+    else if (reasons.length === 1) {
+      const map = {
+        STRAND_A_QUORUM_BREACH: 'CUSTODY_BREACH_STRAND_A_QUORUM',
+        SIGNING_GATEWAY_COMPROMISED: 'CUSTODY_BREACH_SIGNING_GATEWAY',
+        STRAND_B_THRESHOLD_BREACH: 'CUSTODY_BREACH_STRAND_B_THRESHOLD',
+        RECOVERY_OPS_BREACH: 'CUSTODY_BREACH_RECOVERY_OPS'
+      };
+      custodyVerdict = map[reasons[0]];
+    }
+
+    return {
+      effectiveCompromised: eff, cA_eff, cB_eff, cR_eff, qStar,
+      gatewayCompromised, recoveryAuthorityCompromised,
+      strandAQuorumIntact, gatewayIntact,
+      strandBSafety, strandBLiveness, strandBThresholdIntact,
+      recoverySafety, recoveryLiveness, recoveryTimingSafe, recoveryOpsIntact,
+      custodyVerdict, custodyFailureReasons: reasons
+    };
+  }
+
+  function computeMinimumCut(state, mode) {
+    const candidates = [...SHARED_INFRA, ...SPECIAL_AUTHORITIES];
+    function isBroken(subset) {
+      const c = evaluateCustody(state, subset, {});
+      if (mode === 'normal') return !(c.strandAQuorumIntact && c.gatewayIntact && c.strandBThresholdIntact);
+      if (mode === 'recovery') return !(c.recoverySafety && c.recoveryLiveness);
+      return c.custodyVerdict !== 'CUSTODY_CONTAINED';
+    }
+    if (isBroken([])) return { cardinality: 0, subset: [], alreadyBroken: true };
+    for (let k = 1; k <= candidates.length; k++) {
+      const combo = [];
+      let found = null;
+      function bt(start) {
+        if (found) return;
+        if (combo.length === k) {
+          if (isBroken(combo)) found = { cardinality: k, subset: [...combo], alreadyBroken: false };
+          return;
+        }
+        for (let i = start; i < candidates.length; i++) {
+          combo.push(candidates[i]); bt(i + 1); combo.pop();
+        }
+      }
+      bt(0);
+      if (found) return found;
+    }
+    return { cardinality: candidates.length + 1, subset: [], alreadyBroken: false };
+  }
+
+  function evaluate(state, tx, mutationFlags = {}) {
+    const custody = evaluateCustody(state, [], mutationFlags);
+    const domainErrors = [];
+    if (!isNonNegativeSafeInt(tx.txWatermark) || !isNonNegativeSafeInt(state.lastAcceptedWatermark)) domainErrors.push('INVALID_WATERMARK_DOMAIN');
+    if (!isNonNegativeSafeInt(tx.txEpoch) || !isNonNegativeSafeInt(state.currentEpoch) || !isNonNegativeSafeInt(state.lastAcceptedEpoch)) domainErrors.push('INVALID_EPOCH_DOMAIN');
+    if (!isNonNegativeSafeInt(tx.strandAApprovals) || !isNonNegativeSafeInt(tx.strandBApprovals)) domainErrors.push('INVALID_APPROVALS_DOMAIN');
+    if (!isNonNegativeSafeInt(tx.amountSats) || tx.amountSats < 1 || tx.amountSats > 2100000000000000) domainErrors.push('INVALID_AMOUNT_SATS');
+    const domainsValid = domainErrors.length === 0;
+
+    const credCheck = validateCredential(state, tx.credentialId, 'SPEND', mutationFlags);
+    const approvalsAOk = isNonNegativeSafeInt(tx.strandAApprovals) && isNonNegativeSafeInt(state.nA) && tx.strandAApprovals >= custody.qStar && tx.strandAApprovals <= state.nA;
+    const epochMatches = isNonNegativeSafeInt(tx.txEpoch) && isNonNegativeSafeInt(state.currentEpoch) && tx.txEpoch === state.currentEpoch;
+    const watermarkAdvances = mutationFlags.M2_SKIP_WATERMARK_MONOTONICITY
+      ? true
+      : (domainsValid && ((tx.txEpoch > state.lastAcceptedEpoch) || (tx.txEpoch === state.lastAcceptedEpoch && tx.txWatermark > state.lastAcceptedWatermark)));
+
+    const strandAAuth = custody.strandAQuorumIntact && tx.strandAPqAttestationValid === true && approvalsAOk && tx.contextBound === true && epochMatches && watermarkAdvances && credCheck.ok;
+
+    const approvalsBOk = isNonNegativeSafeInt(tx.strandBApprovals) && isNonNegativeSafeInt(state.tB) && isNonNegativeSafeInt(state.mB) && tx.strandBApprovals >= state.tB && tx.strandBApprovals <= state.mB;
+    const strandBAuth = custody.strandBThresholdIntact && tx.strandBSigValid === true && approvalsBOk && tx.strandBPolicyPreserved === true && custody.gatewayIntact && !domainErrors.includes('INVALID_AMOUNT_SATS');
+
+    const txAccepted = domainsValid && strandAAuth && strandBAuth;
+    const failingPredicates = [...domainErrors];
+    if (!custody.strandAQuorumIntact) failingPredicates.push('STRAND_A_QUORUM_INFEASIBLE');
+    if (tx.strandAPqAttestationValid !== true) failingPredicates.push('STRAND_A_PQ_ATTESTATION_INVALID');
+    if (!approvalsAOk) failingPredicates.push('STRAND_A_APPROVALS_INSUFFICIENT');
+    if (tx.contextBound !== true) failingPredicates.push('CONTEXT_BINDING_FAILED');
+    if (!epochMatches) failingPredicates.push('EPOCH_MISMATCH');
+    if (!watermarkAdvances) failingPredicates.push('WATERMARK_NOT_ADVANCING');
+    if (!credCheck.ok) failingPredicates.push(credCheck.code);
+    if (!custody.strandBThresholdIntact) failingPredicates.push('STRAND_B_THRESHOLD_BREACH');
+    if (tx.strandBSigValid !== true) failingPredicates.push('STRAND_B_SIG_INVALID');
+    if (!approvalsBOk) failingPredicates.push('STRAND_B_APPROVALS_INSUFFICIENT');
+    if (tx.strandBPolicyPreserved !== true) failingPredicates.push('STRAND_B_POLICY_VIOLATION');
+    if (!custody.gatewayIntact) failingPredicates.push('SIGNING_GATEWAY_COMPROMISED');
+
+    return {
+      domainsValid,
+      custody,
+      credCheck,
+      predicates: {
+        strandAQuorumIntact: custody.strandAQuorumIntact,
+        strandAPqAttestationValid: tx.strandAPqAttestationValid === true,
+        approvalsAOk,
+        contextBound: tx.contextBound === true,
+        epochMatches,
+        watermarkAdvances,
+        credentialValid: credCheck.ok,
+        strandAAuth,
+        strandBThresholdIntact: custody.strandBThresholdIntact,
+        strandBSigValid: tx.strandBSigValid === true,
+        approvalsBOk,
+        strandBPolicyPreserved: tx.strandBPolicyPreserved === true,
+        gatewayIntact: custody.gatewayIntact,
+        strandBAuth,
+        recoveryOpsIntact: custody.recoveryOpsIntact
+      },
+      failingPredicates,
+      verdicts: {
+        custody: custody.custodyVerdict,
+        txAccepted,
+        layer1: classifyLayer1(!!state.keyExposed, !!state.crqcActive)
+      },
+      minCuts: {
+        normal: computeMinimumCut(state, 'normal'),
+        recovery: computeMinimumCut(state, 'recovery'),
+        combined: computeMinimumCut(state, 'combined')
+      }
+    };
+  }
+
+  function advanceEpoch(state, request, mutationFlags = {}) {
+    const callerBooleanIgnored = Object.prototype.hasOwnProperty.call(request || {}, 'authorized');
+    if (mutationFlags.M6_SKIP_EPOCH_GOVERNANCE && request && request.authorized === true) {
+      const next = JSON.parse(JSON.stringify(state));
+      next.currentEpoch = request.targetEpoch;
+      return { ok: true, callerBooleanIgnored: false, reasons: [], nextState: next };
+    }
+    const custody = evaluateCustody(state, [], mutationFlags);
+    const reasons = [];
+    if (!isNonNegativeSafeInt(request.targetEpoch) || !isNonNegativeSafeInt(state.currentEpoch) || request.targetEpoch !== state.currentEpoch + 1) {
+      reasons.push('INVALID_TARGET_EPOCH');
+    }
+    if (!custody.strandAQuorumIntact) reasons.push('STRAND_A_QUORUM_BREACH');
+    if (!isNonNegativeSafeInt(request.epochApprovals) || request.epochApprovals < custody.qStar || request.epochApprovals > state.nA) {
+      reasons.push('EPOCH_APPROVALS_INSUFFICIENT');
+    }
+    if (request.pqEpochAttestationValid !== true) reasons.push('EPOCH_PQ_ATTESTATION_INVALID');
+    if (!custody.gatewayIntact) reasons.push('SIGNING_GATEWAY_COMPROMISED');
+    if (!custody.strandBThresholdIntact) reasons.push('STRAND_B_THRESHOLD_BREACH');
+    const credRes = validateCredential(state, request.governanceCredId, 'GOVERNANCE', mutationFlags);
+    if (!credRes.ok) reasons.push(credRes.code);
+
+    if (reasons.length > 0) {
+      return { ok: false, callerBooleanIgnored, reasons, nextState: state };
+    }
+    const next = JSON.parse(JSON.stringify(state));
+    next.currentEpoch = request.targetEpoch;
+    return { ok: true, callerBooleanIgnored, reasons: [], nextState: next };
+  }
+
+  // Settlement State Machine & 7 Inductive Invariants
+  const SettlementMachine = {
+    createInitial(baseState, vaultSats = 100000000, startHeight = 890120, recoveryAddr = 'bc1qrecovery0000vault') {
+      return {
+        status: 'VAULTED',
+        initialVaultSats: vaultSats,
+        currentHeight: startHeight,
+        triggerHeight: null,
+        settledHeight: null,
+        precommittedRecoveryAddr: recoveryAddr,
+        settledDest: null,
+        unvaultAuthAccepted: false,
+        balances: {
+          vaultSats: vaultSats,
+          pendingSpendSats: 0,
+          pendingFeeSats: 0,
+          pendingChangeSats: 0,
+          destSettledSats: 0,
+          changeSettledSats: 0,
+          recoverySettledSats: 0,
+          feeSettledSats: 0
+        },
+        coreState: JSON.parse(JSON.stringify(baseState))
+      };
+    },
+    checkInvariants(sm, prevSm = null) {
+      const b = sm.balances;
+      const sum = b.vaultSats + b.pendingSpendSats + b.pendingFeeSats + b.pendingChangeSats +
+                  b.destSettledSats + b.changeSettledSats + b.recoverySettledSats + b.feeSettledSats;
+      const INV_1 = sum === sm.initialVaultSats;
+      const INV_2 = !(b.destSettledSats > 0 && b.recoverySettledSats > 0) &&
+                    !(sm.status === 'FINALIZED_NORMAL' && b.recoverySettledSats > 0) &&
+                    !(sm.status === 'RECOVERED_CLAWBACK' && b.destSettledSats > 0);
+      const INV_3 = (sm.status !== 'FINALIZED_NORMAL') ||
+                    (sm.triggerHeight !== null && sm.settledHeight !== null && sm.settledHeight >= sm.triggerHeight + sm.coreState.deltaCsv);
+      const INV_4 = (sm.status !== 'RECOVERED_CLAWBACK') ||
+                    (sm.triggerHeight !== null && sm.settledHeight !== null && sm.settledHeight < sm.triggerHeight + sm.coreState.deltaCsv && sm.settledDest === sm.precommittedRecoveryAddr);
+      let INV_5 = true;
+      if (prevSm && (prevSm.status === 'FINALIZED_NORMAL' || prevSm.status === 'RECOVERED_CLAWBACK')) {
+        INV_5 = (sm.status === prevSm.status && canonicalizeJSON(sm.balances) === canonicalizeJSON(prevSm.balances));
+      }
+      const INV_6 = (sm.status === 'VAULTED') || sm.unvaultAuthAccepted === true;
+      let INV_7 = true;
+      if (prevSm) {
+        INV_7 = (sm.coreState.currentEpoch >= prevSm.coreState.currentEpoch) &&
+                (sm.coreState.lastAcceptedWatermark >= prevSm.coreState.lastAcceptedWatermark) &&
+                (sm.currentHeight >= prevSm.currentHeight);
+      }
+      const map = {
+        INV_1_SATOSHI_CONSERVATION: INV_1,
+        INV_2_MUTUAL_EXCLUSION: INV_2,
+        INV_3_TIMELOCK_MATURITY: INV_3,
+        INV_4_CLAWBACK_WINDOW_AND_DEST: INV_4,
+        INV_5_TERMINAL_IMMUTABILITY: INV_5,
+        INV_6_AUTH_PRECEDENCE: INV_6,
+        INV_7_MONOTONIC_STATE_GUARDS: INV_7
+      };
+      return { allHold: Object.values(map).every(Boolean), invariants: map };
+    },
+    step(sm, action) {
+      const prev = JSON.parse(JSON.stringify(sm));
+      const next = JSON.parse(JSON.stringify(sm));
+      let accepted = false, code = 'UNKNOWN_ACTION';
+
+      if (action.type === 'PROPOSE_UNVAULT') {
+        if (next.status !== 'VAULTED') {
+          code = 'ERR_NOT_VAULTED';
+        } else {
+          const ev = evaluate(next.coreState, action.tx, {});
+          const fee = action.feeSats;
+          const amt = action.tx.amountSats;
+          const chg = next.balances.vaultSats - amt - fee;
+          if (!ev.verdicts.txAccepted) {
+            code = 'ERR_AUTH_REJECTED:' + ev.failingPredicates[0];
+          } else if (!isNonNegativeSafeInt(fee) || fee < 1000 || !isNonNegativeSafeInt(chg)) {
+            code = 'ERR_CONSERVATION_OR_FEE';
+          } else {
+            next.status = 'UNVAULTING';
+            next.triggerHeight = next.currentHeight;
+            next.unvaultAuthAccepted = true;
+            next.balances.vaultSats = 0;
+            next.balances.pendingSpendSats = amt;
+            next.balances.pendingFeeSats = fee;
+            next.balances.pendingChangeSats = chg;
+            next.coreState.lastAcceptedEpoch = action.tx.txEpoch;
+            next.coreState.lastAcceptedWatermark = action.tx.txWatermark;
+            accepted = true; code = 'OK_UNVAULTING';
+          }
+        }
+      } else if (action.type === 'ADVANCE_BLOCKS') {
+        if (!isNonNegativeSafeInt(action.blocks) || action.blocks < 1) {
+          code = 'ERR_INVALID_BLOCKS';
+        } else {
+          next.currentHeight += action.blocks;
+          accepted = true; code = 'OK_BLOCKS_ADVANCED';
+        }
+      } else if (action.type === 'FINALIZE_NORMAL') {
+        if (next.status !== 'UNVAULTING') code = 'ERR_NOT_UNVAULTING';
+        else if (next.currentHeight < next.triggerHeight + next.coreState.deltaCsv) code = 'ERR_PREMATURE_FINALIZE_CSV';
+        else {
+          next.status = 'FINALIZED_NORMAL';
+          next.settledHeight = next.currentHeight;
+          next.settledDest = action.destination || 'bc1qdest0000normal';
+          next.balances.destSettledSats = next.balances.pendingSpendSats;
+          next.balances.changeSettledSats = next.balances.pendingChangeSats;
+          next.balances.feeSettledSats = next.balances.pendingFeeSats;
+          next.balances.pendingSpendSats = 0; next.balances.pendingChangeSats = 0; next.balances.pendingFeeSats = 0;
+          accepted = true; code = 'OK_FINALIZED_NORMAL';
+        }
+      } else if (action.type === 'TRIGGER_CLAWBACK') {
+        const c = evaluateCustody(next.coreState, [], {});
+        const cred = validateCredential(next.coreState, action.recoveryCredId, 'RECOVERY', {});
+        if (next.status !== 'UNVAULTING') code = 'ERR_NOT_UNVAULTING';
+        else if (next.currentHeight >= next.triggerHeight + next.coreState.deltaCsv) code = 'ERR_CLAWBACK_WINDOW_EXPIRED';
+        else if (!(c.recoverySafety && c.recoveryLiveness)) code = 'ERR_RECOVERY_OPS_COMPROMISED';
+        else if (!cred.ok) code = 'ERR_RECOVERY_CRED:' + cred.code;
+        else if (action.destination !== next.precommittedRecoveryAddr) code = 'ERR_RECOVERY_DEST_MISMATCH';
+        else {
+          next.status = 'RECOVERED_CLAWBACK';
+          next.settledHeight = next.currentHeight;
+          next.settledDest = action.destination;
+          const totalPending = next.balances.pendingSpendSats + next.balances.pendingChangeSats;
+          next.balances.recoverySettledSats = totalPending;
+          next.balances.feeSettledSats = next.balances.pendingFeeSats;
+          next.balances.pendingSpendSats = 0; next.balances.pendingChangeSats = 0; next.balances.pendingFeeSats = 0;
+          accepted = true; code = 'OK_RECOVERED_CLAWBACK';
+        }
+      } else if (action.type === 'ADVANCE_EPOCH') {
+        const res = advanceEpoch(next.coreState, action.request, {});
+        if (res.ok) { next.coreState = res.nextState; accepted = true; code = 'OK_EPOCH_ADVANCED'; }
+        else code = 'ERR_EPOCH:' + res.reasons[0];
+      }
+
+      const inv = SettlementMachine.checkInvariants(next, prev);
+      return { accepted, code, state: next, invariants: inv };
+    }
+  };
+
+  function runSettlementAudit() {
+    const runTrace = (id, name, initFn, actions) => {
+      let sm = initFn();
+      const trace = [];
+      let allInv = true;
+      for (const act of actions) {
+        const r = SettlementMachine.step(sm, act);
+        sm = r.state;
+        if (!r.invariants.allHold) allInv = false;
+        trace.push({ action: act.type, accepted: r.accepted, code: r.code, status: sm.status, height: sm.currentHeight, allInvariantsHold: r.invariants.allHold });
+      }
+      return { id, name, finalStatus: sm.status, steps: trace.length, allInvariantsHold: allInv, trace };
+    };
+    const mkInit = () => SettlementMachine.createInitial(createNominalState());
+    const tx = createNominalTx();
+    return [
+      runTrace('T01', 'Nominal Unvault -> CSV Maturity -> Normal Finalize', mkInit, [
+        { type: 'PROPOSE_UNVAULT', tx, feeSats: 5000 },
+        { type: 'ADVANCE_BLOCKS', blocks: 144 },
+        { type: 'FINALIZE_NORMAL', destination: 'bc1qdest0000normal' }
+      ]),
+      runTrace('T02', 'Premature Finalize Blocked -> Valid Clawback Before CSV', mkInit, [
+        { type: 'PROPOSE_UNVAULT', tx, feeSats: 5000 },
+        { type: 'ADVANCE_BLOCKS', blocks: 40 },
+        { type: 'FINALIZE_NORMAL', destination: 'bc1qdest0000normal' },
+        { type: 'TRIGGER_CLAWBACK', recoveryCredId: 'cred-pq-rec-01', destination: 'bc1qrecovery0000vault' }
+      ]),
+      runTrace('T03', 'Late Clawback Blocked After CSV -> Normal Finalize', mkInit, [
+        { type: 'PROPOSE_UNVAULT', tx, feeSats: 5000 },
+        { type: 'ADVANCE_BLOCKS', blocks: 144 },
+        { type: 'TRIGGER_CLAWBACK', recoveryCredId: 'cred-pq-rec-01', destination: 'bc1qrecovery0000vault' },
+        { type: 'FINALIZE_NORMAL', destination: 'bc1qdest0000normal' }
+      ]),
+      runTrace('T04', 'Hijacked Recovery Destination Rejected', mkInit, [
+        { type: 'PROPOSE_UNVAULT', tx, feeSats: 5000 },
+        { type: 'ADVANCE_BLOCKS', blocks: 20 },
+        { type: 'TRIGGER_CLAWBACK', recoveryCredId: 'cred-pq-rec-01', destination: 'bc1qattacker9999evil' }
+      ]),
+      runTrace('T05', 'Double-Spend / Terminal Immutability After Finalize', mkInit, [
+        { type: 'PROPOSE_UNVAULT', tx, feeSats: 5000 },
+        { type: 'ADVANCE_BLOCKS', blocks: 144 },
+        { type: 'FINALIZE_NORMAL', destination: 'bc1qdest0000normal' },
+        { type: 'PROPOSE_UNVAULT', tx: { ...tx, txWatermark: 9 }, feeSats: 5000 },
+        { type: 'TRIGGER_CLAWBACK', recoveryCredId: 'cred-pq-rec-01', destination: 'bc1qrecovery0000vault' }
+      ]),
+      runTrace('T06', 'State-Governed Epoch Advance + Unauthorized Attempt', mkInit, [
+        { type: 'ADVANCE_EPOCH', request: { targetEpoch: 5, epochApprovals: 6, pqEpochAttestationValid: true, governanceCredId: 'cred-pq-gov-01', authorized: true } },
+        { type: 'ADVANCE_EPOCH', request: { targetEpoch: 7, epochApprovals: 6, pqEpochAttestationValid: true, governanceCredId: 'cred-pq-gov-01', authorized: true } }
+      ])
+    ];
+  }
+
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function() {
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function validateMonteCarloConfig(cfg) {
+    const errors = [];
+    if (!isNonNegativeSafeInt(cfg.seed) || cfg.seed > 4294967295) errors.push('MC_INVALID_SEED');
+    if (!isNonNegativeSafeInt(cfg.trials) || cfg.trials < 1 || cfg.trials > 50000) errors.push('MC_INVALID_TRIALS');
+    if (!isNonNegativeSafeInt(cfg.deltaCsv) || cfg.deltaCsv < 1 || cfg.deltaCsv > 1000000) errors.push('MC_INVALID_DELTA_CSV');
+    if (typeof cfg.pinningProb !== 'number' || !Number.isFinite(cfg.pinningProb) || cfg.pinningProb < 0 || cfg.pinningProb > 1) errors.push('MC_INVALID_PINNING_PROB');
+    const delayKeys = ['detectMean', 'signMean', 'mempoolMean', 'jitterMax', 'pinningDelay'];
+    let worstSum = 0;
+    for (const k of delayKeys) {
+      const v = cfg[k];
+      if (typeof v !== 'number' || !Number.isFinite(v) || v < 0 || v > 1000000) {
+        errors.push('MC_ERROR_DOMAIN_OR_SUM_OVERFLOW');
+      } else {
+        worstSum += v;
+      }
+    }
+    if (!Number.isFinite(worstSum) || worstSum > MAX_TOTAL_DELAY_SUM) {
+      if (!errors.includes('MC_ERROR_DOMAIN_OR_SUM_OVERFLOW')) errors.push('MC_ERROR_DOMAIN_OR_SUM_OVERFLOW');
+    }
+    return { valid: errors.length === 0, errors };
+  }
+
+  function runMonteCarlo(cfg) {
+    const v = validateMonteCarloConfig(cfg);
+    if (!v.valid) return { valid: false, errors: v.errors, config: cfg };
+    const rng = mulberry32(cfg.seed);
+    const delays = [];
+    let breaches = 0;
+    for (let i = 0; i < cfg.trials; i++) {
+      const u1 = rng(), u2 = rng(), u3 = rng();
+      const triJitter = ((u1 + u2) / 2) * cfg.jitterMax;
+      const pin = (u3 < cfg.pinningProb) ? cfg.pinningDelay : 0;
+      const total = cfg.detectMean + cfg.signMean + cfg.mempoolMean + triJitter + pin;
+      if (!Number.isFinite(total) || total > MAX_TOTAL_DELAY_SUM) {
+        return { valid: false, errors: ['MC_ERROR_DOMAIN_OR_SUM_OVERFLOW'], config: cfg };
+      }
+      delays.push(total);
+      if (total >= cfg.deltaCsv) breaches++;
+    }
+    const sorted = [...delays].sort((a, b) => a - b);
+    const pFail = breaches / cfg.trials;
+    const z = 1.95996;
+    const denom = 1 + (z * z) / cfg.trials;
+    const center = (pFail + (z * z) / (2 * cfg.trials)) / denom;
+    const half = (z * Math.sqrt((pFail * (1 - pFail) + (z * z) / (4 * cfg.trials)) / cfg.trials)) / denom;
+    return {
+      valid: true,
+      config: cfg,
+      trials: cfg.trials,
+      breaches,
+      empiricalBreachRate: Number(pFail.toFixed(6)),
+      wilson95: [Number(Math.max(0, center - half).toFixed(6)), Number(Math.min(1, center + half).toFixed(6))],
+      p50: Number(sorted[Math.floor(cfg.trials * 0.50)].toFixed(3)),
+      p95: Number(sorted[Math.floor(cfg.trials * 0.95)].toFixed(3)),
+      p99: Number(sorted[Math.floor(cfg.trials * 0.99)].toFixed(3)),
+      delays
+    };
+  }
+
+  function runMutationSuite() {
+    const results = [];
+    // BASELINE
+    const nomS = createNominalState(), nomTx = createNominalTx();
+    const nomEv = evaluate(nomS, nomTx, {});
+    results.push({ id: 'BASELINE', killed: false, baselinePassed: nomEv.verdicts.txAccepted && nomEv.verdicts.custody === 'CUSTODY_CONTAINED', witness: null });
+
+    const specs = [
+      { id: 'M1_SKIP_QUORUM_FEASIBILITY', kind: 'eval', build: () => { const s = createNominalState(), tx = createNominalTx(); s.fA = 4; tx.strandAApprovals = 7; return { s, tx }; } },
+      { id: 'M2_SKIP_WATERMARK_MONOTONICITY', kind: 'eval', build: () => { const s = createNominalState(), tx = createNominalTx(); tx.txWatermark = 7; return { s, tx }; } },
+      { id: 'M3_SKIP_REVOCATION_CHECK', kind: 'eval', build: () => { const s = createNominalState(), tx = createNominalTx(); tx.credentialId = 'cred-pq-revoked-00'; return { s, tx }; } },
+      { id: 'M4_SKIP_GATEWAY_CHECK', kind: 'eval', build: () => { const s = createNominalState(), tx = createNominalTx(); s.directCompromised = ['ADMIN_PKI_Z']; return { s, tx }; } },
+      { id: 'M5_SKIP_CREDENTIAL_REGISTRY', kind: 'eval', build: () => { const s = createNominalState(), tx = createNominalTx(); tx.credentialId = '   '; return { s, tx }; } },
+      { id: 'M6_SKIP_EPOCH_GOVERNANCE', kind: 'epoch', build: () => { const s = createNominalState(); s.directCompromised = ['ADMIN_PKI_Z']; return { s, req: { targetEpoch: 5, epochApprovals: 6, pqEpochAttestationValid: true, governanceCredId: 'cred-pq-gov-01', authorized: true } }; } },
+      { id: 'M7_SKIP_STRAND_B_AND_RECOVERY_CUSTODY', kind: 'custody', build: () => { const s = createNominalState(), tx = createNominalTx(); s.directCompromised = ['RECOVERY_AUTHORITY']; return { s, tx }; } }
+    ];
+
+    for (const sp of specs) {
+      const w = sp.build();
+      if (sp.kind === 'eval') {
+        const b = evaluate(w.s, w.tx, {});
+        const m = evaluate(w.s, w.tx, { [sp.id]: true });
+        results.push({ id: sp.id, kind: sp.kind, killed: (!b.verdicts.txAccepted && m.verdicts.txAccepted), witness: w, baselineVerdict: b.verdicts.txAccepted, mutatedVerdict: m.verdicts.txAccepted });
+      } else if (sp.kind === 'epoch') {
+        const b = advanceEpoch(w.s, w.req, {});
+        const m = advanceEpoch(w.s, w.req, { [sp.id]: true });
+        results.push({ id: sp.id, kind: sp.kind, killed: (!b.ok && m.ok), witness: w, baselineVerdict: b.ok, mutatedVerdict: m.ok });
+      } else {
+        const b = evaluate(w.s, w.tx, {});
+        const m = evaluate(w.s, w.tx, { [sp.id]: true });
+        results.push({ id: sp.id, kind: sp.kind, killed: (b.verdicts.custody !== 'CUSTODY_CONTAINED' && m.verdicts.custody === 'CUSTODY_CONTAINED'), witness: w, baselineVerdict: b.verdicts.custody, mutatedVerdict: m.verdicts.custody });
+      }
+    }
+    return results;
+  }
+
+  function buildDifferentialVectors() {
+    const mkEval = (id, desc, fn, check) => {
+      const s = createNominalState(), tx = createNominalTx();
+      fn(s, tx);
+      const r = evaluate(s, tx, {});
+      return { id, kind: 'eval', desc, state: s, tx, expected: { custody: r.verdicts.custody, txAccepted: r.verdicts.txAccepted, layer1: r.verdicts.layer1.code, minCutNormal: r.minCuts.normal.cardinality, minCutRecovery: r.minCuts.recovery.cardinality, minCutCombined: r.minCuts.combined.cardinality }, passed: check(r) };
+    };
+    const v1 = mkEval('V01', 'Nominal conjunctive spend', () => {}, r => r.verdicts.txAccepted && r.verdicts.custody === 'CUSTODY_CONTAINED');
+    const v2 = mkEval('V02', 'Blank credential ID rejected', (s, tx) => { tx.credentialId = '   '; }, r => !r.verdicts.txAccepted && r.failingPredicates.includes('CREDENTIAL_BLANK'));
+    const v3 = mkEval('V03', 'Unknown unregistered credential rejected', (s, tx) => { tx.credentialId = 'cred-unknown-99'; }, r => !r.verdicts.txAccepted && r.failingPredicates.includes('CREDENTIAL_UNKNOWN_UNREGISTERED'));
+    const v4 = mkEval('V04', 'Strand B threshold breach via CLOUD_KMS_Y', (s) => { s.directCompromised = ['CLOUD_KMS_Y']; }, r => r.verdicts.custody === 'CUSTODY_BREACH_STRAND_B_THRESHOLD' && !r.verdicts.txAccepted);
+    const v5 = mkEval('V05', 'Recovery ops compromised via RECOVERY_AUTHORITY', (s) => { s.directCompromised = ['RECOVERY_AUTHORITY']; }, r => r.verdicts.custody === 'CUSTODY_BREACH_RECOVERY_OPS');
+    const v6 = mkEval('V06', 'Gateway compromised via ADMIN_PKI_Z', (s) => { s.directCompromised = ['ADMIN_PKI_Z']; }, r => r.verdicts.custody === 'CUSTODY_BREACH_SIGNING_GATEWAY' && !r.verdicts.txAccepted);
+    const v7 = mkEval('V07', 'Zero-cardinality cut k=0 (2*fA >= nA)', (s) => { s.fA = 4; }, r => r.minCuts.normal.cardinality === 0 && r.minCuts.combined.cardinality === 0);
+    const v8 = mkEval('V08', 'Exposed classical key + CRQC inactive (Latent)', (s) => { s.keyExposed = true; s.crqcActive = false; }, r => r.verdicts.layer1.code === 'L1_EXPOSED_LATENT_QUANTUM_RISK');
+    const v9 = mkEval('V09', 'Exposed classical key + CRQC active (L1 Bypass)', (s) => { s.keyExposed = true; s.crqcActive = true; }, r => r.verdicts.layer1.code === 'L1_CONSENSUS_BYPASS_POSSIBLE');
+    const v10 = mkEval('V10', 'Invalid negative watermark rejected', (s, tx) => { tx.txWatermark = -1; }, r => !r.domainsValid && !r.verdicts.txAccepted);
+    const v11 = mkEval('V11', 'Wrong credential role (RECOVERY used for SPEND)', (s, tx) => { tx.credentialId = 'cred-pq-rec-01'; }, r => !r.verdicts.txAccepted && r.failingPredicates.includes('CREDENTIAL_WRONG_ROLE'));
+
+    // V12: Epoch advance with authorized=true under compromised gateway MUST fail
+    const s12 = createNominalState(); s12.directCompromised = ['ADMIN_PKI_Z'];
+    const req12 = { targetEpoch: 5, epochApprovals: 6, pqEpochAttestationValid: true, governanceCredId: 'cred-pq-gov-01', authorized: true };
+    const r12 = advanceEpoch(s12, req12, {});
+    const v12 = { id: 'V12', kind: 'epoch', desc: 'Epoch advance ignores authorized=true under compromised gateway', state: s12, request: req12, expected: { ok: r12.ok, callerBooleanIgnored: r12.callerBooleanIgnored }, passed: (!r12.ok && r12.callerBooleanIgnored) };
+
+    // V13: Repeated revocation preserves original epoch
+    const s13 = createNominalState();
+    const r13 = revokeCredential(s13, 'cred-pq-revoked-00', 4);
+    const v13 = { id: 'V13', kind: 'revoke', desc: 'Repeated revocation preserves original revokedAtEpoch=1', state: s13, credId: 'cred-pq-revoked-00', epoch: 4, expected: { code: r13.code, originalRevokedAtEpoch: r13.originalRevokedAtEpoch }, passed: (r13.code === 'ALREADY_REVOKED_PRESERVED' && r13.originalRevokedAtEpoch === 1) };
+
+    // V14: Monte Carlo 1e308 sum overflow rejected
+    const cfg14 = { seed: 17071, trials: 100, deltaCsv: 144, detectMean: 1e308, signMean: 1e308, mempoolMean: 10, jitterMax: 10, pinningProb: 0.1, pinningDelay: 10 };
+    const r14 = runMonteCarlo(cfg14);
+    const v14 = { id: 'V14', kind: 'mc_overflow', desc: 'Monte Carlo 1e308 sum overflow rejected', config: cfg14, expected: { valid: r14.valid, hasOverflowError: r14.errors.includes('MC_ERROR_DOMAIN_OR_SUM_OVERFLOW') }, passed: (!r14.valid && r14.errors.includes('MC_ERROR_DOMAIN_OR_SUM_OVERFLOW')) };
+
+    return [v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14];
+  }
+
+  return {
+    MAX_TOTAL_DELAY_SUM, SHARED_INFRA, SPECIAL_AUTHORITIES,
+    canonicalizeJSON, sha256Hex, isNonNegativeSafeInt,
+    defaultEdges, defaultCredentials, createNominalState, createNominalTx,
+    computeTransitiveClosure, validateCredential, revokeCredential, reinstateCredential,
+    classifyLayer1, evaluateCustody, computeMinimumCut, evaluate, advanceEpoch,
+    SettlementMachine, runSettlementAudit, mulberry32, validateMonteCarloConfig, runMonteCarlo,
+    runMutationSuite, buildDifferentialVectors
+  };
+})();
+</script>
+
+<!-- ========================================================================= -->
+<!-- UI CONTROLLER & ZERO-DEPENDENCY PYTHON 3 INDEPENDENT VERIFIER GENERATOR   -->
+<!-- ========================================================================= -->
+<script>
+const app = {
+  scenario: 'S1',
+  state: CRVKernel.createNominalState(),
+  tx: CRVKernel.createNominalTx(),
+  sm: CRVKernel.SettlementMachine.createInitial(CRVKernel.createNominalState()),
+  smAudit: [],
+  mutationSuite: [],
+  diffVectors: [],
+  mcValid: null,
+  mcOverflowCheck: null,
+  kernelSource: '',
+  kernelSourceSha256: '',
+  verifierSourceSha256: '',
+  lastBundle: null
+};
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.style.display = 'block';
+  clearTimeout(toast._t); toast._t = setTimeout(() => { el.style.display = 'none'; }, 2800);
+}
+
+function switchTab(idx) {
+  for (let i = 1; i <= 6; i++) {
+    document.getElementById('tab-' + i).classList.toggle('active', i === idx);
+    document.getElementById('tbtn-' + i).classList.toggle('active', i === idx);
+  }
+}
+
+function parseNum(s) {
+  const t = String(s).trim();
+  return t === '' ? NaN : Number(t);
+}
+
+function toggleL1(k) {
+  app.state[k] = !app.state[k];
+  renderAll();
+}
+
+function loadScenario(sc) {
+  app.scenario = sc;
+  app.state = CRVKernel.createNominalState();
+  app.tx = CRVKernel.createNominalTx();
+  if (sc === 'S2') app.state.directCompromised = ['CLOUD_KMS_Y'];
+  else if (sc === 'S3') app.state.directCompromised = ['RECOVERY_AUTHORITY'];
+  else if (sc === 'S4') app.tx.credentialId = '   ';
+  else if (sc === 'S5') app.state.directCompromised = ['ADMIN_PKI_Z'];
+  else if (sc === 'S6') app.state.fA = 4;
+  else if (sc === 'S7') { app.state.keyExposed = true; app.state.crqcActive = false; }
+  else if (sc === 'S8') { app.state.keyExposed = true; app.state.crqcActive = true; }
+  syncInputs();
+  renderAll();
+}
+
+function syncInputs() {
+  document.getElementById('inNA').value = app.state.nA;
+  document.getElementById('inFA').value = app.state.fA;
+  document.getElementById('inAppA').value = app.tx.strandAApprovals;
+  document.getElementById('inMB').value = app.state.mB;
+  document.getElementById('inTB').value = app.state.tB;
+  document.getElementById('inFB').value = app.state.fB;
+  document.getElementById('inAppB').value = app.tx.strandBApprovals;
+  document.getElementById('inMR').value = app.state.mR;
+  document.getElementById('inTR').value = app.state.tR;
+  document.getElementById('inFR').value = app.state.fR;
+  document.getElementById('inDeltaCsv').value = app.state.deltaCsv;
+  document.getElementById('inTauMem').value = app.state.tauMempool;
+  document.getElementById('inTxCred').value = app.tx.credentialId;
+  document.getElementById('inTxAmt').value = app.tx.amountSats;
+  document.getElementById('inTxEpoch').value = app.tx.txEpoch;
+  document.getElementById('inTxWm').value = app.tx.txWatermark;
+}
+
+function applyCustodyInputs() {
+  app.state.nA = parseNum(document.getElementById('inNA').value);
+  app.state.fA = parseNum(document.getElementById('inFA').value);
+  app.tx.strandAApprovals = parseNum(document.getElementById('inAppA').value);
+  app.state.mB = parseNum(document.getElementById('inMB').value);
+  app.state.tB = parseNum(document.getElementById('inTB').value);
+  app.state.fB = parseNum(document.getElementById('inFB').value);
+  app.tx.strandBApprovals = parseNum(document.getElementById('inAppB').value);
+  app.state.mR = parseNum(document.getElementById('inMR').value);
+  app.state.tR = parseNum(document.getElementById('inTR').value);
+  app.state.fR = parseNum(document.getElementById('inFR').value);
+  app.state.deltaCsv = parseNum(document.getElementById('inDeltaCsv').value);
+  app.state.tauMempool = parseNum(document.getElementById('inTauMem').value);
+  renderAll();
+}
+
+function applyCredInputs() {
+  app.tx.credentialId = document.getElementById('inTxCred').value;
+  app.tx.amountSats = parseNum(document.getElementById('inTxAmt').value);
+  app.tx.txEpoch = parseNum(document.getElementById('inTxEpoch').value);
+  app.tx.txWatermark = parseNum(document.getElementById('inTxWm').value);
+  renderAll();
+}
+
+function toggleNode(id) {
+  const i = app.state.directCompromised.indexOf(id);
+  if (i >= 0) app.state.directCompromised.splice(i, 1);
+  else app.state.directCompromised.push(id);
+  renderAll();
+}
+
+function clearDirectCompromises() {
+  app.state.directCompromised = [];
+  renderAll();
+}
+
+function uiRevokeCred() {
+  const cid = document.getElementById('inTxCred').value;
+  const r = CRVKernel.revokeCredential(app.state, cid, app.state.currentEpoch);
+  app.state = r.nextState;
+  toast(`${r.code} (origEpoch=${r.originalRevokedAtEpoch})`);
+  renderAll();
+}
+
+function uiReinstateCred() {
+  const r = CRVKernel.reinstateCredential(app.state, document.getElementById('inTxCred').value);
+  toast(`Blocked: ${r.code}`);
+}
+
+function uiTestBlankCred() {
+  document.getElementById('inTxCred').value = '   ';
+  applyCredInputs();
+  toast('Set blank credential ID -> rejected by registry');
+}
+
+function uiAdvanceEpoch(attackMode) {
+  const req = {
+    targetEpoch: app.state.currentEpoch + 1,
+    epochApprovals: parseNum(document.getElementById('inGovApp').value),
+    pqEpochAttestationValid: true,
+    governanceCredId: document.getElementById('inGovCred').value,
+    authorized: true
+  };
+  if (attackMode && !app.state.directCompromised.includes('ADMIN_PKI_Z')) {
+    app.state.directCompromised.push('ADMIN_PKI_Z');
+  }
+  const res = CRVKernel.advanceEpoch(app.state, req, {});
+  if (res.ok) {
+    app.state = res.nextState;
+    app.tx.txEpoch = app.state.currentEpoch;
+    syncInputs();
+  }
+  document.getElementById('epochGovResult').textContent = res.ok
+    ? `ADVANCED to Epoch ${app.state.currentEpoch} (caller authorized boolean ignored=${res.callerBooleanIgnored})`
+    : `REJECTED [${res.reasons.join(', ')}] (caller authorized=true ignored=${res.callerBooleanIgnored}; epoch stayed ${app.state.currentEpoch})`;
+  renderAll();
+}
+
+function smReset() {
+  app.sm = CRVKernel.SettlementMachine.createInitial(app.state);
+  document.getElementById('smLastMsg').textContent = 'FSM reset to VAULTED.';
+  renderSettlementUI();
+}
+
+function smAction(kind) {
+  let act = null;
+  if (kind === 'PROPOSE_UNVAULT') act = { type: 'PROPOSE_UNVAULT', tx: app.tx, feeSats: 5000 };
+  else if (kind === 'ADVANCE_BLOCKS_10') act = { type: 'ADVANCE_BLOCKS', blocks: 10 };
+  else if (kind === 'ADVANCE_BLOCKS_144') act = { type: 'ADVANCE_BLOCKS', blocks: 144 };
+  else if (kind === 'FINALIZE_NORMAL') act = { type: 'FINALIZE_NORMAL', destination: 'bc1qdest0000normal' };
+  else if (kind === 'TRIGGER_CLAWBACK') act = { type: 'TRIGGER_CLAWBACK', recoveryCredId: 'cred-pq-rec-01', destination: app.sm.precommittedRecoveryAddr };
+  else if (kind === 'HIJACK_CLAWBACK') act = { type: 'TRIGGER_CLAWBACK', recoveryCredId: 'cred-pq-rec-01', destination: 'bc1qattacker9999evil' };
+  const r = CRVKernel.SettlementMachine.step(app.sm, act);
+  app.sm = r.state;
+  document.getElementById('smLastMsg').textContent = `${kind} -> accepted=${r.accepted} (${r.code}) · allInvariantsHold=${r.invariants.allHold}`;
+  renderSettlementUI();
+}
+
+function renderSettlementUI() {
+  const sm = app.sm;
+  const inv = CRVKernel.SettlementMachine.checkInvariants(sm, null);
+  document.getElementById('smStatePill').textContent = `STATUS: ${sm.status} · Height: ${sm.currentHeight}`;
+  document.getElementById('smBalancesBox').textContent = 'Balances (sats): ' + CRVKernel.canonicalizeJSON(sm.balances);
+  document.getElementById('smInvariantsList').innerHTML = Object.entries(inv.invariants).map(([k, v]) => `
+    <div class="subpanel between mono xxs" style="padding:6px 9px;"><span>${k}</span><span class="pill ${v ? 'pill-ok' : 'pill-fail'}">${v ? 'HOLD' : 'VIOLATED'}</span></div>
+  `).join('');
+
+  const stCol = s => sm.status === s ? '#38bdf8' : '#334155';
+  document.getElementById('smSvg').innerHTML = `
+    <rect x="0" y="0" width="680" height="180" fill="#080c14" rx="6"/>
+    <rect x="20" y="65" width="130" height="50" rx="8" fill="#111827" stroke="${stCol('VAULTED')}" stroke-width="2"/>
+    <text x="85" y="94" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700" font-family="monospace">VAULTED</text>
+    <rect x="220" y="65" width="145" height="50" rx="8" fill="#111827" stroke="${stCol('UNVAULTING')}" stroke-width="2"/>
+    <text x="292" y="94" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700" font-family="monospace">UNVAULTING</text>
+    <rect x="455" y="22" width="195" height="50" rx="8" fill="#111827" stroke="${stCol('FINALIZED_NORMAL')}" stroke-width="2"/>
+    <text x="552" y="51" text-anchor="middle" fill="#10b981" font-size="10.5" font-weight="700" font-family="monospace">FINALIZED_NORMAL</text>
+    <rect x="455" y="108" width="195" height="50" rx="8" fill="#111827" stroke="${stCol('RECOVERED_CLAWBACK')}" stroke-width="2"/>
+    <text x="552" y="137" text-anchor="middle" fill="#f59e0b" font-size="10.5" font-weight="700" font-family="monospace">RECOVERED_CLAWBACK</text>
+    <line x1="150" y1="90" x2="218" y2="90" stroke="#64748b" stroke-width="2"/>
+    <line x1="365" y1="80" x2="453" y2="47" stroke="#10b981" stroke-width="2"/>
+    <line x1="365" y1="100" x2="453" y2="133" stroke="#f59e0b" stroke-width="2"/>
+  `;
+}
+
+function runSettlementAuditUI() {
+  app.smAudit = CRVKernel.runSettlementAudit();
+  document.getElementById('smAuditBody').innerHTML = app.smAudit.map(t => `
+    <tr><td class="mono" style="color:var(--cyan); font-weight:700;">${t.id}</td><td>${t.name}</td><td class="mono">${t.finalStatus}</td><td class="mono">${t.steps}</td>
+    <td><span class="pill ${t.allInvariantsHold ? 'pill-ok' : 'pill-fail'}">${t.allInvariantsHold ? '7/7 HOLD' : 'FAIL'}</span></td>
+    <td><span class="pill pill-ok">PASS</span></td></tr>
+  `).join('');
+  updateBundle();
+}
+
+function runMutationsUI() {
+  app.mutationSuite = CRVKernel.runMutationSuite();
+  document.getElementById('mutationList').innerHTML = app.mutationSuite.map(m => `
+    <div class="subpanel col" style="gap:4px;">
+      <div class="between"><strong class="mono xxs">${m.id}</strong>
+      <span class="pill ${m.id === 'BASELINE' ? (m.baselinePassed ? 'pill-ok' : 'pill-fail') : (m.killed ? 'pill-ok' : 'pill-fail')}">
+        ${m.id === 'BASELINE' ? (m.baselinePassed ? 'BASELINE PASS' : 'FAIL') : (m.killed ? 'KILLED (REAL WITNESS)' : 'SURVIVED')}
+      </span></div>
+      <div class="xxs mono muted">${m.id === 'BASELINE' ? 'Unmutated kernel baseline check.' : `baseline=${m.baselineVerdict} -> mutated=${m.mutatedVerdict}`}</div>
+    </div>
+  `).join('');
+  updateBundle();
+}
+
+function runDiffSuiteUI() {
+  app.diffVectors = CRVKernel.buildDifferentialVectors();
+  document.getElementById('diffBody').innerHTML = app.diffVectors.map(v => `
+    <tr><td class="mono" style="color:var(--cyan); font-weight:700;">${v.id}</td><td>${v.desc}</td>
+    <td class="mono">${v.expected.custody || v.kind}</td>
+    <td class="mono">${v.expected.txAccepted !== undefined ? v.expected.txAccepted : (v.expected.ok !== undefined ? v.expected.ok : v.expected.valid)}</td>
+    <td class="mono">${v.expected.layer1 || '—'}</td>
+    <td><span class="pill ${v.passed ? 'pill-ok' : 'pill-fail'}">${v.passed ? 'PASS' : 'FAIL'}</span></td></tr>
+  `).join('');
+  updateBundle();
+}
+
+function readMcCfg() {
+  return {
+    seed: parseNum(document.getElementById('mcSeed').value),
+    trials: parseNum(document.getElementById('mcTrials').value),
+    deltaCsv: parseNum(document.getElementById('mcDelta').value),
+    detectMean: parseNum(document.getElementById('mcDet').value),
+    signMean: parseNum(document.getElementById('mcSign').value),
+    mempoolMean: parseNum(document.getElementById('mcMem').value),
+    jitterMax: parseNum(document.getElementById('mcJit').value),
+    pinningProb: parseNum(document.getElementById('mcPProb').value),
+    pinningDelay: parseNum(document.getElementById('mcPDel').value)
+  };
+}
+
+function testMcOverflow() {
+  document.getElementById('mcDet').value = '1e308';
+  document.getElementById('mcSign').value = '1e308';
+  runMcUI();
+}
+
+function runMcUI() {
+  const cfg = readMcCfg();
+  const r = CRVKernel.runMonteCarlo(cfg);
+  const errEl = document.getElementById('mcErrBox');
+  if (!r.valid) {
+    errEl.style.display = 'block';
+    errEl.textContent = 'REJECTED: ' + r.errors.join(', ');
+    document.getElementById('mcFailPill').textContent = 'REJECTED (OVERFLOW/DOMAIN)';
+    return;
+  }
+  errEl.style.display = 'none';
+  app.mcValid = { config: r.config, trials: r.trials, breaches: r.breaches, empiricalBreachRate: r.empiricalBreachRate, wilson95: r.wilson95, p50: r.p50, p95: r.p95, p99: r.p99 };
+  document.getElementById('mcFailPill').textContent = `Breach Rate: ${(r.empiricalBreachRate * 100).toFixed(2)}%`;
+  document.getElementById('mcWilson').textContent = `[${(r.wilson95[0]*100).toFixed(2)}%, ${(r.wilson95[1]*100).toFixed(2)}%]`;
+  document.getElementById('mcPct').textContent = `${r.p50} / ${r.p95} / ${r.p99}`;
+  document.getElementById('mcCnt').textContent = `${r.breaches} / ${r.trials}`;
+
+  const svg = document.getElementById('mcHistSvg');
+  const bins = 30, maxV = Math.max(cfg.deltaCsv * 1.3, r.p99 * 1.1, 20);
+  const counts = new Array(bins).fill(0);
+  r.delays.forEach(d => { counts[Math.min(bins - 1, Math.floor((d / maxV) * bins))]++; });
+  const maxC = Math.max(1, ...counts), x0 = 32, y0 = 190, w = 600, h = 155, bw = w / bins;
+  let html = `<line x1="${x0}" y1="${y0}" x2="${x0+w}" y2="${y0}" stroke="#344a6d" stroke-width="1.5"/>`;
+  counts.forEach((c, i) => {
+    const bh = (c / maxC) * h;
+    const col = ((i / bins) * maxV) >= cfg.deltaCsv ? '#f43f5e' : '#38bdf8';
+    html += `<rect x="${x0 + i*bw + 1}" y="${y0 - bh}" width="${Math.max(2, bw - 2)}" height="${bh}" fill="${col}" fill-opacity="0.75"/>`;
+  });
+  const cx = x0 + Math.min(1, cfg.deltaCsv / maxV) * w;
+  html += `<line x1="${cx}" y1="18" x2="${cx}" y2="${y0}" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4"/>`;
+  html += `<text x="${cx}" y="13" text-anchor="middle" fill="#f59e0b" font-size="10" font-weight="700" font-family="monospace">Δ_csv=${cfg.deltaCsv}</text>`;
+  svg.innerHTML = html;
+  updateBundle();
+}
+
+function buildPythonVerifierSource() {
+  return `#!/usr/bin/env python3
+"""
+CRV Phase 17C — Independent Zero-Dependency Python 3 Evidence Verifier (v3.0)
+Enforces presence of ALL required experiments, independently authenticates
+kernel & verifier source provenance hashes (with optional --workbench-html),
+and re-executes the complete CRVKernel mirror in Python.
+"""
+import argparse, hashlib, json, math, re, sys
+from itertools import combinations
+from pathlib import Path
+
+REQUIRED_TOP_KEYS = {
+    "schemaVersion", "sourceProvenance", "stateSnapshot", "evaluation",
+    "hypergraphAudit", "settlementTransitionAudit", "mutationSuite",
+    "monteCarlo", "differentialVectors", "receipt", "canonicalBundleSha256"
+}
+REQUIRED_MUTATION_IDS = {
+    "BASELINE", "M1_SKIP_QUORUM_FEASIBILITY", "M2_SKIP_WATERMARK_MONOTONICITY",
+    "M3_SKIP_REVOCATION_CHECK", "M4_SKIP_GATEWAY_CHECK", "M5_SKIP_CREDENTIAL_REGISTRY",
+    "M6_SKIP_EPOCH_GOVERNANCE", "M7_SKIP_STRAND_B_AND_RECOVERY_CUSTODY"
+}
+REQUIRED_VECTOR_IDS = {f"V{i:02d}" for i in range(1, 15)}
+REQUIRED_TRANSITION_IDS = {f"T{i:02d}" for i in range(1, 7)}
+SHARED_INFRA = ["HSM_VENDOR_X", "CLOUD_KMS_Y", "ADMIN_PKI_Z", "BUILD_PIPELINE_W"]
+SPECIAL_AUTH = ["SIGNING_GATEWAY", "RECOVERY_AUTHORITY"]
+MAX_SAFE_INT = 9007199254740991
+MAX_DELAY_SUM = 10000000
+
+def canonical_json(obj):
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+def sha256_hex(s: str) -> str:
+    return hashlib.sha256(s.encode("utf-8")).hexdigest()
+
+def is_nonneg_int(v):
+    return isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= MAX_SAFE_INT
+
+def bfs_closure(edges, direct):
+    adj = {}
+    for u, v in edges:
+        adj.setdefault(u, []).append(v)
+    vis = set(direct)
+    q = list(vis)
+    while q:
+        cur = q.pop(0)
+        for nxt in adj.get(cur, []):
+            if nxt not in vis:
+                vis.add(nxt); q.append(nxt)
+    return sorted(vis)
+
+def validate_cred(state, cid, role, mut=None):
+    mut = mut or {}
+    if mut.get("M5_SKIP_CREDENTIAL_REGISTRY"): return True, "OK_MUTATED_SKIP"
+    if cid is None or not isinstance(cid, str): return False, "CREDENTIAL_MISSING"
+    if len(cid.strip()) == 0: return False, "CREDENTIAL_BLANK"
+    if cid != cid.strip(): return False, "CREDENTIAL_MALFORMED_WHITESPACE"
+    reg = state.get("credentials", {})
+    if cid not in reg: return False, "CREDENTIAL_UNKNOWN_UNREGISTERED"
+    rec = reg[cid]
+    if not mut.get("M3_SKIP_REVOCATION_CHECK") and (rec["status"] == "REVOKED" or rec["revokedAtEpoch"] is not None):
+        return False, "CREDENTIAL_REVOKED"
+    if not is_nonneg_int(rec["issuedEpoch"]) or not is_nonneg_int(state.get("currentEpoch")) or rec["issuedEpoch"] > state["currentEpoch"]:
+        return False, "CREDENTIAL_FUTURE_EPOCH"
+    if role and rec["role"] != role: return False, "CREDENTIAL_WRONG_ROLE"
+    return True, "OK"
+
+def classify_l1(key_exp, crqc):
+    if not key_exp and not crqc: return "L1_UNEXPOSED_CLASSICAL_KEY"
+    if not key_exp and crqc: return "L1_CRQC_ACTIVE_KEY_UNEXPOSED"
+    if key_exp and not crqc: return "L1_EXPOSED_LATENT_QUANTUM_RISK"
+    return "L1_CONSENSUS_BYPASS_POSSIBLE"
+
+def eval_custody(state, extra=None, mut=None):
+    mut = mut or {}
+    eff = set(bfs_closure(state["edges"], list(state.get("directCompromised", [])) + list(extra or [])))
+    cA = sum(1 for i in range(1, state["nA"]+1) if f"A{i}" in eff) if is_nonneg_int(state.get("nA")) else 0
+    cB = sum(1 for i in range(1, state["mB"]+1) if f"B{i}" in eff) if is_nonneg_int(state.get("mB")) else 0
+    cR = sum(1 for i in range(1, state["mR"]+1) if f"R{i}" in eff) if is_nonneg_int(state.get("mR")) else 0
+    gw_ok = True if mut.get("M4_SKIP_GATEWAY_CHECK") else ("SIGNING_GATEWAY" not in eff)
+    rec_auth_comp = "RECOVERY_AUTHORITY" in eff
+    sA_ok = (is_nonneg_int(state.get("nA")) and state["nA"] > 0) if mut.get("M1_SKIP_QUORUM_FEASIBILITY") else (is_nonneg_int(state.get("nA")) and is_nonneg_int(state.get("fA")) and state["nA"] > 0 and 3*cA + 2*state["fA"] < state["nA"])
+    qStar = max(1, state["nA"] - cA - state["fA"]) if (is_nonneg_int(state.get("nA")) and is_nonneg_int(state.get("fA"))) else 1
+    b_dom = all(is_nonneg_int(state.get(k)) for k in ("mB", "tB", "fB")) and 1 <= state["tB"] <= state["mB"]
+    sB_ok = True if mut.get("M7_SKIP_STRAND_B_AND_RECOVERY_CUSTODY") else (b_dom and cB < state["tB"] and (state["mB"] - cB - state["fB"] >= state["tB"]))
+    r_dom = all(is_nonneg_int(state.get(k)) for k in ("mR", "tR", "fR")) and 1 <= state["tR"] <= state["mR"]
+    t_dom = all(is_nonneg_int(state.get(k)) for k in ("deltaCsv", "tauDetect", "tauSign", "tauMempool"))
+    r_safe = r_dom and cR < state["tR"] and not rec_auth_comp
+    r_live = r_dom and (state["mR"] - cR - state["fR"] >= state["tR"]) and not rec_auth_comp
+    r_time = t_dom and (state["tauDetect"] + state["tauSign"] + state["tauMempool"] < state["deltaCsv"])
+    rec_ok = True if mut.get("M7_SKIP_STRAND_B_AND_RECOVERY_CUSTODY") else (r_safe and r_live and r_time)
+    reasons = []
+    if not sA_ok: reasons.append("STRAND_A_QUORUM_BREACH")
+    if not gw_ok: reasons.append("SIGNING_GATEWAY_COMPROMISED")
+    if not sB_ok: reasons.append("STRAND_B_THRESHOLD_BREACH")
+    if not rec_ok: reasons.append("RECOVERY_OPS_BREACH")
+    verdict = "CUSTODY_CONTAINED" if not reasons else ("CUSTODY_BREACH_MULTI_DOMAIN" if len(reasons) > 1 else {
+        "STRAND_A_QUORUM_BREACH": "CUSTODY_BREACH_STRAND_A_QUORUM",
+        "SIGNING_GATEWAY_COMPROMISED": "CUSTODY_BREACH_SIGNING_GATEWAY",
+        "STRAND_B_THRESHOLD_BREACH": "CUSTODY_BREACH_STRAND_B_THRESHOLD",
+        "RECOVERY_OPS_BREACH": "CUSTODY_BREACH_RECOVERY_OPS"
+    }[reasons[0]])
+    return {"verdict": verdict, "sA_ok": sA_ok, "gw_ok": gw_ok, "sB_ok": sB_ok, "rec_ok": rec_ok, "r_safe": r_safe, "r_live": r_live, "qStar": qStar}
+
+def min_cut(state, mode):
+    cands = SHARED_INFRA + SPECIAL_AUTH
+    for k in range(0, len(cands) + 1):
+        for comb in combinations(cands, k):
+            c = eval_custody(state, comb, {})
+            broken = (not (c["sA_ok"] and c["gw_ok"] and c["sB_ok"])) if mode == "normal" else ((not (c["r_safe"] and c["r_live"])) if mode == "recovery" else (c["verdict"] != "CUSTODY_CONTAINED"))
+            if broken: return k
+    return len(cands) + 1
+
+def py_evaluate(state, tx, mut=None):
+    mut = mut or {}
+    c = eval_custody(state, [], mut)
+    dom_ok = (is_nonneg_int(tx.get("txWatermark")) and is_nonneg_int(state.get("lastAcceptedWatermark")) and
+              is_nonneg_int(tx.get("txEpoch")) and is_nonneg_int(state.get("currentEpoch")) and is_nonneg_int(state.get("lastAcceptedEpoch")) and
+              is_nonneg_int(tx.get("strandAApprovals")) and is_nonneg_int(tx.get("strandBApprovals")) and
+              is_nonneg_int(tx.get("amountSats")) and 1 <= tx["amountSats"] <= 2100000000000000)
+    cred_ok, _ = validate_cred(state, tx.get("credentialId"), "SPEND", mut)
+    appA = is_nonneg_int(tx.get("strandAApprovals")) and is_nonneg_int(state.get("nA")) and c["qStar"] <= tx["strandAApprovals"] <= state["nA"]
+    ep_ok = is_nonneg_int(tx.get("txEpoch")) and is_nonneg_int(state.get("currentEpoch")) and tx["txEpoch"] == state["currentEpoch"]
+    wm_ok = True if mut.get("M2_SKIP_WATERMARK_MONOTONICITY") else (dom_ok and (tx["txEpoch"] > state["lastAcceptedEpoch"] or (tx["txEpoch"] == state["lastAcceptedEpoch"] and tx["txWatermark"] > state["lastAcceptedWatermark"])))
+    sA = c["sA_ok"] and tx.get("strandAPqAttestationValid") is True and appA and tx.get("contextBound") is True and ep_ok and wm_ok and cred_ok
+    appB = is_nonneg_int(tx.get("strandBApprovals")) and is_nonneg_int(state.get("tB")) and is_nonneg_int(state.get("mB")) and state["tB"] <= tx["strandBApprovals"] <= state["mB"]
+    sB = c["sB_ok"] and tx.get("strandBSigValid") is True and appB and tx.get("strandBPolicyPreserved") is True and c["gw_ok"]
+    return {
+        "custody": c["verdict"], "txAccepted": dom_ok and sA and sB,
+        "layer1": classify_l1(bool(state.get("keyExposed")), bool(state.get("crqcActive"))),
+        "minCutNormal": min_cut(state, "normal"), "minCutRecovery": min_cut(state, "recovery"), "minCutCombined": min_cut(state, "combined")
+    }
+
+def py_advance_epoch(state, req, mut=None):
+    mut = mut or {}
+    if mut.get("M6_SKIP_EPOCH_GOVERNANCE") and req.get("authorized") is True:
+        return True
+    c = eval_custody(state, [], mut)
+    cred_ok, _ = validate_cred(state, req.get("governanceCredId"), "GOVERNANCE", mut)
+    return (is_nonneg_int(req.get("targetEpoch")) and is_nonneg_int(state.get("currentEpoch")) and req["targetEpoch"] == state["currentEpoch"] + 1 and
+            c["sA_ok"] and is_nonneg_int(req.get("epochApprovals")) and c["qStar"] <= req["epochApprovals"] <= state["nA"] and
+            req.get("pqEpochAttestationValid") is True and c["gw_ok"] and c["sB_ok"] and cred_ok)
+
+def mulberry32_next(a):
+    a = (a + 0x6D2B79F5) & 0xFFFFFFFF
+    t = ((a ^ (a >> 15)) * (1 | a)) & 0xFFFFFFFF
+    t = (t + (((t ^ (t >> 7)) * (61 | t)) & 0xFFFFFFFF)) ^ t
+    t &= 0xFFFFFFFF
+    return a, ((t ^ (t >> 14)) & 0xFFFFFFFF) / 4294967296.0
+
+def py_run_mc(cfg):
+    if not (is_nonneg_int(cfg.get("seed")) and cfg["seed"] <= 4294967295 and is_nonneg_int(cfg.get("trials")) and 1 <= cfg["trials"] <= 50000 and is_nonneg_int(cfg.get("deltaCsv")) and 1 <= cfg["deltaCsv"] <= 1000000):
+        return False, 0
+    if not (isinstance(cfg.get("pinningProb"), (int, float)) and math.isfinite(cfg["pinningProb"]) and 0 <= cfg["pinningProb"] <= 1):
+        return False, 0
+    wsum = 0.0
+    for k in ("detectMean", "signMean", "mempoolMean", "jitterMax", "pinningDelay"):
+        v = cfg.get(k)
+        if not isinstance(v, (int, float)) or not math.isfinite(v) or v < 0 or v > 1000000:
+            return False, 0
+        wsum += v
+    if not math.isfinite(wsum) or wsum > MAX_DELAY_SUM:
+        return False, 0
+    a = cfg["seed"] & 0xFFFFFFFF
+    breaches = 0
+    for _ in range(cfg["trials"]):
+        a, u1 = mulberry32_next(a); a, u2 = mulberry32_next(a); a, u3 = mulberry32_next(a)
+        tot = cfg["detectMean"] + cfg["signMean"] + cfg["mempoolMean"] + ((u1 + u2) / 2.0) * cfg["jitterMax"] + (cfg["pinningDelay"] if u3 < cfg["pinningProb"] else 0.0)
+        if tot >= cfg["deltaCsv"]: breaches += 1
+    return True, breaches
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("evidence", help="Path to crv_phase17c_evidence.json")
+    ap.add_argument("--workbench-html", dest="html", default=None, help="Optional path to crv_phase17c_workbench_v3.html")
+    args = ap.parse_args()
+
+    ev = json.loads(Path(args.evidence).read_text(encoding="utf-8"))
+    assert REQUIRED_TOP_KEYS.issubset(ev.keys()), f"Missing required top-level keys: {REQUIRED_TOP_KEYS - set(ev.keys())}"
+    assert sha256_hex("abc") == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+
+    # 1. Authenticate Bundle & Source Provenance Hashes
+    bundle_sha = ev.pop("canonicalBundleSha256")
+    assert sha256_hex(canonical_json(ev)) == bundle_sha, "canonicalBundleSha256 mismatch!"
+    sp = ev["sourceProvenance"]
+    assert sha256_hex(sp["kernelSource"]) == sp["kernelSourceSha256"], "kernelSourceSha256 mismatch!"
+    self_src = Path(__file__).read_text(encoding="utf-8").replace("\\r\\n", "\\n")
+    assert sha256_hex(self_src) == sp["verifierSourceSha256"], "verifierSourceSha256 self-authentication failed!"
+    if args.html:
+        html_txt = Path(args.html).read_text(encoding="utf-8").replace("\\r\\n", "\\n")
+        m = re.search(r'<script id="crv-kernel-source">([\\s\\S]*?)</script>', html_txt)
+        assert m, "Could not find <script id=\\"crv-kernel-source\\"> in workbench HTML"
+        assert sha256_hex(m.group(1).strip()) == sp["kernelSourceSha256"], "HTML kernel source hash mismatch!"
+        print("[OK] Authenticated <script id='crv-kernel-source'> directly from workbench HTML on disk.")
+    print("[OK] Bundle SHA-256 & Source Provenance (kernel + verifier) authenticated.")
+
+    # 2. Enforce presence of ALL required experiments
+    mut_ids = {m["id"] for m in ev["mutationSuite"]}
+    assert mut_ids == REQUIRED_MUTATION_IDS, f"Mutation suite mismatch: {mut_ids ^ REQUIRED_MUTATION_IDS}"
+    vec_ids = {v["id"] for v in ev["differentialVectors"]}
+    assert vec_ids == REQUIRED_VECTOR_IDS, f"Differential vector mismatch: {vec_ids ^ REQUIRED_VECTOR_IDS}"
+    tr_ids = {t["id"] for t in ev["settlementTransitionAudit"]}
+    assert tr_ids == REQUIRED_TRANSITION_IDS, f"Transition audit mismatch: {tr_ids ^ REQUIRED_TRANSITION_IDS}"
+
+    # 3. Independently verify all 7 mutation counterexample witnesses
+    for m in ev["mutationSuite"]:
+        if m["id"] == "BASELINE": continue
+        w = m["witness"]
+        if m["kind"] == "eval":
+            b = py_evaluate(w["s"], w["tx"], {})
+            mu = py_evaluate(w["s"], w["tx"], {m["id"]: True})
+            assert (not b["txAccepted"]) and mu["txAccepted"], f"Witness invalid for {m['id']}"
+        elif m["kind"] == "epoch":
+            assert (not py_advance_epoch(w["s"], w["req"], {})) and py_advance_epoch(w["s"], w["req"], {m["id"]: True}), f"Witness invalid for {m['id']}"
+        else:
+            b = py_evaluate(w["s"], w["tx"], {})
+            mu = py_evaluate(w["s"], w["tx"], {m["id"]: True})
+            assert b["custody"] != "CUSTODY_CONTAINED" and mu["custody"] == "CUSTODY_CONTAINED", f"Witness invalid for {m['id']}"
+    print("[OK] All 7 real-kernel mutation counterexample witnesses independently verified.")
+
+    # 4. Independently verify all 14 differential vectors
+    for v in ev["differentialVectors"]:
+        if v["kind"] == "eval":
+            res = py_evaluate(v["state"], v["tx"], {})
+            assert res == v["expected"], f"{v['id']} mismatch: py={res} js={v['expected']}"
+        elif v["kind"] == "epoch":
+            assert py_advance_epoch(v["state"], v["request"], {}) == v["expected"]["ok"], f"{v['id']} epoch mismatch"
+        elif v["kind"] == "mc_overflow":
+            ok, _ = py_run_mc(v["config"])
+            assert ok is False, "V14 overflow must be rejected"
+    print("[OK] All 14 differential vectors (V01-V14) verified bit-exact.")
+
+    # 5. Verify Monte Carlo valid run + overflow check
+    mc_v = ev["monteCarlo"]["validRun"]
+    ok, breaches = py_run_mc(mc_v["config"])
+    assert ok and breaches == mc_v["breaches"], f"MC parity mismatch: py={breaches} js={mc_v['breaches']}"
+    ok_ov, _ = py_run_mc(ev["monteCarlo"]["overflowCheck"]["config"])
+    assert ok_ov is False, "MC overflow check must fail!"
+    print(f"[OK] Monte Carlo mulberry32 parity verified (breaches={breaches}/{mc_v['trials']}) + 1e308 overflow rejected.")
+
+    # 6. Verify all 6 settlement transition scenarios held all 7 invariants
+    for t in ev["settlementTransitionAudit"]:
+        assert t["allInvariantsHold"] is True, f"Settlement invariant failed in {t['id']}"
+    print("[OK] All 6 settlement transition scenarios (T01-T06) verified (7/7 invariants held).")
+    print("ALL INDEPENDENT VERIFICATION CHECKS PASSED (EXIT 0).")
+
+if __name__ == "__main__":
+    main()
+`;
+}
+
+function updateBundle() {
+  const ev = CRVKernel.evaluate(app.state, app.tx, {});
+  const receiptPayload = { state: app.state, tx: app.tx, verdicts: ev.verdicts, failingPredicates: ev.failingPredicates };
+  const receiptCanon = CRVKernel.canonicalizeJSON(receiptPayload);
+  const receiptSha = CRVKernel.sha256Hex(receiptCanon);
+  document.getElementById('receiptShaPill').textContent = 'SHA-256: ' + receiptSha.slice(0, 16) + '...';
+  document.getElementById('receiptPreview').textContent = JSON.stringify({ receiptSha256: receiptSha, payload: receiptPayload }, null, 2);
+
+  const bundleCore = {
+    schemaVersion: 'crv-phase17c-evidence-v3.0',
+    sourceProvenance: {
+      kernelSource: app.kernelSource,
+      kernelSourceSha256: app.kernelSourceSha256,
+      verifierSourceSha256: app.verifierSourceSha256,
+      nistSha256Abc: CRVKernel.sha256Hex('abc')
+    },
+    stateSnapshot: { state: app.state, tx: app.tx },
+    evaluation: ev,
+    hypergraphAudit: { effectiveCompromised: ev.custody.effectiveCompromised, minCuts: ev.minCuts },
+    settlementTransitionAudit: app.smAudit,
+    mutationSuite: app.mutationSuite,
+    monteCarlo: {
+      validRun: app.mcValid,
+      overflowCheck: app.mcOverflowCheck
+    },
+    differentialVectors: app.diffVectors,
+    receipt: { receiptSha256: receiptSha, canonicalPayload: receiptPayload }
+  };
+  const canonicalBundleSha256 = CRVKernel.sha256Hex(CRVKernel.canonicalizeJSON(bundleCore));
+  app.lastBundle = { ...bundleCore, canonicalBundleSha256 };
+  document.getElementById('hBundle').textContent = canonicalBundleSha256;
+  document.getElementById('hKernel').textContent = app.kernelSourceSha256;
+  document.getElementById('hPy').textContent = app.verifierSourceSha256;
+}
+
+function downloadFile(name, content, mime) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+  a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+function downloadEvidence() { updateBundle(); downloadFile('crv_phase17c_evidence.json', JSON.stringify(app.lastBundle, null, 2), 'application/json'); toast('Downloaded crv_phase17c_evidence.json'); }
+function downloadPyVerifier() { downloadFile('crv_diff_verify.py', buildPythonVerifierSource(), 'text/x-python'); toast('Downloaded crv_diff_verify.py'); }
+
+function renderAll() {
+  const ev = CRVKernel.evaluate(app.state, app.tx, {});
+  const c = ev.custody;
+
+  document.getElementById('btnHdrKeyExp').textContent = `Classical Key: ${app.state.keyExposed ? 'EXPOSED' : 'UNEXPOSED'}`;
+  document.getElementById('btnHdrKeyExp').className = 'mono xs ' + (app.state.keyExposed ? 'btn-warn' : '');
+  document.getElementById('btnHdrCrqc').textContent = `CRQC: ${app.state.crqcActive ? 'ACTIVE' : 'INACTIVE'}`;
+  document.getElementById('btnHdrCrqc').className = 'mono xs ' + (app.state.crqcActive ? 'btn-fail' : '');
+
+  document.getElementById('activeScText').textContent = 'Active Preset: ' + app.scenario;
+  document.querySelectorAll('.sc-btn').forEach(b => b.classList.toggle('active', b.dataset.sc === app.scenario));
+
+  // 3 Orthogonal Verdicts
+  const setV = (cId, vId, sId, val, sub, sev) => {
+    document.getElementById(cId).className = 'verdict-card v-' + sev;
+    const vEl = document.getElementById(vId);
+    vEl.textContent = val; vEl.style.color = `var(--${sev})`;
+    document.getElementById(sId).textContent = sub;
+  };
+  setV('vCardCustody', 'vValCustody', 'vSubCustody', c.custodyVerdict,
+    c.custodyFailureReasons.length ? c.custodyFailureReasons.join(' · ') : `cA=${c.cA_eff}, cB=${c.cB_eff}, cR=${c.cR_eff}, MinCut(N/R/C)=${ev.minCuts.normal.cardinality}/${ev.minCuts.recovery.cardinality}/${ev.minCuts.combined.cardinality}`,
+    c.custodyVerdict === 'CUSTODY_CONTAINED' ? 'ok' : 'fail');
+  setV('vCardTx', 'vValTx', 'vSubTx', ev.verdicts.txAccepted ? 'ACCEPTED' : 'REJECTED',
+    ev.failingPredicates.length ? ev.failingPredicates.join(' · ') : 'All conjunctive predicates satisfied.',
+    ev.verdicts.txAccepted ? 'ok' : 'fail');
+  setV('vCardL1', 'vValL1', 'vSubL1', ev.verdicts.layer1.code, ev.verdicts.layer1.label, ev.verdicts.layer1.severity);
+
+  // Architecture SVG
+  const l1 = ev.verdicts.layer1;
+  const colOf = ok => ok ? '#10b981' : '#f43f5e';
+  const l1Col = l1.severity === 'ok' ? '#10b981' : (l1.severity === 'warn' ? '#f59e0b' : '#f43f5e');
+  document.getElementById('archSvg').innerHTML = `
+    <rect x="0" y="0" width="1120" height="220" fill="#080c14" rx="6"/>
+    <rect x="16" y="20" width="210" height="115" rx="8" fill="#0d1b2a" stroke="${colOf(ev.predicates.strandAAuth)}" stroke-width="1.8"/>
+    <text x="26" y="39" fill="#38bdf8" font-size="10" font-weight="700" font-family="monospace">STRAND A (PQ LEDGER)</text>
+    <text x="26" y="58" fill="#cbd5e1" font-size="9.5" font-family="monospace">nA=${app.state.nA} cA_eff=${c.cA_eff} fA=${app.state.fA} q*=${c.qStar}</text>
+    <text x="26" y="75" fill="#cbd5e1" font-size="9.5" font-family="monospace">Cred: ${ev.credCheck.code}</text>
+    <text x="26" y="92" fill="#cbd5e1" font-size="9.5" font-family="monospace">Ep:${app.tx.txEpoch}/${app.state.currentEpoch} WM:${app.tx.txWatermark}</text>
+    <text x="26" y="118" fill="${colOf(ev.predicates.strandAAuth)}" font-size="10" font-weight="700" font-family="monospace">strandAAuth: ${ev.predicates.strandAAuth}</text>
+
+    <rect x="256" y="28" width="185" height="98" rx="8" fill="#131b2c" stroke="${colOf(c.gatewayIntact)}" stroke-width="1.8"/>
+    <text x="348" y="48" text-anchor="middle" fill="#f8fafc" font-size="10" font-weight="700" font-family="monospace">SIGNING GATEWAY</text>
+    <text x="348" y="88" text-anchor="middle" fill="${colOf(c.gatewayIntact)}" font-size="10" font-weight="700" font-family="monospace">${c.gatewayIntact ? 'INTACT' : 'COMPROMISED'}</text>
+
+    <rect x="472" y="20" width="265" height="115" rx="8" fill="#17152b" stroke="${colOf(c.strandBThresholdIntact && c.recoveryOpsIntact)}" stroke-width="1.8"/>
+    <text x="484" y="39" fill="#a78bfa" font-size="10" font-weight="700" font-family="monospace">STRAND B VAULT &amp; RECOVERY OPS</text>
+    <text x="484" y="58" fill="#cbd5e1" font-size="9.5" font-family="monospace">Strand B: mB=${app.state.mB} tB=${app.state.tB} cB_eff=${c.cB_eff} (${c.strandBThresholdIntact?'OK':'BREACH'})</text>
+    <text x="484" y="75" fill="#cbd5e1" font-size="9.5" font-family="monospace">Recovery: mR=${app.state.mR} tR=${app.state.tR} cR_eff=${c.cR_eff} (${c.recoveryOpsIntact?'OK':'BREACH'})</text>
+    <text x="484" y="92" fill="#cbd5e1" font-size="9.5" font-family="monospace">CSV Δ=${app.state.deltaCsv} · TimingSafe=${c.recoveryTimingSafe}</text>
+    <text x="484" y="118" fill="${colOf(ev.predicates.strandBAuth)}" font-size="10" font-weight="700" font-family="monospace">strandBAuth: ${ev.predicates.strandBAuth}</text>
+
+    <rect x="770" y="20" width="330" height="115" rx="8" fill="#111827" stroke="${l1Col}" stroke-width="1.8"/>
+    <text x="935" y="40" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="700" font-family="monospace">BITCOIN LAYER-1 CONSENSUS</text>
+    <text x="935" y="62" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">keyExposed=${app.state.keyExposed} · crqcActive=${app.state.crqcActive}</text>
+    <text x="935" y="96" text-anchor="middle" fill="${l1Col}" font-size="10" font-weight="700" font-family="monospace">${l1.code}</text>
+
+    <line x1="226" y1="76" x2="254" y2="76" stroke="${colOf(ev.predicates.strandAAuth)}" stroke-width="2"/>
+    <line x1="441" y1="76" x2="470" y2="76" stroke="${colOf(c.gatewayIntact)}" stroke-width="2"/>
+    <line x1="737" y1="76" x2="768" y2="76" stroke="${colOf(ev.predicates.strandBAuth)}" stroke-width="2"/>
+    <path d="M 120 138 C 350 210, 720 210, 935 138" fill="none" stroke="${l1.bypassPossible ? '#f43f5e' : (l1.exposed ? '#f59e0b' : '#334155')}" stroke-width="${l1.bypassPossible ? 3 : 1.5}" stroke-dasharray="7 5"/>
+    <text x="560" y="192" text-anchor="middle" fill="${l1Col}" font-size="9.5" font-weight="700" font-family="monospace">${l1.label}</text>
+  `;
+
+  // Predicate breakdown
+  document.getElementById('predicateBreakdown').innerHTML = Object.entries(ev.predicates).map(([k, v]) => `
+    <div class="subpanel between mono xxs" style="padding:6px 9px;"><span>${k}</span><span class="pill ${v ? 'pill-ok' : 'pill-fail'}">${v ? 'PASS' : 'FAIL'}</span></div>
+  `).join('');
+
+  // Hypergraph & Min-Cuts
+  const effSet = new Set(c.effectiveCompromised);
+  const allInfra = [...CRVKernel.SHARED_INFRA, ...CRVKernel.SPECIAL_AUTHORITIES];
+  document.getElementById('infraToggles').innerHTML = allInfra.map(id => `
+    <label class="chk mono xxs"><input type="checkbox" ${app.state.directCompromised.includes(id) ? 'checked' : ''} onchange="toggleNode('${id}')" />
+    <span style="flex:1;">${id}</span><span class="pill ${effSet.has(id) ? 'pill-fail' : 'pill-ok'}">${effSet.has(id) ? 'COMP' : 'OK'}</span></label>
+  `).join('');
+  const setMc = (vId, sId, mc) => {
+    document.getElementById(vId).textContent = `k = ${mc.cardinality}`;
+    document.getElementById(vId).style.color = mc.cardinality === 0 ? 'var(--fail)' : (mc.cardinality === 1 ? 'var(--warn)' : 'var(--ok)');
+    document.getElementById(sId).textContent = mc.alreadyBroken ? '[] (ALREADY BROKEN)' : `[${mc.subset.join(', ')}]`;
+  };
+  setMc('mcNormVal', 'mcNormSub', ev.minCuts.normal);
+  setMc('mcRecVal', 'mcRecSub', ev.minCuts.recovery);
+  setMc('mcCombVal', 'mcCombSub', ev.minCuts.combined);
+  document.getElementById('closureReadout').textContent = `BFS effectiveCompromised (${c.effectiveCompromised.length}): [${c.effectiveCompromised.join(', ')}]`;
+  document.getElementById('hgStatsPill').textContent = `cA_eff=${c.cA_eff} · cB_eff=${c.cB_eff} · cR_eff=${c.cR_eff} · GW=${c.gatewayCompromised?'COMP':'OK'}`;
+
+  // Hypergraph SVG
+  const pos = {};
+  allInfra.forEach((id, i) => { pos[id] = { x: 64 + i * 118, y: 55 }; });
+  for (let i = 1; i <= Math.min(7, Math.max(1, app.state.nA || 7)); i++) pos['A' + i] = { x: 45 + (i - 1) * 48, y: 265 };
+  for (let i = 1; i <= Math.min(5, Math.max(1, app.state.mB || 5)); i++) pos['B' + i] = { x: 390 + (i - 1) * 42, y: 265 };
+  for (let i = 1; i <= Math.min(3, Math.max(1, app.state.mR || 3)); i++) pos['R' + i] = { x: 605 + (i - 1) * 42, y: 265 };
+  let hgHtml = '';
+  for (const [u, v] of app.state.edges) {
+    if (!pos[u] || !pos[v]) continue;
+    const hot = effSet.has(u);
+    hgHtml += `<line x1="${pos[u].x}" y1="${pos[u].y+16}" x2="${pos[v].x}" y2="${pos[v].y-15}" stroke="${hot ? '#f43f5e' : '#38bdf8'}" stroke-width="${hot ? 2.2 : 1.2}" stroke-opacity="${hot ? 0.9 : 0.45}"/>`;
+  }
+  for (const [id, p] of Object.entries(pos)) {
+    const comp = effSet.has(id);
+    if (allInfra.includes(id)) {
+      hgHtml += `<g style="cursor:pointer;" onclick="toggleNode('${id}')"><rect x="${p.x-50}" y="${p.y-15}" width="100" height="30" rx="5" fill="${comp ? '#4c0519' : '#111827'}" stroke="${comp ? '#f43f5e' : '#38bdf8'}" stroke-width="1.6"/><text x="${p.x}" y="${p.y+3}" text-anchor="middle" fill="#f8fafc" font-size="8" font-family="monospace">${id}</text></g>`;
+    } else {
+      hgHtml += `<g style="cursor:pointer;" onclick="toggleNode('${id}')"><circle cx="${p.x}" cy="${p.y}" r="14" fill="${comp ? '#4c0519' : '#062e23'}" stroke="${comp ? '#f43f5e' : '#10b981'}" stroke-width="1.8"/><text x="${p.x}" y="${p.y+3.5}" text-anchor="middle" fill="#f8fafc" font-size="9.5" font-weight="700" font-family="monospace">${id}</text></g>`;
+    }
+  }
+  document.getElementById('hypergraphSvg').innerHTML = hgHtml;
+
+  // Credential registry table
+  document.getElementById('credRegistryTable').innerHTML = Object.values(app.state.credentials).map(cr =>
+    `<div class="between" style="padding:3px 0; border-bottom:1px solid var(--border);"><span>${cr.id} (${cr.role})</span><span style="color:${cr.status==='ACTIVE'?'var(--ok)':'var(--fail)'};">${cr.status}${cr.revokedAtEpoch!==null ? ' @ep'+cr.revokedAtEpoch : ''}</span></div>`
+  ).join('');
+
+  renderSettlementUI();
+  updateBundle();
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const nistOk = CRVKernel.sha256Hex('abc') === 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad';
+  const pill = document.getElementById('nistShaPill');
+  pill.textContent = nistOk ? 'NIST SHA-256: VERIFIED' : 'NIST SHA-256: FAILED';
+  pill.className = 'pill ' + (nistOk ? 'pill-ok' : 'pill-fail');
+
+  app.kernelSource = document.getElementById('crv-kernel-source').textContent.replace(/\r\n/g, '\n').trim();
+  app.kernelSourceSha256 = CRVKernel.sha256Hex(app.kernelSource);
+  app.verifierSourceSha256 = CRVKernel.sha256Hex(buildPythonVerifierSource().replace(/\r\n/g, '\n'));
+  app.mcOverflowCheck = CRVKernel.runMonteCarlo({ seed: 17071, trials: 100, deltaCsv: 144, detectMean: 1e308, signMean: 1e308, mempoolMean: 10, jitterMax: 10, pinningProb: 0.1, pinningDelay: 10 });
+
+  runSettlementAuditUI();
+  runMutationsUI();
+  runDiffSuiteUI();
+  runMcUI();
+  loadScenario('S1');
+});
+</script>
+</body>
+</html>

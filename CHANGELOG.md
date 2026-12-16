@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.8.0 — Comparative Structural–Temporal Simulation and Adversarial Scientific Qualification
+
+Release candidate; hosted verification and author approval required.
+
+- Archive byte-exact v2.0 and v3.0 Two-Strand workbenches, execution harnesses, evidence and computational audit results under `experiments/phase18/`.
+- Distinguish normal, recovery, either-route and joint route-failure objectives; retain the shared recovery-domain counterexample and all unresolved workbench defects.
+- Preserve 15 synthetic recovery configurations (750,000 seeded trial evaluations), analytical probability models, mutation witnesses and settlement-state counterexamples; add portable replay, independent recovery statistics, SHA-256 manifest and dedicated CI.
+- Preserve v1.7.1 Phase 17C formal artifacts, all 22 schema 1.0.0 contracts, and companion version 0.1.0. No new formal proof, production custody security or implementation refinement is claimed.
+
 ## v1.7.1 — Formal Verification Refinement and SMT Qualification
 
 Release candidate; new results require hosted verification and author approval.

@@ -1,0 +1,24 @@
+name: Phase 18 computational replay
+on:
+  push:
+    branches: [main]
+    paths: ['experiments/phase18/**', '.github/workflows/phase18.yml']
+  pull_request:
+    paths: ['experiments/phase18/**', '.github/workflows/phase18.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: sha256sum -c experiments/phase18/SHA256SUMS.txt
+      - run: python3 experiments/phase18/replay.py
