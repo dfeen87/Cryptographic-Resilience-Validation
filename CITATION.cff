@@ -5,7 +5,8 @@ message: >-
   manuscript when relying on its mathematical framework.
 title: "Cryptographic Resilience Validation"
 type: software
-version: "1.8.0"
+version: "1.9.0"
+date-released: "2026-12-16"
 authors:
   - family-names: "Feeney"
     given-names: "Don Michael"
@@ -42,8 +43,12 @@ abstract: >-
   author-reserved Zenodo DOIs pending confirmed publication; these manuscript
   DOIs are distinct from any software archival DOI.
   Version 1.7.1 is the frozen Phase 17C SMT and scoped transition-model refinement.
-  Version 1.8.0 is a candidate supplementary Phase 18 comparative workbench archive
-  and reproducible structural-temporal simulation; production refinement remains open.
+  Version 1.8.0 is the frozen Phase 18 comparative workbench archive and
+  reproducible structural-temporal simulation (`experiments/phase18`).
+  Version 1.9.0 is a candidate Phase 19 legacy-network continuity qualification
+  (`experiments/phase19`), combining zero-dependency Appendix A Table 19 checks
+  (Track A) and supplementary Phase 19A MILP/ablation/stochastic qualification
+  (Track B) while preserving all 22 schema 1.0.0 contracts and companion 0.1.0.
   All prospective security results are conditional on their declared models.
 keywords:
   - cryptographic resilience
