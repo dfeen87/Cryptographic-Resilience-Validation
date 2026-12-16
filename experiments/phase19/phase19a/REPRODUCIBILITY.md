@@ -25,18 +25,18 @@ python3 experiments/phase19/replay.py --with-phase19a
 `replay.py --with-phase19a` executes:
 1. Full SHA-256 manifest verification (`experiments/phase19/SHA256SUMS.txt` and `experiments/phase19/phase19a/SHA256SUMS.txt`).
 2. Track A stdlib `phase19_appendix_checks.py` twice in isolation and byte-exact match against `phase19_appendix_evidence.json`.
-3. Track B `run_phase19.py` twice in isolation, consecutive byte-exact comparison, byte-exact match against archived `evidence_phase19.json`, and `phase19_diff_verify.py` (`14/14` independent checks, `20/20` regressions, `10/10` mutants, `600/600` MILP schedule feasibility & objective checks, `100/100` fresh DP-vs-MILP checks).
+3. Track B `run_phase19.py` twice in isolation, consecutive byte-exact comparison, byte-exact match against archived `evidence_phase19.json`, and `phase19_diff_verify.py` (`14/14` independent checks, `20/20` regressions, `10/10` mutants, `600/600` returned schedule-feasibility & solver-reported optimality checks, `100/100` fresh DP-vs-MILP checks).
 
 ## Registered PRNG Streams (`PCG64`)
 
 Track B is a separately implemented supplementary campaign (not an exact replay of earlier exploratory Gemini experiments):
 
 - `17081`: 600 MILP runs (`6` capacities x `100` runs)
-- `19003`: 2,200 Theorem A.4 mechanistic ablation runs (`11` configurations x `200` runs)
-- `19004`: 1,500 stochastic cluster runs (`5` regimes x `30` clusters x `10` runs)
+- `19003`: 2,200 Theorem A.4 bounded state-based diagnostic ablation runs (`11` configurations x `200` runs)
+- `19004`: 1,500 i.i.d. stochastic runs grouped into `5` regimes x `30` synthetic statistical clusters x `10` trials (zero within-cluster correlation)
 - `19005`: 100 LP partial-distinguishability robustness instances
 - `19006`: 500 `w_max` slack sufficiency and EDF/MILP checks
 - `19007`: 200 unrestricted Conjecture C.1/C.2 counterexample trials
 - `19008`: 10,000-permutation two-sample hypothesis tests
-- `19009`: 10,000-resample cluster bootstrap 95% confidence intervals
+- `19009`: 10,000-resample bootstrap 95% confidence intervals on synthetic cluster means
 - Verifier independent seed `random.Random(19999)`: 100 fresh DP-vs-MILP cross-check instances in `phase19_diff_verify.py`

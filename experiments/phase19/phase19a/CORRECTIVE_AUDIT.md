@@ -12,31 +12,34 @@ Local reproduction under pinned `Python 3.12` (`numpy==1.26.3`, `scipy==1.12.0`,
 
 **Resolution:**
 1. Solver-invariant optimal objective fields (`milp_opt_completed`, `milp_complete_feasible`, `milp_status`) are separated from witness-dependent fields (`milp_assignments`, `witness_migrated_weight`), and `invariant_milp_sha256` hashes only the solver-invariant projection.
-2. `solve_indivisible_milp` sets `options={"mip_rel_gap": 0.0}` for exact integer termination.
+2. `solve_indivisible_milp` sets `options={"mip_rel_gap": 0.0}` under the pinned HiGHS configuration.
 3. Archived `evidence_phase19.json` is generated strictly under the pinned `requirements.txt` environment (`numpy==1.26.3`, `scipy==1.12.0`, `networkx==3.4.2`), and CI enforces `python3 experiments/phase19/replay.py --with-phase19a` to require byte-identical correspondence between regenerated and archived evidence.
 
 ## 2. Separate Experimental Provenance
 
-Track B (`experiments/phase19/phase19a/`) is a **separately implemented supplementary computational campaign**, NOT a reproduction of earlier exploratory Gemini experiments (which used different population sizes, migration horizons, transaction-weight distributions, and stochastic configurations). All parameters, seeds (`17081`, `19003`–`19009`), pinned dependencies, and denominators (`600` MILP runs at $H=6, M=10, w \in \{1..4\}$; `2,200` Theorem A.4 ablation runs; `1,500` stochastic cluster runs) are self-contained in `experiment_configurations.json` and `seed_manifest.json`.
+Track B (`experiments/phase19/phase19a/`) is a **separately implemented supplementary computational campaign**, NOT a reproduction of earlier exploratory Gemini experiments (which used different population sizes, migration horizons, transaction-weight distributions, and stochastic configurations). All parameters, seeds (`17081`, `19003`–`19009`), pinned dependencies, and denominators (`600` MILP runs at $H=6, M=10, w \in \{1..4\}$; `2,200` Theorem A.4 diagnostic runs; `1,500` stochastic runs) are self-contained in `experiment_configurations.json` and `seed_manifest.json`.
 
-## 3. Theorem A.4 Obligation Correspondence & Constructive Witnesses
+## 3. Theorem A.4 Bounded State-Based Diagnostic Model & Witness Classification
 
-The `2,200`-run ablation campaign implements concrete execution-state evaluation (`evaluate_theorem_a4_execution`) for all five Theorem A.4 normative continuity obligations:
+The `2,200`-run ablation campaign implements a **bounded state-based diagnostic model** (`evaluate_theorem_a4_execution`) over single-snapshot execution states for all five Theorem A.4 continuity obligations (**not** complete-history or temporal-liveness verification):
 1. **Checkpoint and initial ownership (`O1`):** separates `checkpoint_corrupted` (`53/2,200`) from `ownership_ambiguity` (`70/2,200`).
 2. **Final-boundary exclusion (`O2`):** `authorization_violation` (`94/2,200`) covering PQ auth validity, revoked-credential exclusion, and destination binding.
 3. **State correspondence (`O3`):** `state_integrity_violation` (`112/2,200`) covering ledger–wallet digest, epoch, and satoshi matching.
 4. **Timely migration and intervention (`O4`):** separates `deadline_failure` (`93/2,200`) from `intervention_failure` (`106/2,200`).
-5. **Operational liveness (`O5`):** `operational_freeze` (`114/2,200`) covering post-migration signer quorum and escrow freeze.
+5. **Operational liveness (`O5`):** `operational_freeze` (`114/2,200`) covering single-snapshot quorum availability (`post_mig_signers >= post_mig_quorum` and unfrozen escrow flag), explicitly distinct from eventual finalization over time.
 
-Across all `2,200` runs (`1,627` all-pass, `573` union fail), the alternating 31-subset inclusion–exclusion sum equals `573` identically. Five constructive premise-removal witness pairs (`theorem_a4_premise_removal_witnesses`) verify that removing a sufficient premise removes the continuity guarantee (`all_pass = False` in the failure witness) without forcing failure in every execution (`all_pass = True` in the benign-execution witness, including `w_max` slack violation `2 < 4` where EDF still completes `2/2`).
+Across all `2,200` runs (`1,627` all-pass, `573` union fail), the alternating 31-subset inclusion–exclusion sum equals `573` identically. In `theorem_a4_premise_removal_witnesses`:
+- The `O1`, `O3`, and `O5` benign cases (`checkpoint_backup_mirror = False`, `non_binding_memo_field_synced = False`, `spare_standby_signer_online = False`) are **architectural redundancy witnesses** (not evidence that those normative obligations are unnecessary).
+- The `O2` benign case is a **non-adversarial execution witness** under passive traffic.
+- The `O4` benign case (`w=(2,2), kappa=(2,2)`) is a **valid weighted-capacity slack non-necessity counterexample** showing the Theorem A.10 / Eq. (A.29) `w_max` slack bound (`2 < 4`) is sufficient rather than necessary.
 
 ## 4. Capacity-Slack, MILP, Stochastic, and Independent Verification Findings
 
 - **Track A capacity-slack (`Random(191217)`):** `500` sampled candidate instances, `164` satisfying the clipped sufficient-capacity condition (`137` unclipped), and `0` EDF-asc/EDF-desc violations on those `164` instances.
-- **MILP (`600/600` certified optimal):** `kappa in {5, 8, 9, 10, 11, 12}` (`1.00x–2.40x` headroom, `0.600–0.583` retention). Congested `kappa_9` drops to `27/50` indivisible vs `34/50` divisible (`5/9 = 0.556 < 5/8 = 0.625`).
-- **Stochastic cluster tail risk (`1,500` runs):** `shared_root_tail` has `25/300` (`8.33%`) breaches vs `17/300` (`5.67%`) baseline, yet `CVaR95 = 0.7523` (exceeding `severe_congestion`'s `0.7057` despite `115/300 = 38.33%` breaches).
-- **Independent differential verifier (`phase19_diff_verify.py`):** does not import `phase19_kernel.py` or `run_phase19.py`; verifies `14/14` independent checks, returned schedule feasibility on all `600` MILP runs, `100/100` freshly generated DP-vs-MILP cross-checks (`Random(19999)`), `20/20` regressions, and `10/10` mutation witnesses (`M1–M10`) without trusting exported status flags.
+- **MILP (`600/600` solver-reported optimal under pinned HiGHS):** `kappa in {5, 8, 9, 10, 11, 12}` (`1.00x–2.40x` headroom, `0.600–0.583` retention), corroborated by independent schedule-feasibility checks on all `600` returned schedules and `100/100` independent DP-vs-HiGHS checks on smaller instances (`Random(19999)`). Congested `kappa_9` drops to `27/50` indivisible vs `34/50` divisible (`5/9 = 0.556 < 5/8 = 0.625`).
+- **Stochastic tail risk (`1,500` runs in `5 x 30 x 10` statistical blocks):** Trials are i.i.d. (`PCG64(19004)`) with no common cluster-level random variable (zero within-cluster correlation by construction; not established within-cluster correlated failure). `shared_root_tail` exhibits `25/300` (`8.33%`) breaches vs `17/300` (`5.67%`) baseline, yet `CVaR95 = 0.7523` (exceeding `severe_congestion`'s `0.7057`). Core breach counts/rates, run-level Wilson CIs, run-level `CVaR95`, cluster breach Student-$t$ & bootstrap lower CIs, Welch `welch_p`, and Fisher `fisher_exact_p` are independently reconstructed in `phase19_diff_verify.py` (`C10`); remaining cluster CVaR95, permutation $p$, Newcombe–Wilson, and upper CI endpoints are verified via byte-exact primary replay.
+- **Independent differential verifier (`phase19_diff_verify.py`):** does not import `phase19_kernel.py` or `run_phase19.py`; verifies `14/14` independent checks, `600/600` returned schedule feasibility checks, `100/100` freshly generated DP-vs-MILP cross-checks (`Random(19999)`), `20/20` regressions, and `10/10` mutation witnesses (`M1–M10`) without trusting exported status flags.
 
 ## 5. Non-Claims & Scope Boundaries
 
-Frozen Phase 17C (`v1.7.1`), frozen Phase 18 (`v1.8.0`), 22 JSON schema `1.0.0` contracts, zero core SDK runtime dependencies, and companion `btc_pq_containment` (`0.1.0`) remain unmodified. Phase 19A is bounded discrete modeling; it does **not** establish specification completeness, Tier E7 Bitcoin Core correspondence, native Layer-1 PQ security, or production custody assurance.
+Frozen Phase 17C (`v1.7.1`), frozen Phase 18 (`v1.8.0`), 22 JSON schema `1.0.0` contracts, zero core SDK runtime dependencies, and companion `btc_pq_containment` (`0.1.0`) remain unmodified. Phase 19A is bounded discrete modeling; it does **not** establish specification completeness, temporal eventual finalization, formal optimality certificates for all $600$ $M=10$ MILPs, Tier E7 Bitcoin Core correspondence, native Layer-1 PQ security, or production custody assurance.
