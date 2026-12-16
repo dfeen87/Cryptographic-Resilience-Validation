@@ -1,6 +1,7 @@
 {
   "schema_version": "1.0.0",
   "phase": "19A",
+  "provenance_note": "Registered PRNG registry for the separately implemented Phase 19A supplementary computational campaign (NOT a replay of earlier exploratory Gemini runs).",
   "rng_backend": "numpy.random.Generator(PCG64(seed))",
   "seeds": [
     {
@@ -14,10 +15,9 @@
     },
     {
       "seed": 19003,
-      "purpose": "5-obligation ablation suite (2,200 runs: 11 configurations x 200 runs)",
+      "purpose": "Theorem A.4 5-obligation mechanistic ablation suite (2,200 runs: 11 configurations x 200 runs)",
       "per_run_draw_order": [
-        "1: u_obligations = rng.random(5) compared against configuration fail_probs for O1..O5",
-        "2: u_state_subchecks = rng.random(2) for Obligation 3 ledger-wallet correspondence (digest/epoch & destination binding)"
+        "1: u = rng.random(10) generating concrete checkpoint, ownership, final-boundary authorization/destination, ledger/wallet digest-epoch-sats, migration window/capacity/delay, and post-migration quorum/freeze execution states"
       ]
     },
     {
@@ -63,7 +63,7 @@
       "seed": 19008,
       "purpose": "10,000-permutation two-sample hypothesis test RNG",
       "per_run_draw_order": [
-        "1: perms = rng.permuted(np.broadcast_to(pooled, (10000, n_total)), axis=1) per regime-pair test"
+        "1: perm = rng.permutation(pooled) across 10,000 resamples per regime-pair test"
       ]
     },
     {

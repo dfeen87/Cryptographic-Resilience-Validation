@@ -46,9 +46,11 @@ abstract: >-
   Version 1.8.0 is the frozen Phase 18 comparative workbench archive and
   reproducible structural-temporal simulation (`experiments/phase18`).
   Version 1.9.0 is a candidate Phase 19 legacy-network continuity qualification
-  (`experiments/phase19`), combining zero-dependency Appendix A Table 19 checks
-  (Track A) and supplementary Phase 19A MILP/ablation/stochastic qualification
-  (Track B) while preserving all 22 schema 1.0.0 contracts and companion 0.1.0.
+  (`experiments/phase19`), combining zero-dependency *Two-Strand Ledger-Wallet
+  Pairing V4.2* Appendix A Table 19 checks (Track A) and a separately
+  implemented supplementary Phase 19A MILP/Theorem A.4 ablation/stochastic
+  campaign (Track B) while preserving all 22 schema 1.0.0 contracts and
+  companion 0.1.0.
   All prospective security results are conditional on their declared models.
 keywords:
   - cryptographic resilience

@@ -1,5 +1,5 @@
 {
-  "canonical_sha256": "ad228342f4c84657d2102f71b433f58dbd79ddf509d1fdb65ad2c35597ee232b",
+  "canonical_sha256": "36611b732ae88c3e95242171dd8965b15583a52ecb36b3bf2be2a0bea2378205",
   "checks": {
     "1_unit_deadline_profiles_exhaustive": {
       "H": 3,
@@ -262,6 +262,6 @@
   "classification": "Proposed / Modeled",
   "phase": "19",
   "schema_version": "1.0.0",
-  "scope": "Zero-dependency Python stdlib checks for Appendix A Table 19; does not establish Tier E7 Bitcoin Core correspondence or production assurance.",
-  "track": "Track A \u2014 Zero-Dependency Appendix A Bounded Checks"
+  "scope": "Zero-dependency Python stdlib checks for Two-Strand Ledger-Wallet Pairing V4.2 Appendix A Table 19; does not establish Tier E7 Bitcoin Core correspondence or production assurance.",
+  "track": "Track A \u2014 Zero-Dependency Appendix A Bounded Checks (V4.2 Table 19)"
 }

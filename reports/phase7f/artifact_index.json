@@ -16,9 +16,9 @@
       "sha256": "086a35ab15ea37c8718b1424495fcee084768c297d1dc5f5da70266f310b35f3"
     },
     {
-      "bytes": 5491,
+      "bytes": 5567,
       "path": "CITATION.cff",
-      "sha256": "cd0ac67826ed22c1890b3bdf9f54768b9586e71bf9d226fc062152b3713201eb"
+      "sha256": "86f06bbde0da83bcb1460961616b306cc0b70a022c074613836a8a1d441385ff"
     },
     {
       "bytes": 1079,
@@ -26,9 +26,9 @@
       "sha256": "69248bb1c5777fc1737cd8dc53c21e78f1c1287116a4b937df707214fa745015"
     },
     {
-      "bytes": 62992,
+      "bytes": 63560,
       "path": "README.md",
-      "sha256": "2922efe8b045dabd3f161b679436a93b50e47bc443dbffa4efafb63442aec58b"
+      "sha256": "4ce3f65929d5713ab77e9a831dda111cace53db9d766188577f899ec282c2e55"
     },
     {
       "bytes": 139506,

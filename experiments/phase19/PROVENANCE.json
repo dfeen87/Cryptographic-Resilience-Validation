@@ -1,6 +1,7 @@
 {
   "phase": "19",
   "candidate_version": "1.9.0",
+  "normative_manuscript": "Two-Strand Ledger-Wallet Pairing V4.2",
   "classification": "Proposed / Modeled",
   "frozen_baselines": {
     "phase17c": {
@@ -18,15 +19,18 @@
     "track_a": {
       "path": "experiments/phase19/phase19_appendix_checks.py",
       "evidence": "experiments/phase19/phase19_appendix_evidence.json",
+      "manuscript_table": "V4.2 Appendix A Table 19",
       "dependencies": "Python standard library only (zero third-party runtime dependencies)"
     },
     "track_b": {
       "path": "experiments/phase19/phase19a/",
+      "provenance": "Separately implemented supplementary computational campaign; NOT an exact reproduction of earlier exploratory Gemini experiments",
       "requirements": "experiments/phase19/phase19a/requirements.txt",
       "evidence": "experiments/phase19/phase19a/evidence_phase19.json",
       "verifier": "experiments/phase19/phase19a/phase19_diff_verify.py"
     }
   },
-  "scope": "Bounded legacy-network continuity qualification; does not establish Tier E7 Bitcoin Core implementation correspondence, native Layer-1 post-quantum security, or production custody assurance.",
-  "hosted_status": "pending candidate CI and author approval"
+  "final_qualification_report": "experiments/phase19/FINAL_QUALIFICATION_REPORT.md",
+  "scope": "Bounded legacy-network continuity qualification; does not establish specification completeness, Tier E7 Bitcoin Core implementation correspondence, native Layer-1 post-quantum security, or production custody assurance.",
+  "hosted_status": "pending updated PR #38 CI and author approval"
 }

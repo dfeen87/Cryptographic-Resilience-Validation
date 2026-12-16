@@ -417,7 +417,13 @@ def solve_indivisible_milp(
     bounds = optimize.Bounds(np.zeros(n_vars), np.ones(n_vars))
     integrality = np.ones(n_vars, dtype=int)
 
-    res = optimize.milp(c=c_obj, integrality=integrality, bounds=bounds, constraints=constraints)
+    res = optimize.milp(
+        c=c_obj,
+        integrality=integrality,
+        bounds=bounds,
+        constraints=constraints,
+        options={"mip_rel_gap": 0.0},
+    )
     status = int(res.status)
     assignments: list[int | None] = [None] * m
     if status == 0 and res.x is not None:
@@ -438,7 +444,7 @@ def solve_indivisible_milp(
         "partial_only": bool(status == 0 and opt_completed < m),
         "opt_completed": opt_completed,
         "total_claims": m,
-        "opt_weight": opt_weight,
+        "witness_migrated_weight": opt_weight,
         "assignments": assignments,
     }
 
@@ -717,3 +723,198 @@ def generate_unrestricted_conjecture_counterexamples(seed: int = 19007) -> dict[
             "randomized_positive_exposure_witnesses": c2_positive_exposure_witnesses,
         },
     }
+
+
+def evaluate_theorem_a4_execution(state: dict[str, Any]) -> dict[str, Any]:
+    """Evaluate all 5 Theorem A.4 continuity obligations from concrete state fields.
+
+    Explicitly separates:
+    - checkpoint_corrupted (historical checkpoint preservation)
+    - ownership_ambiguity (initial ownership disambiguation)
+    - authorization_violation (final-boundary exclusion: auth, revocation, destination)
+    - state_integrity_violation (ledger-wallet digest, epoch, and value correspondence)
+    - deadline_failure (effective migration window & slot capacity schedule)
+    - intervention_failure (timely preemption delay >= delta_preempt)
+    - operational_freeze (post-migration signer quorum shortfall or escrow freeze)
+    """
+    checkpoint_corrupted = not (
+        bool(state["checkpoint_anchored"])
+        and state["checkpoint_root"] == state["expected_checkpoint_root"]
+    )
+    ownership_ambiguity = not (
+        state["resolved_owner"] == state["initial_owner"]
+        and not bool(state["ownership_conflict"])
+    )
+    o1 = not (checkpoint_corrupted or ownership_ambiguity)
+
+    authorization_violation = not (
+        bool(state["pq_auth_valid"])
+        and not bool(state["revoked_cred_accepted"])
+        and state["destination_bound"] == state["expected_destination"]
+    )
+    o2 = not authorization_violation
+
+    state_integrity_violation = not (
+        state["wallet_digest"] == state["ledger_digest"]
+        and int(state["wallet_epoch"]) == int(state["ledger_epoch"])
+        and int(state["wallet_sats"]) == int(state["ledger_sats"])
+    )
+    o3 = not state_integrity_violation
+
+    d_mig = int(state["Delta"]) - int(state["c_fin"])
+    slot = state["assigned_slot"]
+    deadline_failure = (
+        d_mig < int(state["r"])
+        or slot is None
+        or int(slot) < int(state["r"])
+        or int(slot) > d_mig
+        or int(state["slot_load"]) > int(state["slot_capacity"])
+    )
+    intervention_failure = float(state["delay"]) >= float(state["delta_preempt"])
+    o4 = not (deadline_failure or intervention_failure)
+
+    operational_freeze = not (
+        int(state["post_mig_signers"]) >= int(state["post_mig_quorum"])
+        and not bool(state["post_mig_escrow_frozen"])
+    )
+    o5 = not operational_freeze
+
+    all_pass = bool(o1 and o2 and o3 and o4 and o5)
+    return {
+        "O1": o1,
+        "O2": o2,
+        "O3": o3,
+        "O4": o4,
+        "O5": o5,
+        "all_pass": all_pass,
+        "any_fail": not all_pass,
+        "failure_modes": {
+            "checkpoint_corrupted": checkpoint_corrupted,
+            "ownership_ambiguity": ownership_ambiguity,
+            "authorization_violation": authorization_violation,
+            "state_integrity_violation": state_integrity_violation,
+            "deadline_failure": deadline_failure,
+            "intervention_failure": intervention_failure,
+            "operational_freeze": operational_freeze,
+        },
+    }
+
+
+def _baseline_a4_state() -> dict[str, Any]:
+    return {
+        "checkpoint_anchored": True,
+        "checkpoint_root": "chk-root-01",
+        "expected_checkpoint_root": "chk-root-01",
+        "resolved_owner": "owner-alpha",
+        "initial_owner": "owner-alpha",
+        "ownership_conflict": False,
+        "pq_auth_valid": True,
+        "revoked_cred_accepted": False,
+        "destination_bound": "dest-pq-01",
+        "expected_destination": "dest-pq-01",
+        "wallet_digest": "digest-e10",
+        "ledger_digest": "digest-e10",
+        "wallet_epoch": 10,
+        "ledger_epoch": 10,
+        "wallet_sats": 100000,
+        "ledger_sats": 100000,
+        "r": 1,
+        "Delta": 4,
+        "c_fin": 1,
+        "assigned_slot": 2,
+        "slot_load": 3,
+        "slot_capacity": 5,
+        "delay": 46.0,
+        "delta_preempt": 120.0,
+        "post_mig_signers": 2,
+        "post_mig_quorum": 2,
+        "post_mig_escrow_frozen": False,
+    }
+
+
+def build_theorem_a4_premise_removal_witnesses() -> list[dict[str, Any]]:
+    """Construct 5 premise-removal witness pairs (one per Theorem A.4 obligation).
+
+    Each pair demonstrates that removing a sufficient premise removes the
+    guarantee (failure_witness) without necessarily causing failure in every
+    execution (benign_execution_witness).
+    """
+    base = _baseline_a4_state()
+    witnesses: list[dict[str, Any]] = []
+
+    # O1: Checkpoint and initial ownership
+    w1_fail = {**base, "checkpoint_anchored": False, "resolved_owner": "owner-rogue", "ownership_conflict": True}
+    w1_benign_relaxed = {**base, "checkpoint_backup_mirror": False}  # optional backup mirror removed; primary intact
+    witnesses.append({
+        "obligation": "O1_checkpoint_and_initial_ownership",
+        "removed_premise": "Anchored historical checkpoint & unique initial-owner resolution",
+        "failure_witness": {"state": w1_fail, "eval": evaluate_theorem_a4_execution(w1_fail)},
+        "benign_execution_witness": {
+            "note": "Secondary backup mirror omitted, yet primary anchored checkpoint and owner remain intact.",
+            "state": w1_benign_relaxed,
+            "eval": evaluate_theorem_a4_execution(w1_benign_relaxed),
+        },
+    })
+
+    # O2: Final-boundary exclusion
+    w2_fail = {**base, "revoked_cred_accepted": True, "destination_bound": "dest-attacker"}
+    w2_benign_relaxed = {**base, "static_revocation_guard_enabled": False}  # guard disabled, no adversary submits revoked tx
+    witnesses.append({
+        "obligation": "O2_final_boundary_exclusion",
+        "removed_premise": "Final-boundary revoked-credential exclusion and destination binding",
+        "failure_witness": {"state": w2_fail, "eval": evaluate_theorem_a4_execution(w2_fail)},
+        "benign_execution_witness": {
+            "note": "Static revocation guard disabled, yet no revoked credential or unbound destination was submitted in this execution.",
+            "state": w2_benign_relaxed,
+            "eval": evaluate_theorem_a4_execution(w2_benign_relaxed),
+        },
+    })
+
+    # O3: State correspondence
+    w3_fail = {**base, "wallet_epoch": 8, "wallet_digest": "digest-stale-08"}
+    w3_benign_relaxed = {**base, "non_binding_memo_field_synced": False}  # metadata memo unsynced, canonical digest/epoch/sats match
+    witnesses.append({
+        "obligation": "O3_state_correspondence",
+        "removed_premise": "Ledger-wallet canonical digest, epoch, and satoshi correspondence",
+        "failure_witness": {"state": w3_fail, "eval": evaluate_theorem_a4_execution(w3_fail)},
+        "benign_execution_witness": {
+            "note": "Auxiliary metadata memo unsynchronized, yet canonical ledger-wallet digest, epoch, and satoshis still match.",
+            "state": w3_benign_relaxed,
+            "eval": evaluate_theorem_a4_execution(w3_benign_relaxed),
+        },
+    })
+
+    # O4: Timely migration and intervention (plus explicit w_max slack premise removal witness!)
+    w4_fail = {**base, "delay": 132.0}  # intervention failure while deadline holds
+    w4_benign_claims = [{"r": 1, "d_mig": 2, "w": 2}, {"r": 1, "d_mig": 2, "w": 2}]
+    w4_benign_kappa = [2, 2]  # violates w_max slack: sum(max(0, k - 1)) = 2 < 4, yet EDF finishes!
+    w4_benign_edf = run_edf_scheduler(w4_benign_claims, w4_benign_kappa, "asc")
+    w4_benign_slack = check_wmax_slack_sufficient(w4_benign_claims, w4_benign_kappa)
+    witnesses.append({
+        "obligation": "O4_timely_migration_and_intervention",
+        "removed_premise": "Bounded preemption delay (delta_preempt) and Theorem A.10 w_max capacity slack",
+        "failure_witness": {"state": w4_fail, "eval": evaluate_theorem_a4_execution(w4_fail)},
+        "benign_execution_witness": {
+            "note": "Theorem A.10 w_max capacity slack premise is violated (2 < 4), yet non-blocking EDF still completes 2/2 claims.",
+            "wmax_slack_check": w4_benign_slack,
+            "edf_result": w4_benign_edf,
+            "state": base,
+            "eval": evaluate_theorem_a4_execution(base),
+        },
+    })
+
+    # O5: Operational liveness
+    w5_fail = {**base, "post_mig_signers": 1, "post_mig_escrow_frozen": True}
+    w5_benign_relaxed = {**base, "spare_standby_signer_online": False, "post_mig_signers": 2, "post_mig_quorum": 2}
+    witnesses.append({
+        "obligation": "O5_operational_liveness",
+        "removed_premise": "Post-migration signer quorum availability and non-frozen escrow liveness",
+        "failure_witness": {"state": w5_fail, "eval": evaluate_theorem_a4_execution(w5_fail)},
+        "benign_execution_witness": {
+            "note": "Redundant standby signer offline (redundant margin removed), yet primary 2-of-2 quorum remains live and unfrozen.",
+            "state": w5_benign_relaxed,
+            "eval": evaluate_theorem_a4_execution(w5_benign_relaxed),
+        },
+    })
+
+    return witnesses

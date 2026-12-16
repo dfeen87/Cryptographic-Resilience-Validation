@@ -1,8 +1,9 @@
 {
   "schema_version": "1.0.0",
   "phase": "19A",
-  "classification": "Proposed / Modeled",
-  "scope": "Supplementary Phase 19A computational qualification outside frozen Phase 17C/18 baselines and outside V3 manuscript stdlib Table 19 checks.",
+  "classification": "Proposed / Modeled — Separately Implemented Supplementary Campaign",
+  "provenance_note": "Track B is a separately implemented supplementary computational campaign with its own population denominators, H=6/M=10 horizon and claim counts, w in {1..4} weights, and stochastic regimes; it is NOT an exact reproduction of earlier exploratory Gemini experiments.",
+  "scope": "Supplementary Phase 19A computational qualification outside frozen Phase 17C/18 baselines and outside Two-Strand Ledger-Wallet Pairing V4.2 Appendix A Table 19 stdlib checks.",
   "milp_campaign": {
     "objective": "maximize_migrated_claim_count",
     "base_slot_capacity": 5,
@@ -61,27 +62,147 @@
     ]
   },
   "ablation_campaign": {
+    "normative_reference": "Theorem A.4 (Two-Strand Ledger-Wallet Pairing V4.2)",
     "total_runs": 2200,
     "runs_per_configuration": 200,
     "obligations": [
-      "O1_window_and_capacity",
-      "O2_containment_persistence",
+      "O1_checkpoint_and_initial_ownership",
+      "O2_final_boundary_exclusion",
       "O3_state_correspondence",
-      "O4_ownership_disambiguation",
-      "O5_timely_preemption"
+      "O4_timely_migration_and_intervention",
+      "O5_operational_liveness"
+    ],
+    "separated_failure_modes": [
+      "checkpoint_corrupted",
+      "ownership_ambiguity",
+      "authorization_violation",
+      "state_integrity_violation",
+      "deadline_failure",
+      "intervention_failure",
+      "operational_freeze"
     ],
     "configurations": [
-      {"name": "baseline_nominal", "fail_probs": [0.02, 0.01, 0.02, 0.01, 0.02]},
-      {"name": "high_congestion", "fail_probs": [0.18, 0.02, 0.03, 0.02, 0.14]},
-      {"name": "shared_root_containment_stress", "fail_probs": [0.03, 0.15, 0.04, 0.03, 0.04]},
-      {"name": "state_correspondence_drift", "fail_probs": [0.02, 0.02, 0.22, 0.03, 0.03]},
-      {"name": "ownership_ambiguity_stress", "fail_probs": [0.02, 0.03, 0.04, 0.19, 0.03]},
-      {"name": "preemption_delay_stress", "fail_probs": [0.04, 0.02, 0.03, 0.02, 0.24]},
-      {"name": "coupled_window_preemption", "fail_probs": [0.14, 0.02, 0.05, 0.02, 0.18]},
-      {"name": "coupled_containment_state", "fail_probs": [0.03, 0.12, 0.16, 0.04, 0.04]},
-      {"name": "coupled_state_ownership", "fail_probs": [0.02, 0.03, 0.18, 0.15, 0.03]},
-      {"name": "adversarial_multi_strand", "fail_probs": [0.12, 0.10, 0.15, 0.11, 0.14]},
-      {"name": "hardened_headroom", "fail_probs": [0.005, 0.005, 0.01, 0.005, 0.005]}
+      {
+        "name": "baseline_nominal",
+        "p_checkpoint_corrupt": 0.005,
+        "p_ownership_ambig": 0.015,
+        "p_auth_viol": 0.010,
+        "p_state_drift": 0.015,
+        "p_slot_capacity_shortfall": 0.010,
+        "p_intervention_spike": 0.015,
+        "p_signer_loss": 0.010,
+        "p_escrow_freeze": 0.010
+      },
+      {
+        "name": "checkpoint_and_ownership_stress",
+        "p_checkpoint_corrupt": 0.090,
+        "p_ownership_ambig": 0.120,
+        "p_auth_viol": 0.015,
+        "p_state_drift": 0.020,
+        "p_slot_capacity_shortfall": 0.015,
+        "p_intervention_spike": 0.020,
+        "p_signer_loss": 0.010,
+        "p_escrow_freeze": 0.010
+      },
+      {
+        "name": "final_boundary_auth_stress",
+        "p_checkpoint_corrupt": 0.010,
+        "p_ownership_ambig": 0.015,
+        "p_auth_viol": 0.160,
+        "p_state_drift": 0.025,
+        "p_slot_capacity_shortfall": 0.015,
+        "p_intervention_spike": 0.020,
+        "p_signer_loss": 0.010,
+        "p_escrow_freeze": 0.010
+      },
+      {
+        "name": "state_correspondence_drift",
+        "p_checkpoint_corrupt": 0.010,
+        "p_ownership_ambig": 0.015,
+        "p_auth_viol": 0.020,
+        "p_state_drift": 0.200,
+        "p_slot_capacity_shortfall": 0.015,
+        "p_intervention_spike": 0.020,
+        "p_signer_loss": 0.010,
+        "p_escrow_freeze": 0.010
+      },
+      {
+        "name": "deadline_congestion_stress",
+        "p_checkpoint_corrupt": 0.010,
+        "p_ownership_ambig": 0.015,
+        "p_auth_viol": 0.015,
+        "p_state_drift": 0.020,
+        "p_slot_capacity_shortfall": 0.170,
+        "p_intervention_spike": 0.040,
+        "p_signer_loss": 0.010,
+        "p_escrow_freeze": 0.010
+      },
+      {
+        "name": "intervention_delay_stress",
+        "p_checkpoint_corrupt": 0.010,
+        "p_ownership_ambig": 0.015,
+        "p_auth_viol": 0.015,
+        "p_state_drift": 0.020,
+        "p_slot_capacity_shortfall": 0.025,
+        "p_intervention_spike": 0.210,
+        "p_signer_loss": 0.010,
+        "p_escrow_freeze": 0.015
+      },
+      {
+        "name": "operational_liveness_freeze_stress",
+        "p_checkpoint_corrupt": 0.010,
+        "p_ownership_ambig": 0.015,
+        "p_auth_viol": 0.015,
+        "p_state_drift": 0.020,
+        "p_slot_capacity_shortfall": 0.015,
+        "p_intervention_spike": 0.020,
+        "p_signer_loss": 0.110,
+        "p_escrow_freeze": 0.120
+      },
+      {
+        "name": "coupled_ownership_and_auth",
+        "p_checkpoint_corrupt": 0.060,
+        "p_ownership_ambig": 0.090,
+        "p_auth_viol": 0.110,
+        "p_state_drift": 0.030,
+        "p_slot_capacity_shortfall": 0.020,
+        "p_intervention_spike": 0.025,
+        "p_signer_loss": 0.015,
+        "p_escrow_freeze": 0.015
+      },
+      {
+        "name": "coupled_state_and_migration",
+        "p_checkpoint_corrupt": 0.010,
+        "p_ownership_ambig": 0.020,
+        "p_auth_viol": 0.020,
+        "p_state_drift": 0.150,
+        "p_slot_capacity_shortfall": 0.100,
+        "p_intervention_spike": 0.110,
+        "p_signer_loss": 0.015,
+        "p_escrow_freeze": 0.020
+      },
+      {
+        "name": "adversarial_multi_strand",
+        "p_checkpoint_corrupt": 0.060,
+        "p_ownership_ambig": 0.070,
+        "p_auth_viol": 0.090,
+        "p_state_drift": 0.120,
+        "p_slot_capacity_shortfall": 0.080,
+        "p_intervention_spike": 0.100,
+        "p_signer_loss": 0.070,
+        "p_escrow_freeze": 0.070
+      },
+      {
+        "name": "hardened_headroom",
+        "p_checkpoint_corrupt": 0.002,
+        "p_ownership_ambig": 0.004,
+        "p_auth_viol": 0.004,
+        "p_state_drift": 0.005,
+        "p_slot_capacity_shortfall": 0.004,
+        "p_intervention_spike": 0.005,
+        "p_signer_loss": 0.003,
+        "p_escrow_freeze": 0.003
+      }
     ]
   },
   "stochastic_campaign": {

@@ -1,9 +1,8 @@
 """Zero-dependency Appendix A bounded checks for Phase 19 (Track A).
 
 Implements every check in Appendix A Table 19 of *Two-Strand Ledger-Wallet
-Pairing Architecture* (59-page V3 draft) using only the Python standard
-library, and writes deterministic evidence to
-``experiments/phase19/phase19_appendix_evidence.json``.
+Pairing* (V4.2) using only the Python standard library, and writes
+deterministic evidence to ``experiments/phase19/phase19_appendix_evidence.json``.
 """
 
 from __future__ import annotations
@@ -563,9 +562,9 @@ def build_evidence() -> dict[str, object]:
     payload: dict[str, object] = {
         "schema_version": "1.0.0",
         "phase": "19",
-        "track": "Track A — Zero-Dependency Appendix A Bounded Checks",
+        "track": "Track A — Zero-Dependency Appendix A Bounded Checks (V4.2 Table 19)",
         "classification": "Proposed / Modeled",
-        "scope": "Zero-dependency Python stdlib checks for Appendix A Table 19; does not establish Tier E7 Bitcoin Core correspondence or production assurance.",
+        "scope": "Zero-dependency Python stdlib checks for Two-Strand Ledger-Wallet Pairing V4.2 Appendix A Table 19; does not establish Tier E7 Bitcoin Core correspondence or production assurance.",
         "checks": {
             "1_unit_deadline_profiles_exhaustive": check_unit_deadline_profiles_exhaustive(),
             "2_weighted_interval_cuts_theorem_a9": weighted_cuts,

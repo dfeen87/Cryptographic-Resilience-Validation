@@ -59,6 +59,8 @@ class Phase19TrackATests(unittest.TestCase):
 
         c4 = checks["4_weight_slack_sufficiency_theorem_a10"]
         self.assertEqual(c4["candidates"], 500)
+        self.assertEqual(c4["premise_satisfying_clipped"], 164)
+        self.assertEqual(c4["premise_satisfying_unclipped"], 137)
         self.assertEqual(c4["edf_asc_violations"], 0)
         self.assertEqual(c4["edf_desc_violations"], 0)
 

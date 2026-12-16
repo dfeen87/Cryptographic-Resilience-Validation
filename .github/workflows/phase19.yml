@@ -30,16 +30,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify Phase 19A SHA256SUMS manifest
-        run: sha256sum -c experiments/phase19/phase19a/SHA256SUMS.txt
-      - name: Install isolated Phase 19A dependencies and verify determinism & diff verifier
+      - name: Verify Phase 19 and Phase 19A SHA256SUMS manifests
+        run: |
+          sha256sum -c experiments/phase19/SHA256SUMS.txt
+          sha256sum -c experiments/phase19/phase19a/SHA256SUMS.txt
+      - name: Install isolated pinned Phase 19A dependencies and run full replay.py --with-phase19a
         run: |
           set -euo pipefail
           python3 -m venv "$RUNNER_TEMP/phase19a-venv"
           py="$RUNNER_TEMP/phase19a-venv/bin/python"
           "$py" -m pip install -r experiments/phase19/phase19a/requirements.txt
-          "$py" experiments/phase19/phase19a/run_phase19.py --out "$RUNNER_TEMP/p19a_run1.json"
-          "$py" experiments/phase19/phase19a/run_phase19.py --out "$RUNNER_TEMP/p19a_run2.json"
-          cmp "$RUNNER_TEMP/p19a_run1.json" "$RUNNER_TEMP/p19a_run2.json"
-          sha256sum "$RUNNER_TEMP/p19a_run1.json" "$RUNNER_TEMP/p19a_run2.json"
-          (cd experiments/phase19/phase19a && "$py" phase19_diff_verify.py)
+          "$py" experiments/phase19/replay.py --with-phase19a

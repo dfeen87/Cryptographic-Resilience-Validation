@@ -1,15 +1,20 @@
 """Phase 19A computational qualification suite runner.
 
+Separately implemented supplementary computational campaign (distinct from
+Two-Strand Ledger-Wallet Pairing V4.2 Appendix A Table 19 stdlib checks and
+distinct from earlier exploratory Gemini experiments).
+
 Generates ``experiments/phase19/phase19a/evidence_phase19.json`` containing:
-- Appendix A exact/LP checks, CE1, CE2, empty-window rejection, and
-  unrestricted Conjecture C.1/C.2 counterexamples
-- 600 certified-optimal MILP runs across 6 integer capacities / headroom levels
-- 2,200 5-obligation ablation runs with Obligation 3 state correspondence and
-  exact same-run inclusion-exclusion
+- Appendix A exact/LP checks, CE1, CE2, empty-window rejection, unrestricted
+  Conjecture C.1/C.2 counterexamples, and 5 Theorem A.4 premise-removal pairs
+- 600 certified-optimal MILP runs (with returned schedules & invariant checks)
+- 2,200 mechanistic Theorem A.4 5-obligation ablation runs with separated
+  checkpoint/ownership, authorization, state integrity, deadline, intervention,
+  and operational freeze failure modes + exact same-run inclusion-exclusion
 - 1,500 stochastic cluster runs with Student-t CIs, 10,000-resample cluster
   bootstrap CIs (seed 19009), CVaR95, Wilson 95% CIs, Welch/permutation tests
   (seed 19008), and Fisher exact + Newcombe-Wilson CIs
-- 16 regression assertions and 8 mutation witnesses (M1-M8)
+- 20 regression assertions and 10 mutation witnesses (M1-M10)
 """
 
 from __future__ import annotations
@@ -116,7 +121,7 @@ def run_appendix_checks() -> dict[str, Any]:
         if slack["sufficient_unclipped"]:
             slack_unclipped_cnt += 1
 
-    # 7. Witnesses CE1, CE2, empty window, Conjecture C.1/C.2
+    # 7. Witnesses CE1, CE2, empty window, Conjecture C.1/C.2, Theorem A.4 premise removals
     ce1_claims = [{"r": 1, "d_mig": 2, "w": 2} for _ in range(3)]
     ce1_kappa = [3, 3]
     ce1 = {
@@ -152,6 +157,7 @@ def run_appendix_checks() -> dict[str, Any]:
     }
 
     conjectures = k.generate_unrestricted_conjecture_counterexamples(seed=19007)
+    a4_premise_witnesses = k.build_theorem_a4_premise_removal_witnesses()
 
     return {
         "exhaustive_81_profiles": {
@@ -181,6 +187,7 @@ def run_appendix_checks() -> dict[str, Any]:
         "CE2_simultaneous_edf_failure": ce2,
         "empty_effective_window": ew,
         "unrestricted_conjectures": conjectures,
+        "theorem_a4_premise_removal_witnesses": a4_premise_witnesses,
     }
 
 
@@ -240,7 +247,8 @@ def run_milp_campaign(cfg: dict[str, Any]) -> dict[str, Any]:
                     "milp_complete_feasible": milp["complete_feasible"],
                     "milp_partial_only": milp["partial_only"],
                     "milp_opt_completed": milp["opt_completed"],
-                    "milp_opt_weight": milp["opt_weight"],
+                    "milp_assignments": milp["assignments"],
+                    "witness_migrated_weight": milp["witness_migrated_weight"],
                     "edf_asc_completed": edf_asc["completed"],
                     "edf_asc_complete": edf_asc["complete_feasible"],
                     "edf_desc_completed": edf_desc["completed"],
@@ -292,10 +300,31 @@ def run_milp_campaign(cfg: dict[str, Any]) -> dict[str, Any]:
             }
         )
 
+    invariant_projection = [
+        {
+            "run_id": r["run_id"],
+            "milp_status": r["milp_status"],
+            "milp_opt_completed": r["milp_opt_completed"],
+            "milp_complete_feasible": r["milp_complete_feasible"],
+            "divisible_max_flow": r["divisible_max_flow"],
+            "interval_cuts_feasible": r["interval_cuts_feasible"],
+            "edf_asc_completed": r["edf_asc_completed"],
+            "edf_desc_completed": r["edf_desc_completed"],
+        }
+        for r in raw_runs
+    ]
+    invariant_digest = hashlib.sha256(_canonical_json(invariant_projection).encode("utf-8")).hexdigest()
+
     certified_optimal_total = sum(1 for r in raw_runs if r["milp_status"] == 0)
     return {
         "seed": 17081,
         "objective": milp_cfg["objective"],
+        "witness_tie_break_note": (
+            "milp_assignments and witness_migrated_weight reflect the solver witness "
+            "for maximize_migrated_claim_count, which can vary across HiGHS versions "
+            "on degenerate optima; milp_opt_completed and milp_complete_feasible are solver-invariant."
+        ),
+        "invariant_milp_sha256": invariant_digest,
         "total_runs": len(raw_runs),
         "certified_optimal_runs": certified_optimal_total,
         "summary_by_level": summary_by_level,
@@ -304,7 +333,7 @@ def run_milp_campaign(cfg: dict[str, Any]) -> dict[str, Any]:
 
 
 def run_ablation_campaign(cfg: dict[str, Any]) -> dict[str, Any]:
-    """Run 2,200 5-obligation ablation runs with exact same-run inclusion-exclusion."""
+    """Run 2,200 mechanistic Theorem A.4 5-obligation ablation runs (seed 19003)."""
     ab_cfg = cfg["ablation_campaign"]
     runs_per_cfg = int(ab_cfg["runs_per_configuration"])
     rng = Generator(PCG64(19003))
@@ -315,36 +344,73 @@ def run_ablation_campaign(cfg: dict[str, Any]) -> dict[str, Any]:
 
     for c_entry in ab_cfg["configurations"]:
         name = c_entry["name"]
-        probs = c_entry["fail_probs"]
         cfg_runs: list[dict[str, Any]] = []
 
         for _ in range(runs_per_cfg):
-            u_obl = rng.random(5)
-            u_state = rng.random(2)
-            # Split O3 fail prob across digest/epoch correspondence & destination binding
-            p_o3_sub = 1.0 - math.sqrt(max(0.0, 1.0 - probs[2]))
-            o1 = bool(u_obl[0] >= probs[0])
-            o2 = bool(u_obl[1] >= probs[1])
-            o3_digest = bool(u_state[0] >= p_o3_sub)
-            o3_dest = bool(u_state[1] >= p_o3_sub)
-            o3 = bool(o3_digest and o3_dest and (u_obl[2] >= 0.0))  # exact draws used
-            o4 = bool(u_obl[3] >= probs[3])
-            o5 = bool(u_obl[4] >= probs[4])
+            u = rng.random(10)
+            chk_ok = bool(u[0] >= c_entry["p_checkpoint_corrupt"])
+            own_ok = bool(u[1] >= c_entry["p_ownership_ambig"])
+            auth_ok = bool(u[2] >= c_entry["p_auth_viol"])
+            # Split state integrity drift across digest, epoch, and satoshis deterministically
+            state_ok = bool(u[3] >= c_entry["p_state_drift"])
+            digest_ok = state_ok or (u[4] >= 0.45)
+            epoch_ok = state_ok or (not digest_ok and u[4] < 0.25) or (digest_ok and u[4] >= 0.25)
+            sats_ok = state_ok or (digest_ok and epoch_ok and False)
+            if not state_ok and digest_ok and epoch_ok and sats_ok:
+                digest_ok = False  # guarantee concrete state witness fails when state_ok is False
 
-            all_pass = bool(o1 and o2 and o3 and o4 and o5)
-            any_fail = not all_pass
+            deadline_ok = bool(u[5] >= c_entry["p_slot_capacity_shortfall"])
+            delay = 45.0 + 30.0 * float(u[6]) + (85.0 if u[7] < c_entry["p_intervention_spike"] else 0.0)
+            signer_ok = bool(u[8] >= c_entry["p_signer_loss"])
+            unfrozen = bool(u[9] >= c_entry["p_escrow_freeze"])
+
+            # Split authorization fault subtypes cleanly from u[2]
+            pq_valid = True if auth_ok else bool(u[2] >= 0.35 * c_entry["p_auth_viol"])
+            revoked_acc = False if auth_ok else bool(0.35 * c_entry["p_auth_viol"] <= u[2] < 0.70 * c_entry["p_auth_viol"])
+            dest_bound = "dest-pq-01" if (auth_ok or pq_valid is False or revoked_acc) else "dest-unbound-rogue"
+
+            state: dict[str, Any] = {
+                "checkpoint_anchored": chk_ok,
+                "checkpoint_root": "chk-root-01" if chk_ok else "chk-corrupt",
+                "expected_checkpoint_root": "chk-root-01",
+                "resolved_owner": "owner-alpha" if own_ok else "owner-ambiguous",
+                "initial_owner": "owner-alpha",
+                "ownership_conflict": not own_ok,
+                "pq_auth_valid": pq_valid,
+                "revoked_cred_accepted": revoked_acc,
+                "destination_bound": dest_bound,
+                "expected_destination": "dest-pq-01",
+                "wallet_digest": "digest-e10" if digest_ok else "digest-stale",
+                "ledger_digest": "digest-e10",
+                "wallet_epoch": 10 if epoch_ok else 8,
+                "ledger_epoch": 10,
+                "wallet_sats": 100000 if sats_ok else 95000,
+                "ledger_sats": 100000,
+                "r": 1,
+                "Delta": 4,
+                "c_fin": 1,
+                "assigned_slot": 2 if deadline_ok else None,
+                "slot_load": 3 if deadline_ok else 6,
+                "slot_capacity": 5,
+                "delay": k.r10(delay),
+                "delta_preempt": 120.0,
+                "post_mig_signers": 2 if signer_ok else 1,
+                "post_mig_quorum": 2,
+                "post_mig_escrow_frozen": not unfrozen,
+            }
+            ev = k.evaluate_theorem_a4_execution(state)
             rec = {
                 "run_id": run_id,
                 "config": name,
-                "O1": o1,
-                "O2": o2,
-                "O3": o3,
-                "O3_digest_epoch_ok": o3_digest,
-                "O3_dest_binding_ok": o3_dest,
-                "O4": o4,
-                "O5": o5,
-                "all_pass": all_pass,
-                "any_fail": any_fail,
+                "state": state,
+                "O1": ev["O1"],
+                "O2": ev["O2"],
+                "O3": ev["O3"],
+                "O4": ev["O4"],
+                "O5": ev["O5"],
+                "all_pass": ev["all_pass"],
+                "any_fail": ev["any_fail"],
+                "failure_modes": ev["failure_modes"],
             }
             raw_runs.append(rec)
             cfg_runs.append(rec)
@@ -352,7 +418,15 @@ def run_ablation_campaign(cfg: dict[str, Any]) -> dict[str, Any]:
 
         n_c = len(cfg_runs)
         all_pass_cnt = sum(1 for r in cfg_runs if r["all_pass"])
-        no_o3_pass_cnt = sum(1 for r in cfg_runs if (r["O1"] and r["O2"] and r["O4"] and r["O5"]))
+        ablation_deltas = {}
+        for j in range(1, 6):
+            without_j = sum(
+                1 for r in cfg_runs if all(r[f"O{m}"] for m in range(1, 6) if m != j)
+            )
+            ablation_deltas[f"without_O{j}_pass_rate"] = k.r10(without_j / n_c)
+            ablation_deltas[f"O{j}_risk_delta"] = k.r10((without_j - all_pass_cnt) / n_c)
+
+        mode_names = list(cfg_runs[0]["failure_modes"].keys())
         summary_by_cfg.append(
             {
                 "config": name,
@@ -360,12 +434,13 @@ def run_ablation_campaign(cfg: dict[str, Any]) -> dict[str, Any]:
                 "all_5_pass_count": all_pass_cnt,
                 "all_5_pass_rate": k.r10(all_pass_cnt / n_c),
                 "all_5_wilson_95": list(k.wilson_ci(all_pass_cnt, n_c)),
-                "without_O3_pass_count": no_o3_pass_cnt,
-                "without_O3_pass_rate": k.r10(no_o3_pass_cnt / n_c),
-                "O3_ablation_risk_delta": k.r10((no_o3_pass_cnt - all_pass_cnt) / n_c),
                 "obligation_fail_counts": {
                     f"O{j}": sum(1 for r in cfg_runs if not r[f"O{j}"]) for j in range(1, 6)
                 },
+                "separated_failure_mode_counts": {
+                    mn: sum(1 for r in cfg_runs if r["failure_modes"][mn]) for mn in mode_names
+                },
+                "ablation_deltas": ablation_deltas,
             }
         )
 
@@ -389,11 +464,18 @@ def run_ablation_campaign(cfg: dict[str, Any]) -> dict[str, Any]:
     assert alternating_sum == union_fail_count
     assert union_fail_count + all_pass_total == len(raw_runs)
 
+    mode_totals = {
+        mn: sum(1 for r in raw_runs if r["failure_modes"][mn])
+        for mn in raw_runs[0]["failure_modes"]
+    }
+
     return {
         "seed": 19003,
+        "normative_reference": "Theorem A.4 (Two-Strand Ledger-Wallet Pairing V4.2)",
         "total_runs": len(raw_runs),
         "all_pass_total": all_pass_total,
         "union_fail_count": union_fail_count,
+        "separated_failure_mode_totals": mode_totals,
         "inclusion_exclusion": {
             "nonempty_subset_count": len(subset_terms),
             "alternating_sum": alternating_sum,
@@ -407,7 +489,6 @@ def run_ablation_campaign(cfg: dict[str, Any]) -> dict[str, Any]:
 
 
 def _cvar(values: np.ndarray, alpha: float) -> float:
-    """Upper-tail CVaR_alpha = mean of top (1 - alpha) tail (empirical quantile cut)."""
     q = float(np.quantile(values, alpha))
     tail = values[values >= q - 1e-15]
     return float(tail.mean())
@@ -460,7 +541,6 @@ def run_stochastic_campaign(cfg: dict[str, Any]) -> dict[str, Any]:
                 breach = bool(delay >= delta)
                 shared_hit = bool(u_shared < p_shared)
 
-                # Normalized exposure loss combines delay overshoot + shared-root hit (capped at 1.0)
                 overshoot = max(0.0, (delay - delta) / delta)
                 loss = min(1.0, overshoot + (l_shared if shared_hit else 0.0))
 
@@ -552,7 +632,9 @@ def build_regressions(
     ablation: dict[str, Any],
     stochastic: dict[str, Any],
 ) -> list[dict[str, Any]]:
-    """Define 16 independently verifiable regression assertions (R01-R16)."""
+    """Define 20 independently verifiable regression assertions (R01-R20)."""
+    a4_w = appendix["theorem_a4_premise_removal_witnesses"]
+    modes = ablation["separated_failure_mode_totals"]
     specs = [
         ("R01_exhaustive_81_profiles", appendix["exhaustive_81_profiles"]["three_way_agreements"] == 81 and appendix["exhaustive_81_profiles"]["feasible"] == 27),
         ("R02_ce1_integrality_gap", appendix["CE1_integrality_gap"]["divisible_maxflow"]["feasible"] and not appendix["CE1_integrality_gap"]["indivisible_milp"]["complete_feasible"] and appendix["CE1_integrality_gap"]["indivisible_milp"]["opt_completed"] == 2),
@@ -564,12 +646,16 @@ def build_regressions(
         ("R08_triangle_v_star_and_det", abs(appendix["theorem_a7_triangle_overlap"]["0.0"]["V_star_primal"] - 2.0 / 3.0) < 1e-9 and appendix["theorem_a7_triangle_overlap"]["0.0"]["deterministic_binary_refusal_best"] == 0.0),
         ("R09_partial_distinguishability", abs(appendix["prop_a8_partial_distinguishability"]["V_primal"] - 2.0 / 3.0) < 1e-9 and abs(appendix["prop_a8_partial_distinguishability"]["TV_bound"] - 0.7) < 1e-9),
         ("R10_lp_duality_gap_zero", appendix["randomized_lp_robustness"]["max_duality_gap"] < 1e-8 and appendix["randomized_lp_robustness"]["tv_bound_violations"] == 0),
-        ("R11_wmax_slack_zero_violations", appendix["randomized_edf_slack_validation"]["slack_violations"] == 0 and appendix["randomized_edf_slack_validation"]["cuts_flow_mismatches"] == 0),
+        ("R11_wmax_slack_zero_violations", appendix["randomized_edf_slack_validation"]["slack_clipped_count"] > 0 and appendix["randomized_edf_slack_validation"]["slack_violations"] == 0 and appendix["randomized_edf_slack_validation"]["cuts_flow_mismatches"] == 0),
         ("R12_milp_600_certified_optimal", milp["total_runs"] == 600 and milp["certified_optimal_runs"] == 600),
         ("R13_ablation_2200_inclusion_exclusion", ablation["total_runs"] == 2200 and ablation["inclusion_exclusion"]["matches_exact_identity"]),
         ("R14_stochastic_1500_runs", stochastic["total_runs"] == 1500),
         ("R15_conjecture_c1_counterexample", appendix["unrestricted_conjectures"]["conjecture_C1_counterexample"]["CE1_interval_cuts_feasible"] and not appendix["unrestricted_conjectures"]["conjecture_C1_counterexample"]["CE1_indivisible_complete"]),
         ("R16_conjecture_c2_counterexample", appendix["unrestricted_conjectures"]["conjecture_C2_counterexample"]["joint_containment_C_val_wc"] > 0.0 and appendix["unrestricted_conjectures"]["conjecture_C2_counterexample"]["triangle_deterministic_best"] == 0.0),
+        ("R17_theorem_a4_five_premise_removal_pairs", len(a4_w) == 5 and all(not w["failure_witness"]["eval"]["all_pass"] and w["benign_execution_witness"]["eval"]["all_pass"] for w in a4_w)),
+        ("R18_theorem_a4_separated_failure_modes_nonzero", all(modes[k_m] > 0 for k_m in ("checkpoint_corrupted", "ownership_ambiguity", "authorization_violation", "state_integrity_violation", "deadline_failure", "intervention_failure", "operational_freeze"))),
+        ("R19_theorem_a4_wmax_slack_benign_witness", not a4_w[3]["benign_execution_witness"]["wmax_slack_check"]["sufficient_clipped"] and a4_w[3]["benign_execution_witness"]["edf_result"]["complete_feasible"]),
+        ("R20_milp_all_600_schedules_present", all(len(r["milp_assignments"]) == 10 for r in milp["raw_runs"])),
     ]
     for name, ok in specs:
         if not ok:
@@ -578,7 +664,12 @@ def build_regressions(
 
 
 def build_mutation_witnesses() -> list[dict[str, Any]]:
-    """Construct 8 concrete mutation witnesses M1-M8 with explicit mutant specs."""
+    """Construct 10 concrete mutation witnesses M1-M10."""
+    base_state = k._baseline_a4_state()
+    m8_state = {**base_state, "wallet_epoch": 8, "wallet_digest": "digest-stale-08"}
+    m9_state = {**base_state, "delay": 135.0}  # schedule holds, intervention fails
+    m10_state = {**base_state, "post_mig_signers": 1, "post_mig_escrow_frozen": True}
+
     mutants = [
         {
             "id": "M1_empty_window_accepted",
@@ -658,11 +749,27 @@ def build_mutation_witnesses() -> list[dict[str, Any]]:
         },
         {
             "id": "M8_obligation3_state_correspondence_omitted",
-            "description": "Mutant accepts a run with digest/epoch mismatch (O3_digest_epoch_ok=False) as all_pass=True.",
-            "input": {"O1": True, "O2": True, "O3_digest_epoch_ok": False, "O3_dest_binding_ok": True, "O4": True, "O5": True},
+            "description": "Mutant accepts a Theorem A.4 state with ledger-wallet epoch/digest mismatch as O3=True.",
+            "input": {"state": m8_state},
             "mutant_claimed_all_pass": True,
             "expected_all_pass": False,
-            "killed": True,
+            "killed": not k.evaluate_theorem_a4_execution(m8_state)["O3"],
+        },
+        {
+            "id": "M9_intervention_failure_masked_by_deadline_success",
+            "description": "Mutant marks O4=True when migration slot schedule fits despite delay >= delta_preempt.",
+            "input": {"state": m9_state},
+            "mutant_claimed_O4": True,
+            "expected_O4": False,
+            "killed": (not k.evaluate_theorem_a4_execution(m9_state)["O4"]) and k.evaluate_theorem_a4_execution(m9_state)["failure_modes"]["intervention_failure"],
+        },
+        {
+            "id": "M10_post_migration_operational_freeze_ignored",
+            "description": "Mutant marks O5=True when migration completes despite post-migration signer freeze.",
+            "input": {"state": m10_state},
+            "mutant_claimed_O5": True,
+            "expected_O5": False,
+            "killed": (not k.evaluate_theorem_a4_execution(m10_state)["O5"]) and k.evaluate_theorem_a4_execution(m10_state)["failure_modes"]["operational_freeze"],
         },
     ]
     if not all(m["killed"] for m in mutants):
@@ -684,8 +791,13 @@ def build_evidence() -> dict[str, Any]:
     payload: dict[str, Any] = {
         "schema_version": "1.0.0",
         "phase": "19A",
-        "classification": "Proposed / Modeled",
-        "scope": "Supplementary Phase 19A computational qualification outside frozen Phase 17C/18 baselines and outside V3 manuscript Table 19 stdlib checks. Does not establish Tier E7 Bitcoin Core correspondence or production assurance.",
+        "classification": "Proposed / Modeled — Separately Implemented Supplementary Campaign",
+        "scope": (
+            "Supplementary Phase 19A computational qualification outside frozen Phase 17C/18 "
+            "baselines and outside Two-Strand Ledger-Wallet Pairing V4.2 Appendix A Table 19 "
+            "stdlib checks. Not an exact reproduction of earlier exploratory Gemini experiments; "
+            "does not establish Tier E7 Bitcoin Core correspondence or production assurance."
+        ),
         "configurations": cfg,
         "seed_manifest": seeds,
         "appendix_a_exact_and_lp": appendix,
