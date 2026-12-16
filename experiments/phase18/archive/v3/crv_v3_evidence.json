@@ -1,0 +1,3047 @@
+{
+  "schemaVersion": "crv-phase17c-evidence-v3.0",
+  "sourceProvenance": {
+    "kernelSource": "const CRVKernel = (() => {\n  const MAX_TOTAL_DELAY_SUM = 10000000;\n  const SHARED_INFRA = ['HSM_VENDOR_X', 'CLOUD_KMS_Y', 'ADMIN_PKI_Z', 'BUILD_PIPELINE_W'];\n  const SPECIAL_AUTHORITIES = ['SIGNING_GATEWAY', 'RECOVERY_AUTHORITY'];\n\n  function canonicalizeJSON(value) {\n    if (value === null) return 'null';\n    const t = typeof value;\n    if (t === 'boolean') return value ? 'true' : 'false';\n    if (t === 'number') {\n      if (!Number.isFinite(value)) return 'null';\n      return Object.is(value, -0) ? '0' : String(value);\n    }\n    if (t === 'string') return JSON.stringify(value);\n    if (Array.isArray(value)) return '[' + value.map(v => canonicalizeJSON(v === undefined ? null : v)).join(',') + ']';\n    if (t === 'object') {\n      const keys = Object.keys(value).filter(k => value[k] !== undefined).sort();\n      return '{' + keys.map(k => JSON.stringify(k) + ':' + canonicalizeJSON(value[k])).join(',') + '}';\n    }\n    return 'null';\n  }\n\n  function sha256Hex(str) {\n    const utf8 = new TextEncoder().encode(str);\n    const K = new Uint32Array([\n      0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,\n      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,\n      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,\n      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,\n      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,\n      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,\n      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,\n      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2\n    ]);\n    const H = new Uint32Array([\n      0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19\n    ]);\n    const bitLen = utf8.length * 8;\n    const padLen = ((utf8.length + 9 + 63) & ~63);\n    const buf = new Uint8Array(padLen);\n    buf.set(utf8);\n    buf[utf8.length] = 0x80;\n    const view = new DataView(buf.buffer);\n    view.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);\n    view.setUint32(padLen - 4, bitLen >>> 0, false);\n    const W = new Uint32Array(64);\n    for (let off = 0; off < padLen; off += 64) {\n      for (let i = 0; i < 16; i++) W[i] = view.getUint32(off + i * 4, false);\n      for (let i = 16; i < 64; i++) {\n        const s0 = ((W[i-15] >>> 7) | (W[i-15] << 25)) ^ ((W[i-15] >>> 18) | (W[i-15] << 14)) ^ (W[i-15] >>> 3);\n        const s1 = ((W[i-2] >>> 17) | (W[i-2] << 15)) ^ ((W[i-2] >>> 19) | (W[i-2] << 13)) ^ (W[i-2] >>> 10);\n        W[i] = (W[i-16] + s0 + W[i-7] + s1) >>> 0;\n      }\n      let a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];\n      for (let i = 0; i < 64; i++) {\n        const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));\n        const ch = (e & f) ^ (~e & g);\n        const t1 = (h + S1 + ch + K[i] + W[i]) >>> 0;\n        const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));\n        const maj = (a & b) ^ (a & c) ^ (b & c);\n        const t2 = (S0 + maj) >>> 0;\n        h = g; g = f; f = e; e = (d + t1) >>> 0;\n        d = c; c = b; b = a; a = (t1 + t2) >>> 0;\n      }\n      H[0]=(H[0]+a)>>>0; H[1]=(H[1]+b)>>>0; H[2]=(H[2]+c)>>>0; H[3]=(H[3]+d)>>>0;\n      H[4]=(H[4]+e)>>>0; H[5]=(H[5]+f)>>>0; H[6]=(H[6]+g)>>>0; H[7]=(H[7]+h)>>>0;\n    }\n    return Array.from(H).map(x => x.toString(16).padStart(8, '0')).join('');\n  }\n\n  function isNonNegativeSafeInt(v) {\n    return typeof v === 'number' && Number.isSafeInteger(v) && v >= 0;\n  }\n\n  function defaultEdges(nA = 7, mB = 5, mR = 3) {\n    const edges = [\n      ['HSM_VENDOR_X', 'A1'], ['HSM_VENDOR_X', 'A2'],\n      ['CLOUD_KMS_Y', 'B1'], ['CLOUD_KMS_Y', 'B2'], ['CLOUD_KMS_Y', 'B3'],\n      ['ADMIN_PKI_Z', 'SIGNING_GATEWAY'],\n      ['BUILD_PIPELINE_W', 'HSM_VENDOR_X'],\n      ['BUILD_PIPELINE_W', 'R1']\n    ];\n    if (nA >= 3) edges.push(['CLOUD_KMS_Y', 'A3']);\n    if (mR >= 2) edges.push(['RECOVERY_AUTHORITY', 'R2']);\n    return edges;\n  }\n\n  function defaultCredentials() {\n    return {\n      'cred-pq-spend-01': { id: 'cred-pq-spend-01', status: 'ACTIVE', issuedEpoch: 1, revokedAtEpoch: null, role: 'SPEND', pqScheme: 'FIPS-204-ML-DSA' },\n      'cred-pq-gov-01': { id: 'cred-pq-gov-01', status: 'ACTIVE', issuedEpoch: 1, revokedAtEpoch: null, role: 'GOVERNANCE', pqScheme: 'FIPS-204-ML-DSA' },\n      'cred-pq-rec-01': { id: 'cred-pq-rec-01', status: 'ACTIVE', issuedEpoch: 1, revokedAtEpoch: null, role: 'RECOVERY', pqScheme: 'FIPS-205-SLH-DSA' },\n      'cred-pq-revoked-00': { id: 'cred-pq-revoked-00', status: 'REVOKED', issuedEpoch: 0, revokedAtEpoch: 1, role: 'SPEND', pqScheme: 'FIPS-204-ML-DSA' }\n    };\n  }\n\n  function createNominalState() {\n    return {\n      nA: 7, fA: 1,\n      mB: 5, tB: 3, fB: 1,\n      mR: 3, tR: 2, fR: 0,\n      currentEpoch: 4,\n      lastAcceptedEpoch: 4,\n      lastAcceptedWatermark: 7,\n      deltaCsv: 144, tauDetect: 8, tauSign: 14, tauMempool: 18,\n      keyExposed: false, crqcActive: false,\n      directCompromised: [],\n      edges: defaultEdges(7, 5, 3),\n      credentials: defaultCredentials()\n    };\n  }\n\n  function createNominalTx() {\n    return {\n      txEpoch: 4,\n      txWatermark: 8,\n      credentialId: 'cred-pq-spend-01',\n      strandAPqAttestationValid: true,\n      strandAApprovals: 6,\n      contextBound: true,\n      strandBSigValid: true,\n      strandBApprovals: 3,\n      strandBPolicyPreserved: true,\n      amountSats: 12500000\n    };\n  }\n\n  function computeTransitiveClosure(edges, directCompromised) {\n    const adj = {};\n    for (const [u, v] of edges) {\n      if (!adj[u]) adj[u] = [];\n      adj[u].push(v);\n    }\n    const visited = new Set(directCompromised || []);\n    const queue = Array.from(visited);\n    while (queue.length > 0) {\n      const cur = queue.shift();\n      for (const nxt of (adj[cur] || [])) {\n        if (!visited.has(nxt)) {\n          visited.add(nxt);\n          queue.push(nxt);\n        }\n      }\n    }\n    return Array.from(visited).sort();\n  }\n\n  function validateCredential(state, credId, requiredRole, mutationFlags = {}) {\n    if (mutationFlags.M5_SKIP_CREDENTIAL_REGISTRY) {\n      return { ok: true, code: 'OK_MUTATED_SKIP' };\n    }\n    if (credId === null || credId === undefined || typeof credId !== 'string') {\n      return { ok: false, code: 'CREDENTIAL_MISSING' };\n    }\n    if (credId.trim().length === 0) {\n      return { ok: false, code: 'CREDENTIAL_BLANK' };\n    }\n    if (credId !== credId.trim()) {\n      return { ok: false, code: 'CREDENTIAL_MALFORMED_WHITESPACE' };\n    }\n    const reg = state.credentials || {};\n    if (!Object.prototype.hasOwnProperty.call(reg, credId)) {\n      return { ok: false, code: 'CREDENTIAL_UNKNOWN_UNREGISTERED' };\n    }\n    const rec = reg[credId];\n    if (!mutationFlags.M3_SKIP_REVOCATION_CHECK && (rec.status === 'REVOKED' || rec.revokedAtEpoch !== null)) {\n      return { ok: false, code: 'CREDENTIAL_REVOKED' };\n    }\n    if (!isNonNegativeSafeInt(rec.issuedEpoch) || !isNonNegativeSafeInt(state.currentEpoch) || rec.issuedEpoch > state.currentEpoch) {\n      return { ok: false, code: 'CREDENTIAL_FUTURE_EPOCH' };\n    }\n    if (requiredRole && rec.role !== requiredRole) {\n      return { ok: false, code: 'CREDENTIAL_WRONG_ROLE' };\n    }\n    return { ok: true, code: 'OK', record: rec };\n  }\n\n  function revokeCredential(state, credId, epoch) {\n    if (!isNonNegativeSafeInt(epoch)) return { ok: false, code: 'INVALID_EPOCH_DOMAIN', nextState: state };\n    const reg = state.credentials || {};\n    if (!Object.prototype.hasOwnProperty.call(reg, credId)) {\n      return { ok: false, code: 'CREDENTIAL_UNKNOWN_UNREGISTERED', nextState: state };\n    }\n    const rec = reg[credId];\n    if (rec.status === 'REVOKED' || rec.revokedAtEpoch !== null) {\n      return {\n        ok: true,\n        code: 'ALREADY_REVOKED_PRESERVED',\n        originalRevokedAtEpoch: rec.revokedAtEpoch,\n        attemptedEpoch: epoch,\n        nextState: JSON.parse(JSON.stringify(state))\n      };\n    }\n    const next = JSON.parse(JSON.stringify(state));\n    next.credentials[credId].status = 'REVOKED';\n    next.credentials[credId].revokedAtEpoch = epoch;\n    return { ok: true, code: 'REVOKED', originalRevokedAtEpoch: epoch, nextState: next };\n  }\n\n  function reinstateCredential(state, credId) {\n    return { ok: false, code: 'NON_REINSTATEMENT_INVARIANT', credentialId: credId, nextState: state };\n  }\n\n  function classifyLayer1(keyExposed, crqcActive) {\n    if (!keyExposed && !crqcActive) {\n      return { code: 'L1_UNEXPOSED_CLASSICAL_KEY', exposed: false, bypassPossible: false, severity: 'ok', label: 'Classical key unexposed on-chain; CRQC inactive.' };\n    }\n    if (!keyExposed && crqcActive) {\n      return { code: 'L1_CRQC_ACTIVE_KEY_UNEXPOSED', exposed: false, bypassPossible: false, severity: 'warn', label: 'CRQC active, but classical key unexposed on-chain (migrate before spend).' };\n    }\n    if (keyExposed && !crqcActive) {\n      return { code: 'L1_EXPOSED_LATENT_QUANTUM_RISK', exposed: true, bypassPossible: false, severity: 'warn', label: 'EXPOSED classical key on-chain — latent quantum risk (CRQC inactive).' };\n    }\n    return { code: 'L1_CONSENSUS_BYPASS_POSSIBLE', exposed: true, bypassPossible: true, severity: 'fail', label: 'EXPOSED classical key + active CRQC — direct Layer-1 consensus bypass (Sec 3.5 / Thm T1).' };\n  }\n\n  function evaluateCustody(state, extraDirect = [], mutationFlags = {}) {\n    const edges = state.edges || defaultEdges(state.nA, state.mB, state.mR);\n    const direct = [...(state.directCompromised || []), ...extraDirect];\n    const eff = computeTransitiveClosure(edges, direct);\n    const effSet = new Set(eff);\n\n    let cA_eff = 0, cB_eff = 0, cR_eff = 0;\n    if (isNonNegativeSafeInt(state.nA)) for (let i = 1; i <= state.nA; i++) if (effSet.has('A' + i)) cA_eff++;\n    if (isNonNegativeSafeInt(state.mB)) for (let i = 1; i <= state.mB; i++) if (effSet.has('B' + i)) cB_eff++;\n    if (isNonNegativeSafeInt(state.mR)) for (let i = 1; i <= state.mR; i++) if (effSet.has('R' + i)) cR_eff++;\n\n    const gatewayCompromised = effSet.has('SIGNING_GATEWAY');\n    const recoveryAuthorityCompromised = effSet.has('RECOVERY_AUTHORITY');\n\n    const strandAQuorumIntact = mutationFlags.M1_SKIP_QUORUM_FEASIBILITY\n      ? (isNonNegativeSafeInt(state.nA) && state.nA > 0)\n      : (isNonNegativeSafeInt(state.nA) && isNonNegativeSafeInt(state.fA) && state.nA > 0 && (3 * cA_eff + 2 * state.fA < state.nA));\n    const qStar = (isNonNegativeSafeInt(state.nA) && isNonNegativeSafeInt(state.fA)) ? Math.max(1, state.nA - cA_eff - state.fA) : 1;\n\n    const gatewayIntact = mutationFlags.M4_SKIP_GATEWAY_CHECK ? true : !gatewayCompromised;\n\n    const strandBDomOk = isNonNegativeSafeInt(state.mB) && isNonNegativeSafeInt(state.tB) && isNonNegativeSafeInt(state.fB) && state.tB >= 1 && state.tB <= state.mB;\n    const strandBSafety = strandBDomOk && (cB_eff < state.tB);\n    const strandBLiveness = strandBDomOk && (state.mB - cB_eff - state.fB >= state.tB);\n    const strandBThresholdIntact = mutationFlags.M7_SKIP_STRAND_B_AND_RECOVERY_CUSTODY ? true : (strandBSafety && strandBLiveness);\n\n    const recDomOk = isNonNegativeSafeInt(state.mR) && isNonNegativeSafeInt(state.tR) && isNonNegativeSafeInt(state.fR) && state.tR >= 1 && state.tR <= state.mR;\n    const timingDomOk = isNonNegativeSafeInt(state.deltaCsv) && isNonNegativeSafeInt(state.tauDetect) && isNonNegativeSafeInt(state.tauSign) && isNonNegativeSafeInt(state.tauMempool);\n    const recoverySafety = recDomOk && (cR_eff < state.tR) && !recoveryAuthorityCompromised;\n    const recoveryLiveness = recDomOk && (state.mR - cR_eff - state.fR >= state.tR) && !recoveryAuthorityCompromised;\n    const recoveryTimingSafe = timingDomOk && (state.tauDetect + state.tauSign + state.tauMempool < state.deltaCsv);\n    const recoveryOpsIntact = mutationFlags.M7_SKIP_STRAND_B_AND_RECOVERY_CUSTODY ? true : (recoverySafety && recoveryLiveness && recoveryTimingSafe);\n\n    const reasons = [];\n    if (!strandAQuorumIntact) reasons.push('STRAND_A_QUORUM_BREACH');\n    if (!gatewayIntact) reasons.push('SIGNING_GATEWAY_COMPROMISED');\n    if (!strandBThresholdIntact) reasons.push('STRAND_B_THRESHOLD_BREACH');\n    if (!recoveryOpsIntact) reasons.push('RECOVERY_OPS_BREACH');\n\n    let custodyVerdict = 'CUSTODY_CONTAINED';\n    if (reasons.length > 1) custodyVerdict = 'CUSTODY_BREACH_MULTI_DOMAIN';\n    else if (reasons.length === 1) {\n      const map = {\n        STRAND_A_QUORUM_BREACH: 'CUSTODY_BREACH_STRAND_A_QUORUM',\n        SIGNING_GATEWAY_COMPROMISED: 'CUSTODY_BREACH_SIGNING_GATEWAY',\n        STRAND_B_THRESHOLD_BREACH: 'CUSTODY_BREACH_STRAND_B_THRESHOLD',\n        RECOVERY_OPS_BREACH: 'CUSTODY_BREACH_RECOVERY_OPS'\n      };\n      custodyVerdict = map[reasons[0]];\n    }\n\n    return {\n      effectiveCompromised: eff, cA_eff, cB_eff, cR_eff, qStar,\n      gatewayCompromised, recoveryAuthorityCompromised,\n      strandAQuorumIntact, gatewayIntact,\n      strandBSafety, strandBLiveness, strandBThresholdIntact,\n      recoverySafety, recoveryLiveness, recoveryTimingSafe, recoveryOpsIntact,\n      custodyVerdict, custodyFailureReasons: reasons\n    };\n  }\n\n  function computeMinimumCut(state, mode) {\n    const candidates = [...SHARED_INFRA, ...SPECIAL_AUTHORITIES];\n    function isBroken(subset) {\n      const c = evaluateCustody(state, subset, {});\n      if (mode === 'normal') return !(c.strandAQuorumIntact && c.gatewayIntact && c.strandBThresholdIntact);\n      if (mode === 'recovery') return !(c.recoverySafety && c.recoveryLiveness);\n      return c.custodyVerdict !== 'CUSTODY_CONTAINED';\n    }\n    if (isBroken([])) return { cardinality: 0, subset: [], alreadyBroken: true };\n    for (let k = 1; k <= candidates.length; k++) {\n      const combo = [];\n      let found = null;\n      function bt(start) {\n        if (found) return;\n        if (combo.length === k) {\n          if (isBroken(combo)) found = { cardinality: k, subset: [...combo], alreadyBroken: false };\n          return;\n        }\n        for (let i = start; i < candidates.length; i++) {\n          combo.push(candidates[i]); bt(i + 1); combo.pop();\n        }\n      }\n      bt(0);\n      if (found) return found;\n    }\n    return { cardinality: candidates.length + 1, subset: [], alreadyBroken: false };\n  }\n\n  function evaluate(state, tx, mutationFlags = {}) {\n    const custody = evaluateCustody(state, [], mutationFlags);\n    const domainErrors = [];\n    if (!isNonNegativeSafeInt(tx.txWatermark) || !isNonNegativeSafeInt(state.lastAcceptedWatermark)) domainErrors.push('INVALID_WATERMARK_DOMAIN');\n    if (!isNonNegativeSafeInt(tx.txEpoch) || !isNonNegativeSafeInt(state.currentEpoch) || !isNonNegativeSafeInt(state.lastAcceptedEpoch)) domainErrors.push('INVALID_EPOCH_DOMAIN');\n    if (!isNonNegativeSafeInt(tx.strandAApprovals) || !isNonNegativeSafeInt(tx.strandBApprovals)) domainErrors.push('INVALID_APPROVALS_DOMAIN');\n    if (!isNonNegativeSafeInt(tx.amountSats) || tx.amountSats < 1 || tx.amountSats > 2100000000000000) domainErrors.push('INVALID_AMOUNT_SATS');\n    const domainsValid = domainErrors.length === 0;\n\n    const credCheck = validateCredential(state, tx.credentialId, 'SPEND', mutationFlags);\n    const approvalsAOk = isNonNegativeSafeInt(tx.strandAApprovals) && isNonNegativeSafeInt(state.nA) && tx.strandAApprovals >= custody.qStar && tx.strandAApprovals <= state.nA;\n    const epochMatches = isNonNegativeSafeInt(tx.txEpoch) && isNonNegativeSafeInt(state.currentEpoch) && tx.txEpoch === state.currentEpoch;\n    const watermarkAdvances = mutationFlags.M2_SKIP_WATERMARK_MONOTONICITY\n      ? true\n      : (domainsValid && ((tx.txEpoch > state.lastAcceptedEpoch) || (tx.txEpoch === state.lastAcceptedEpoch && tx.txWatermark > state.lastAcceptedWatermark)));\n\n    const strandAAuth = custody.strandAQuorumIntact && tx.strandAPqAttestationValid === true && approvalsAOk && tx.contextBound === true && epochMatches && watermarkAdvances && credCheck.ok;\n\n    const approvalsBOk = isNonNegativeSafeInt(tx.strandBApprovals) && isNonNegativeSafeInt(state.tB) && isNonNegativeSafeInt(state.mB) && tx.strandBApprovals >= state.tB && tx.strandBApprovals <= state.mB;\n    const strandBAuth = custody.strandBThresholdIntact && tx.strandBSigValid === true && approvalsBOk && tx.strandBPolicyPreserved === true && custody.gatewayIntact && !domainErrors.includes('INVALID_AMOUNT_SATS');\n\n    const txAccepted = domainsValid && strandAAuth && strandBAuth;\n    const failingPredicates = [...domainErrors];\n    if (!custody.strandAQuorumIntact) failingPredicates.push('STRAND_A_QUORUM_INFEASIBLE');\n    if (tx.strandAPqAttestationValid !== true) failingPredicates.push('STRAND_A_PQ_ATTESTATION_INVALID');\n    if (!approvalsAOk) failingPredicates.push('STRAND_A_APPROVALS_INSUFFICIENT');\n    if (tx.contextBound !== true) failingPredicates.push('CONTEXT_BINDING_FAILED');\n    if (!epochMatches) failingPredicates.push('EPOCH_MISMATCH');\n    if (!watermarkAdvances) failingPredicates.push('WATERMARK_NOT_ADVANCING');\n    if (!credCheck.ok) failingPredicates.push(credCheck.code);\n    if (!custody.strandBThresholdIntact) failingPredicates.push('STRAND_B_THRESHOLD_BREACH');\n    if (tx.strandBSigValid !== true) failingPredicates.push('STRAND_B_SIG_INVALID');\n    if (!approvalsBOk) failingPredicates.push('STRAND_B_APPROVALS_INSUFFICIENT');\n    if (tx.strandBPolicyPreserved !== true) failingPredicates.push('STRAND_B_POLICY_VIOLATION');\n    if (!custody.gatewayIntact) failingPredicates.push('SIGNING_GATEWAY_COMPROMISED');\n\n    return {\n      domainsValid,\n      custody,\n      credCheck,\n      predicates: {\n        strandAQuorumIntact: custody.strandAQuorumIntact,\n        strandAPqAttestationValid: tx.strandAPqAttestationValid === true,\n        approvalsAOk,\n        contextBound: tx.contextBound === true,\n        epochMatches,\n        watermarkAdvances,\n        credentialValid: credCheck.ok,\n        strandAAuth,\n        strandBThresholdIntact: custody.strandBThresholdIntact,\n        strandBSigValid: tx.strandBSigValid === true,\n        approvalsBOk,\n        strandBPolicyPreserved: tx.strandBPolicyPreserved === true,\n        gatewayIntact: custody.gatewayIntact,\n        strandBAuth,\n        recoveryOpsIntact: custody.recoveryOpsIntact\n      },\n      failingPredicates,\n      verdicts: {\n        custody: custody.custodyVerdict,\n        txAccepted,\n        layer1: classifyLayer1(!!state.keyExposed, !!state.crqcActive)\n      },\n      minCuts: {\n        normal: computeMinimumCut(state, 'normal'),\n        recovery: computeMinimumCut(state, 'recovery'),\n        combined: computeMinimumCut(state, 'combined')\n      }\n    };\n  }\n\n  function advanceEpoch(state, request, mutationFlags = {}) {\n    const callerBooleanIgnored = Object.prototype.hasOwnProperty.call(request || {}, 'authorized');\n    if (mutationFlags.M6_SKIP_EPOCH_GOVERNANCE && request && request.authorized === true) {\n      const next = JSON.parse(JSON.stringify(state));\n      next.currentEpoch = request.targetEpoch;\n      return { ok: true, callerBooleanIgnored: false, reasons: [], nextState: next };\n    }\n    const custody = evaluateCustody(state, [], mutationFlags);\n    const reasons = [];\n    if (!isNonNegativeSafeInt(request.targetEpoch) || !isNonNegativeSafeInt(state.currentEpoch) || request.targetEpoch !== state.currentEpoch + 1) {\n      reasons.push('INVALID_TARGET_EPOCH');\n    }\n    if (!custody.strandAQuorumIntact) reasons.push('STRAND_A_QUORUM_BREACH');\n    if (!isNonNegativeSafeInt(request.epochApprovals) || request.epochApprovals < custody.qStar || request.epochApprovals > state.nA) {\n      reasons.push('EPOCH_APPROVALS_INSUFFICIENT');\n    }\n    if (request.pqEpochAttestationValid !== true) reasons.push('EPOCH_PQ_ATTESTATION_INVALID');\n    if (!custody.gatewayIntact) reasons.push('SIGNING_GATEWAY_COMPROMISED');\n    if (!custody.strandBThresholdIntact) reasons.push('STRAND_B_THRESHOLD_BREACH');\n    const credRes = validateCredential(state, request.governanceCredId, 'GOVERNANCE', mutationFlags);\n    if (!credRes.ok) reasons.push(credRes.code);\n\n    if (reasons.length > 0) {\n      return { ok: false, callerBooleanIgnored, reasons, nextState: state };\n    }\n    const next = JSON.parse(JSON.stringify(state));\n    next.currentEpoch = request.targetEpoch;\n    return { ok: true, callerBooleanIgnored, reasons: [], nextState: next };\n  }\n\n  // Settlement State Machine & 7 Inductive Invariants\n  const SettlementMachine = {\n    createInitial(baseState, vaultSats = 100000000, startHeight = 890120, recoveryAddr = 'bc1qrecovery0000vault') {\n      return {\n        status: 'VAULTED',\n        initialVaultSats: vaultSats,\n        currentHeight: startHeight,\n        triggerHeight: null,\n        settledHeight: null,\n        precommittedRecoveryAddr: recoveryAddr,\n        settledDest: null,\n        unvaultAuthAccepted: false,\n        balances: {\n          vaultSats: vaultSats,\n          pendingSpendSats: 0,\n          pendingFeeSats: 0,\n          pendingChangeSats: 0,\n          destSettledSats: 0,\n          changeSettledSats: 0,\n          recoverySettledSats: 0,\n          feeSettledSats: 0\n        },\n        coreState: JSON.parse(JSON.stringify(baseState))\n      };\n    },\n    checkInvariants(sm, prevSm = null) {\n      const b = sm.balances;\n      const sum = b.vaultSats + b.pendingSpendSats + b.pendingFeeSats + b.pendingChangeSats +\n                  b.destSettledSats + b.changeSettledSats + b.recoverySettledSats + b.feeSettledSats;\n      const INV_1 = sum === sm.initialVaultSats;\n      const INV_2 = !(b.destSettledSats > 0 && b.recoverySettledSats > 0) &&\n                    !(sm.status === 'FINALIZED_NORMAL' && b.recoverySettledSats > 0) &&\n                    !(sm.status === 'RECOVERED_CLAWBACK' && b.destSettledSats > 0);\n      const INV_3 = (sm.status !== 'FINALIZED_NORMAL') ||\n                    (sm.triggerHeight !== null && sm.settledHeight !== null && sm.settledHeight >= sm.triggerHeight + sm.coreState.deltaCsv);\n      const INV_4 = (sm.status !== 'RECOVERED_CLAWBACK') ||\n                    (sm.triggerHeight !== null && sm.settledHeight !== null && sm.settledHeight < sm.triggerHeight + sm.coreState.deltaCsv && sm.settledDest === sm.precommittedRecoveryAddr);\n      let INV_5 = true;\n      if (prevSm && (prevSm.status === 'FINALIZED_NORMAL' || prevSm.status === 'RECOVERED_CLAWBACK')) {\n        INV_5 = (sm.status === prevSm.status && canonicalizeJSON(sm.balances) === canonicalizeJSON(prevSm.balances));\n      }\n      const INV_6 = (sm.status === 'VAULTED') || sm.unvaultAuthAccepted === true;\n      let INV_7 = true;\n      if (prevSm) {\n        INV_7 = (sm.coreState.currentEpoch >= prevSm.coreState.currentEpoch) &&\n                (sm.coreState.lastAcceptedWatermark >= prevSm.coreState.lastAcceptedWatermark) &&\n                (sm.currentHeight >= prevSm.currentHeight);\n      }\n      const map = {\n        INV_1_SATOSHI_CONSERVATION: INV_1,\n        INV_2_MUTUAL_EXCLUSION: INV_2,\n        INV_3_TIMELOCK_MATURITY: INV_3,\n        INV_4_CLAWBACK_WINDOW_AND_DEST: INV_4,\n        INV_5_TERMINAL_IMMUTABILITY: INV_5,\n        INV_6_AUTH_PRECEDENCE: INV_6,\n        INV_7_MONOTONIC_STATE_GUARDS: INV_7\n      };\n      return { allHold: Object.values(map).every(Boolean), invariants: map };\n    },\n    step(sm, action) {\n      const prev = JSON.parse(JSON.stringify(sm));\n      const next = JSON.parse(JSON.stringify(sm));\n      let accepted = false, code = 'UNKNOWN_ACTION';\n\n      if (action.type === 'PROPOSE_UNVAULT') {\n        if (next.status !== 'VAULTED') {\n          code = 'ERR_NOT_VAULTED';\n        } else {\n          const ev = evaluate(next.coreState, action.tx, {});\n          const fee = action.feeSats;\n          const amt = action.tx.amountSats;\n          const chg = next.balances.vaultSats - amt - fee;\n          if (!ev.verdicts.txAccepted) {\n            code = 'ERR_AUTH_REJECTED:' + ev.failingPredicates[0];\n          } else if (!isNonNegativeSafeInt(fee) || fee < 1000 || !isNonNegativeSafeInt(chg)) {\n            code = 'ERR_CONSERVATION_OR_FEE';\n          } else {\n            next.status = 'UNVAULTING';\n            next.triggerHeight = next.currentHeight;\n            next.unvaultAuthAccepted = true;\n            next.balances.vaultSats = 0;\n            next.balances.pendingSpendSats = amt;\n            next.balances.pendingFeeSats = fee;\n            next.balances.pendingChangeSats = chg;\n            next.coreState.lastAcceptedEpoch = action.tx.txEpoch;\n            next.coreState.lastAcceptedWatermark = action.tx.txWatermark;\n            accepted = true; code = 'OK_UNVAULTING';\n          }\n        }\n      } else if (action.type === 'ADVANCE_BLOCKS') {\n        if (!isNonNegativeSafeInt(action.blocks) || action.blocks < 1) {\n          code = 'ERR_INVALID_BLOCKS';\n        } else {\n          next.currentHeight += action.blocks;\n          accepted = true; code = 'OK_BLOCKS_ADVANCED';\n        }\n      } else if (action.type === 'FINALIZE_NORMAL') {\n        if (next.status !== 'UNVAULTING') code = 'ERR_NOT_UNVAULTING';\n        else if (next.currentHeight < next.triggerHeight + next.coreState.deltaCsv) code = 'ERR_PREMATURE_FINALIZE_CSV';\n        else {\n          next.status = 'FINALIZED_NORMAL';\n          next.settledHeight = next.currentHeight;\n          next.settledDest = action.destination || 'bc1qdest0000normal';\n          next.balances.destSettledSats = next.balances.pendingSpendSats;\n          next.balances.changeSettledSats = next.balances.pendingChangeSats;\n          next.balances.feeSettledSats = next.balances.pendingFeeSats;\n          next.balances.pendingSpendSats = 0; next.balances.pendingChangeSats = 0; next.balances.pendingFeeSats = 0;\n          accepted = true; code = 'OK_FINALIZED_NORMAL';\n        }\n      } else if (action.type === 'TRIGGER_CLAWBACK') {\n        const c = evaluateCustody(next.coreState, [], {});\n        const cred = validateCredential(next.coreState, action.recoveryCredId, 'RECOVERY', {});\n        if (next.status !== 'UNVAULTING') code = 'ERR_NOT_UNVAULTING';\n        else if (next.currentHeight >= next.triggerHeight + next.coreState.deltaCsv) code = 'ERR_CLAWBACK_WINDOW_EXPIRED';\n        else if (!(c.recoverySafety && c.recoveryLiveness)) code = 'ERR_RECOVERY_OPS_COMPROMISED';\n        else if (!cred.ok) code = 'ERR_RECOVERY_CRED:' + cred.code;\n        else if (action.destination !== next.precommittedRecoveryAddr) code = 'ERR_RECOVERY_DEST_MISMATCH';\n        else {\n          next.status = 'RECOVERED_CLAWBACK';\n          next.settledHeight = next.currentHeight;\n          next.settledDest = action.destination;\n          const totalPending = next.balances.pendingSpendSats + next.balances.pendingChangeSats;\n          next.balances.recoverySettledSats = totalPending;\n          next.balances.feeSettledSats = next.balances.pendingFeeSats;\n          next.balances.pendingSpendSats = 0; next.balances.pendingChangeSats = 0; next.balances.pendingFeeSats = 0;\n          accepted = true; code = 'OK_RECOVERED_CLAWBACK';\n        }\n      } else if (action.type === 'ADVANCE_EPOCH') {\n        const res = advanceEpoch(next.coreState, action.request, {});\n        if (res.ok) { next.coreState = res.nextState; accepted = true; code = 'OK_EPOCH_ADVANCED'; }\n        else code = 'ERR_EPOCH:' + res.reasons[0];\n      }\n\n      const inv = SettlementMachine.checkInvariants(next, prev);\n      return { accepted, code, state: next, invariants: inv };\n    }\n  };\n\n  function runSettlementAudit() {\n    const runTrace = (id, name, initFn, actions) => {\n      let sm = initFn();\n      const trace = [];\n      let allInv = true;\n      for (const act of actions) {\n        const r = SettlementMachine.step(sm, act);\n        sm = r.state;\n        if (!r.invariants.allHold) allInv = false;\n        trace.push({ action: act.type, accepted: r.accepted, code: r.code, status: sm.status, height: sm.currentHeight, allInvariantsHold: r.invariants.allHold });\n      }\n      return { id, name, finalStatus: sm.status, steps: trace.length, allInvariantsHold: allInv, trace };\n    };\n    const mkInit = () => SettlementMachine.createInitial(createNominalState());\n    const tx = createNominalTx();\n    return [\n      runTrace('T01', 'Nominal Unvault -> CSV Maturity -> Normal Finalize', mkInit, [\n        { type: 'PROPOSE_UNVAULT', tx, feeSats: 5000 },\n        { type: 'ADVANCE_BLOCKS', blocks: 144 },\n        { type: 'FINALIZE_NORMAL', destination: 'bc1qdest0000normal' }\n      ]),\n      runTrace('T02', 'Premature Finalize Blocked -> Valid Clawback Before CSV', mkInit, [\n        { type: 'PROPOSE_UNVAULT', tx, feeSats: 5000 },\n        { type: 'ADVANCE_BLOCKS', blocks: 40 },\n        { type: 'FINALIZE_NORMAL', destination: 'bc1qdest0000normal' },\n        { type: 'TRIGGER_CLAWBACK', recoveryCredId: 'cred-pq-rec-01', destination: 'bc1qrecovery0000vault' }\n      ]),\n      runTrace('T03', 'Late Clawback Blocked After CSV -> Normal Finalize', mkInit, [\n        { type: 'PROPOSE_UNVAULT', tx, feeSats: 5000 },\n        { type: 'ADVANCE_BLOCKS', blocks: 144 },\n        { type: 'TRIGGER_CLAWBACK', recoveryCredId: 'cred-pq-rec-01', destination: 'bc1qrecovery0000vault' },\n        { type: 'FINALIZE_NORMAL', destination: 'bc1qdest0000normal' }\n      ]),\n      runTrace('T04', 'Hijacked Recovery Destination Rejected', mkInit, [\n        { type: 'PROPOSE_UNVAULT', tx, feeSats: 5000 },\n        { type: 'ADVANCE_BLOCKS', blocks: 20 },\n        { type: 'TRIGGER_CLAWBACK', recoveryCredId: 'cred-pq-rec-01', destination: 'bc1qattacker9999evil' }\n      ]),\n      runTrace('T05', 'Double-Spend / Terminal Immutability After Finalize', mkInit, [\n        { type: 'PROPOSE_UNVAULT', tx, feeSats: 5000 },\n        { type: 'ADVANCE_BLOCKS', blocks: 144 },\n        { type: 'FINALIZE_NORMAL', destination: 'bc1qdest0000normal' },\n        { type: 'PROPOSE_UNVAULT', tx: { ...tx, txWatermark: 9 }, feeSats: 5000 },\n        { type: 'TRIGGER_CLAWBACK', recoveryCredId: 'cred-pq-rec-01', destination: 'bc1qrecovery0000vault' }\n      ]),\n      runTrace('T06', 'State-Governed Epoch Advance + Unauthorized Attempt', mkInit, [\n        { type: 'ADVANCE_EPOCH', request: { targetEpoch: 5, epochApprovals: 6, pqEpochAttestationValid: true, governanceCredId: 'cred-pq-gov-01', authorized: true } },\n        { type: 'ADVANCE_EPOCH', request: { targetEpoch: 7, epochApprovals: 6, pqEpochAttestationValid: true, governanceCredId: 'cred-pq-gov-01', authorized: true } }\n      ])\n    ];\n  }\n\n  function mulberry32(seed) {\n    let a = seed >>> 0;\n    return function() {\n      a = (a + 0x6D2B79F5) | 0;\n      let t = Math.imul(a ^ (a >>> 15), 1 | a);\n      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;\n      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;\n    };\n  }\n\n  function validateMonteCarloConfig(cfg) {\n    const errors = [];\n    if (!isNonNegativeSafeInt(cfg.seed) || cfg.seed > 4294967295) errors.push('MC_INVALID_SEED');\n    if (!isNonNegativeSafeInt(cfg.trials) || cfg.trials < 1 || cfg.trials > 50000) errors.push('MC_INVALID_TRIALS');\n    if (!isNonNegativeSafeInt(cfg.deltaCsv) || cfg.deltaCsv < 1 || cfg.deltaCsv > 1000000) errors.push('MC_INVALID_DELTA_CSV');\n    if (typeof cfg.pinningProb !== 'number' || !Number.isFinite(cfg.pinningProb) || cfg.pinningProb < 0 || cfg.pinningProb > 1) errors.push('MC_INVALID_PINNING_PROB');\n    const delayKeys = ['detectMean', 'signMean', 'mempoolMean', 'jitterMax', 'pinningDelay'];\n    let worstSum = 0;\n    for (const k of delayKeys) {\n      const v = cfg[k];\n      if (typeof v !== 'number' || !Number.isFinite(v) || v < 0 || v > 1000000) {\n        errors.push('MC_ERROR_DOMAIN_OR_SUM_OVERFLOW');\n      } else {\n        worstSum += v;\n      }\n    }\n    if (!Number.isFinite(worstSum) || worstSum > MAX_TOTAL_DELAY_SUM) {\n      if (!errors.includes('MC_ERROR_DOMAIN_OR_SUM_OVERFLOW')) errors.push('MC_ERROR_DOMAIN_OR_SUM_OVERFLOW');\n    }\n    return { valid: errors.length === 0, errors };\n  }\n\n  function runMonteCarlo(cfg) {\n    const v = validateMonteCarloConfig(cfg);\n    if (!v.valid) return { valid: false, errors: v.errors, config: cfg };\n    const rng = mulberry32(cfg.seed);\n    const delays = [];\n    let breaches = 0;\n    for (let i = 0; i < cfg.trials; i++) {\n      const u1 = rng(), u2 = rng(), u3 = rng();\n      const triJitter = ((u1 + u2) / 2) * cfg.jitterMax;\n      const pin = (u3 < cfg.pinningProb) ? cfg.pinningDelay : 0;\n      const total = cfg.detectMean + cfg.signMean + cfg.mempoolMean + triJitter + pin;\n      if (!Number.isFinite(total) || total > MAX_TOTAL_DELAY_SUM) {\n        return { valid: false, errors: ['MC_ERROR_DOMAIN_OR_SUM_OVERFLOW'], config: cfg };\n      }\n      delays.push(total);\n      if (total >= cfg.deltaCsv) breaches++;\n    }\n    const sorted = [...delays].sort((a, b) => a - b);\n    const pFail = breaches / cfg.trials;\n    const z = 1.95996;\n    const denom = 1 + (z * z) / cfg.trials;\n    const center = (pFail + (z * z) / (2 * cfg.trials)) / denom;\n    const half = (z * Math.sqrt((pFail * (1 - pFail) + (z * z) / (4 * cfg.trials)) / cfg.trials)) / denom;\n    return {\n      valid: true,\n      config: cfg,\n      trials: cfg.trials,\n      breaches,\n      empiricalBreachRate: Number(pFail.toFixed(6)),\n      wilson95: [Number(Math.max(0, center - half).toFixed(6)), Number(Math.min(1, center + half).toFixed(6))],\n      p50: Number(sorted[Math.floor(cfg.trials * 0.50)].toFixed(3)),\n      p95: Number(sorted[Math.floor(cfg.trials * 0.95)].toFixed(3)),\n      p99: Number(sorted[Math.floor(cfg.trials * 0.99)].toFixed(3)),\n      delays\n    };\n  }\n\n  function runMutationSuite() {\n    const results = [];\n    // BASELINE\n    const nomS = createNominalState(), nomTx = createNominalTx();\n    const nomEv = evaluate(nomS, nomTx, {});\n    results.push({ id: 'BASELINE', killed: false, baselinePassed: nomEv.verdicts.txAccepted && nomEv.verdicts.custody === 'CUSTODY_CONTAINED', witness: null });\n\n    const specs = [\n      { id: 'M1_SKIP_QUORUM_FEASIBILITY', kind: 'eval', build: () => { const s = createNominalState(), tx = createNominalTx(); s.fA = 4; tx.strandAApprovals = 7; return { s, tx }; } },\n      { id: 'M2_SKIP_WATERMARK_MONOTONICITY', kind: 'eval', build: () => { const s = createNominalState(), tx = createNominalTx(); tx.txWatermark = 7; return { s, tx }; } },\n      { id: 'M3_SKIP_REVOCATION_CHECK', kind: 'eval', build: () => { const s = createNominalState(), tx = createNominalTx(); tx.credentialId = 'cred-pq-revoked-00'; return { s, tx }; } },\n      { id: 'M4_SKIP_GATEWAY_CHECK', kind: 'eval', build: () => { const s = createNominalState(), tx = createNominalTx(); s.directCompromised = ['ADMIN_PKI_Z']; return { s, tx }; } },\n      { id: 'M5_SKIP_CREDENTIAL_REGISTRY', kind: 'eval', build: () => { const s = createNominalState(), tx = createNominalTx(); tx.credentialId = '   '; return { s, tx }; } },\n      { id: 'M6_SKIP_EPOCH_GOVERNANCE', kind: 'epoch', build: () => { const s = createNominalState(); s.directCompromised = ['ADMIN_PKI_Z']; return { s, req: { targetEpoch: 5, epochApprovals: 6, pqEpochAttestationValid: true, governanceCredId: 'cred-pq-gov-01', authorized: true } }; } },\n      { id: 'M7_SKIP_STRAND_B_AND_RECOVERY_CUSTODY', kind: 'custody', build: () => { const s = createNominalState(), tx = createNominalTx(); s.directCompromised = ['RECOVERY_AUTHORITY']; return { s, tx }; } }\n    ];\n\n    for (const sp of specs) {\n      const w = sp.build();\n      if (sp.kind === 'eval') {\n        const b = evaluate(w.s, w.tx, {});\n        const m = evaluate(w.s, w.tx, { [sp.id]: true });\n        results.push({ id: sp.id, kind: sp.kind, killed: (!b.verdicts.txAccepted && m.verdicts.txAccepted), witness: w, baselineVerdict: b.verdicts.txAccepted, mutatedVerdict: m.verdicts.txAccepted });\n      } else if (sp.kind === 'epoch') {\n        const b = advanceEpoch(w.s, w.req, {});\n        const m = advanceEpoch(w.s, w.req, { [sp.id]: true });\n        results.push({ id: sp.id, kind: sp.kind, killed: (!b.ok && m.ok), witness: w, baselineVerdict: b.ok, mutatedVerdict: m.ok });\n      } else {\n        const b = evaluate(w.s, w.tx, {});\n        const m = evaluate(w.s, w.tx, { [sp.id]: true });\n        results.push({ id: sp.id, kind: sp.kind, killed: (b.verdicts.custody !== 'CUSTODY_CONTAINED' && m.verdicts.custody === 'CUSTODY_CONTAINED'), witness: w, baselineVerdict: b.verdicts.custody, mutatedVerdict: m.verdicts.custody });\n      }\n    }\n    return results;\n  }\n\n  function buildDifferentialVectors() {\n    const mkEval = (id, desc, fn, check) => {\n      const s = createNominalState(), tx = createNominalTx();\n      fn(s, tx);\n      const r = evaluate(s, tx, {});\n      return { id, kind: 'eval', desc, state: s, tx, expected: { custody: r.verdicts.custody, txAccepted: r.verdicts.txAccepted, layer1: r.verdicts.layer1.code, minCutNormal: r.minCuts.normal.cardinality, minCutRecovery: r.minCuts.recovery.cardinality, minCutCombined: r.minCuts.combined.cardinality }, passed: check(r) };\n    };\n    const v1 = mkEval('V01', 'Nominal conjunctive spend', () => {}, r => r.verdicts.txAccepted && r.verdicts.custody === 'CUSTODY_CONTAINED');\n    const v2 = mkEval('V02', 'Blank credential ID rejected', (s, tx) => { tx.credentialId = '   '; }, r => !r.verdicts.txAccepted && r.failingPredicates.includes('CREDENTIAL_BLANK'));\n    const v3 = mkEval('V03', 'Unknown unregistered credential rejected', (s, tx) => { tx.credentialId = 'cred-unknown-99'; }, r => !r.verdicts.txAccepted && r.failingPredicates.includes('CREDENTIAL_UNKNOWN_UNREGISTERED'));\n    const v4 = mkEval('V04', 'Strand B threshold breach via CLOUD_KMS_Y', (s) => { s.directCompromised = ['CLOUD_KMS_Y']; }, r => r.verdicts.custody === 'CUSTODY_BREACH_STRAND_B_THRESHOLD' && !r.verdicts.txAccepted);\n    const v5 = mkEval('V05', 'Recovery ops compromised via RECOVERY_AUTHORITY', (s) => { s.directCompromised = ['RECOVERY_AUTHORITY']; }, r => r.verdicts.custody === 'CUSTODY_BREACH_RECOVERY_OPS');\n    const v6 = mkEval('V06', 'Gateway compromised via ADMIN_PKI_Z', (s) => { s.directCompromised = ['ADMIN_PKI_Z']; }, r => r.verdicts.custody === 'CUSTODY_BREACH_SIGNING_GATEWAY' && !r.verdicts.txAccepted);\n    const v7 = mkEval('V07', 'Zero-cardinality cut k=0 (2*fA >= nA)', (s) => { s.fA = 4; }, r => r.minCuts.normal.cardinality === 0 && r.minCuts.combined.cardinality === 0);\n    const v8 = mkEval('V08', 'Exposed classical key + CRQC inactive (Latent)', (s) => { s.keyExposed = true; s.crqcActive = false; }, r => r.verdicts.layer1.code === 'L1_EXPOSED_LATENT_QUANTUM_RISK');\n    const v9 = mkEval('V09', 'Exposed classical key + CRQC active (L1 Bypass)', (s) => { s.keyExposed = true; s.crqcActive = true; }, r => r.verdicts.layer1.code === 'L1_CONSENSUS_BYPASS_POSSIBLE');\n    const v10 = mkEval('V10', 'Invalid negative watermark rejected', (s, tx) => { tx.txWatermark = -1; }, r => !r.domainsValid && !r.verdicts.txAccepted);\n    const v11 = mkEval('V11', 'Wrong credential role (RECOVERY used for SPEND)', (s, tx) => { tx.credentialId = 'cred-pq-rec-01'; }, r => !r.verdicts.txAccepted && r.failingPredicates.includes('CREDENTIAL_WRONG_ROLE'));\n\n    // V12: Epoch advance with authorized=true under compromised gateway MUST fail\n    const s12 = createNominalState(); s12.directCompromised = ['ADMIN_PKI_Z'];\n    const req12 = { targetEpoch: 5, epochApprovals: 6, pqEpochAttestationValid: true, governanceCredId: 'cred-pq-gov-01', authorized: true };\n    const r12 = advanceEpoch(s12, req12, {});\n    const v12 = { id: 'V12', kind: 'epoch', desc: 'Epoch advance ignores authorized=true under compromised gateway', state: s12, request: req12, expected: { ok: r12.ok, callerBooleanIgnored: r12.callerBooleanIgnored }, passed: (!r12.ok && r12.callerBooleanIgnored) };\n\n    // V13: Repeated revocation preserves original epoch\n    const s13 = createNominalState();\n    const r13 = revokeCredential(s13, 'cred-pq-revoked-00', 4);\n    const v13 = { id: 'V13', kind: 'revoke', desc: 'Repeated revocation preserves original revokedAtEpoch=1', state: s13, credId: 'cred-pq-revoked-00', epoch: 4, expected: { code: r13.code, originalRevokedAtEpoch: r13.originalRevokedAtEpoch }, passed: (r13.code === 'ALREADY_REVOKED_PRESERVED' && r13.originalRevokedAtEpoch === 1) };\n\n    // V14: Monte Carlo 1e308 sum overflow rejected\n    const cfg14 = { seed: 17071, trials: 100, deltaCsv: 144, detectMean: 1e308, signMean: 1e308, mempoolMean: 10, jitterMax: 10, pinningProb: 0.1, pinningDelay: 10 };\n    const r14 = runMonteCarlo(cfg14);\n    const v14 = { id: 'V14', kind: 'mc_overflow', desc: 'Monte Carlo 1e308 sum overflow rejected', config: cfg14, expected: { valid: r14.valid, hasOverflowError: r14.errors.includes('MC_ERROR_DOMAIN_OR_SUM_OVERFLOW') }, passed: (!r14.valid && r14.errors.includes('MC_ERROR_DOMAIN_OR_SUM_OVERFLOW')) };\n\n    return [v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14];\n  }\n\n  return {\n    MAX_TOTAL_DELAY_SUM, SHARED_INFRA, SPECIAL_AUTHORITIES,\n    canonicalizeJSON, sha256Hex, isNonNegativeSafeInt,\n    defaultEdges, defaultCredentials, createNominalState, createNominalTx,\n    computeTransitiveClosure, validateCredential, revokeCredential, reinstateCredential,\n    classifyLayer1, evaluateCustody, computeMinimumCut, evaluate, advanceEpoch,\n    SettlementMachine, runSettlementAudit, mulberry32, validateMonteCarloConfig, runMonteCarlo,\n    runMutationSuite, buildDifferentialVectors\n  };\n})();",
+    "kernelSourceSha256": "2c9c094ceb7ad9554db4fbf34f36badaca2071b4c4ed8bc0c1a9f9a5dd7cf283",
+    "verifierSourceSha256": "6283474d724cfc9d84ad6df7f3dbb2c873f756a865582df1fd98db8f67bf6df9",
+    "nistSha256Abc": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+  },
+  "stateSnapshot": {
+    "state": {
+      "nA": 7,
+      "fA": 1,
+      "mB": 5,
+      "tB": 3,
+      "fB": 1,
+      "mR": 3,
+      "tR": 2,
+      "fR": 0,
+      "currentEpoch": 4,
+      "lastAcceptedEpoch": 4,
+      "lastAcceptedWatermark": 7,
+      "deltaCsv": 144,
+      "tauDetect": 8,
+      "tauSign": 14,
+      "tauMempool": 18,
+      "keyExposed": false,
+      "crqcActive": false,
+      "directCompromised": [],
+      "edges": [
+        [
+          "HSM_VENDOR_X",
+          "A1"
+        ],
+        [
+          "HSM_VENDOR_X",
+          "A2"
+        ],
+        [
+          "CLOUD_KMS_Y",
+          "B1"
+        ],
+        [
+          "CLOUD_KMS_Y",
+          "B2"
+        ],
+        [
+          "CLOUD_KMS_Y",
+          "B3"
+        ],
+        [
+          "ADMIN_PKI_Z",
+          "SIGNING_GATEWAY"
+        ],
+        [
+          "BUILD_PIPELINE_W",
+          "HSM_VENDOR_X"
+        ],
+        [
+          "BUILD_PIPELINE_W",
+          "R1"
+        ],
+        [
+          "CLOUD_KMS_Y",
+          "A3"
+        ],
+        [
+          "RECOVERY_AUTHORITY",
+          "R2"
+        ]
+      ],
+      "credentials": {
+        "cred-pq-spend-01": {
+          "id": "cred-pq-spend-01",
+          "status": "ACTIVE",
+          "issuedEpoch": 1,
+          "revokedAtEpoch": null,
+          "role": "SPEND",
+          "pqScheme": "FIPS-204-ML-DSA"
+        },
+        "cred-pq-gov-01": {
+          "id": "cred-pq-gov-01",
+          "status": "ACTIVE",
+          "issuedEpoch": 1,
+          "revokedAtEpoch": null,
+          "role": "GOVERNANCE",
+          "pqScheme": "FIPS-204-ML-DSA"
+        },
+        "cred-pq-rec-01": {
+          "id": "cred-pq-rec-01",
+          "status": "ACTIVE",
+          "issuedEpoch": 1,
+          "revokedAtEpoch": null,
+          "role": "RECOVERY",
+          "pqScheme": "FIPS-205-SLH-DSA"
+        },
+        "cred-pq-revoked-00": {
+          "id": "cred-pq-revoked-00",
+          "status": "REVOKED",
+          "issuedEpoch": 0,
+          "revokedAtEpoch": 1,
+          "role": "SPEND",
+          "pqScheme": "FIPS-204-ML-DSA"
+        }
+      }
+    },
+    "tx": {
+      "txEpoch": 4,
+      "txWatermark": 8,
+      "credentialId": "cred-pq-spend-01",
+      "strandAPqAttestationValid": true,
+      "strandAApprovals": 6,
+      "contextBound": true,
+      "strandBSigValid": true,
+      "strandBApprovals": 3,
+      "strandBPolicyPreserved": true,
+      "amountSats": 12500000
+    }
+  },
+  "evaluation": {
+    "domainsValid": true,
+    "custody": {
+      "effectiveCompromised": [],
+      "cA_eff": 0,
+      "cB_eff": 0,
+      "cR_eff": 0,
+      "qStar": 6,
+      "gatewayCompromised": false,
+      "recoveryAuthorityCompromised": false,
+      "strandAQuorumIntact": true,
+      "gatewayIntact": true,
+      "strandBSafety": true,
+      "strandBLiveness": true,
+      "strandBThresholdIntact": true,
+      "recoverySafety": true,
+      "recoveryLiveness": true,
+      "recoveryTimingSafe": true,
+      "recoveryOpsIntact": true,
+      "custodyVerdict": "CUSTODY_CONTAINED",
+      "custodyFailureReasons": []
+    },
+    "credCheck": {
+      "ok": true,
+      "code": "OK",
+      "record": {
+        "id": "cred-pq-spend-01",
+        "status": "ACTIVE",
+        "issuedEpoch": 1,
+        "revokedAtEpoch": null,
+        "role": "SPEND",
+        "pqScheme": "FIPS-204-ML-DSA"
+      }
+    },
+    "predicates": {
+      "strandAQuorumIntact": true,
+      "strandAPqAttestationValid": true,
+      "approvalsAOk": true,
+      "contextBound": true,
+      "epochMatches": true,
+      "watermarkAdvances": true,
+      "credentialValid": true,
+      "strandAAuth": true,
+      "strandBThresholdIntact": true,
+      "strandBSigValid": true,
+      "approvalsBOk": true,
+      "strandBPolicyPreserved": true,
+      "gatewayIntact": true,
+      "strandBAuth": true,
+      "recoveryOpsIntact": true
+    },
+    "failingPredicates": [],
+    "verdicts": {
+      "custody": "CUSTODY_CONTAINED",
+      "txAccepted": true,
+      "layer1": {
+        "code": "L1_UNEXPOSED_CLASSICAL_KEY",
+        "exposed": false,
+        "bypassPossible": false,
+        "severity": "ok",
+        "label": "Classical key unexposed on-chain; CRQC inactive."
+      }
+    },
+    "minCuts": {
+      "normal": {
+        "cardinality": 1,
+        "subset": [
+          "HSM_VENDOR_X"
+        ],
+        "alreadyBroken": false
+      },
+      "recovery": {
+        "cardinality": 1,
+        "subset": [
+          "RECOVERY_AUTHORITY"
+        ],
+        "alreadyBroken": false
+      },
+      "combined": {
+        "cardinality": 1,
+        "subset": [
+          "HSM_VENDOR_X"
+        ],
+        "alreadyBroken": false
+      }
+    }
+  },
+  "hypergraphAudit": {
+    "effectiveCompromised": [],
+    "minCuts": {
+      "normal": {
+        "cardinality": 1,
+        "subset": [
+          "HSM_VENDOR_X"
+        ],
+        "alreadyBroken": false
+      },
+      "recovery": {
+        "cardinality": 1,
+        "subset": [
+          "RECOVERY_AUTHORITY"
+        ],
+        "alreadyBroken": false
+      },
+      "combined": {
+        "cardinality": 1,
+        "subset": [
+          "HSM_VENDOR_X"
+        ],
+        "alreadyBroken": false
+      }
+    }
+  },
+  "settlementTransitionAudit": [
+    {
+      "id": "T01",
+      "name": "Nominal Unvault -> CSV Maturity -> Normal Finalize",
+      "finalStatus": "FINALIZED_NORMAL",
+      "steps": 3,
+      "allInvariantsHold": true,
+      "trace": [
+        {
+          "action": "PROPOSE_UNVAULT",
+          "accepted": true,
+          "code": "OK_UNVAULTING",
+          "status": "UNVAULTING",
+          "height": 890120,
+          "allInvariantsHold": true
+        },
+        {
+          "action": "ADVANCE_BLOCKS",
+          "accepted": true,
+          "code": "OK_BLOCKS_ADVANCED",
+          "status": "UNVAULTING",
+          "height": 890264,
+          "allInvariantsHold": true
+        },
+        {
+          "action": "FINALIZE_NORMAL",
+          "accepted": true,
+          "code": "OK_FINALIZED_NORMAL",
+          "status": "FINALIZED_NORMAL",
+          "height": 890264,
+          "allInvariantsHold": true
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "name": "Premature Finalize Blocked -> Valid Clawback Before CSV",
+      "finalStatus": "RECOVERED_CLAWBACK",
+      "steps": 4,
+      "allInvariantsHold": true,
+      "trace": [
+        {
+          "action": "PROPOSE_UNVAULT",
+          "accepted": true,
+          "code": "OK_UNVAULTING",
+          "status": "UNVAULTING",
+          "height": 890120,
+          "allInvariantsHold": true
+        },
+        {
+          "action": "ADVANCE_BLOCKS",
+          "accepted": true,
+          "code": "OK_BLOCKS_ADVANCED",
+          "status": "UNVAULTING",
+          "height": 890160,
+          "allInvariantsHold": true
+        },
+        {
+          "action": "FINALIZE_NORMAL",
+          "accepted": false,
+          "code": "ERR_PREMATURE_FINALIZE_CSV",
+          "status": "UNVAULTING",
+          "height": 890160,
+          "allInvariantsHold": true
+        },
+        {
+          "action": "TRIGGER_CLAWBACK",
+          "accepted": true,
+          "code": "OK_RECOVERED_CLAWBACK",
+          "status": "RECOVERED_CLAWBACK",
+          "height": 890160,
+          "allInvariantsHold": true
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "name": "Late Clawback Blocked After CSV -> Normal Finalize",
+      "finalStatus": "FINALIZED_NORMAL",
+      "steps": 4,
+      "allInvariantsHold": true,
+      "trace": [
+        {
+          "action": "PROPOSE_UNVAULT",
+          "accepted": true,
+          "code": "OK_UNVAULTING",
+          "status": "UNVAULTING",
+          "height": 890120,
+          "allInvariantsHold": true
+        },
+        {
+          "action": "ADVANCE_BLOCKS",
+          "accepted": true,
+          "code": "OK_BLOCKS_ADVANCED",
+          "status": "UNVAULTING",
+          "height": 890264,
+          "allInvariantsHold": true
+        },
+        {
+          "action": "TRIGGER_CLAWBACK",
+          "accepted": false,
+          "code": "ERR_CLAWBACK_WINDOW_EXPIRED",
+          "status": "UNVAULTING",
+          "height": 890264,
+          "allInvariantsHold": true
+        },
+        {
+          "action": "FINALIZE_NORMAL",
+          "accepted": true,
+          "code": "OK_FINALIZED_NORMAL",
+          "status": "FINALIZED_NORMAL",
+          "height": 890264,
+          "allInvariantsHold": true
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "name": "Hijacked Recovery Destination Rejected",
+      "finalStatus": "UNVAULTING",
+      "steps": 3,
+      "allInvariantsHold": true,
+      "trace": [
+        {
+          "action": "PROPOSE_UNVAULT",
+          "accepted": true,
+          "code": "OK_UNVAULTING",
+          "status": "UNVAULTING",
+          "height": 890120,
+          "allInvariantsHold": true
+        },
+        {
+          "action": "ADVANCE_BLOCKS",
+          "accepted": true,
+          "code": "OK_BLOCKS_ADVANCED",
+          "status": "UNVAULTING",
+          "height": 890140,
+          "allInvariantsHold": true
+        },
+        {
+          "action": "TRIGGER_CLAWBACK",
+          "accepted": false,
+          "code": "ERR_RECOVERY_DEST_MISMATCH",
+          "status": "UNVAULTING",
+          "height": 890140,
+          "allInvariantsHold": true
+        }
+      ]
+    },
+    {
+      "id": "T05",
+      "name": "Double-Spend / Terminal Immutability After Finalize",
+      "finalStatus": "FINALIZED_NORMAL",
+      "steps": 5,
+      "allInvariantsHold": true,
+      "trace": [
+        {
+          "action": "PROPOSE_UNVAULT",
+          "accepted": true,
+          "code": "OK_UNVAULTING",
+          "status": "UNVAULTING",
+          "height": 890120,
+          "allInvariantsHold": true
+        },
+        {
+          "action": "ADVANCE_BLOCKS",
+          "accepted": true,
+          "code": "OK_BLOCKS_ADVANCED",
+          "status": "UNVAULTING",
+          "height": 890264,
+          "allInvariantsHold": true
+        },
+        {
+          "action": "FINALIZE_NORMAL",
+          "accepted": true,
+          "code": "OK_FINALIZED_NORMAL",
+          "status": "FINALIZED_NORMAL",
+          "height": 890264,
+          "allInvariantsHold": true
+        },
+        {
+          "action": "PROPOSE_UNVAULT",
+          "accepted": false,
+          "code": "ERR_NOT_VAULTED",
+          "status": "FINALIZED_NORMAL",
+          "height": 890264,
+          "allInvariantsHold": true
+        },
+        {
+          "action": "TRIGGER_CLAWBACK",
+          "accepted": false,
+          "code": "ERR_NOT_UNVAULTING",
+          "status": "FINALIZED_NORMAL",
+          "height": 890264,
+          "allInvariantsHold": true
+        }
+      ]
+    },
+    {
+      "id": "T06",
+      "name": "State-Governed Epoch Advance + Unauthorized Attempt",
+      "finalStatus": "VAULTED",
+      "steps": 2,
+      "allInvariantsHold": true,
+      "trace": [
+        {
+          "action": "ADVANCE_EPOCH",
+          "accepted": true,
+          "code": "OK_EPOCH_ADVANCED",
+          "status": "VAULTED",
+          "height": 890120,
+          "allInvariantsHold": true
+        },
+        {
+          "action": "ADVANCE_EPOCH",
+          "accepted": false,
+          "code": "ERR_EPOCH:INVALID_TARGET_EPOCH",
+          "status": "VAULTED",
+          "height": 890120,
+          "allInvariantsHold": true
+        }
+      ]
+    }
+  ],
+  "mutationSuite": [
+    {
+      "id": "BASELINE",
+      "killed": false,
+      "baselinePassed": true,
+      "witness": null
+    },
+    {
+      "id": "M1_SKIP_QUORUM_FEASIBILITY",
+      "kind": "eval",
+      "killed": true,
+      "witness": {
+        "s": {
+          "nA": 7,
+          "fA": 4,
+          "mB": 5,
+          "tB": 3,
+          "fB": 1,
+          "mR": 3,
+          "tR": 2,
+          "fR": 0,
+          "currentEpoch": 4,
+          "lastAcceptedEpoch": 4,
+          "lastAcceptedWatermark": 7,
+          "deltaCsv": 144,
+          "tauDetect": 8,
+          "tauSign": 14,
+          "tauMempool": 18,
+          "keyExposed": false,
+          "crqcActive": false,
+          "directCompromised": [],
+          "edges": [
+            [
+              "HSM_VENDOR_X",
+              "A1"
+            ],
+            [
+              "HSM_VENDOR_X",
+              "A2"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B1"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B2"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B3"
+            ],
+            [
+              "ADMIN_PKI_Z",
+              "SIGNING_GATEWAY"
+            ],
+            [
+              "BUILD_PIPELINE_W",
+              "HSM_VENDOR_X"
+            ],
+            [
+              "BUILD_PIPELINE_W",
+              "R1"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "A3"
+            ],
+            [
+              "RECOVERY_AUTHORITY",
+              "R2"
+            ]
+          ],
+          "credentials": {
+            "cred-pq-spend-01": {
+              "id": "cred-pq-spend-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "SPEND",
+              "pqScheme": "FIPS-204-ML-DSA"
+            },
+            "cred-pq-gov-01": {
+              "id": "cred-pq-gov-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "GOVERNANCE",
+              "pqScheme": "FIPS-204-ML-DSA"
+            },
+            "cred-pq-rec-01": {
+              "id": "cred-pq-rec-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "RECOVERY",
+              "pqScheme": "FIPS-205-SLH-DSA"
+            },
+            "cred-pq-revoked-00": {
+              "id": "cred-pq-revoked-00",
+              "status": "REVOKED",
+              "issuedEpoch": 0,
+              "revokedAtEpoch": 1,
+              "role": "SPEND",
+              "pqScheme": "FIPS-204-ML-DSA"
+            }
+          }
+        },
+        "tx": {
+          "txEpoch": 4,
+          "txWatermark": 8,
+          "credentialId": "cred-pq-spend-01",
+          "strandAPqAttestationValid": true,
+          "strandAApprovals": 7,
+          "contextBound": true,
+          "strandBSigValid": true,
+          "strandBApprovals": 3,
+          "strandBPolicyPreserved": true,
+          "amountSats": 12500000
+        }
+      },
+      "baselineVerdict": false,
+      "mutatedVerdict": true
+    },
+    {
+      "id": "M2_SKIP_WATERMARK_MONOTONICITY",
+      "kind": "eval",
+      "killed": true,
+      "witness": {
+        "s": {
+          "nA": 7,
+          "fA": 1,
+          "mB": 5,
+          "tB": 3,
+          "fB": 1,
+          "mR": 3,
+          "tR": 2,
+          "fR": 0,
+          "currentEpoch": 4,
+          "lastAcceptedEpoch": 4,
+          "lastAcceptedWatermark": 7,
+          "deltaCsv": 144,
+          "tauDetect": 8,
+          "tauSign": 14,
+          "tauMempool": 18,
+          "keyExposed": false,
+          "crqcActive": false,
+          "directCompromised": [],
+          "edges": [
+            [
+              "HSM_VENDOR_X",
+              "A1"
+            ],
+            [
+              "HSM_VENDOR_X",
+              "A2"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B1"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B2"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B3"
+            ],
+            [
+              "ADMIN_PKI_Z",
+              "SIGNING_GATEWAY"
+            ],
+            [
+              "BUILD_PIPELINE_W",
+              "HSM_VENDOR_X"
+            ],
+            [
+              "BUILD_PIPELINE_W",
+              "R1"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "A3"
+            ],
+            [
+              "RECOVERY_AUTHORITY",
+              "R2"
+            ]
+          ],
+          "credentials": {
+            "cred-pq-spend-01": {
+              "id": "cred-pq-spend-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "SPEND",
+              "pqScheme": "FIPS-204-ML-DSA"
+            },
+            "cred-pq-gov-01": {
+              "id": "cred-pq-gov-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "GOVERNANCE",
+              "pqScheme": "FIPS-204-ML-DSA"
+            },
+            "cred-pq-rec-01": {
+              "id": "cred-pq-rec-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "RECOVERY",
+              "pqScheme": "FIPS-205-SLH-DSA"
+            },
+            "cred-pq-revoked-00": {
+              "id": "cred-pq-revoked-00",
+              "status": "REVOKED",
+              "issuedEpoch": 0,
+              "revokedAtEpoch": 1,
+              "role": "SPEND",
+              "pqScheme": "FIPS-204-ML-DSA"
+            }
+          }
+        },
+        "tx": {
+          "txEpoch": 4,
+          "txWatermark": 7,
+          "credentialId": "cred-pq-spend-01",
+          "strandAPqAttestationValid": true,
+          "strandAApprovals": 6,
+          "contextBound": true,
+          "strandBSigValid": true,
+          "strandBApprovals": 3,
+          "strandBPolicyPreserved": true,
+          "amountSats": 12500000
+        }
+      },
+      "baselineVerdict": false,
+      "mutatedVerdict": true
+    },
+    {
+      "id": "M3_SKIP_REVOCATION_CHECK",
+      "kind": "eval",
+      "killed": true,
+      "witness": {
+        "s": {
+          "nA": 7,
+          "fA": 1,
+          "mB": 5,
+          "tB": 3,
+          "fB": 1,
+          "mR": 3,
+          "tR": 2,
+          "fR": 0,
+          "currentEpoch": 4,
+          "lastAcceptedEpoch": 4,
+          "lastAcceptedWatermark": 7,
+          "deltaCsv": 144,
+          "tauDetect": 8,
+          "tauSign": 14,
+          "tauMempool": 18,
+          "keyExposed": false,
+          "crqcActive": false,
+          "directCompromised": [],
+          "edges": [
+            [
+              "HSM_VENDOR_X",
+              "A1"
+            ],
+            [
+              "HSM_VENDOR_X",
+              "A2"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B1"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B2"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B3"
+            ],
+            [
+              "ADMIN_PKI_Z",
+              "SIGNING_GATEWAY"
+            ],
+            [
+              "BUILD_PIPELINE_W",
+              "HSM_VENDOR_X"
+            ],
+            [
+              "BUILD_PIPELINE_W",
+              "R1"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "A3"
+            ],
+            [
+              "RECOVERY_AUTHORITY",
+              "R2"
+            ]
+          ],
+          "credentials": {
+            "cred-pq-spend-01": {
+              "id": "cred-pq-spend-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "SPEND",
+              "pqScheme": "FIPS-204-ML-DSA"
+            },
+            "cred-pq-gov-01": {
+              "id": "cred-pq-gov-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "GOVERNANCE",
+              "pqScheme": "FIPS-204-ML-DSA"
+            },
+            "cred-pq-rec-01": {
+              "id": "cred-pq-rec-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "RECOVERY",
+              "pqScheme": "FIPS-205-SLH-DSA"
+            },
+            "cred-pq-revoked-00": {
+              "id": "cred-pq-revoked-00",
+              "status": "REVOKED",
+              "issuedEpoch": 0,
+              "revokedAtEpoch": 1,
+              "role": "SPEND",
+              "pqScheme": "FIPS-204-ML-DSA"
+            }
+          }
+        },
+        "tx": {
+          "txEpoch": 4,
+          "txWatermark": 8,
+          "credentialId": "cred-pq-revoked-00",
+          "strandAPqAttestationValid": true,
+          "strandAApprovals": 6,
+          "contextBound": true,
+          "strandBSigValid": true,
+          "strandBApprovals": 3,
+          "strandBPolicyPreserved": true,
+          "amountSats": 12500000
+        }
+      },
+      "baselineVerdict": false,
+      "mutatedVerdict": true
+    },
+    {
+      "id": "M4_SKIP_GATEWAY_CHECK",
+      "kind": "eval",
+      "killed": true,
+      "witness": {
+        "s": {
+          "nA": 7,
+          "fA": 1,
+          "mB": 5,
+          "tB": 3,
+          "fB": 1,
+          "mR": 3,
+          "tR": 2,
+          "fR": 0,
+          "currentEpoch": 4,
+          "lastAcceptedEpoch": 4,
+          "lastAcceptedWatermark": 7,
+          "deltaCsv": 144,
+          "tauDetect": 8,
+          "tauSign": 14,
+          "tauMempool": 18,
+          "keyExposed": false,
+          "crqcActive": false,
+          "directCompromised": [
+            "ADMIN_PKI_Z"
+          ],
+          "edges": [
+            [
+              "HSM_VENDOR_X",
+              "A1"
+            ],
+            [
+              "HSM_VENDOR_X",
+              "A2"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B1"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B2"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B3"
+            ],
+            [
+              "ADMIN_PKI_Z",
+              "SIGNING_GATEWAY"
+            ],
+            [
+              "BUILD_PIPELINE_W",
+              "HSM_VENDOR_X"
+            ],
+            [
+              "BUILD_PIPELINE_W",
+              "R1"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "A3"
+            ],
+            [
+              "RECOVERY_AUTHORITY",
+              "R2"
+            ]
+          ],
+          "credentials": {
+            "cred-pq-spend-01": {
+              "id": "cred-pq-spend-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "SPEND",
+              "pqScheme": "FIPS-204-ML-DSA"
+            },
+            "cred-pq-gov-01": {
+              "id": "cred-pq-gov-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "GOVERNANCE",
+              "pqScheme": "FIPS-204-ML-DSA"
+            },
+            "cred-pq-rec-01": {
+              "id": "cred-pq-rec-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "RECOVERY",
+              "pqScheme": "FIPS-205-SLH-DSA"
+            },
+            "cred-pq-revoked-00": {
+              "id": "cred-pq-revoked-00",
+              "status": "REVOKED",
+              "issuedEpoch": 0,
+              "revokedAtEpoch": 1,
+              "role": "SPEND",
+              "pqScheme": "FIPS-204-ML-DSA"
+            }
+          }
+        },
+        "tx": {
+          "txEpoch": 4,
+          "txWatermark": 8,
+          "credentialId": "cred-pq-spend-01",
+          "strandAPqAttestationValid": true,
+          "strandAApprovals": 6,
+          "contextBound": true,
+          "strandBSigValid": true,
+          "strandBApprovals": 3,
+          "strandBPolicyPreserved": true,
+          "amountSats": 12500000
+        }
+      },
+      "baselineVerdict": false,
+      "mutatedVerdict": true
+    },
+    {
+      "id": "M5_SKIP_CREDENTIAL_REGISTRY",
+      "kind": "eval",
+      "killed": true,
+      "witness": {
+        "s": {
+          "nA": 7,
+          "fA": 1,
+          "mB": 5,
+          "tB": 3,
+          "fB": 1,
+          "mR": 3,
+          "tR": 2,
+          "fR": 0,
+          "currentEpoch": 4,
+          "lastAcceptedEpoch": 4,
+          "lastAcceptedWatermark": 7,
+          "deltaCsv": 144,
+          "tauDetect": 8,
+          "tauSign": 14,
+          "tauMempool": 18,
+          "keyExposed": false,
+          "crqcActive": false,
+          "directCompromised": [],
+          "edges": [
+            [
+              "HSM_VENDOR_X",
+              "A1"
+            ],
+            [
+              "HSM_VENDOR_X",
+              "A2"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B1"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B2"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B3"
+            ],
+            [
+              "ADMIN_PKI_Z",
+              "SIGNING_GATEWAY"
+            ],
+            [
+              "BUILD_PIPELINE_W",
+              "HSM_VENDOR_X"
+            ],
+            [
+              "BUILD_PIPELINE_W",
+              "R1"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "A3"
+            ],
+            [
+              "RECOVERY_AUTHORITY",
+              "R2"
+            ]
+          ],
+          "credentials": {
+            "cred-pq-spend-01": {
+              "id": "cred-pq-spend-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "SPEND",
+              "pqScheme": "FIPS-204-ML-DSA"
+            },
+            "cred-pq-gov-01": {
+              "id": "cred-pq-gov-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "GOVERNANCE",
+              "pqScheme": "FIPS-204-ML-DSA"
+            },
+            "cred-pq-rec-01": {
+              "id": "cred-pq-rec-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "RECOVERY",
+              "pqScheme": "FIPS-205-SLH-DSA"
+            },
+            "cred-pq-revoked-00": {
+              "id": "cred-pq-revoked-00",
+              "status": "REVOKED",
+              "issuedEpoch": 0,
+              "revokedAtEpoch": 1,
+              "role": "SPEND",
+              "pqScheme": "FIPS-204-ML-DSA"
+            }
+          }
+        },
+        "tx": {
+          "txEpoch": 4,
+          "txWatermark": 8,
+          "credentialId": "   ",
+          "strandAPqAttestationValid": true,
+          "strandAApprovals": 6,
+          "contextBound": true,
+          "strandBSigValid": true,
+          "strandBApprovals": 3,
+          "strandBPolicyPreserved": true,
+          "amountSats": 12500000
+        }
+      },
+      "baselineVerdict": false,
+      "mutatedVerdict": true
+    },
+    {
+      "id": "M6_SKIP_EPOCH_GOVERNANCE",
+      "kind": "epoch",
+      "killed": true,
+      "witness": {
+        "s": {
+          "nA": 7,
+          "fA": 1,
+          "mB": 5,
+          "tB": 3,
+          "fB": 1,
+          "mR": 3,
+          "tR": 2,
+          "fR": 0,
+          "currentEpoch": 4,
+          "lastAcceptedEpoch": 4,
+          "lastAcceptedWatermark": 7,
+          "deltaCsv": 144,
+          "tauDetect": 8,
+          "tauSign": 14,
+          "tauMempool": 18,
+          "keyExposed": false,
+          "crqcActive": false,
+          "directCompromised": [
+            "ADMIN_PKI_Z"
+          ],
+          "edges": [
+            [
+              "HSM_VENDOR_X",
+              "A1"
+            ],
+            [
+              "HSM_VENDOR_X",
+              "A2"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B1"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B2"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B3"
+            ],
+            [
+              "ADMIN_PKI_Z",
+              "SIGNING_GATEWAY"
+            ],
+            [
+              "BUILD_PIPELINE_W",
+              "HSM_VENDOR_X"
+            ],
+            [
+              "BUILD_PIPELINE_W",
+              "R1"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "A3"
+            ],
+            [
+              "RECOVERY_AUTHORITY",
+              "R2"
+            ]
+          ],
+          "credentials": {
+            "cred-pq-spend-01": {
+              "id": "cred-pq-spend-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "SPEND",
+              "pqScheme": "FIPS-204-ML-DSA"
+            },
+            "cred-pq-gov-01": {
+              "id": "cred-pq-gov-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "GOVERNANCE",
+              "pqScheme": "FIPS-204-ML-DSA"
+            },
+            "cred-pq-rec-01": {
+              "id": "cred-pq-rec-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "RECOVERY",
+              "pqScheme": "FIPS-205-SLH-DSA"
+            },
+            "cred-pq-revoked-00": {
+              "id": "cred-pq-revoked-00",
+              "status": "REVOKED",
+              "issuedEpoch": 0,
+              "revokedAtEpoch": 1,
+              "role": "SPEND",
+              "pqScheme": "FIPS-204-ML-DSA"
+            }
+          }
+        },
+        "req": {
+          "targetEpoch": 5,
+          "epochApprovals": 6,
+          "pqEpochAttestationValid": true,
+          "governanceCredId": "cred-pq-gov-01",
+          "authorized": true
+        }
+      },
+      "baselineVerdict": false,
+      "mutatedVerdict": true
+    },
+    {
+      "id": "M7_SKIP_STRAND_B_AND_RECOVERY_CUSTODY",
+      "kind": "custody",
+      "killed": true,
+      "witness": {
+        "s": {
+          "nA": 7,
+          "fA": 1,
+          "mB": 5,
+          "tB": 3,
+          "fB": 1,
+          "mR": 3,
+          "tR": 2,
+          "fR": 0,
+          "currentEpoch": 4,
+          "lastAcceptedEpoch": 4,
+          "lastAcceptedWatermark": 7,
+          "deltaCsv": 144,
+          "tauDetect": 8,
+          "tauSign": 14,
+          "tauMempool": 18,
+          "keyExposed": false,
+          "crqcActive": false,
+          "directCompromised": [
+            "RECOVERY_AUTHORITY"
+          ],
+          "edges": [
+            [
+              "HSM_VENDOR_X",
+              "A1"
+            ],
+            [
+              "HSM_VENDOR_X",
+              "A2"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B1"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B2"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B3"
+            ],
+            [
+              "ADMIN_PKI_Z",
+              "SIGNING_GATEWAY"
+            ],
+            [
+              "BUILD_PIPELINE_W",
+              "HSM_VENDOR_X"
+            ],
+            [
+              "BUILD_PIPELINE_W",
+              "R1"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "A3"
+            ],
+            [
+              "RECOVERY_AUTHORITY",
+              "R2"
+            ]
+          ],
+          "credentials": {
+            "cred-pq-spend-01": {
+              "id": "cred-pq-spend-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "SPEND",
+              "pqScheme": "FIPS-204-ML-DSA"
+            },
+            "cred-pq-gov-01": {
+              "id": "cred-pq-gov-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "GOVERNANCE",
+              "pqScheme": "FIPS-204-ML-DSA"
+            },
+            "cred-pq-rec-01": {
+              "id": "cred-pq-rec-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "RECOVERY",
+              "pqScheme": "FIPS-205-SLH-DSA"
+            },
+            "cred-pq-revoked-00": {
+              "id": "cred-pq-revoked-00",
+              "status": "REVOKED",
+              "issuedEpoch": 0,
+              "revokedAtEpoch": 1,
+              "role": "SPEND",
+              "pqScheme": "FIPS-204-ML-DSA"
+            }
+          }
+        },
+        "tx": {
+          "txEpoch": 4,
+          "txWatermark": 8,
+          "credentialId": "cred-pq-spend-01",
+          "strandAPqAttestationValid": true,
+          "strandAApprovals": 6,
+          "contextBound": true,
+          "strandBSigValid": true,
+          "strandBApprovals": 3,
+          "strandBPolicyPreserved": true,
+          "amountSats": 12500000
+        }
+      },
+      "baselineVerdict": "CUSTODY_BREACH_RECOVERY_OPS",
+      "mutatedVerdict": "CUSTODY_CONTAINED"
+    }
+  ],
+  "monteCarlo": {
+    "validRun": {
+      "valid": true,
+      "config": {
+        "seed": 17071,
+        "trials": 50000,
+        "deltaCsv": 120,
+        "detectMean": 8,
+        "signMean": 14,
+        "mempoolMean": 12,
+        "jitterMax": 24,
+        "pinningProb": 0.12,
+        "pinningDelay": 72
+      },
+      "trials": 50000,
+      "breaches": 2105,
+      "empiricalBreachRate": 0.0421,
+      "wilson95": [
+        0.040375,
+        0.043896
+      ],
+      "p50": 46.877,
+      "p95": 119.095,
+      "p99": 125.077
+    },
+    "overflowCheck": {
+      "valid": false,
+      "errors": [
+        "MC_ERROR_DOMAIN_OR_SUM_OVERFLOW"
+      ],
+      "config": {
+        "seed": 17071,
+        "trials": 50000,
+        "deltaCsv": 144,
+        "detectMean": 1e+308,
+        "signMean": 14,
+        "mempoolMean": 12,
+        "jitterMax": 24,
+        "pinningProb": 0.12,
+        "pinningDelay": 72
+      }
+    }
+  },
+  "differentialVectors": [
+    {
+      "id": "V01",
+      "kind": "eval",
+      "desc": "Nominal conjunctive spend",
+      "state": {
+        "nA": 7,
+        "fA": 1,
+        "mB": 5,
+        "tB": 3,
+        "fB": 1,
+        "mR": 3,
+        "tR": 2,
+        "fR": 0,
+        "currentEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR_X",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR_X",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B3"
+          ],
+          [
+            "ADMIN_PKI_Z",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "HSM_VENDOR_X"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "R1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "A3"
+          ],
+          [
+            "RECOVERY_AUTHORITY",
+            "R2"
+          ]
+        ],
+        "credentials": {
+          "cred-pq-spend-01": {
+            "id": "cred-pq-spend-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-gov-01": {
+            "id": "cred-pq-gov-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "GOVERNANCE",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-rec-01": {
+            "id": "cred-pq-rec-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "RECOVERY",
+            "pqScheme": "FIPS-205-SLH-DSA"
+          },
+          "cred-pq-revoked-00": {
+            "id": "cred-pq-revoked-00",
+            "status": "REVOKED",
+            "issuedEpoch": 0,
+            "revokedAtEpoch": 1,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "cred-pq-spend-01",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBApprovals": 3,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CUSTODY_CONTAINED",
+        "txAccepted": true,
+        "layer1": "L1_UNEXPOSED_CLASSICAL_KEY",
+        "minCutNormal": 1,
+        "minCutRecovery": 1,
+        "minCutCombined": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "V02",
+      "kind": "eval",
+      "desc": "Blank credential ID rejected",
+      "state": {
+        "nA": 7,
+        "fA": 1,
+        "mB": 5,
+        "tB": 3,
+        "fB": 1,
+        "mR": 3,
+        "tR": 2,
+        "fR": 0,
+        "currentEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR_X",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR_X",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B3"
+          ],
+          [
+            "ADMIN_PKI_Z",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "HSM_VENDOR_X"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "R1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "A3"
+          ],
+          [
+            "RECOVERY_AUTHORITY",
+            "R2"
+          ]
+        ],
+        "credentials": {
+          "cred-pq-spend-01": {
+            "id": "cred-pq-spend-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-gov-01": {
+            "id": "cred-pq-gov-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "GOVERNANCE",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-rec-01": {
+            "id": "cred-pq-rec-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "RECOVERY",
+            "pqScheme": "FIPS-205-SLH-DSA"
+          },
+          "cred-pq-revoked-00": {
+            "id": "cred-pq-revoked-00",
+            "status": "REVOKED",
+            "issuedEpoch": 0,
+            "revokedAtEpoch": 1,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "   ",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBApprovals": 3,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CUSTODY_CONTAINED",
+        "txAccepted": false,
+        "layer1": "L1_UNEXPOSED_CLASSICAL_KEY",
+        "minCutNormal": 1,
+        "minCutRecovery": 1,
+        "minCutCombined": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "V03",
+      "kind": "eval",
+      "desc": "Unknown unregistered credential rejected",
+      "state": {
+        "nA": 7,
+        "fA": 1,
+        "mB": 5,
+        "tB": 3,
+        "fB": 1,
+        "mR": 3,
+        "tR": 2,
+        "fR": 0,
+        "currentEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR_X",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR_X",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B3"
+          ],
+          [
+            "ADMIN_PKI_Z",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "HSM_VENDOR_X"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "R1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "A3"
+          ],
+          [
+            "RECOVERY_AUTHORITY",
+            "R2"
+          ]
+        ],
+        "credentials": {
+          "cred-pq-spend-01": {
+            "id": "cred-pq-spend-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-gov-01": {
+            "id": "cred-pq-gov-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "GOVERNANCE",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-rec-01": {
+            "id": "cred-pq-rec-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "RECOVERY",
+            "pqScheme": "FIPS-205-SLH-DSA"
+          },
+          "cred-pq-revoked-00": {
+            "id": "cred-pq-revoked-00",
+            "status": "REVOKED",
+            "issuedEpoch": 0,
+            "revokedAtEpoch": 1,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "cred-unknown-99",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBApprovals": 3,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CUSTODY_CONTAINED",
+        "txAccepted": false,
+        "layer1": "L1_UNEXPOSED_CLASSICAL_KEY",
+        "minCutNormal": 1,
+        "minCutRecovery": 1,
+        "minCutCombined": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "V04",
+      "kind": "eval",
+      "desc": "Strand B threshold breach via CLOUD_KMS_Y",
+      "state": {
+        "nA": 7,
+        "fA": 1,
+        "mB": 5,
+        "tB": 3,
+        "fB": 1,
+        "mR": 3,
+        "tR": 2,
+        "fR": 0,
+        "currentEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [
+          "CLOUD_KMS_Y"
+        ],
+        "edges": [
+          [
+            "HSM_VENDOR_X",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR_X",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B3"
+          ],
+          [
+            "ADMIN_PKI_Z",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "HSM_VENDOR_X"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "R1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "A3"
+          ],
+          [
+            "RECOVERY_AUTHORITY",
+            "R2"
+          ]
+        ],
+        "credentials": {
+          "cred-pq-spend-01": {
+            "id": "cred-pq-spend-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-gov-01": {
+            "id": "cred-pq-gov-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "GOVERNANCE",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-rec-01": {
+            "id": "cred-pq-rec-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "RECOVERY",
+            "pqScheme": "FIPS-205-SLH-DSA"
+          },
+          "cred-pq-revoked-00": {
+            "id": "cred-pq-revoked-00",
+            "status": "REVOKED",
+            "issuedEpoch": 0,
+            "revokedAtEpoch": 1,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "cred-pq-spend-01",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBApprovals": 3,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CUSTODY_BREACH_STRAND_B_THRESHOLD",
+        "txAccepted": false,
+        "layer1": "L1_UNEXPOSED_CLASSICAL_KEY",
+        "minCutNormal": 0,
+        "minCutRecovery": 1,
+        "minCutCombined": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "V05",
+      "kind": "eval",
+      "desc": "Recovery ops compromised via RECOVERY_AUTHORITY",
+      "state": {
+        "nA": 7,
+        "fA": 1,
+        "mB": 5,
+        "tB": 3,
+        "fB": 1,
+        "mR": 3,
+        "tR": 2,
+        "fR": 0,
+        "currentEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [
+          "RECOVERY_AUTHORITY"
+        ],
+        "edges": [
+          [
+            "HSM_VENDOR_X",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR_X",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B3"
+          ],
+          [
+            "ADMIN_PKI_Z",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "HSM_VENDOR_X"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "R1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "A3"
+          ],
+          [
+            "RECOVERY_AUTHORITY",
+            "R2"
+          ]
+        ],
+        "credentials": {
+          "cred-pq-spend-01": {
+            "id": "cred-pq-spend-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-gov-01": {
+            "id": "cred-pq-gov-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "GOVERNANCE",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-rec-01": {
+            "id": "cred-pq-rec-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "RECOVERY",
+            "pqScheme": "FIPS-205-SLH-DSA"
+          },
+          "cred-pq-revoked-00": {
+            "id": "cred-pq-revoked-00",
+            "status": "REVOKED",
+            "issuedEpoch": 0,
+            "revokedAtEpoch": 1,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "cred-pq-spend-01",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBApprovals": 3,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CUSTODY_BREACH_RECOVERY_OPS",
+        "txAccepted": true,
+        "layer1": "L1_UNEXPOSED_CLASSICAL_KEY",
+        "minCutNormal": 1,
+        "minCutRecovery": 0,
+        "minCutCombined": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "V06",
+      "kind": "eval",
+      "desc": "Gateway compromised via ADMIN_PKI_Z",
+      "state": {
+        "nA": 7,
+        "fA": 1,
+        "mB": 5,
+        "tB": 3,
+        "fB": 1,
+        "mR": 3,
+        "tR": 2,
+        "fR": 0,
+        "currentEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [
+          "ADMIN_PKI_Z"
+        ],
+        "edges": [
+          [
+            "HSM_VENDOR_X",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR_X",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B3"
+          ],
+          [
+            "ADMIN_PKI_Z",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "HSM_VENDOR_X"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "R1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "A3"
+          ],
+          [
+            "RECOVERY_AUTHORITY",
+            "R2"
+          ]
+        ],
+        "credentials": {
+          "cred-pq-spend-01": {
+            "id": "cred-pq-spend-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-gov-01": {
+            "id": "cred-pq-gov-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "GOVERNANCE",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-rec-01": {
+            "id": "cred-pq-rec-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "RECOVERY",
+            "pqScheme": "FIPS-205-SLH-DSA"
+          },
+          "cred-pq-revoked-00": {
+            "id": "cred-pq-revoked-00",
+            "status": "REVOKED",
+            "issuedEpoch": 0,
+            "revokedAtEpoch": 1,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "cred-pq-spend-01",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBApprovals": 3,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CUSTODY_BREACH_SIGNING_GATEWAY",
+        "txAccepted": false,
+        "layer1": "L1_UNEXPOSED_CLASSICAL_KEY",
+        "minCutNormal": 0,
+        "minCutRecovery": 1,
+        "minCutCombined": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "V07",
+      "kind": "eval",
+      "desc": "Zero-cardinality cut k=0 (2*fA >= nA)",
+      "state": {
+        "nA": 7,
+        "fA": 4,
+        "mB": 5,
+        "tB": 3,
+        "fB": 1,
+        "mR": 3,
+        "tR": 2,
+        "fR": 0,
+        "currentEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR_X",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR_X",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B3"
+          ],
+          [
+            "ADMIN_PKI_Z",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "HSM_VENDOR_X"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "R1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "A3"
+          ],
+          [
+            "RECOVERY_AUTHORITY",
+            "R2"
+          ]
+        ],
+        "credentials": {
+          "cred-pq-spend-01": {
+            "id": "cred-pq-spend-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-gov-01": {
+            "id": "cred-pq-gov-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "GOVERNANCE",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-rec-01": {
+            "id": "cred-pq-rec-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "RECOVERY",
+            "pqScheme": "FIPS-205-SLH-DSA"
+          },
+          "cred-pq-revoked-00": {
+            "id": "cred-pq-revoked-00",
+            "status": "REVOKED",
+            "issuedEpoch": 0,
+            "revokedAtEpoch": 1,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "cred-pq-spend-01",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBApprovals": 3,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CUSTODY_BREACH_STRAND_A_QUORUM",
+        "txAccepted": false,
+        "layer1": "L1_UNEXPOSED_CLASSICAL_KEY",
+        "minCutNormal": 0,
+        "minCutRecovery": 1,
+        "minCutCombined": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "V08",
+      "kind": "eval",
+      "desc": "Exposed classical key + CRQC inactive (Latent)",
+      "state": {
+        "nA": 7,
+        "fA": 1,
+        "mB": 5,
+        "tB": 3,
+        "fB": 1,
+        "mR": 3,
+        "tR": 2,
+        "fR": 0,
+        "currentEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": true,
+        "crqcActive": false,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR_X",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR_X",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B3"
+          ],
+          [
+            "ADMIN_PKI_Z",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "HSM_VENDOR_X"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "R1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "A3"
+          ],
+          [
+            "RECOVERY_AUTHORITY",
+            "R2"
+          ]
+        ],
+        "credentials": {
+          "cred-pq-spend-01": {
+            "id": "cred-pq-spend-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-gov-01": {
+            "id": "cred-pq-gov-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "GOVERNANCE",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-rec-01": {
+            "id": "cred-pq-rec-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "RECOVERY",
+            "pqScheme": "FIPS-205-SLH-DSA"
+          },
+          "cred-pq-revoked-00": {
+            "id": "cred-pq-revoked-00",
+            "status": "REVOKED",
+            "issuedEpoch": 0,
+            "revokedAtEpoch": 1,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "cred-pq-spend-01",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBApprovals": 3,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CUSTODY_CONTAINED",
+        "txAccepted": true,
+        "layer1": "L1_EXPOSED_LATENT_QUANTUM_RISK",
+        "minCutNormal": 1,
+        "minCutRecovery": 1,
+        "minCutCombined": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "V09",
+      "kind": "eval",
+      "desc": "Exposed classical key + CRQC active (L1 Bypass)",
+      "state": {
+        "nA": 7,
+        "fA": 1,
+        "mB": 5,
+        "tB": 3,
+        "fB": 1,
+        "mR": 3,
+        "tR": 2,
+        "fR": 0,
+        "currentEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": true,
+        "crqcActive": true,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR_X",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR_X",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B3"
+          ],
+          [
+            "ADMIN_PKI_Z",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "HSM_VENDOR_X"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "R1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "A3"
+          ],
+          [
+            "RECOVERY_AUTHORITY",
+            "R2"
+          ]
+        ],
+        "credentials": {
+          "cred-pq-spend-01": {
+            "id": "cred-pq-spend-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-gov-01": {
+            "id": "cred-pq-gov-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "GOVERNANCE",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-rec-01": {
+            "id": "cred-pq-rec-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "RECOVERY",
+            "pqScheme": "FIPS-205-SLH-DSA"
+          },
+          "cred-pq-revoked-00": {
+            "id": "cred-pq-revoked-00",
+            "status": "REVOKED",
+            "issuedEpoch": 0,
+            "revokedAtEpoch": 1,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "cred-pq-spend-01",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBApprovals": 3,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CUSTODY_CONTAINED",
+        "txAccepted": true,
+        "layer1": "L1_CONSENSUS_BYPASS_POSSIBLE",
+        "minCutNormal": 1,
+        "minCutRecovery": 1,
+        "minCutCombined": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "V10",
+      "kind": "eval",
+      "desc": "Invalid negative watermark rejected",
+      "state": {
+        "nA": 7,
+        "fA": 1,
+        "mB": 5,
+        "tB": 3,
+        "fB": 1,
+        "mR": 3,
+        "tR": 2,
+        "fR": 0,
+        "currentEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR_X",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR_X",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B3"
+          ],
+          [
+            "ADMIN_PKI_Z",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "HSM_VENDOR_X"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "R1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "A3"
+          ],
+          [
+            "RECOVERY_AUTHORITY",
+            "R2"
+          ]
+        ],
+        "credentials": {
+          "cred-pq-spend-01": {
+            "id": "cred-pq-spend-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-gov-01": {
+            "id": "cred-pq-gov-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "GOVERNANCE",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-rec-01": {
+            "id": "cred-pq-rec-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "RECOVERY",
+            "pqScheme": "FIPS-205-SLH-DSA"
+          },
+          "cred-pq-revoked-00": {
+            "id": "cred-pq-revoked-00",
+            "status": "REVOKED",
+            "issuedEpoch": 0,
+            "revokedAtEpoch": 1,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": -1,
+        "credentialId": "cred-pq-spend-01",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBApprovals": 3,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CUSTODY_CONTAINED",
+        "txAccepted": false,
+        "layer1": "L1_UNEXPOSED_CLASSICAL_KEY",
+        "minCutNormal": 1,
+        "minCutRecovery": 1,
+        "minCutCombined": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "V11",
+      "kind": "eval",
+      "desc": "Wrong credential role (RECOVERY used for SPEND)",
+      "state": {
+        "nA": 7,
+        "fA": 1,
+        "mB": 5,
+        "tB": 3,
+        "fB": 1,
+        "mR": 3,
+        "tR": 2,
+        "fR": 0,
+        "currentEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR_X",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR_X",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B3"
+          ],
+          [
+            "ADMIN_PKI_Z",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "HSM_VENDOR_X"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "R1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "A3"
+          ],
+          [
+            "RECOVERY_AUTHORITY",
+            "R2"
+          ]
+        ],
+        "credentials": {
+          "cred-pq-spend-01": {
+            "id": "cred-pq-spend-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-gov-01": {
+            "id": "cred-pq-gov-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "GOVERNANCE",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-rec-01": {
+            "id": "cred-pq-rec-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "RECOVERY",
+            "pqScheme": "FIPS-205-SLH-DSA"
+          },
+          "cred-pq-revoked-00": {
+            "id": "cred-pq-revoked-00",
+            "status": "REVOKED",
+            "issuedEpoch": 0,
+            "revokedAtEpoch": 1,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "cred-pq-rec-01",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBApprovals": 3,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CUSTODY_CONTAINED",
+        "txAccepted": false,
+        "layer1": "L1_UNEXPOSED_CLASSICAL_KEY",
+        "minCutNormal": 1,
+        "minCutRecovery": 1,
+        "minCutCombined": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "V12",
+      "kind": "epoch",
+      "desc": "Epoch advance ignores authorized=true under compromised gateway",
+      "state": {
+        "nA": 7,
+        "fA": 1,
+        "mB": 5,
+        "tB": 3,
+        "fB": 1,
+        "mR": 3,
+        "tR": 2,
+        "fR": 0,
+        "currentEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [
+          "ADMIN_PKI_Z"
+        ],
+        "edges": [
+          [
+            "HSM_VENDOR_X",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR_X",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B3"
+          ],
+          [
+            "ADMIN_PKI_Z",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "HSM_VENDOR_X"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "R1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "A3"
+          ],
+          [
+            "RECOVERY_AUTHORITY",
+            "R2"
+          ]
+        ],
+        "credentials": {
+          "cred-pq-spend-01": {
+            "id": "cred-pq-spend-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-gov-01": {
+            "id": "cred-pq-gov-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "GOVERNANCE",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-rec-01": {
+            "id": "cred-pq-rec-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "RECOVERY",
+            "pqScheme": "FIPS-205-SLH-DSA"
+          },
+          "cred-pq-revoked-00": {
+            "id": "cred-pq-revoked-00",
+            "status": "REVOKED",
+            "issuedEpoch": 0,
+            "revokedAtEpoch": 1,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          }
+        }
+      },
+      "request": {
+        "targetEpoch": 5,
+        "epochApprovals": 6,
+        "pqEpochAttestationValid": true,
+        "governanceCredId": "cred-pq-gov-01",
+        "authorized": true
+      },
+      "expected": {
+        "ok": false,
+        "callerBooleanIgnored": true
+      },
+      "passed": true
+    },
+    {
+      "id": "V13",
+      "kind": "revoke",
+      "desc": "Repeated revocation preserves original revokedAtEpoch=1",
+      "state": {
+        "nA": 7,
+        "fA": 1,
+        "mB": 5,
+        "tB": 3,
+        "fB": 1,
+        "mR": 3,
+        "tR": 2,
+        "fR": 0,
+        "currentEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR_X",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR_X",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B3"
+          ],
+          [
+            "ADMIN_PKI_Z",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "HSM_VENDOR_X"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "R1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "A3"
+          ],
+          [
+            "RECOVERY_AUTHORITY",
+            "R2"
+          ]
+        ],
+        "credentials": {
+          "cred-pq-spend-01": {
+            "id": "cred-pq-spend-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-gov-01": {
+            "id": "cred-pq-gov-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "GOVERNANCE",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-rec-01": {
+            "id": "cred-pq-rec-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "RECOVERY",
+            "pqScheme": "FIPS-205-SLH-DSA"
+          },
+          "cred-pq-revoked-00": {
+            "id": "cred-pq-revoked-00",
+            "status": "REVOKED",
+            "issuedEpoch": 0,
+            "revokedAtEpoch": 1,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          }
+        }
+      },
+      "credId": "cred-pq-revoked-00",
+      "epoch": 4,
+      "expected": {
+        "code": "ALREADY_REVOKED_PRESERVED",
+        "originalRevokedAtEpoch": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "V14",
+      "kind": "mc_overflow",
+      "desc": "Monte Carlo 1e308 sum overflow rejected",
+      "config": {
+        "seed": 17071,
+        "trials": 100,
+        "deltaCsv": 144,
+        "detectMean": 1e+308,
+        "signMean": 1e+308,
+        "mempoolMean": 10,
+        "jitterMax": 10,
+        "pinningProb": 0.1,
+        "pinningDelay": 10
+      },
+      "expected": {
+        "valid": false,
+        "hasOverflowError": true
+      },
+      "passed": true
+    }
+  ],
+  "receipt": {
+    "receiptSha256": "5ee181aaff4c807cd086d03adc6783c4df707997ee6fff00ee4c9f1fa097765f",
+    "canonicalPayload": {
+      "state": {
+        "nA": 7,
+        "fA": 1,
+        "mB": 5,
+        "tB": 3,
+        "fB": 1,
+        "mR": 3,
+        "tR": 2,
+        "fR": 0,
+        "currentEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR_X",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR_X",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B3"
+          ],
+          [
+            "ADMIN_PKI_Z",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "HSM_VENDOR_X"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "R1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "A3"
+          ],
+          [
+            "RECOVERY_AUTHORITY",
+            "R2"
+          ]
+        ],
+        "credentials": {
+          "cred-pq-spend-01": {
+            "id": "cred-pq-spend-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-gov-01": {
+            "id": "cred-pq-gov-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "GOVERNANCE",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-rec-01": {
+            "id": "cred-pq-rec-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "RECOVERY",
+            "pqScheme": "FIPS-205-SLH-DSA"
+          },
+          "cred-pq-revoked-00": {
+            "id": "cred-pq-revoked-00",
+            "status": "REVOKED",
+            "issuedEpoch": 0,
+            "revokedAtEpoch": 1,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "cred-pq-spend-01",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBApprovals": 3,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "verdicts": {
+        "custody": "CUSTODY_CONTAINED",
+        "txAccepted": true,
+        "layer1": {
+          "code": "L1_UNEXPOSED_CLASSICAL_KEY",
+          "exposed": false,
+          "bypassPossible": false,
+          "severity": "ok",
+          "label": "Classical key unexposed on-chain; CRQC inactive."
+        }
+      },
+      "failingPredicates": []
+    }
+  },
+  "canonicalBundleSha256": "148d839a8c60462e4116248de1b308ebb8afe87c39d97cf2dfad53edacafce31"
+}

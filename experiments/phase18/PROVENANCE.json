@@ -1,0 +1,70 @@
+{
+  "phase": "18",
+  "candidate_version": "1.8.0",
+  "classification": "Proposed / Modeled",
+  "baseline": {
+    "version": "1.7.1",
+    "commit": "d339002fced187a5980116421450bad8b8cf4e3b"
+  },
+  "manuscript_doi": "10.5281/zenodo.25250528",
+  "manuscript_doi_scope": "author-supplied manuscript identifier; not a software archival DOI",
+  "original_artifacts": [
+    {
+      "path": "experiments/phase18/archive/v2/workbench_v2.html",
+      "git_blob_sha1": "2819bb217514a69b182cc997c78064e3eab65500",
+      "sha256": "a0608cd3a587105ff9ac63ae650628fefd408dbfc589825eadb10e0b53ce40c5"
+    },
+    {
+      "path": "experiments/phase18/archive/v2/crv_v2_audit_harness.js",
+      "git_blob_sha1": "b20dca309b1abf7e46a109cf1631421fb96ea3a5",
+      "sha256": "48181d72fae9024df13cb3c0940edffb76e6d0d0493cc441b99ed3a9344636e4"
+    },
+    {
+      "path": "experiments/phase18/archive/v2/crv_v2_audit_results.json",
+      "git_blob_sha1": "a538fcddce0f6c526201e8e3f622c3678a61829d",
+      "sha256": "9b98fcea65e989c0aec6ee868f4e0958a51e3971815486fcae5e40c66aa5084c"
+    },
+    {
+      "path": "experiments/phase18/archive/v2/crv_v2_topology_harness.js",
+      "git_blob_sha1": "0a51abb0dd397d5771c98f67fd585373e016578d",
+      "sha256": "0c37116e0f68f9dcbb5fb3fddcf7a651b43548f49fd29a010a61fee232a8152e"
+    },
+    {
+      "path": "experiments/phase18/archive/v2/crv_v2_evidence.json",
+      "git_blob_sha1": "9af961a6d6642e4b4249e39f74843f4792cd4b52",
+      "sha256": "37006279696356601ccbbf305724e020f17d2196fc1f00fec46b8adc5dd937ba"
+    },
+    {
+      "path": "experiments/phase18/archive/v2/crv_v2_bundled_verifier.py",
+      "git_blob_sha1": "d470246d14e5adcff5f899b22091106da57fcfc0",
+      "sha256": "0b4a92c4dac84a526ef2115a9d68b67e94525cf465236fd86a7359c81351f373"
+    },
+    {
+      "path": "experiments/phase18/archive/v3/workbench_v3.html",
+      "git_blob_sha1": "58aa254a4e55ad8ace242272aa87378626f4425e",
+      "sha256": "e6291f9437f52bec6c2761150de9c2d486054e15360124ff181f9363e1682904"
+    },
+    {
+      "path": "experiments/phase18/archive/v3/crv_v3_audit_harness.js",
+      "git_blob_sha1": "a46e1b6cdeb821f564eea2b124f028dc4d0f5057",
+      "sha256": "f4a9eaedbe8b334526e0a273ec35a7bcd881c382021a8e491702147020fc1838"
+    },
+    {
+      "path": "experiments/phase18/archive/v3/crv_v3_audit_results.json",
+      "git_blob_sha1": "64dcce2afbc484f2d3049c0ee1b375f571b0630a",
+      "sha256": "1050d6f7d7319a755c316603bf7a0beaac2ed56841228c7178b606eb9d4af5c5"
+    },
+    {
+      "path": "experiments/phase18/archive/v3/crv_v3_evidence.json",
+      "git_blob_sha1": "bd4e35d7b980778be70f01d6c8045560be5ba7af",
+      "sha256": "49bc640ba0e94d584d4e07ab17d5443f8e9560fa5a10d46989ff6067bdc388ad"
+    },
+    {
+      "path": "experiments/phase18/archive/v3/crv_v3_verifier.py",
+      "git_blob_sha1": "f55024309924d5e8f5f3371f51c08672202c84a3",
+      "sha256": "6283474d724cfc9d84ad6df7f3dbb2c873f756a865582df1fd98db8f67bf6df9"
+    }
+  ],
+  "scope": "Frozen v2/v3 source and audit artifacts; bounded replay and independent recovery statistics; unresolved model, browser and verifier defects",
+  "hosted_status": "pending candidate CI and author approval"
+}

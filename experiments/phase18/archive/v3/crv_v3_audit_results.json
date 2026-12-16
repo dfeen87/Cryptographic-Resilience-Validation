@@ -1,0 +1,6279 @@
+{
+  "vectors": [
+    {
+      "id": "V01",
+      "kind": "eval",
+      "desc": "Nominal conjunctive spend",
+      "state": {
+        "nA": 7,
+        "fA": 1,
+        "mB": 5,
+        "tB": 3,
+        "fB": 1,
+        "mR": 3,
+        "tR": 2,
+        "fR": 0,
+        "currentEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR_X",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR_X",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B3"
+          ],
+          [
+            "ADMIN_PKI_Z",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "HSM_VENDOR_X"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "R1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "A3"
+          ],
+          [
+            "RECOVERY_AUTHORITY",
+            "R2"
+          ]
+        ],
+        "credentials": {
+          "cred-pq-spend-01": {
+            "id": "cred-pq-spend-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-gov-01": {
+            "id": "cred-pq-gov-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "GOVERNANCE",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-rec-01": {
+            "id": "cred-pq-rec-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "RECOVERY",
+            "pqScheme": "FIPS-205-SLH-DSA"
+          },
+          "cred-pq-revoked-00": {
+            "id": "cred-pq-revoked-00",
+            "status": "REVOKED",
+            "issuedEpoch": 0,
+            "revokedAtEpoch": 1,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "cred-pq-spend-01",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBApprovals": 3,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CUSTODY_CONTAINED",
+        "txAccepted": true,
+        "layer1": "L1_UNEXPOSED_CLASSICAL_KEY",
+        "minCutNormal": 1,
+        "minCutRecovery": 1,
+        "minCutCombined": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "V02",
+      "kind": "eval",
+      "desc": "Blank credential ID rejected",
+      "state": {
+        "nA": 7,
+        "fA": 1,
+        "mB": 5,
+        "tB": 3,
+        "fB": 1,
+        "mR": 3,
+        "tR": 2,
+        "fR": 0,
+        "currentEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR_X",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR_X",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B3"
+          ],
+          [
+            "ADMIN_PKI_Z",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "HSM_VENDOR_X"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "R1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "A3"
+          ],
+          [
+            "RECOVERY_AUTHORITY",
+            "R2"
+          ]
+        ],
+        "credentials": {
+          "cred-pq-spend-01": {
+            "id": "cred-pq-spend-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-gov-01": {
+            "id": "cred-pq-gov-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "GOVERNANCE",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-rec-01": {
+            "id": "cred-pq-rec-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "RECOVERY",
+            "pqScheme": "FIPS-205-SLH-DSA"
+          },
+          "cred-pq-revoked-00": {
+            "id": "cred-pq-revoked-00",
+            "status": "REVOKED",
+            "issuedEpoch": 0,
+            "revokedAtEpoch": 1,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "   ",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBApprovals": 3,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CUSTODY_CONTAINED",
+        "txAccepted": false,
+        "layer1": "L1_UNEXPOSED_CLASSICAL_KEY",
+        "minCutNormal": 1,
+        "minCutRecovery": 1,
+        "minCutCombined": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "V03",
+      "kind": "eval",
+      "desc": "Unknown unregistered credential rejected",
+      "state": {
+        "nA": 7,
+        "fA": 1,
+        "mB": 5,
+        "tB": 3,
+        "fB": 1,
+        "mR": 3,
+        "tR": 2,
+        "fR": 0,
+        "currentEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR_X",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR_X",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B3"
+          ],
+          [
+            "ADMIN_PKI_Z",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "HSM_VENDOR_X"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "R1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "A3"
+          ],
+          [
+            "RECOVERY_AUTHORITY",
+            "R2"
+          ]
+        ],
+        "credentials": {
+          "cred-pq-spend-01": {
+            "id": "cred-pq-spend-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-gov-01": {
+            "id": "cred-pq-gov-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "GOVERNANCE",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-rec-01": {
+            "id": "cred-pq-rec-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "RECOVERY",
+            "pqScheme": "FIPS-205-SLH-DSA"
+          },
+          "cred-pq-revoked-00": {
+            "id": "cred-pq-revoked-00",
+            "status": "REVOKED",
+            "issuedEpoch": 0,
+            "revokedAtEpoch": 1,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "cred-unknown-99",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBApprovals": 3,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CUSTODY_CONTAINED",
+        "txAccepted": false,
+        "layer1": "L1_UNEXPOSED_CLASSICAL_KEY",
+        "minCutNormal": 1,
+        "minCutRecovery": 1,
+        "minCutCombined": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "V04",
+      "kind": "eval",
+      "desc": "Strand B threshold breach via CLOUD_KMS_Y",
+      "state": {
+        "nA": 7,
+        "fA": 1,
+        "mB": 5,
+        "tB": 3,
+        "fB": 1,
+        "mR": 3,
+        "tR": 2,
+        "fR": 0,
+        "currentEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [
+          "CLOUD_KMS_Y"
+        ],
+        "edges": [
+          [
+            "HSM_VENDOR_X",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR_X",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B3"
+          ],
+          [
+            "ADMIN_PKI_Z",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "HSM_VENDOR_X"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "R1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "A3"
+          ],
+          [
+            "RECOVERY_AUTHORITY",
+            "R2"
+          ]
+        ],
+        "credentials": {
+          "cred-pq-spend-01": {
+            "id": "cred-pq-spend-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-gov-01": {
+            "id": "cred-pq-gov-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "GOVERNANCE",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-rec-01": {
+            "id": "cred-pq-rec-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "RECOVERY",
+            "pqScheme": "FIPS-205-SLH-DSA"
+          },
+          "cred-pq-revoked-00": {
+            "id": "cred-pq-revoked-00",
+            "status": "REVOKED",
+            "issuedEpoch": 0,
+            "revokedAtEpoch": 1,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "cred-pq-spend-01",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBApprovals": 3,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CUSTODY_BREACH_STRAND_B_THRESHOLD",
+        "txAccepted": false,
+        "layer1": "L1_UNEXPOSED_CLASSICAL_KEY",
+        "minCutNormal": 0,
+        "minCutRecovery": 1,
+        "minCutCombined": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "V05",
+      "kind": "eval",
+      "desc": "Recovery ops compromised via RECOVERY_AUTHORITY",
+      "state": {
+        "nA": 7,
+        "fA": 1,
+        "mB": 5,
+        "tB": 3,
+        "fB": 1,
+        "mR": 3,
+        "tR": 2,
+        "fR": 0,
+        "currentEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [
+          "RECOVERY_AUTHORITY"
+        ],
+        "edges": [
+          [
+            "HSM_VENDOR_X",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR_X",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B3"
+          ],
+          [
+            "ADMIN_PKI_Z",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "HSM_VENDOR_X"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "R1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "A3"
+          ],
+          [
+            "RECOVERY_AUTHORITY",
+            "R2"
+          ]
+        ],
+        "credentials": {
+          "cred-pq-spend-01": {
+            "id": "cred-pq-spend-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-gov-01": {
+            "id": "cred-pq-gov-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "GOVERNANCE",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-rec-01": {
+            "id": "cred-pq-rec-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "RECOVERY",
+            "pqScheme": "FIPS-205-SLH-DSA"
+          },
+          "cred-pq-revoked-00": {
+            "id": "cred-pq-revoked-00",
+            "status": "REVOKED",
+            "issuedEpoch": 0,
+            "revokedAtEpoch": 1,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "cred-pq-spend-01",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBApprovals": 3,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CUSTODY_BREACH_RECOVERY_OPS",
+        "txAccepted": true,
+        "layer1": "L1_UNEXPOSED_CLASSICAL_KEY",
+        "minCutNormal": 1,
+        "minCutRecovery": 0,
+        "minCutCombined": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "V06",
+      "kind": "eval",
+      "desc": "Gateway compromised via ADMIN_PKI_Z",
+      "state": {
+        "nA": 7,
+        "fA": 1,
+        "mB": 5,
+        "tB": 3,
+        "fB": 1,
+        "mR": 3,
+        "tR": 2,
+        "fR": 0,
+        "currentEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [
+          "ADMIN_PKI_Z"
+        ],
+        "edges": [
+          [
+            "HSM_VENDOR_X",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR_X",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B3"
+          ],
+          [
+            "ADMIN_PKI_Z",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "HSM_VENDOR_X"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "R1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "A3"
+          ],
+          [
+            "RECOVERY_AUTHORITY",
+            "R2"
+          ]
+        ],
+        "credentials": {
+          "cred-pq-spend-01": {
+            "id": "cred-pq-spend-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-gov-01": {
+            "id": "cred-pq-gov-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "GOVERNANCE",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-rec-01": {
+            "id": "cred-pq-rec-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "RECOVERY",
+            "pqScheme": "FIPS-205-SLH-DSA"
+          },
+          "cred-pq-revoked-00": {
+            "id": "cred-pq-revoked-00",
+            "status": "REVOKED",
+            "issuedEpoch": 0,
+            "revokedAtEpoch": 1,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "cred-pq-spend-01",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBApprovals": 3,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CUSTODY_BREACH_SIGNING_GATEWAY",
+        "txAccepted": false,
+        "layer1": "L1_UNEXPOSED_CLASSICAL_KEY",
+        "minCutNormal": 0,
+        "minCutRecovery": 1,
+        "minCutCombined": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "V07",
+      "kind": "eval",
+      "desc": "Zero-cardinality cut k=0 (2*fA >= nA)",
+      "state": {
+        "nA": 7,
+        "fA": 4,
+        "mB": 5,
+        "tB": 3,
+        "fB": 1,
+        "mR": 3,
+        "tR": 2,
+        "fR": 0,
+        "currentEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR_X",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR_X",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B3"
+          ],
+          [
+            "ADMIN_PKI_Z",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "HSM_VENDOR_X"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "R1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "A3"
+          ],
+          [
+            "RECOVERY_AUTHORITY",
+            "R2"
+          ]
+        ],
+        "credentials": {
+          "cred-pq-spend-01": {
+            "id": "cred-pq-spend-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-gov-01": {
+            "id": "cred-pq-gov-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "GOVERNANCE",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-rec-01": {
+            "id": "cred-pq-rec-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "RECOVERY",
+            "pqScheme": "FIPS-205-SLH-DSA"
+          },
+          "cred-pq-revoked-00": {
+            "id": "cred-pq-revoked-00",
+            "status": "REVOKED",
+            "issuedEpoch": 0,
+            "revokedAtEpoch": 1,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "cred-pq-spend-01",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBApprovals": 3,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CUSTODY_BREACH_STRAND_A_QUORUM",
+        "txAccepted": false,
+        "layer1": "L1_UNEXPOSED_CLASSICAL_KEY",
+        "minCutNormal": 0,
+        "minCutRecovery": 1,
+        "minCutCombined": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "V08",
+      "kind": "eval",
+      "desc": "Exposed classical key + CRQC inactive (Latent)",
+      "state": {
+        "nA": 7,
+        "fA": 1,
+        "mB": 5,
+        "tB": 3,
+        "fB": 1,
+        "mR": 3,
+        "tR": 2,
+        "fR": 0,
+        "currentEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": true,
+        "crqcActive": false,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR_X",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR_X",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B3"
+          ],
+          [
+            "ADMIN_PKI_Z",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "HSM_VENDOR_X"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "R1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "A3"
+          ],
+          [
+            "RECOVERY_AUTHORITY",
+            "R2"
+          ]
+        ],
+        "credentials": {
+          "cred-pq-spend-01": {
+            "id": "cred-pq-spend-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-gov-01": {
+            "id": "cred-pq-gov-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "GOVERNANCE",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-rec-01": {
+            "id": "cred-pq-rec-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "RECOVERY",
+            "pqScheme": "FIPS-205-SLH-DSA"
+          },
+          "cred-pq-revoked-00": {
+            "id": "cred-pq-revoked-00",
+            "status": "REVOKED",
+            "issuedEpoch": 0,
+            "revokedAtEpoch": 1,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "cred-pq-spend-01",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBApprovals": 3,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CUSTODY_CONTAINED",
+        "txAccepted": true,
+        "layer1": "L1_EXPOSED_LATENT_QUANTUM_RISK",
+        "minCutNormal": 1,
+        "minCutRecovery": 1,
+        "minCutCombined": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "V09",
+      "kind": "eval",
+      "desc": "Exposed classical key + CRQC active (L1 Bypass)",
+      "state": {
+        "nA": 7,
+        "fA": 1,
+        "mB": 5,
+        "tB": 3,
+        "fB": 1,
+        "mR": 3,
+        "tR": 2,
+        "fR": 0,
+        "currentEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": true,
+        "crqcActive": true,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR_X",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR_X",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B3"
+          ],
+          [
+            "ADMIN_PKI_Z",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "HSM_VENDOR_X"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "R1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "A3"
+          ],
+          [
+            "RECOVERY_AUTHORITY",
+            "R2"
+          ]
+        ],
+        "credentials": {
+          "cred-pq-spend-01": {
+            "id": "cred-pq-spend-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-gov-01": {
+            "id": "cred-pq-gov-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "GOVERNANCE",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-rec-01": {
+            "id": "cred-pq-rec-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "RECOVERY",
+            "pqScheme": "FIPS-205-SLH-DSA"
+          },
+          "cred-pq-revoked-00": {
+            "id": "cred-pq-revoked-00",
+            "status": "REVOKED",
+            "issuedEpoch": 0,
+            "revokedAtEpoch": 1,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "cred-pq-spend-01",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBApprovals": 3,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CUSTODY_CONTAINED",
+        "txAccepted": true,
+        "layer1": "L1_CONSENSUS_BYPASS_POSSIBLE",
+        "minCutNormal": 1,
+        "minCutRecovery": 1,
+        "minCutCombined": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "V10",
+      "kind": "eval",
+      "desc": "Invalid negative watermark rejected",
+      "state": {
+        "nA": 7,
+        "fA": 1,
+        "mB": 5,
+        "tB": 3,
+        "fB": 1,
+        "mR": 3,
+        "tR": 2,
+        "fR": 0,
+        "currentEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR_X",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR_X",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B3"
+          ],
+          [
+            "ADMIN_PKI_Z",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "HSM_VENDOR_X"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "R1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "A3"
+          ],
+          [
+            "RECOVERY_AUTHORITY",
+            "R2"
+          ]
+        ],
+        "credentials": {
+          "cred-pq-spend-01": {
+            "id": "cred-pq-spend-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-gov-01": {
+            "id": "cred-pq-gov-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "GOVERNANCE",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-rec-01": {
+            "id": "cred-pq-rec-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "RECOVERY",
+            "pqScheme": "FIPS-205-SLH-DSA"
+          },
+          "cred-pq-revoked-00": {
+            "id": "cred-pq-revoked-00",
+            "status": "REVOKED",
+            "issuedEpoch": 0,
+            "revokedAtEpoch": 1,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": -1,
+        "credentialId": "cred-pq-spend-01",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBApprovals": 3,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CUSTODY_CONTAINED",
+        "txAccepted": false,
+        "layer1": "L1_UNEXPOSED_CLASSICAL_KEY",
+        "minCutNormal": 1,
+        "minCutRecovery": 1,
+        "minCutCombined": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "V11",
+      "kind": "eval",
+      "desc": "Wrong credential role (RECOVERY used for SPEND)",
+      "state": {
+        "nA": 7,
+        "fA": 1,
+        "mB": 5,
+        "tB": 3,
+        "fB": 1,
+        "mR": 3,
+        "tR": 2,
+        "fR": 0,
+        "currentEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR_X",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR_X",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B3"
+          ],
+          [
+            "ADMIN_PKI_Z",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "HSM_VENDOR_X"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "R1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "A3"
+          ],
+          [
+            "RECOVERY_AUTHORITY",
+            "R2"
+          ]
+        ],
+        "credentials": {
+          "cred-pq-spend-01": {
+            "id": "cred-pq-spend-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-gov-01": {
+            "id": "cred-pq-gov-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "GOVERNANCE",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-rec-01": {
+            "id": "cred-pq-rec-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "RECOVERY",
+            "pqScheme": "FIPS-205-SLH-DSA"
+          },
+          "cred-pq-revoked-00": {
+            "id": "cred-pq-revoked-00",
+            "status": "REVOKED",
+            "issuedEpoch": 0,
+            "revokedAtEpoch": 1,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "cred-pq-rec-01",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBApprovals": 3,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CUSTODY_CONTAINED",
+        "txAccepted": false,
+        "layer1": "L1_UNEXPOSED_CLASSICAL_KEY",
+        "minCutNormal": 1,
+        "minCutRecovery": 1,
+        "minCutCombined": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "V12",
+      "kind": "epoch",
+      "desc": "Epoch advance ignores authorized=true under compromised gateway",
+      "state": {
+        "nA": 7,
+        "fA": 1,
+        "mB": 5,
+        "tB": 3,
+        "fB": 1,
+        "mR": 3,
+        "tR": 2,
+        "fR": 0,
+        "currentEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [
+          "ADMIN_PKI_Z"
+        ],
+        "edges": [
+          [
+            "HSM_VENDOR_X",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR_X",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B3"
+          ],
+          [
+            "ADMIN_PKI_Z",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "HSM_VENDOR_X"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "R1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "A3"
+          ],
+          [
+            "RECOVERY_AUTHORITY",
+            "R2"
+          ]
+        ],
+        "credentials": {
+          "cred-pq-spend-01": {
+            "id": "cred-pq-spend-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-gov-01": {
+            "id": "cred-pq-gov-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "GOVERNANCE",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-rec-01": {
+            "id": "cred-pq-rec-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "RECOVERY",
+            "pqScheme": "FIPS-205-SLH-DSA"
+          },
+          "cred-pq-revoked-00": {
+            "id": "cred-pq-revoked-00",
+            "status": "REVOKED",
+            "issuedEpoch": 0,
+            "revokedAtEpoch": 1,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          }
+        }
+      },
+      "request": {
+        "targetEpoch": 5,
+        "epochApprovals": 6,
+        "pqEpochAttestationValid": true,
+        "governanceCredId": "cred-pq-gov-01",
+        "authorized": true
+      },
+      "expected": {
+        "ok": false,
+        "callerBooleanIgnored": true
+      },
+      "passed": true
+    },
+    {
+      "id": "V13",
+      "kind": "revoke",
+      "desc": "Repeated revocation preserves original revokedAtEpoch=1",
+      "state": {
+        "nA": 7,
+        "fA": 1,
+        "mB": 5,
+        "tB": 3,
+        "fB": 1,
+        "mR": 3,
+        "tR": 2,
+        "fR": 0,
+        "currentEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR_X",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR_X",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B2"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "B3"
+          ],
+          [
+            "ADMIN_PKI_Z",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "HSM_VENDOR_X"
+          ],
+          [
+            "BUILD_PIPELINE_W",
+            "R1"
+          ],
+          [
+            "CLOUD_KMS_Y",
+            "A3"
+          ],
+          [
+            "RECOVERY_AUTHORITY",
+            "R2"
+          ]
+        ],
+        "credentials": {
+          "cred-pq-spend-01": {
+            "id": "cred-pq-spend-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-gov-01": {
+            "id": "cred-pq-gov-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "GOVERNANCE",
+            "pqScheme": "FIPS-204-ML-DSA"
+          },
+          "cred-pq-rec-01": {
+            "id": "cred-pq-rec-01",
+            "status": "ACTIVE",
+            "issuedEpoch": 1,
+            "revokedAtEpoch": null,
+            "role": "RECOVERY",
+            "pqScheme": "FIPS-205-SLH-DSA"
+          },
+          "cred-pq-revoked-00": {
+            "id": "cred-pq-revoked-00",
+            "status": "REVOKED",
+            "issuedEpoch": 0,
+            "revokedAtEpoch": 1,
+            "role": "SPEND",
+            "pqScheme": "FIPS-204-ML-DSA"
+          }
+        }
+      },
+      "credId": "cred-pq-revoked-00",
+      "epoch": 4,
+      "expected": {
+        "code": "ALREADY_REVOKED_PRESERVED",
+        "originalRevokedAtEpoch": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "V14",
+      "kind": "mc_overflow",
+      "desc": "Monte Carlo 1e308 sum overflow rejected",
+      "config": {
+        "seed": 17071,
+        "trials": 100,
+        "deltaCsv": 144,
+        "detectMean": 1e+308,
+        "signMean": 1e+308,
+        "mempoolMean": 10,
+        "jitterMax": 10,
+        "pinningProb": 0.1,
+        "pinningDelay": 10
+      },
+      "expected": {
+        "valid": false,
+        "hasOverflowError": true
+      },
+      "passed": true
+    }
+  ],
+  "mutations": [
+    {
+      "id": "BASELINE",
+      "killed": false,
+      "baselinePassed": true,
+      "witness": null
+    },
+    {
+      "id": "M1_SKIP_QUORUM_FEASIBILITY",
+      "kind": "eval",
+      "killed": true,
+      "witness": {
+        "s": {
+          "nA": 7,
+          "fA": 4,
+          "mB": 5,
+          "tB": 3,
+          "fB": 1,
+          "mR": 3,
+          "tR": 2,
+          "fR": 0,
+          "currentEpoch": 4,
+          "lastAcceptedEpoch": 4,
+          "lastAcceptedWatermark": 7,
+          "deltaCsv": 144,
+          "tauDetect": 8,
+          "tauSign": 14,
+          "tauMempool": 18,
+          "keyExposed": false,
+          "crqcActive": false,
+          "directCompromised": [],
+          "edges": [
+            [
+              "HSM_VENDOR_X",
+              "A1"
+            ],
+            [
+              "HSM_VENDOR_X",
+              "A2"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B1"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B2"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B3"
+            ],
+            [
+              "ADMIN_PKI_Z",
+              "SIGNING_GATEWAY"
+            ],
+            [
+              "BUILD_PIPELINE_W",
+              "HSM_VENDOR_X"
+            ],
+            [
+              "BUILD_PIPELINE_W",
+              "R1"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "A3"
+            ],
+            [
+              "RECOVERY_AUTHORITY",
+              "R2"
+            ]
+          ],
+          "credentials": {
+            "cred-pq-spend-01": {
+              "id": "cred-pq-spend-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "SPEND",
+              "pqScheme": "FIPS-204-ML-DSA"
+            },
+            "cred-pq-gov-01": {
+              "id": "cred-pq-gov-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "GOVERNANCE",
+              "pqScheme": "FIPS-204-ML-DSA"
+            },
+            "cred-pq-rec-01": {
+              "id": "cred-pq-rec-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "RECOVERY",
+              "pqScheme": "FIPS-205-SLH-DSA"
+            },
+            "cred-pq-revoked-00": {
+              "id": "cred-pq-revoked-00",
+              "status": "REVOKED",
+              "issuedEpoch": 0,
+              "revokedAtEpoch": 1,
+              "role": "SPEND",
+              "pqScheme": "FIPS-204-ML-DSA"
+            }
+          }
+        },
+        "tx": {
+          "txEpoch": 4,
+          "txWatermark": 8,
+          "credentialId": "cred-pq-spend-01",
+          "strandAPqAttestationValid": true,
+          "strandAApprovals": 7,
+          "contextBound": true,
+          "strandBSigValid": true,
+          "strandBApprovals": 3,
+          "strandBPolicyPreserved": true,
+          "amountSats": 12500000
+        }
+      },
+      "baselineVerdict": false,
+      "mutatedVerdict": true
+    },
+    {
+      "id": "M2_SKIP_WATERMARK_MONOTONICITY",
+      "kind": "eval",
+      "killed": true,
+      "witness": {
+        "s": {
+          "nA": 7,
+          "fA": 1,
+          "mB": 5,
+          "tB": 3,
+          "fB": 1,
+          "mR": 3,
+          "tR": 2,
+          "fR": 0,
+          "currentEpoch": 4,
+          "lastAcceptedEpoch": 4,
+          "lastAcceptedWatermark": 7,
+          "deltaCsv": 144,
+          "tauDetect": 8,
+          "tauSign": 14,
+          "tauMempool": 18,
+          "keyExposed": false,
+          "crqcActive": false,
+          "directCompromised": [],
+          "edges": [
+            [
+              "HSM_VENDOR_X",
+              "A1"
+            ],
+            [
+              "HSM_VENDOR_X",
+              "A2"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B1"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B2"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B3"
+            ],
+            [
+              "ADMIN_PKI_Z",
+              "SIGNING_GATEWAY"
+            ],
+            [
+              "BUILD_PIPELINE_W",
+              "HSM_VENDOR_X"
+            ],
+            [
+              "BUILD_PIPELINE_W",
+              "R1"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "A3"
+            ],
+            [
+              "RECOVERY_AUTHORITY",
+              "R2"
+            ]
+          ],
+          "credentials": {
+            "cred-pq-spend-01": {
+              "id": "cred-pq-spend-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "SPEND",
+              "pqScheme": "FIPS-204-ML-DSA"
+            },
+            "cred-pq-gov-01": {
+              "id": "cred-pq-gov-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "GOVERNANCE",
+              "pqScheme": "FIPS-204-ML-DSA"
+            },
+            "cred-pq-rec-01": {
+              "id": "cred-pq-rec-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "RECOVERY",
+              "pqScheme": "FIPS-205-SLH-DSA"
+            },
+            "cred-pq-revoked-00": {
+              "id": "cred-pq-revoked-00",
+              "status": "REVOKED",
+              "issuedEpoch": 0,
+              "revokedAtEpoch": 1,
+              "role": "SPEND",
+              "pqScheme": "FIPS-204-ML-DSA"
+            }
+          }
+        },
+        "tx": {
+          "txEpoch": 4,
+          "txWatermark": 7,
+          "credentialId": "cred-pq-spend-01",
+          "strandAPqAttestationValid": true,
+          "strandAApprovals": 6,
+          "contextBound": true,
+          "strandBSigValid": true,
+          "strandBApprovals": 3,
+          "strandBPolicyPreserved": true,
+          "amountSats": 12500000
+        }
+      },
+      "baselineVerdict": false,
+      "mutatedVerdict": true
+    },
+    {
+      "id": "M3_SKIP_REVOCATION_CHECK",
+      "kind": "eval",
+      "killed": true,
+      "witness": {
+        "s": {
+          "nA": 7,
+          "fA": 1,
+          "mB": 5,
+          "tB": 3,
+          "fB": 1,
+          "mR": 3,
+          "tR": 2,
+          "fR": 0,
+          "currentEpoch": 4,
+          "lastAcceptedEpoch": 4,
+          "lastAcceptedWatermark": 7,
+          "deltaCsv": 144,
+          "tauDetect": 8,
+          "tauSign": 14,
+          "tauMempool": 18,
+          "keyExposed": false,
+          "crqcActive": false,
+          "directCompromised": [],
+          "edges": [
+            [
+              "HSM_VENDOR_X",
+              "A1"
+            ],
+            [
+              "HSM_VENDOR_X",
+              "A2"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B1"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B2"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B3"
+            ],
+            [
+              "ADMIN_PKI_Z",
+              "SIGNING_GATEWAY"
+            ],
+            [
+              "BUILD_PIPELINE_W",
+              "HSM_VENDOR_X"
+            ],
+            [
+              "BUILD_PIPELINE_W",
+              "R1"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "A3"
+            ],
+            [
+              "RECOVERY_AUTHORITY",
+              "R2"
+            ]
+          ],
+          "credentials": {
+            "cred-pq-spend-01": {
+              "id": "cred-pq-spend-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "SPEND",
+              "pqScheme": "FIPS-204-ML-DSA"
+            },
+            "cred-pq-gov-01": {
+              "id": "cred-pq-gov-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "GOVERNANCE",
+              "pqScheme": "FIPS-204-ML-DSA"
+            },
+            "cred-pq-rec-01": {
+              "id": "cred-pq-rec-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "RECOVERY",
+              "pqScheme": "FIPS-205-SLH-DSA"
+            },
+            "cred-pq-revoked-00": {
+              "id": "cred-pq-revoked-00",
+              "status": "REVOKED",
+              "issuedEpoch": 0,
+              "revokedAtEpoch": 1,
+              "role": "SPEND",
+              "pqScheme": "FIPS-204-ML-DSA"
+            }
+          }
+        },
+        "tx": {
+          "txEpoch": 4,
+          "txWatermark": 8,
+          "credentialId": "cred-pq-revoked-00",
+          "strandAPqAttestationValid": true,
+          "strandAApprovals": 6,
+          "contextBound": true,
+          "strandBSigValid": true,
+          "strandBApprovals": 3,
+          "strandBPolicyPreserved": true,
+          "amountSats": 12500000
+        }
+      },
+      "baselineVerdict": false,
+      "mutatedVerdict": true
+    },
+    {
+      "id": "M4_SKIP_GATEWAY_CHECK",
+      "kind": "eval",
+      "killed": true,
+      "witness": {
+        "s": {
+          "nA": 7,
+          "fA": 1,
+          "mB": 5,
+          "tB": 3,
+          "fB": 1,
+          "mR": 3,
+          "tR": 2,
+          "fR": 0,
+          "currentEpoch": 4,
+          "lastAcceptedEpoch": 4,
+          "lastAcceptedWatermark": 7,
+          "deltaCsv": 144,
+          "tauDetect": 8,
+          "tauSign": 14,
+          "tauMempool": 18,
+          "keyExposed": false,
+          "crqcActive": false,
+          "directCompromised": [
+            "ADMIN_PKI_Z"
+          ],
+          "edges": [
+            [
+              "HSM_VENDOR_X",
+              "A1"
+            ],
+            [
+              "HSM_VENDOR_X",
+              "A2"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B1"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B2"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B3"
+            ],
+            [
+              "ADMIN_PKI_Z",
+              "SIGNING_GATEWAY"
+            ],
+            [
+              "BUILD_PIPELINE_W",
+              "HSM_VENDOR_X"
+            ],
+            [
+              "BUILD_PIPELINE_W",
+              "R1"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "A3"
+            ],
+            [
+              "RECOVERY_AUTHORITY",
+              "R2"
+            ]
+          ],
+          "credentials": {
+            "cred-pq-spend-01": {
+              "id": "cred-pq-spend-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "SPEND",
+              "pqScheme": "FIPS-204-ML-DSA"
+            },
+            "cred-pq-gov-01": {
+              "id": "cred-pq-gov-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "GOVERNANCE",
+              "pqScheme": "FIPS-204-ML-DSA"
+            },
+            "cred-pq-rec-01": {
+              "id": "cred-pq-rec-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "RECOVERY",
+              "pqScheme": "FIPS-205-SLH-DSA"
+            },
+            "cred-pq-revoked-00": {
+              "id": "cred-pq-revoked-00",
+              "status": "REVOKED",
+              "issuedEpoch": 0,
+              "revokedAtEpoch": 1,
+              "role": "SPEND",
+              "pqScheme": "FIPS-204-ML-DSA"
+            }
+          }
+        },
+        "tx": {
+          "txEpoch": 4,
+          "txWatermark": 8,
+          "credentialId": "cred-pq-spend-01",
+          "strandAPqAttestationValid": true,
+          "strandAApprovals": 6,
+          "contextBound": true,
+          "strandBSigValid": true,
+          "strandBApprovals": 3,
+          "strandBPolicyPreserved": true,
+          "amountSats": 12500000
+        }
+      },
+      "baselineVerdict": false,
+      "mutatedVerdict": true
+    },
+    {
+      "id": "M5_SKIP_CREDENTIAL_REGISTRY",
+      "kind": "eval",
+      "killed": true,
+      "witness": {
+        "s": {
+          "nA": 7,
+          "fA": 1,
+          "mB": 5,
+          "tB": 3,
+          "fB": 1,
+          "mR": 3,
+          "tR": 2,
+          "fR": 0,
+          "currentEpoch": 4,
+          "lastAcceptedEpoch": 4,
+          "lastAcceptedWatermark": 7,
+          "deltaCsv": 144,
+          "tauDetect": 8,
+          "tauSign": 14,
+          "tauMempool": 18,
+          "keyExposed": false,
+          "crqcActive": false,
+          "directCompromised": [],
+          "edges": [
+            [
+              "HSM_VENDOR_X",
+              "A1"
+            ],
+            [
+              "HSM_VENDOR_X",
+              "A2"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B1"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B2"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B3"
+            ],
+            [
+              "ADMIN_PKI_Z",
+              "SIGNING_GATEWAY"
+            ],
+            [
+              "BUILD_PIPELINE_W",
+              "HSM_VENDOR_X"
+            ],
+            [
+              "BUILD_PIPELINE_W",
+              "R1"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "A3"
+            ],
+            [
+              "RECOVERY_AUTHORITY",
+              "R2"
+            ]
+          ],
+          "credentials": {
+            "cred-pq-spend-01": {
+              "id": "cred-pq-spend-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "SPEND",
+              "pqScheme": "FIPS-204-ML-DSA"
+            },
+            "cred-pq-gov-01": {
+              "id": "cred-pq-gov-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "GOVERNANCE",
+              "pqScheme": "FIPS-204-ML-DSA"
+            },
+            "cred-pq-rec-01": {
+              "id": "cred-pq-rec-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "RECOVERY",
+              "pqScheme": "FIPS-205-SLH-DSA"
+            },
+            "cred-pq-revoked-00": {
+              "id": "cred-pq-revoked-00",
+              "status": "REVOKED",
+              "issuedEpoch": 0,
+              "revokedAtEpoch": 1,
+              "role": "SPEND",
+              "pqScheme": "FIPS-204-ML-DSA"
+            }
+          }
+        },
+        "tx": {
+          "txEpoch": 4,
+          "txWatermark": 8,
+          "credentialId": "   ",
+          "strandAPqAttestationValid": true,
+          "strandAApprovals": 6,
+          "contextBound": true,
+          "strandBSigValid": true,
+          "strandBApprovals": 3,
+          "strandBPolicyPreserved": true,
+          "amountSats": 12500000
+        }
+      },
+      "baselineVerdict": false,
+      "mutatedVerdict": true
+    },
+    {
+      "id": "M6_SKIP_EPOCH_GOVERNANCE",
+      "kind": "epoch",
+      "killed": true,
+      "witness": {
+        "s": {
+          "nA": 7,
+          "fA": 1,
+          "mB": 5,
+          "tB": 3,
+          "fB": 1,
+          "mR": 3,
+          "tR": 2,
+          "fR": 0,
+          "currentEpoch": 4,
+          "lastAcceptedEpoch": 4,
+          "lastAcceptedWatermark": 7,
+          "deltaCsv": 144,
+          "tauDetect": 8,
+          "tauSign": 14,
+          "tauMempool": 18,
+          "keyExposed": false,
+          "crqcActive": false,
+          "directCompromised": [
+            "ADMIN_PKI_Z"
+          ],
+          "edges": [
+            [
+              "HSM_VENDOR_X",
+              "A1"
+            ],
+            [
+              "HSM_VENDOR_X",
+              "A2"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B1"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B2"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B3"
+            ],
+            [
+              "ADMIN_PKI_Z",
+              "SIGNING_GATEWAY"
+            ],
+            [
+              "BUILD_PIPELINE_W",
+              "HSM_VENDOR_X"
+            ],
+            [
+              "BUILD_PIPELINE_W",
+              "R1"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "A3"
+            ],
+            [
+              "RECOVERY_AUTHORITY",
+              "R2"
+            ]
+          ],
+          "credentials": {
+            "cred-pq-spend-01": {
+              "id": "cred-pq-spend-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "SPEND",
+              "pqScheme": "FIPS-204-ML-DSA"
+            },
+            "cred-pq-gov-01": {
+              "id": "cred-pq-gov-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "GOVERNANCE",
+              "pqScheme": "FIPS-204-ML-DSA"
+            },
+            "cred-pq-rec-01": {
+              "id": "cred-pq-rec-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "RECOVERY",
+              "pqScheme": "FIPS-205-SLH-DSA"
+            },
+            "cred-pq-revoked-00": {
+              "id": "cred-pq-revoked-00",
+              "status": "REVOKED",
+              "issuedEpoch": 0,
+              "revokedAtEpoch": 1,
+              "role": "SPEND",
+              "pqScheme": "FIPS-204-ML-DSA"
+            }
+          }
+        },
+        "req": {
+          "targetEpoch": 5,
+          "epochApprovals": 6,
+          "pqEpochAttestationValid": true,
+          "governanceCredId": "cred-pq-gov-01",
+          "authorized": true
+        }
+      },
+      "baselineVerdict": false,
+      "mutatedVerdict": true
+    },
+    {
+      "id": "M7_SKIP_STRAND_B_AND_RECOVERY_CUSTODY",
+      "kind": "custody",
+      "killed": true,
+      "witness": {
+        "s": {
+          "nA": 7,
+          "fA": 1,
+          "mB": 5,
+          "tB": 3,
+          "fB": 1,
+          "mR": 3,
+          "tR": 2,
+          "fR": 0,
+          "currentEpoch": 4,
+          "lastAcceptedEpoch": 4,
+          "lastAcceptedWatermark": 7,
+          "deltaCsv": 144,
+          "tauDetect": 8,
+          "tauSign": 14,
+          "tauMempool": 18,
+          "keyExposed": false,
+          "crqcActive": false,
+          "directCompromised": [
+            "RECOVERY_AUTHORITY"
+          ],
+          "edges": [
+            [
+              "HSM_VENDOR_X",
+              "A1"
+            ],
+            [
+              "HSM_VENDOR_X",
+              "A2"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B1"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B2"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "B3"
+            ],
+            [
+              "ADMIN_PKI_Z",
+              "SIGNING_GATEWAY"
+            ],
+            [
+              "BUILD_PIPELINE_W",
+              "HSM_VENDOR_X"
+            ],
+            [
+              "BUILD_PIPELINE_W",
+              "R1"
+            ],
+            [
+              "CLOUD_KMS_Y",
+              "A3"
+            ],
+            [
+              "RECOVERY_AUTHORITY",
+              "R2"
+            ]
+          ],
+          "credentials": {
+            "cred-pq-spend-01": {
+              "id": "cred-pq-spend-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "SPEND",
+              "pqScheme": "FIPS-204-ML-DSA"
+            },
+            "cred-pq-gov-01": {
+              "id": "cred-pq-gov-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "GOVERNANCE",
+              "pqScheme": "FIPS-204-ML-DSA"
+            },
+            "cred-pq-rec-01": {
+              "id": "cred-pq-rec-01",
+              "status": "ACTIVE",
+              "issuedEpoch": 1,
+              "revokedAtEpoch": null,
+              "role": "RECOVERY",
+              "pqScheme": "FIPS-205-SLH-DSA"
+            },
+            "cred-pq-revoked-00": {
+              "id": "cred-pq-revoked-00",
+              "status": "REVOKED",
+              "issuedEpoch": 0,
+              "revokedAtEpoch": 1,
+              "role": "SPEND",
+              "pqScheme": "FIPS-204-ML-DSA"
+            }
+          }
+        },
+        "tx": {
+          "txEpoch": 4,
+          "txWatermark": 8,
+          "credentialId": "cred-pq-spend-01",
+          "strandAPqAttestationValid": true,
+          "strandAApprovals": 6,
+          "contextBound": true,
+          "strandBSigValid": true,
+          "strandBApprovals": 3,
+          "strandBPolicyPreserved": true,
+          "amountSats": 12500000
+        }
+      },
+      "baselineVerdict": "CUSTODY_BREACH_RECOVERY_OPS",
+      "mutatedVerdict": "CUSTODY_CONTAINED"
+    }
+  ],
+  "settlement": [
+    {
+      "id": "T01",
+      "name": "Nominal Unvault -> CSV Maturity -> Normal Finalize",
+      "finalStatus": "FINALIZED_NORMAL",
+      "steps": 3,
+      "allInvariantsHold": true,
+      "trace": [
+        {
+          "action": "PROPOSE_UNVAULT",
+          "accepted": true,
+          "code": "OK_UNVAULTING",
+          "status": "UNVAULTING",
+          "height": 890120,
+          "allInvariantsHold": true
+        },
+        {
+          "action": "ADVANCE_BLOCKS",
+          "accepted": true,
+          "code": "OK_BLOCKS_ADVANCED",
+          "status": "UNVAULTING",
+          "height": 890264,
+          "allInvariantsHold": true
+        },
+        {
+          "action": "FINALIZE_NORMAL",
+          "accepted": true,
+          "code": "OK_FINALIZED_NORMAL",
+          "status": "FINALIZED_NORMAL",
+          "height": 890264,
+          "allInvariantsHold": true
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "name": "Premature Finalize Blocked -> Valid Clawback Before CSV",
+      "finalStatus": "RECOVERED_CLAWBACK",
+      "steps": 4,
+      "allInvariantsHold": true,
+      "trace": [
+        {
+          "action": "PROPOSE_UNVAULT",
+          "accepted": true,
+          "code": "OK_UNVAULTING",
+          "status": "UNVAULTING",
+          "height": 890120,
+          "allInvariantsHold": true
+        },
+        {
+          "action": "ADVANCE_BLOCKS",
+          "accepted": true,
+          "code": "OK_BLOCKS_ADVANCED",
+          "status": "UNVAULTING",
+          "height": 890160,
+          "allInvariantsHold": true
+        },
+        {
+          "action": "FINALIZE_NORMAL",
+          "accepted": false,
+          "code": "ERR_PREMATURE_FINALIZE_CSV",
+          "status": "UNVAULTING",
+          "height": 890160,
+          "allInvariantsHold": true
+        },
+        {
+          "action": "TRIGGER_CLAWBACK",
+          "accepted": true,
+          "code": "OK_RECOVERED_CLAWBACK",
+          "status": "RECOVERED_CLAWBACK",
+          "height": 890160,
+          "allInvariantsHold": true
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "name": "Late Clawback Blocked After CSV -> Normal Finalize",
+      "finalStatus": "FINALIZED_NORMAL",
+      "steps": 4,
+      "allInvariantsHold": true,
+      "trace": [
+        {
+          "action": "PROPOSE_UNVAULT",
+          "accepted": true,
+          "code": "OK_UNVAULTING",
+          "status": "UNVAULTING",
+          "height": 890120,
+          "allInvariantsHold": true
+        },
+        {
+          "action": "ADVANCE_BLOCKS",
+          "accepted": true,
+          "code": "OK_BLOCKS_ADVANCED",
+          "status": "UNVAULTING",
+          "height": 890264,
+          "allInvariantsHold": true
+        },
+        {
+          "action": "TRIGGER_CLAWBACK",
+          "accepted": false,
+          "code": "ERR_CLAWBACK_WINDOW_EXPIRED",
+          "status": "UNVAULTING",
+          "height": 890264,
+          "allInvariantsHold": true
+        },
+        {
+          "action": "FINALIZE_NORMAL",
+          "accepted": true,
+          "code": "OK_FINALIZED_NORMAL",
+          "status": "FINALIZED_NORMAL",
+          "height": 890264,
+          "allInvariantsHold": true
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "name": "Hijacked Recovery Destination Rejected",
+      "finalStatus": "UNVAULTING",
+      "steps": 3,
+      "allInvariantsHold": true,
+      "trace": [
+        {
+          "action": "PROPOSE_UNVAULT",
+          "accepted": true,
+          "code": "OK_UNVAULTING",
+          "status": "UNVAULTING",
+          "height": 890120,
+          "allInvariantsHold": true
+        },
+        {
+          "action": "ADVANCE_BLOCKS",
+          "accepted": true,
+          "code": "OK_BLOCKS_ADVANCED",
+          "status": "UNVAULTING",
+          "height": 890140,
+          "allInvariantsHold": true
+        },
+        {
+          "action": "TRIGGER_CLAWBACK",
+          "accepted": false,
+          "code": "ERR_RECOVERY_DEST_MISMATCH",
+          "status": "UNVAULTING",
+          "height": 890140,
+          "allInvariantsHold": true
+        }
+      ]
+    },
+    {
+      "id": "T05",
+      "name": "Double-Spend / Terminal Immutability After Finalize",
+      "finalStatus": "FINALIZED_NORMAL",
+      "steps": 5,
+      "allInvariantsHold": true,
+      "trace": [
+        {
+          "action": "PROPOSE_UNVAULT",
+          "accepted": true,
+          "code": "OK_UNVAULTING",
+          "status": "UNVAULTING",
+          "height": 890120,
+          "allInvariantsHold": true
+        },
+        {
+          "action": "ADVANCE_BLOCKS",
+          "accepted": true,
+          "code": "OK_BLOCKS_ADVANCED",
+          "status": "UNVAULTING",
+          "height": 890264,
+          "allInvariantsHold": true
+        },
+        {
+          "action": "FINALIZE_NORMAL",
+          "accepted": true,
+          "code": "OK_FINALIZED_NORMAL",
+          "status": "FINALIZED_NORMAL",
+          "height": 890264,
+          "allInvariantsHold": true
+        },
+        {
+          "action": "PROPOSE_UNVAULT",
+          "accepted": false,
+          "code": "ERR_NOT_VAULTED",
+          "status": "FINALIZED_NORMAL",
+          "height": 890264,
+          "allInvariantsHold": true
+        },
+        {
+          "action": "TRIGGER_CLAWBACK",
+          "accepted": false,
+          "code": "ERR_NOT_UNVAULTING",
+          "status": "FINALIZED_NORMAL",
+          "height": 890264,
+          "allInvariantsHold": true
+        }
+      ]
+    },
+    {
+      "id": "T06",
+      "name": "State-Governed Epoch Advance + Unauthorized Attempt",
+      "finalStatus": "VAULTED",
+      "steps": 2,
+      "allInvariantsHold": true,
+      "trace": [
+        {
+          "action": "ADVANCE_EPOCH",
+          "accepted": true,
+          "code": "OK_EPOCH_ADVANCED",
+          "status": "VAULTED",
+          "height": 890120,
+          "allInvariantsHold": true
+        },
+        {
+          "action": "ADVANCE_EPOCH",
+          "accepted": false,
+          "code": "ERR_EPOCH:INVALID_TARGET_EPOCH",
+          "status": "VAULTED",
+          "height": 890120,
+          "allInvariantsHold": true
+        }
+      ]
+    }
+  ],
+  "topology": [
+    {
+      "direct": [],
+      "custody": "CUSTODY_CONTAINED",
+      "accepted": true,
+      "cuts": {
+        "normal": 1,
+        "recovery": 1,
+        "combined": 1
+      },
+      "reasons": [],
+      "custodyDetail": {
+        "effectiveCompromised": [],
+        "cA_eff": 0,
+        "cB_eff": 0,
+        "cR_eff": 0,
+        "qStar": 6,
+        "gatewayCompromised": false,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": true,
+        "gatewayIntact": true,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_CONTAINED",
+        "custodyFailureReasons": []
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X"
+      ],
+      "custody": "CUSTODY_BREACH_STRAND_A_QUORUM",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "HSM_VENDOR_X"
+        ],
+        "cA_eff": 2,
+        "cB_eff": 0,
+        "cR_eff": 0,
+        "qStar": 4,
+        "gatewayCompromised": false,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": true,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_BREACH_STRAND_A_QUORUM",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "CLOUD_KMS_Y"
+      ],
+      "custody": "CUSTODY_BREACH_STRAND_B_THRESHOLD",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_B_THRESHOLD_BREACH"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A3",
+          "B1",
+          "B2",
+          "B3",
+          "CLOUD_KMS_Y"
+        ],
+        "cA_eff": 1,
+        "cB_eff": 3,
+        "cR_eff": 0,
+        "qStar": 5,
+        "gatewayCompromised": false,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": true,
+        "gatewayIntact": true,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_BREACH_STRAND_B_THRESHOLD",
+        "custodyFailureReasons": [
+          "STRAND_B_THRESHOLD_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X",
+        "CLOUD_KMS_Y"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "STRAND_B_THRESHOLD_BREACH"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "A3",
+          "B1",
+          "B2",
+          "B3",
+          "CLOUD_KMS_Y",
+          "HSM_VENDOR_X"
+        ],
+        "cA_eff": 3,
+        "cB_eff": 3,
+        "cR_eff": 0,
+        "qStar": 3,
+        "gatewayCompromised": false,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": true,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "STRAND_B_THRESHOLD_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "ADMIN_PKI_Z"
+      ],
+      "custody": "CUSTODY_BREACH_SIGNING_GATEWAY",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "ADMIN_PKI_Z",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 0,
+        "cB_eff": 0,
+        "cR_eff": 0,
+        "qStar": 6,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": true,
+        "gatewayIntact": false,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_BREACH_SIGNING_GATEWAY",
+        "custodyFailureReasons": [
+          "SIGNING_GATEWAY_COMPROMISED"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X",
+        "ADMIN_PKI_Z"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "ADMIN_PKI_Z",
+          "HSM_VENDOR_X",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 2,
+        "cB_eff": 0,
+        "cR_eff": 0,
+        "qStar": 4,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "CLOUD_KMS_Y",
+        "ADMIN_PKI_Z"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_B_THRESHOLD_BREACH",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A3",
+          "ADMIN_PKI_Z",
+          "B1",
+          "B2",
+          "B3",
+          "CLOUD_KMS_Y",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 1,
+        "cB_eff": 3,
+        "cR_eff": 0,
+        "qStar": 5,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": true,
+        "gatewayIntact": false,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "SIGNING_GATEWAY_COMPROMISED",
+          "STRAND_B_THRESHOLD_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X",
+        "CLOUD_KMS_Y",
+        "ADMIN_PKI_Z"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "STRAND_B_THRESHOLD_BREACH",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "A3",
+          "ADMIN_PKI_Z",
+          "B1",
+          "B2",
+          "B3",
+          "CLOUD_KMS_Y",
+          "HSM_VENDOR_X",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 3,
+        "cB_eff": 3,
+        "cR_eff": 0,
+        "qStar": 3,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED",
+          "STRAND_B_THRESHOLD_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "BUILD_PIPELINE_W"
+      ],
+      "custody": "CUSTODY_BREACH_STRAND_A_QUORUM",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "BUILD_PIPELINE_W",
+          "HSM_VENDOR_X",
+          "R1"
+        ],
+        "cA_eff": 2,
+        "cB_eff": 0,
+        "cR_eff": 1,
+        "qStar": 4,
+        "gatewayCompromised": false,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": true,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_BREACH_STRAND_A_QUORUM",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X",
+        "BUILD_PIPELINE_W"
+      ],
+      "custody": "CUSTODY_BREACH_STRAND_A_QUORUM",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "BUILD_PIPELINE_W",
+          "HSM_VENDOR_X",
+          "R1"
+        ],
+        "cA_eff": 2,
+        "cB_eff": 0,
+        "cR_eff": 1,
+        "qStar": 4,
+        "gatewayCompromised": false,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": true,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_BREACH_STRAND_A_QUORUM",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "CLOUD_KMS_Y",
+        "BUILD_PIPELINE_W"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "STRAND_B_THRESHOLD_BREACH"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "A3",
+          "B1",
+          "B2",
+          "B3",
+          "BUILD_PIPELINE_W",
+          "CLOUD_KMS_Y",
+          "HSM_VENDOR_X",
+          "R1"
+        ],
+        "cA_eff": 3,
+        "cB_eff": 3,
+        "cR_eff": 1,
+        "qStar": 3,
+        "gatewayCompromised": false,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": true,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "STRAND_B_THRESHOLD_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X",
+        "CLOUD_KMS_Y",
+        "BUILD_PIPELINE_W"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "STRAND_B_THRESHOLD_BREACH"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "A3",
+          "B1",
+          "B2",
+          "B3",
+          "BUILD_PIPELINE_W",
+          "CLOUD_KMS_Y",
+          "HSM_VENDOR_X",
+          "R1"
+        ],
+        "cA_eff": 3,
+        "cB_eff": 3,
+        "cR_eff": 1,
+        "qStar": 3,
+        "gatewayCompromised": false,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": true,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "STRAND_B_THRESHOLD_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "ADMIN_PKI_Z",
+        "BUILD_PIPELINE_W"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "ADMIN_PKI_Z",
+          "BUILD_PIPELINE_W",
+          "HSM_VENDOR_X",
+          "R1",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 2,
+        "cB_eff": 0,
+        "cR_eff": 1,
+        "qStar": 4,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X",
+        "ADMIN_PKI_Z",
+        "BUILD_PIPELINE_W"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "ADMIN_PKI_Z",
+          "BUILD_PIPELINE_W",
+          "HSM_VENDOR_X",
+          "R1",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 2,
+        "cB_eff": 0,
+        "cR_eff": 1,
+        "qStar": 4,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "CLOUD_KMS_Y",
+        "ADMIN_PKI_Z",
+        "BUILD_PIPELINE_W"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "STRAND_B_THRESHOLD_BREACH",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "A3",
+          "ADMIN_PKI_Z",
+          "B1",
+          "B2",
+          "B3",
+          "BUILD_PIPELINE_W",
+          "CLOUD_KMS_Y",
+          "HSM_VENDOR_X",
+          "R1",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 3,
+        "cB_eff": 3,
+        "cR_eff": 1,
+        "qStar": 3,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED",
+          "STRAND_B_THRESHOLD_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X",
+        "CLOUD_KMS_Y",
+        "ADMIN_PKI_Z",
+        "BUILD_PIPELINE_W"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "STRAND_B_THRESHOLD_BREACH",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "A3",
+          "ADMIN_PKI_Z",
+          "B1",
+          "B2",
+          "B3",
+          "BUILD_PIPELINE_W",
+          "CLOUD_KMS_Y",
+          "HSM_VENDOR_X",
+          "R1",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 3,
+        "cB_eff": 3,
+        "cR_eff": 1,
+        "qStar": 3,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED",
+          "STRAND_B_THRESHOLD_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "SIGNING_GATEWAY"
+      ],
+      "custody": "CUSTODY_BREACH_SIGNING_GATEWAY",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 0,
+        "cB_eff": 0,
+        "cR_eff": 0,
+        "qStar": 6,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": true,
+        "gatewayIntact": false,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_BREACH_SIGNING_GATEWAY",
+        "custodyFailureReasons": [
+          "SIGNING_GATEWAY_COMPROMISED"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X",
+        "SIGNING_GATEWAY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "HSM_VENDOR_X",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 2,
+        "cB_eff": 0,
+        "cR_eff": 0,
+        "qStar": 4,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "CLOUD_KMS_Y",
+        "SIGNING_GATEWAY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_B_THRESHOLD_BREACH",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A3",
+          "B1",
+          "B2",
+          "B3",
+          "CLOUD_KMS_Y",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 1,
+        "cB_eff": 3,
+        "cR_eff": 0,
+        "qStar": 5,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": true,
+        "gatewayIntact": false,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "SIGNING_GATEWAY_COMPROMISED",
+          "STRAND_B_THRESHOLD_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X",
+        "CLOUD_KMS_Y",
+        "SIGNING_GATEWAY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "STRAND_B_THRESHOLD_BREACH",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "A3",
+          "B1",
+          "B2",
+          "B3",
+          "CLOUD_KMS_Y",
+          "HSM_VENDOR_X",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 3,
+        "cB_eff": 3,
+        "cR_eff": 0,
+        "qStar": 3,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED",
+          "STRAND_B_THRESHOLD_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "ADMIN_PKI_Z",
+        "SIGNING_GATEWAY"
+      ],
+      "custody": "CUSTODY_BREACH_SIGNING_GATEWAY",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "ADMIN_PKI_Z",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 0,
+        "cB_eff": 0,
+        "cR_eff": 0,
+        "qStar": 6,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": true,
+        "gatewayIntact": false,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_BREACH_SIGNING_GATEWAY",
+        "custodyFailureReasons": [
+          "SIGNING_GATEWAY_COMPROMISED"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X",
+        "ADMIN_PKI_Z",
+        "SIGNING_GATEWAY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "ADMIN_PKI_Z",
+          "HSM_VENDOR_X",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 2,
+        "cB_eff": 0,
+        "cR_eff": 0,
+        "qStar": 4,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "CLOUD_KMS_Y",
+        "ADMIN_PKI_Z",
+        "SIGNING_GATEWAY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_B_THRESHOLD_BREACH",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A3",
+          "ADMIN_PKI_Z",
+          "B1",
+          "B2",
+          "B3",
+          "CLOUD_KMS_Y",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 1,
+        "cB_eff": 3,
+        "cR_eff": 0,
+        "qStar": 5,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": true,
+        "gatewayIntact": false,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "SIGNING_GATEWAY_COMPROMISED",
+          "STRAND_B_THRESHOLD_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X",
+        "CLOUD_KMS_Y",
+        "ADMIN_PKI_Z",
+        "SIGNING_GATEWAY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "STRAND_B_THRESHOLD_BREACH",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "A3",
+          "ADMIN_PKI_Z",
+          "B1",
+          "B2",
+          "B3",
+          "CLOUD_KMS_Y",
+          "HSM_VENDOR_X",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 3,
+        "cB_eff": 3,
+        "cR_eff": 0,
+        "qStar": 3,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED",
+          "STRAND_B_THRESHOLD_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "BUILD_PIPELINE_W",
+        "SIGNING_GATEWAY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "BUILD_PIPELINE_W",
+          "HSM_VENDOR_X",
+          "R1",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 2,
+        "cB_eff": 0,
+        "cR_eff": 1,
+        "qStar": 4,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X",
+        "BUILD_PIPELINE_W",
+        "SIGNING_GATEWAY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "BUILD_PIPELINE_W",
+          "HSM_VENDOR_X",
+          "R1",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 2,
+        "cB_eff": 0,
+        "cR_eff": 1,
+        "qStar": 4,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "CLOUD_KMS_Y",
+        "BUILD_PIPELINE_W",
+        "SIGNING_GATEWAY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "STRAND_B_THRESHOLD_BREACH",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "A3",
+          "B1",
+          "B2",
+          "B3",
+          "BUILD_PIPELINE_W",
+          "CLOUD_KMS_Y",
+          "HSM_VENDOR_X",
+          "R1",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 3,
+        "cB_eff": 3,
+        "cR_eff": 1,
+        "qStar": 3,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED",
+          "STRAND_B_THRESHOLD_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X",
+        "CLOUD_KMS_Y",
+        "BUILD_PIPELINE_W",
+        "SIGNING_GATEWAY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "STRAND_B_THRESHOLD_BREACH",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "A3",
+          "B1",
+          "B2",
+          "B3",
+          "BUILD_PIPELINE_W",
+          "CLOUD_KMS_Y",
+          "HSM_VENDOR_X",
+          "R1",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 3,
+        "cB_eff": 3,
+        "cR_eff": 1,
+        "qStar": 3,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED",
+          "STRAND_B_THRESHOLD_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "ADMIN_PKI_Z",
+        "BUILD_PIPELINE_W",
+        "SIGNING_GATEWAY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "ADMIN_PKI_Z",
+          "BUILD_PIPELINE_W",
+          "HSM_VENDOR_X",
+          "R1",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 2,
+        "cB_eff": 0,
+        "cR_eff": 1,
+        "qStar": 4,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X",
+        "ADMIN_PKI_Z",
+        "BUILD_PIPELINE_W",
+        "SIGNING_GATEWAY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "ADMIN_PKI_Z",
+          "BUILD_PIPELINE_W",
+          "HSM_VENDOR_X",
+          "R1",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 2,
+        "cB_eff": 0,
+        "cR_eff": 1,
+        "qStar": 4,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "CLOUD_KMS_Y",
+        "ADMIN_PKI_Z",
+        "BUILD_PIPELINE_W",
+        "SIGNING_GATEWAY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "STRAND_B_THRESHOLD_BREACH",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "A3",
+          "ADMIN_PKI_Z",
+          "B1",
+          "B2",
+          "B3",
+          "BUILD_PIPELINE_W",
+          "CLOUD_KMS_Y",
+          "HSM_VENDOR_X",
+          "R1",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 3,
+        "cB_eff": 3,
+        "cR_eff": 1,
+        "qStar": 3,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED",
+          "STRAND_B_THRESHOLD_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X",
+        "CLOUD_KMS_Y",
+        "ADMIN_PKI_Z",
+        "BUILD_PIPELINE_W",
+        "SIGNING_GATEWAY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "STRAND_B_THRESHOLD_BREACH",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "A3",
+          "ADMIN_PKI_Z",
+          "B1",
+          "B2",
+          "B3",
+          "BUILD_PIPELINE_W",
+          "CLOUD_KMS_Y",
+          "HSM_VENDOR_X",
+          "R1",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 3,
+        "cB_eff": 3,
+        "cR_eff": 1,
+        "qStar": 3,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": false,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": true,
+        "recoveryLiveness": true,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": true,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED",
+          "STRAND_B_THRESHOLD_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_RECOVERY_OPS",
+      "accepted": true,
+      "cuts": {
+        "normal": 1,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "R2",
+          "RECOVERY_AUTHORITY"
+        ],
+        "cA_eff": 0,
+        "cB_eff": 0,
+        "cR_eff": 1,
+        "qStar": 6,
+        "gatewayCompromised": false,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": true,
+        "gatewayIntact": true,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_RECOVERY_OPS",
+        "custodyFailureReasons": [
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X",
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "HSM_VENDOR_X",
+          "R2",
+          "RECOVERY_AUTHORITY"
+        ],
+        "cA_eff": 2,
+        "cB_eff": 0,
+        "cR_eff": 1,
+        "qStar": 4,
+        "gatewayCompromised": false,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": true,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "CLOUD_KMS_Y",
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_B_THRESHOLD_BREACH"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A3",
+          "B1",
+          "B2",
+          "B3",
+          "CLOUD_KMS_Y",
+          "R2",
+          "RECOVERY_AUTHORITY"
+        ],
+        "cA_eff": 1,
+        "cB_eff": 3,
+        "cR_eff": 1,
+        "qStar": 5,
+        "gatewayCompromised": false,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": true,
+        "gatewayIntact": true,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_B_THRESHOLD_BREACH",
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X",
+        "CLOUD_KMS_Y",
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "STRAND_B_THRESHOLD_BREACH"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "A3",
+          "B1",
+          "B2",
+          "B3",
+          "CLOUD_KMS_Y",
+          "HSM_VENDOR_X",
+          "R2",
+          "RECOVERY_AUTHORITY"
+        ],
+        "cA_eff": 3,
+        "cB_eff": 3,
+        "cR_eff": 1,
+        "qStar": 3,
+        "gatewayCompromised": false,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": true,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "STRAND_B_THRESHOLD_BREACH",
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "ADMIN_PKI_Z",
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "ADMIN_PKI_Z",
+          "R2",
+          "RECOVERY_AUTHORITY",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 0,
+        "cB_eff": 0,
+        "cR_eff": 1,
+        "qStar": 6,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": true,
+        "gatewayIntact": false,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "SIGNING_GATEWAY_COMPROMISED",
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X",
+        "ADMIN_PKI_Z",
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "ADMIN_PKI_Z",
+          "HSM_VENDOR_X",
+          "R2",
+          "RECOVERY_AUTHORITY",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 2,
+        "cB_eff": 0,
+        "cR_eff": 1,
+        "qStar": 4,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED",
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "CLOUD_KMS_Y",
+        "ADMIN_PKI_Z",
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_B_THRESHOLD_BREACH",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A3",
+          "ADMIN_PKI_Z",
+          "B1",
+          "B2",
+          "B3",
+          "CLOUD_KMS_Y",
+          "R2",
+          "RECOVERY_AUTHORITY",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 1,
+        "cB_eff": 3,
+        "cR_eff": 1,
+        "qStar": 5,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": true,
+        "gatewayIntact": false,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "SIGNING_GATEWAY_COMPROMISED",
+          "STRAND_B_THRESHOLD_BREACH",
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X",
+        "CLOUD_KMS_Y",
+        "ADMIN_PKI_Z",
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "STRAND_B_THRESHOLD_BREACH",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "A3",
+          "ADMIN_PKI_Z",
+          "B1",
+          "B2",
+          "B3",
+          "CLOUD_KMS_Y",
+          "HSM_VENDOR_X",
+          "R2",
+          "RECOVERY_AUTHORITY",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 3,
+        "cB_eff": 3,
+        "cR_eff": 1,
+        "qStar": 3,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED",
+          "STRAND_B_THRESHOLD_BREACH",
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "BUILD_PIPELINE_W",
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "BUILD_PIPELINE_W",
+          "HSM_VENDOR_X",
+          "R1",
+          "R2",
+          "RECOVERY_AUTHORITY"
+        ],
+        "cA_eff": 2,
+        "cB_eff": 0,
+        "cR_eff": 2,
+        "qStar": 4,
+        "gatewayCompromised": false,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": true,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X",
+        "BUILD_PIPELINE_W",
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "BUILD_PIPELINE_W",
+          "HSM_VENDOR_X",
+          "R1",
+          "R2",
+          "RECOVERY_AUTHORITY"
+        ],
+        "cA_eff": 2,
+        "cB_eff": 0,
+        "cR_eff": 2,
+        "qStar": 4,
+        "gatewayCompromised": false,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": true,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "CLOUD_KMS_Y",
+        "BUILD_PIPELINE_W",
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "STRAND_B_THRESHOLD_BREACH"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "A3",
+          "B1",
+          "B2",
+          "B3",
+          "BUILD_PIPELINE_W",
+          "CLOUD_KMS_Y",
+          "HSM_VENDOR_X",
+          "R1",
+          "R2",
+          "RECOVERY_AUTHORITY"
+        ],
+        "cA_eff": 3,
+        "cB_eff": 3,
+        "cR_eff": 2,
+        "qStar": 3,
+        "gatewayCompromised": false,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": true,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "STRAND_B_THRESHOLD_BREACH",
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X",
+        "CLOUD_KMS_Y",
+        "BUILD_PIPELINE_W",
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "STRAND_B_THRESHOLD_BREACH"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "A3",
+          "B1",
+          "B2",
+          "B3",
+          "BUILD_PIPELINE_W",
+          "CLOUD_KMS_Y",
+          "HSM_VENDOR_X",
+          "R1",
+          "R2",
+          "RECOVERY_AUTHORITY"
+        ],
+        "cA_eff": 3,
+        "cB_eff": 3,
+        "cR_eff": 2,
+        "qStar": 3,
+        "gatewayCompromised": false,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": true,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "STRAND_B_THRESHOLD_BREACH",
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "ADMIN_PKI_Z",
+        "BUILD_PIPELINE_W",
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "ADMIN_PKI_Z",
+          "BUILD_PIPELINE_W",
+          "HSM_VENDOR_X",
+          "R1",
+          "R2",
+          "RECOVERY_AUTHORITY",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 2,
+        "cB_eff": 0,
+        "cR_eff": 2,
+        "qStar": 4,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED",
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X",
+        "ADMIN_PKI_Z",
+        "BUILD_PIPELINE_W",
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "ADMIN_PKI_Z",
+          "BUILD_PIPELINE_W",
+          "HSM_VENDOR_X",
+          "R1",
+          "R2",
+          "RECOVERY_AUTHORITY",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 2,
+        "cB_eff": 0,
+        "cR_eff": 2,
+        "qStar": 4,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED",
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "CLOUD_KMS_Y",
+        "ADMIN_PKI_Z",
+        "BUILD_PIPELINE_W",
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "STRAND_B_THRESHOLD_BREACH",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "A3",
+          "ADMIN_PKI_Z",
+          "B1",
+          "B2",
+          "B3",
+          "BUILD_PIPELINE_W",
+          "CLOUD_KMS_Y",
+          "HSM_VENDOR_X",
+          "R1",
+          "R2",
+          "RECOVERY_AUTHORITY",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 3,
+        "cB_eff": 3,
+        "cR_eff": 2,
+        "qStar": 3,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED",
+          "STRAND_B_THRESHOLD_BREACH",
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X",
+        "CLOUD_KMS_Y",
+        "ADMIN_PKI_Z",
+        "BUILD_PIPELINE_W",
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "STRAND_B_THRESHOLD_BREACH",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "A3",
+          "ADMIN_PKI_Z",
+          "B1",
+          "B2",
+          "B3",
+          "BUILD_PIPELINE_W",
+          "CLOUD_KMS_Y",
+          "HSM_VENDOR_X",
+          "R1",
+          "R2",
+          "RECOVERY_AUTHORITY",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 3,
+        "cB_eff": 3,
+        "cR_eff": 2,
+        "qStar": 3,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED",
+          "STRAND_B_THRESHOLD_BREACH",
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "SIGNING_GATEWAY",
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "R2",
+          "RECOVERY_AUTHORITY",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 0,
+        "cB_eff": 0,
+        "cR_eff": 1,
+        "qStar": 6,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": true,
+        "gatewayIntact": false,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "SIGNING_GATEWAY_COMPROMISED",
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X",
+        "SIGNING_GATEWAY",
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "HSM_VENDOR_X",
+          "R2",
+          "RECOVERY_AUTHORITY",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 2,
+        "cB_eff": 0,
+        "cR_eff": 1,
+        "qStar": 4,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED",
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "CLOUD_KMS_Y",
+        "SIGNING_GATEWAY",
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_B_THRESHOLD_BREACH",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A3",
+          "B1",
+          "B2",
+          "B3",
+          "CLOUD_KMS_Y",
+          "R2",
+          "RECOVERY_AUTHORITY",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 1,
+        "cB_eff": 3,
+        "cR_eff": 1,
+        "qStar": 5,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": true,
+        "gatewayIntact": false,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "SIGNING_GATEWAY_COMPROMISED",
+          "STRAND_B_THRESHOLD_BREACH",
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X",
+        "CLOUD_KMS_Y",
+        "SIGNING_GATEWAY",
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "STRAND_B_THRESHOLD_BREACH",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "A3",
+          "B1",
+          "B2",
+          "B3",
+          "CLOUD_KMS_Y",
+          "HSM_VENDOR_X",
+          "R2",
+          "RECOVERY_AUTHORITY",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 3,
+        "cB_eff": 3,
+        "cR_eff": 1,
+        "qStar": 3,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED",
+          "STRAND_B_THRESHOLD_BREACH",
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "ADMIN_PKI_Z",
+        "SIGNING_GATEWAY",
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "ADMIN_PKI_Z",
+          "R2",
+          "RECOVERY_AUTHORITY",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 0,
+        "cB_eff": 0,
+        "cR_eff": 1,
+        "qStar": 6,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": true,
+        "gatewayIntact": false,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "SIGNING_GATEWAY_COMPROMISED",
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X",
+        "ADMIN_PKI_Z",
+        "SIGNING_GATEWAY",
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "ADMIN_PKI_Z",
+          "HSM_VENDOR_X",
+          "R2",
+          "RECOVERY_AUTHORITY",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 2,
+        "cB_eff": 0,
+        "cR_eff": 1,
+        "qStar": 4,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED",
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "CLOUD_KMS_Y",
+        "ADMIN_PKI_Z",
+        "SIGNING_GATEWAY",
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_B_THRESHOLD_BREACH",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A3",
+          "ADMIN_PKI_Z",
+          "B1",
+          "B2",
+          "B3",
+          "CLOUD_KMS_Y",
+          "R2",
+          "RECOVERY_AUTHORITY",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 1,
+        "cB_eff": 3,
+        "cR_eff": 1,
+        "qStar": 5,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": true,
+        "gatewayIntact": false,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "SIGNING_GATEWAY_COMPROMISED",
+          "STRAND_B_THRESHOLD_BREACH",
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X",
+        "CLOUD_KMS_Y",
+        "ADMIN_PKI_Z",
+        "SIGNING_GATEWAY",
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "STRAND_B_THRESHOLD_BREACH",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "A3",
+          "ADMIN_PKI_Z",
+          "B1",
+          "B2",
+          "B3",
+          "CLOUD_KMS_Y",
+          "HSM_VENDOR_X",
+          "R2",
+          "RECOVERY_AUTHORITY",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 3,
+        "cB_eff": 3,
+        "cR_eff": 1,
+        "qStar": 3,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED",
+          "STRAND_B_THRESHOLD_BREACH",
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "BUILD_PIPELINE_W",
+        "SIGNING_GATEWAY",
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "BUILD_PIPELINE_W",
+          "HSM_VENDOR_X",
+          "R1",
+          "R2",
+          "RECOVERY_AUTHORITY",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 2,
+        "cB_eff": 0,
+        "cR_eff": 2,
+        "qStar": 4,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED",
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X",
+        "BUILD_PIPELINE_W",
+        "SIGNING_GATEWAY",
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "BUILD_PIPELINE_W",
+          "HSM_VENDOR_X",
+          "R1",
+          "R2",
+          "RECOVERY_AUTHORITY",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 2,
+        "cB_eff": 0,
+        "cR_eff": 2,
+        "qStar": 4,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED",
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "CLOUD_KMS_Y",
+        "BUILD_PIPELINE_W",
+        "SIGNING_GATEWAY",
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "STRAND_B_THRESHOLD_BREACH",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "A3",
+          "B1",
+          "B2",
+          "B3",
+          "BUILD_PIPELINE_W",
+          "CLOUD_KMS_Y",
+          "HSM_VENDOR_X",
+          "R1",
+          "R2",
+          "RECOVERY_AUTHORITY",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 3,
+        "cB_eff": 3,
+        "cR_eff": 2,
+        "qStar": 3,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED",
+          "STRAND_B_THRESHOLD_BREACH",
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X",
+        "CLOUD_KMS_Y",
+        "BUILD_PIPELINE_W",
+        "SIGNING_GATEWAY",
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "STRAND_B_THRESHOLD_BREACH",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "A3",
+          "B1",
+          "B2",
+          "B3",
+          "BUILD_PIPELINE_W",
+          "CLOUD_KMS_Y",
+          "HSM_VENDOR_X",
+          "R1",
+          "R2",
+          "RECOVERY_AUTHORITY",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 3,
+        "cB_eff": 3,
+        "cR_eff": 2,
+        "qStar": 3,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED",
+          "STRAND_B_THRESHOLD_BREACH",
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "ADMIN_PKI_Z",
+        "BUILD_PIPELINE_W",
+        "SIGNING_GATEWAY",
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "ADMIN_PKI_Z",
+          "BUILD_PIPELINE_W",
+          "HSM_VENDOR_X",
+          "R1",
+          "R2",
+          "RECOVERY_AUTHORITY",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 2,
+        "cB_eff": 0,
+        "cR_eff": 2,
+        "qStar": 4,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED",
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X",
+        "ADMIN_PKI_Z",
+        "BUILD_PIPELINE_W",
+        "SIGNING_GATEWAY",
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "ADMIN_PKI_Z",
+          "BUILD_PIPELINE_W",
+          "HSM_VENDOR_X",
+          "R1",
+          "R2",
+          "RECOVERY_AUTHORITY",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 2,
+        "cB_eff": 0,
+        "cR_eff": 2,
+        "qStar": 4,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": true,
+        "strandBLiveness": true,
+        "strandBThresholdIntact": true,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED",
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "CLOUD_KMS_Y",
+        "ADMIN_PKI_Z",
+        "BUILD_PIPELINE_W",
+        "SIGNING_GATEWAY",
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "STRAND_B_THRESHOLD_BREACH",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "A3",
+          "ADMIN_PKI_Z",
+          "B1",
+          "B2",
+          "B3",
+          "BUILD_PIPELINE_W",
+          "CLOUD_KMS_Y",
+          "HSM_VENDOR_X",
+          "R1",
+          "R2",
+          "RECOVERY_AUTHORITY",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 3,
+        "cB_eff": 3,
+        "cR_eff": 2,
+        "qStar": 3,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED",
+          "STRAND_B_THRESHOLD_BREACH",
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    },
+    {
+      "direct": [
+        "HSM_VENDOR_X",
+        "CLOUD_KMS_Y",
+        "ADMIN_PKI_Z",
+        "BUILD_PIPELINE_W",
+        "SIGNING_GATEWAY",
+        "RECOVERY_AUTHORITY"
+      ],
+      "custody": "CUSTODY_BREACH_MULTI_DOMAIN",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_A_QUORUM_INFEASIBLE",
+        "STRAND_B_THRESHOLD_BREACH",
+        "SIGNING_GATEWAY_COMPROMISED"
+      ],
+      "custodyDetail": {
+        "effectiveCompromised": [
+          "A1",
+          "A2",
+          "A3",
+          "ADMIN_PKI_Z",
+          "B1",
+          "B2",
+          "B3",
+          "BUILD_PIPELINE_W",
+          "CLOUD_KMS_Y",
+          "HSM_VENDOR_X",
+          "R1",
+          "R2",
+          "RECOVERY_AUTHORITY",
+          "SIGNING_GATEWAY"
+        ],
+        "cA_eff": 3,
+        "cB_eff": 3,
+        "cR_eff": 2,
+        "qStar": 3,
+        "gatewayCompromised": true,
+        "recoveryAuthorityCompromised": true,
+        "strandAQuorumIntact": false,
+        "gatewayIntact": false,
+        "strandBSafety": false,
+        "strandBLiveness": false,
+        "strandBThresholdIntact": false,
+        "recoverySafety": false,
+        "recoveryLiveness": false,
+        "recoveryTimingSafe": true,
+        "recoveryOpsIntact": false,
+        "custodyVerdict": "CUSTODY_BREACH_MULTI_DOMAIN",
+        "custodyFailureReasons": [
+          "STRAND_A_QUORUM_BREACH",
+          "SIGNING_GATEWAY_COMPROMISED",
+          "STRAND_B_THRESHOLD_BREACH",
+          "RECOVERY_OPS_BREACH"
+        ]
+      }
+    }
+  ],
+  "mc": [
+    {
+      "valid": true,
+      "config": {
+        "seed": 17071,
+        "trials": 50000,
+        "deltaCsv": 72,
+        "detectMean": 8,
+        "signMean": 14,
+        "mempoolMean": 12,
+        "jitterMax": 24,
+        "pinningProb": 0.12,
+        "pinningDelay": 72
+      },
+      "trials": 50000,
+      "breaches": 6189,
+      "empiricalBreachRate": 0.12378,
+      "wilson95": [
+        0.120922,
+        0.126696
+      ],
+      "p50": 46.877,
+      "p95": 119.095,
+      "p99": 125.077
+    },
+    {
+      "valid": true,
+      "config": {
+        "seed": 17071,
+        "trials": 50000,
+        "deltaCsv": 96,
+        "detectMean": 8,
+        "signMean": 14,
+        "mempoolMean": 12,
+        "jitterMax": 24,
+        "pinningProb": 0.12,
+        "pinningDelay": 72
+      },
+      "trials": 50000,
+      "breaches": 6189,
+      "empiricalBreachRate": 0.12378,
+      "wilson95": [
+        0.120922,
+        0.126696
+      ],
+      "p50": 46.877,
+      "p95": 119.095,
+      "p99": 125.077
+    },
+    {
+      "valid": true,
+      "config": {
+        "seed": 17071,
+        "trials": 50000,
+        "deltaCsv": 108,
+        "detectMean": 8,
+        "signMean": 14,
+        "mempoolMean": 12,
+        "jitterMax": 24,
+        "pinningProb": 0.12,
+        "pinningDelay": 72
+      },
+      "trials": 50000,
+      "breaches": 6097,
+      "empiricalBreachRate": 0.12194,
+      "wilson95": [
+        0.119101,
+        0.124837
+      ],
+      "p50": 46.877,
+      "p95": 119.095,
+      "p99": 125.077
+    },
+    {
+      "valid": true,
+      "config": {
+        "seed": 17071,
+        "trials": 50000,
+        "deltaCsv": 120,
+        "detectMean": 8,
+        "signMean": 14,
+        "mempoolMean": 12,
+        "jitterMax": 24,
+        "pinningProb": 0.12,
+        "pinningDelay": 72
+      },
+      "trials": 50000,
+      "breaches": 2105,
+      "empiricalBreachRate": 0.0421,
+      "wilson95": [
+        0.040375,
+        0.043896
+      ],
+      "p50": 46.877,
+      "p95": 119.095,
+      "p99": 125.077
+    },
+    {
+      "valid": true,
+      "config": {
+        "seed": 17071,
+        "trials": 50000,
+        "deltaCsv": 128,
+        "detectMean": 8,
+        "signMean": 14,
+        "mempoolMean": 12,
+        "jitterMax": 24,
+        "pinningProb": 0.12,
+        "pinningDelay": 72
+      },
+      "trials": 50000,
+      "breaches": 74,
+      "empiricalBreachRate": 0.00148,
+      "wilson95": [
+        0.001179,
+        0.001857
+      ],
+      "p50": 46.877,
+      "p95": 119.095,
+      "p99": 125.077
+    },
+    {
+      "valid": true,
+      "config": {
+        "seed": 17071,
+        "trials": 50000,
+        "deltaCsv": 130,
+        "detectMean": 8,
+        "signMean": 14,
+        "mempoolMean": 12,
+        "jitterMax": 24,
+        "pinningProb": 0.12,
+        "pinningDelay": 72
+      },
+      "trials": 50000,
+      "breaches": 0,
+      "empiricalBreachRate": 0,
+      "wilson95": [
+        0,
+        7.7e-05
+      ],
+      "p50": 46.877,
+      "p95": 119.095,
+      "p99": 125.077
+    },
+    {
+      "valid": true,
+      "config": {
+        "seed": 17071,
+        "trials": 50000,
+        "deltaCsv": 144,
+        "detectMean": 8,
+        "signMean": 14,
+        "mempoolMean": 12,
+        "jitterMax": 24,
+        "pinningProb": 0.12,
+        "pinningDelay": 72
+      },
+      "trials": 50000,
+      "breaches": 0,
+      "empiricalBreachRate": 0,
+      "wilson95": [
+        0,
+        7.7e-05
+      ],
+      "p50": 46.877,
+      "p95": 119.095,
+      "p99": 125.077
+    },
+    {
+      "valid": true,
+      "config": {
+        "seed": 17071,
+        "trials": 50000,
+        "deltaCsv": 120,
+        "detectMean": 8,
+        "signMean": 14,
+        "mempoolMean": 12,
+        "jitterMax": 24,
+        "pinningProb": 0.4,
+        "pinningDelay": 120
+      },
+      "trials": 50000,
+      "breaches": 20132,
+      "empiricalBreachRate": 0.40264,
+      "wilson95": [
+        0.398349,
+        0.406946
+      ],
+      "p50": 51.192,
+      "p95": 171.995,
+      "p99": 175.25
+    }
+  ],
+  "counterexamples": {
+    "unboundDestination": {
+      "accepted": true,
+      "code": "OK_FINALIZED_NORMAL",
+      "invariants": {
+        "allHold": true,
+        "invariants": {
+          "INV_1_SATOSHI_CONSERVATION": true,
+          "INV_2_MUTUAL_EXCLUSION": true,
+          "INV_3_TIMELOCK_MATURITY": true,
+          "INV_4_CLAWBACK_WINDOW_AND_DEST": true,
+          "INV_5_TERMINAL_IMMUTABILITY": true,
+          "INV_6_AUTH_PRECEDENCE": true,
+          "INV_7_MONOTONIC_STATE_GUARDS": true
+        }
+      },
+      "status": "FINALIZED_NORMAL",
+      "dest": "bc1qattacker9999evil"
+    },
+    "recoveryNoProof": {
+      "accepted": true,
+      "code": "OK_RECOVERED_CLAWBACK",
+      "invariants": {
+        "allHold": true,
+        "invariants": {
+          "INV_1_SATOSHI_CONSERVATION": true,
+          "INV_2_MUTUAL_EXCLUSION": true,
+          "INV_3_TIMELOCK_MATURITY": true,
+          "INV_4_CLAWBACK_WINDOW_AND_DEST": true,
+          "INV_5_TERMINAL_IMMUTABILITY": true,
+          "INV_6_AUTH_PRECEDENCE": true,
+          "INV_7_MONOTONIC_STATE_GUARDS": true
+        }
+      },
+      "status": "RECOVERED_CLAWBACK",
+      "dest": "bc1qrecovery0000vault"
+    },
+    "revokedFinalization": {
+      "accepted": true,
+      "code": "OK_FINALIZED_NORMAL",
+      "invariants": {
+        "allHold": true,
+        "invariants": {
+          "INV_1_SATOSHI_CONSERVATION": true,
+          "INV_2_MUTUAL_EXCLUSION": true,
+          "INV_3_TIMELOCK_MATURITY": true,
+          "INV_4_CLAWBACK_WINDOW_AND_DEST": true,
+          "INV_5_TERMINAL_IMMUTABILITY": true,
+          "INV_6_AUTH_PRECEDENCE": true,
+          "INV_7_MONOTONIC_STATE_GUARDS": true
+        }
+      },
+      "status": "FINALIZED_NORMAL",
+      "dest": "bc1qdest0000normal"
+    },
+    "changedDelay": {
+      "accepted": true,
+      "code": "OK_FINALIZED_NORMAL",
+      "invariants": {
+        "allHold": true,
+        "invariants": {
+          "INV_1_SATOSHI_CONSERVATION": true,
+          "INV_2_MUTUAL_EXCLUSION": true,
+          "INV_3_TIMELOCK_MATURITY": true,
+          "INV_4_CLAWBACK_WINDOW_AND_DEST": true,
+          "INV_5_TERMINAL_IMMUTABILITY": true,
+          "INV_6_AUTH_PRECEDENCE": true,
+          "INV_7_MONOTONIC_STATE_GUARDS": true
+        }
+      },
+      "status": "FINALIZED_NORMAL",
+      "dest": "bc1qdest0000normal"
+    },
+    "epochReset": {
+      "accepted": true,
+      "code": "OK_UNVAULTING",
+      "invariants": {
+        "allHold": false,
+        "invariants": {
+          "INV_1_SATOSHI_CONSERVATION": true,
+          "INV_2_MUTUAL_EXCLUSION": true,
+          "INV_3_TIMELOCK_MATURITY": true,
+          "INV_4_CLAWBACK_WINDOW_AND_DEST": true,
+          "INV_5_TERMINAL_IMMUTABILITY": true,
+          "INV_6_AUTH_PRECEDENCE": true,
+          "INV_7_MONOTONIC_STATE_GUARDS": false
+        }
+      },
+      "status": "UNVAULTING",
+      "dest": null
+    },
+    "suspendedCredential": {
+      "custody": "CUSTODY_CONTAINED",
+      "accepted": true,
+      "cuts": {
+        "normal": 1,
+        "recovery": 1,
+        "combined": 1
+      },
+      "reasons": []
+    },
+    "timingCut": {
+      "custody": "CUSTODY_BREACH_RECOVERY_OPS",
+      "accepted": true,
+      "cuts": {
+        "normal": 1,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": []
+    },
+    "recoveryBreach": {
+      "custody": "CUSTODY_BREACH_RECOVERY_OPS",
+      "accepted": true,
+      "cuts": {
+        "normal": 1,
+        "recovery": 0,
+        "combined": 0
+      },
+      "reasons": []
+    },
+    "strandBBreach": {
+      "custody": "CUSTODY_BREACH_STRAND_B_THRESHOLD",
+      "accepted": false,
+      "cuts": {
+        "normal": 0,
+        "recovery": 1,
+        "combined": 0
+      },
+      "reasons": [
+        "STRAND_B_THRESHOLD_BREACH"
+      ]
+    },
+    "heightOverflow": {
+      "accepted": true,
+      "code": "OK_BLOCKS_ADVANCED",
+      "invariants": {
+        "allHold": true,
+        "invariants": {
+          "INV_1_SATOSHI_CONSERVATION": true,
+          "INV_2_MUTUAL_EXCLUSION": true,
+          "INV_3_TIMELOCK_MATURITY": true,
+          "INV_4_CLAWBACK_WINDOW_AND_DEST": true,
+          "INV_5_TERMINAL_IMMUTABILITY": true,
+          "INV_6_AUTH_PRECEDENCE": true,
+          "INV_7_MONOTONIC_STATE_GUARDS": true
+        }
+      },
+      "status": "VAULTED",
+      "dest": null,
+      "height": 9007199254740992
+    }
+  },
+  "hashes": [
+    [
+      "",
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    [
+      "abc",
+      "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    ],
+    [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "9f4390f8d30c2dd92ec9f095b65e2b9ae9b0a925a5258e241c9f1e910f734318"
+    ],
+    [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "b35439a4ac6f0948b6d6f9e3c6af0f5f590ce20f1bde7090ef7970686ec6738a"
+    ],
+    [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ffe054fe7ae0cb6dc65c3af9b61d5209f439851db43d0ba5997337df154668eb"
+    ],
+    [
+      "\u00e9\ud83e\uddea",
+      "34a58b9d3e9da38ee7f06d1d1475c350191f1f3dfe9d65475b2344f93f93b1ee"
+    ]
+  ],
+  "independentChecks": {
+    "closureAndRouteFailureMatches": 64,
+    "nominalCuts": {
+      "normal": 1,
+      "recovery": 1,
+      "either": 1,
+      "both": 2
+    },
+    "tamperedVerifierExitCodes": {
+      "empty_trace": 0,
+      "stats": 0,
+      "revoke": 0,
+      "missing": 1,
+      "source": 1
+    },
+    "browserParsedScriptSyntaxCheckExitCode": 1,
+    "mcPythonMatches": 8,
+    "idealAnalyticalRates": [
+      0.12,
+      0.12,
+      0.11833333333333333,
+      0.04166666666666666,
+      0.001666666666666668,
+      0.0,
+      0.0,
+      0.4
+    ],
+    "sha256Matches": 6
+  }
+}

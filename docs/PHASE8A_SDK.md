@@ -1,7 +1,7 @@
 # CRV Python SDK
 
 CRV measures finite, declared cryptographic authorization and migration models.
-The v1.7.1 release candidate SDK is local and wallet-independent. Its calculations concern the
+The v1.8.0 release candidate SDK is local and wallet-independent. Its calculations concern the
 model you supply. Operational security and physical trust-domain independence
 require external evidence.
 
@@ -36,7 +36,7 @@ assert AssessmentResult.from_json(payload).input_digest == receipt.input_digest
 contract = schema("dependency_inventory", version="1.0.0")
 ```
 
-For the additional Phase 8D API, see the [dependency evidence guide](PHASE8D_DEPENDENCY_EVIDENCE.md), [completion semantics](PHASE8D_MODEL_COMPLETIONS.md), and [verified results](PHASE8D_RESULTS.md). The SDK distribution version is 1.7.1; the independently versioned JSON contracts remain 1.0.0.
+For the additional Phase 8D API, see the [dependency evidence guide](PHASE8D_DEPENDENCY_EVIDENCE.md), [completion semantics](PHASE8D_MODEL_COMPLETIONS.md), and [verified results](PHASE8D_RESULTS.md). The SDK distribution version is 1.8.0; the independently versioned JSON contracts remain 1.0.0.
 
 For migration reporting and strategy analysis see [Phase 8E reporting](PHASE8E_MIGRATION_REPORTING.md), [strategy comparison](PHASE8E_STRATEGY_COMPARISON.md), [trajectory sensitivity](PHASE8E_TRAJECTORY_SENSITIVITY.md) and [verified results](PHASE8E_RESULTS.md).
 
@@ -199,4 +199,4 @@ data into the versioned contracts and report gaps before assessment.
 
 The [deployment assurance record](../DEPLOYMENT_ASSURANCE.md) documents a separate experimental qualification harness, not a new SDK execution or custody interface. Run its live experiments only from a repository checkout in the specified disposable Regtest environment. The published v1.4.0 tag is the v1.3.0 snapshot; see the [integration record](../experiments/phase10/INTEGRATION_RECORD.json) for the correction. The v1.4.1 integration record is historical. The v1.6.0 release introduced the separately packaged [Bitcoin post-quantum containment companion](../companions/btc_pq_containment/README.md), whose independent package version remains 0.1.0. The published v1.7.0 adds the Phase 17/17B research investigation ([experiments/phase17](../experiments/phase17/COMPLEMENTARY_AUTHORIZATION_ARCHITECTURE.md)) without altering SDK runtime capabilities, contract schema `1.0.0`, or custody permissions.
 
-The v1.7.1 candidate refines the Phase 17 SMT research verifier and receipt provenance without changing SDK contracts or runtime assessment capabilities.
+The v1.8.0 candidate adds a separate Phase 18 comparative workbench archive and computational replay without changing SDK contracts or runtime assessment capabilities. The v1.7.1 Phase 17C formal baseline remains frozen.

@@ -1,0 +1,2723 @@
+{
+  "vectors": [
+    {
+      "id": "V01",
+      "defect": "Nominal Conjunctive Pass",
+      "state": {
+        "n": 7,
+        "f": 1,
+        "pqAlgo": "FIPS-204-ML-DSA",
+        "ledgerEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS",
+            "A3"
+          ],
+          [
+            "CLOUD_KMS",
+            "B1"
+          ],
+          [
+            "FIRMWARE_BUILD",
+            "HSM_VENDOR"
+          ],
+          [
+            "ADMIN_CA",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B2"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B3"
+          ]
+        ],
+        "revocations": {
+          "CRED-PQ-001": {
+            "revokedAtEpoch": 1,
+            "immutable": true
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "CRED-PQ-004",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CONTAINED",
+        "txAccepted": true,
+        "layer1Code": "L1_UNEXPOSED_CLASSICAL_BASELINE",
+        "cEffA": 0,
+        "gatewayCompromised": false,
+        "minCutNormal": 1,
+        "minCutRecovery": 1,
+        "minCutCombined": 1,
+        "failingPredicates": []
+      },
+      "passed": true
+    },
+    {
+      "id": "V02",
+      "defect": "P0: Missing Strand A PQ Attestation (Quorum Feasible)",
+      "state": {
+        "n": 7,
+        "f": 1,
+        "pqAlgo": "FIPS-204-ML-DSA",
+        "ledgerEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS",
+            "A3"
+          ],
+          [
+            "CLOUD_KMS",
+            "B1"
+          ],
+          [
+            "FIRMWARE_BUILD",
+            "HSM_VENDOR"
+          ],
+          [
+            "ADMIN_CA",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B2"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B3"
+          ]
+        ],
+        "revocations": {
+          "CRED-PQ-001": {
+            "revokedAtEpoch": 1,
+            "immutable": true
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "CRED-PQ-004",
+        "strandAPqAttestationValid": false,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CONTAINED",
+        "txAccepted": false,
+        "layer1Code": "L1_UNEXPOSED_CLASSICAL_BASELINE",
+        "cEffA": 0,
+        "gatewayCompromised": false,
+        "minCutNormal": 1,
+        "minCutRecovery": 1,
+        "minCutCombined": 1,
+        "failingPredicates": [
+          "STRAND_A_PQ_ATTESTATION_INVALID"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "V03",
+      "defect": "P0: Missing Strand B Signature (Quorum Feasible)",
+      "state": {
+        "n": 7,
+        "f": 1,
+        "pqAlgo": "FIPS-204-ML-DSA",
+        "ledgerEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS",
+            "A3"
+          ],
+          [
+            "CLOUD_KMS",
+            "B1"
+          ],
+          [
+            "FIRMWARE_BUILD",
+            "HSM_VENDOR"
+          ],
+          [
+            "ADMIN_CA",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B2"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B3"
+          ]
+        ],
+        "revocations": {
+          "CRED-PQ-001": {
+            "revokedAtEpoch": 1,
+            "immutable": true
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "CRED-PQ-004",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": false,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CONTAINED",
+        "txAccepted": false,
+        "layer1Code": "L1_UNEXPOSED_CLASSICAL_BASELINE",
+        "cEffA": 0,
+        "gatewayCompromised": false,
+        "minCutNormal": 1,
+        "minCutRecovery": 1,
+        "minCutCombined": 1,
+        "failingPredicates": [
+          "STRAND_B_SIG_INVALID"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "V04",
+      "defect": "P0: Zero-Cardinality Cut k=0 (2f >= n)",
+      "state": {
+        "n": 7,
+        "f": 4,
+        "pqAlgo": "FIPS-204-ML-DSA",
+        "ledgerEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS",
+            "A3"
+          ],
+          [
+            "CLOUD_KMS",
+            "B1"
+          ],
+          [
+            "FIRMWARE_BUILD",
+            "HSM_VENDOR"
+          ],
+          [
+            "ADMIN_CA",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B2"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B3"
+          ]
+        ],
+        "revocations": {
+          "CRED-PQ-001": {
+            "revokedAtEpoch": 1,
+            "immutable": true
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "CRED-PQ-004",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "QUORUM_BROKEN",
+        "txAccepted": false,
+        "layer1Code": "L1_UNEXPOSED_CLASSICAL_BASELINE",
+        "cEffA": 0,
+        "gatewayCompromised": false,
+        "minCutNormal": 0,
+        "minCutRecovery": 1,
+        "minCutCombined": 1,
+        "failingPredicates": [
+          "QUORUM_INFEASIBLE"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "V05",
+      "defect": "P0: Direct Compromised Signing Gateway",
+      "state": {
+        "n": 7,
+        "f": 1,
+        "pqAlgo": "FIPS-204-ML-DSA",
+        "ledgerEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [
+          "SIGNING_GATEWAY"
+        ],
+        "edges": [
+          [
+            "HSM_VENDOR",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS",
+            "A3"
+          ],
+          [
+            "CLOUD_KMS",
+            "B1"
+          ],
+          [
+            "FIRMWARE_BUILD",
+            "HSM_VENDOR"
+          ],
+          [
+            "ADMIN_CA",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B2"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B3"
+          ]
+        ],
+        "revocations": {
+          "CRED-PQ-001": {
+            "revokedAtEpoch": 1,
+            "immutable": true
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "CRED-PQ-004",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CUSTODY_ENFORCEMENT_FAILURE",
+        "txAccepted": false,
+        "layer1Code": "L1_UNEXPOSED_CLASSICAL_BASELINE",
+        "cEffA": 0,
+        "gatewayCompromised": true,
+        "minCutNormal": 0,
+        "minCutRecovery": 1,
+        "minCutCombined": 1,
+        "failingPredicates": [
+          "GATEWAY_COMPROMISED_ENFORCEMENT_FAILURE"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "V06",
+      "defect": "P0: Transitive Compromised Gateway (via ADMIN_CA)",
+      "state": {
+        "n": 7,
+        "f": 1,
+        "pqAlgo": "FIPS-204-ML-DSA",
+        "ledgerEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [
+          "ADMIN_CA"
+        ],
+        "edges": [
+          [
+            "HSM_VENDOR",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS",
+            "A3"
+          ],
+          [
+            "CLOUD_KMS",
+            "B1"
+          ],
+          [
+            "FIRMWARE_BUILD",
+            "HSM_VENDOR"
+          ],
+          [
+            "ADMIN_CA",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B2"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B3"
+          ]
+        ],
+        "revocations": {
+          "CRED-PQ-001": {
+            "revokedAtEpoch": 1,
+            "immutable": true
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "CRED-PQ-004",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CUSTODY_ENFORCEMENT_FAILURE",
+        "txAccepted": false,
+        "layer1Code": "L1_UNEXPOSED_CLASSICAL_BASELINE",
+        "cEffA": 0,
+        "gatewayCompromised": true,
+        "minCutNormal": 0,
+        "minCutRecovery": 1,
+        "minCutCombined": 1,
+        "failingPredicates": [
+          "GATEWAY_COMPROMISED_ENFORCEMENT_FAILURE"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "V07",
+      "defect": "P0: Invalid Negative Watermark (-1)",
+      "state": {
+        "n": 7,
+        "f": 1,
+        "pqAlgo": "FIPS-204-ML-DSA",
+        "ledgerEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS",
+            "A3"
+          ],
+          [
+            "CLOUD_KMS",
+            "B1"
+          ],
+          [
+            "FIRMWARE_BUILD",
+            "HSM_VENDOR"
+          ],
+          [
+            "ADMIN_CA",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B2"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B3"
+          ]
+        ],
+        "revocations": {
+          "CRED-PQ-001": {
+            "revokedAtEpoch": 1,
+            "immutable": true
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": -1,
+        "credentialId": "CRED-PQ-004",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CONTAINED",
+        "txAccepted": false,
+        "layer1Code": "L1_UNEXPOSED_CLASSICAL_BASELINE",
+        "cEffA": 0,
+        "gatewayCompromised": false,
+        "minCutNormal": 1,
+        "minCutRecovery": 1,
+        "minCutCombined": 1,
+        "failingPredicates": [
+          "INVALID_WATERMARK_DOMAIN",
+          "WATERMARK_NOT_STRICTLY_ADVANCING"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "V08",
+      "defect": "P0: Invalid Float Watermark (8.5)",
+      "state": {
+        "n": 7,
+        "f": 1,
+        "pqAlgo": "FIPS-204-ML-DSA",
+        "ledgerEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS",
+            "A3"
+          ],
+          [
+            "CLOUD_KMS",
+            "B1"
+          ],
+          [
+            "FIRMWARE_BUILD",
+            "HSM_VENDOR"
+          ],
+          [
+            "ADMIN_CA",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B2"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B3"
+          ]
+        ],
+        "revocations": {
+          "CRED-PQ-001": {
+            "revokedAtEpoch": 1,
+            "immutable": true
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8.5,
+        "credentialId": "CRED-PQ-004",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CONTAINED",
+        "txAccepted": false,
+        "layer1Code": "L1_UNEXPOSED_CLASSICAL_BASELINE",
+        "cEffA": 0,
+        "gatewayCompromised": false,
+        "minCutNormal": 1,
+        "minCutRecovery": 1,
+        "minCutCombined": 1,
+        "failingPredicates": [
+          "INVALID_WATERMARK_DOMAIN",
+          "WATERMARK_NOT_STRICTLY_ADVANCING"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "V09",
+      "defect": "P0: Invalid Unsafe Integer Watermark (2^53)",
+      "state": {
+        "n": 7,
+        "f": 1,
+        "pqAlgo": "FIPS-204-ML-DSA",
+        "ledgerEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS",
+            "A3"
+          ],
+          [
+            "CLOUD_KMS",
+            "B1"
+          ],
+          [
+            "FIRMWARE_BUILD",
+            "HSM_VENDOR"
+          ],
+          [
+            "ADMIN_CA",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B2"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B3"
+          ]
+        ],
+        "revocations": {
+          "CRED-PQ-001": {
+            "revokedAtEpoch": 1,
+            "immutable": true
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 9007199254740992,
+        "credentialId": "CRED-PQ-004",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CONTAINED",
+        "txAccepted": false,
+        "layer1Code": "L1_UNEXPOSED_CLASSICAL_BASELINE",
+        "cEffA": 0,
+        "gatewayCompromised": false,
+        "minCutNormal": 1,
+        "minCutRecovery": 1,
+        "minCutCombined": 1,
+        "failingPredicates": [
+          "INVALID_WATERMARK_DOMAIN",
+          "WATERMARK_NOT_STRICTLY_ADVANCING"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "V10",
+      "defect": "P0: Invalid Amount Sats (0)",
+      "state": {
+        "n": 7,
+        "f": 1,
+        "pqAlgo": "FIPS-204-ML-DSA",
+        "ledgerEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS",
+            "A3"
+          ],
+          [
+            "CLOUD_KMS",
+            "B1"
+          ],
+          [
+            "FIRMWARE_BUILD",
+            "HSM_VENDOR"
+          ],
+          [
+            "ADMIN_CA",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B2"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B3"
+          ]
+        ],
+        "revocations": {
+          "CRED-PQ-001": {
+            "revokedAtEpoch": 1,
+            "immutable": true
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "CRED-PQ-004",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBPolicyPreserved": true,
+        "amountSats": 0
+      },
+      "expected": {
+        "custody": "CONTAINED",
+        "txAccepted": false,
+        "layer1Code": "L1_UNEXPOSED_CLASSICAL_BASELINE",
+        "cEffA": 0,
+        "gatewayCompromised": false,
+        "minCutNormal": 1,
+        "minCutRecovery": 1,
+        "minCutCombined": 1,
+        "failingPredicates": [
+          "INVALID_AMOUNT_SATS",
+          "WATERMARK_NOT_STRICTLY_ADVANCING"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "V11",
+      "defect": "P0: Revoked Credential Rejected",
+      "state": {
+        "n": 7,
+        "f": 1,
+        "pqAlgo": "FIPS-204-ML-DSA",
+        "ledgerEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS",
+            "A3"
+          ],
+          [
+            "CLOUD_KMS",
+            "B1"
+          ],
+          [
+            "FIRMWARE_BUILD",
+            "HSM_VENDOR"
+          ],
+          [
+            "ADMIN_CA",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B2"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B3"
+          ]
+        ],
+        "revocations": {
+          "CRED-PQ-001": {
+            "revokedAtEpoch": 1,
+            "immutable": true
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "CRED-PQ-001",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CONTAINED",
+        "txAccepted": false,
+        "layer1Code": "L1_UNEXPOSED_CLASSICAL_BASELINE",
+        "cEffA": 0,
+        "gatewayCompromised": false,
+        "minCutNormal": 1,
+        "minCutRecovery": 1,
+        "minCutCombined": 1,
+        "failingPredicates": [
+          "CREDENTIAL_REVOKED"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "V12",
+      "defect": "P0: Exposed Classical Key + CRQC Inactive (Latent Risk)",
+      "state": {
+        "n": 7,
+        "f": 1,
+        "pqAlgo": "FIPS-204-ML-DSA",
+        "ledgerEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": true,
+        "crqcActive": false,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS",
+            "A3"
+          ],
+          [
+            "CLOUD_KMS",
+            "B1"
+          ],
+          [
+            "FIRMWARE_BUILD",
+            "HSM_VENDOR"
+          ],
+          [
+            "ADMIN_CA",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B2"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B3"
+          ]
+        ],
+        "revocations": {
+          "CRED-PQ-001": {
+            "revokedAtEpoch": 1,
+            "immutable": true
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "CRED-PQ-004",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CONTAINED",
+        "txAccepted": true,
+        "layer1Code": "L1_EXPOSED_LATENT_QUANTUM_RISK",
+        "cEffA": 0,
+        "gatewayCompromised": false,
+        "minCutNormal": 1,
+        "minCutRecovery": 1,
+        "minCutCombined": 1,
+        "failingPredicates": []
+      },
+      "passed": true
+    },
+    {
+      "id": "V13",
+      "defect": "P0: Exposed Classical Key + CRQC Active (Sec 3.5 / Thm T1)",
+      "state": {
+        "n": 7,
+        "f": 1,
+        "pqAlgo": "FIPS-204-ML-DSA",
+        "ledgerEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": true,
+        "crqcActive": true,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS",
+            "A3"
+          ],
+          [
+            "CLOUD_KMS",
+            "B1"
+          ],
+          [
+            "FIRMWARE_BUILD",
+            "HSM_VENDOR"
+          ],
+          [
+            "ADMIN_CA",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B2"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B3"
+          ]
+        ],
+        "revocations": {
+          "CRED-PQ-001": {
+            "revokedAtEpoch": 1,
+            "immutable": true
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "CRED-PQ-004",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "CONTAINED",
+        "txAccepted": true,
+        "layer1Code": "L1_CONSENSUS_BYPASS_POSSIBLE",
+        "cEffA": 0,
+        "gatewayCompromised": false,
+        "minCutNormal": 1,
+        "minCutRecovery": 1,
+        "minCutCombined": 1,
+        "failingPredicates": []
+      },
+      "passed": true
+    },
+    {
+      "id": "V14",
+      "defect": "P0: Transitive Dependency Collapse (FIRMWARE_BUILD + CLOUD_KMS)",
+      "state": {
+        "n": 7,
+        "f": 1,
+        "pqAlgo": "FIPS-204-ML-DSA",
+        "ledgerEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [
+          "FIRMWARE_BUILD",
+          "CLOUD_KMS"
+        ],
+        "edges": [
+          [
+            "HSM_VENDOR",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS",
+            "A3"
+          ],
+          [
+            "CLOUD_KMS",
+            "B1"
+          ],
+          [
+            "FIRMWARE_BUILD",
+            "HSM_VENDOR"
+          ],
+          [
+            "ADMIN_CA",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B2"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B3"
+          ]
+        ],
+        "revocations": {
+          "CRED-PQ-001": {
+            "revokedAtEpoch": 1,
+            "immutable": true
+          }
+        }
+      },
+      "tx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "CRED-PQ-004",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "expected": {
+        "custody": "DEPENDENCY_COLLAPSE",
+        "txAccepted": false,
+        "layer1Code": "L1_UNEXPOSED_CLASSICAL_BASELINE",
+        "cEffA": 3,
+        "gatewayCompromised": false,
+        "minCutNormal": 0,
+        "minCutRecovery": 1,
+        "minCutCombined": 1,
+        "failingPredicates": [
+          "QUORUM_INFEASIBLE"
+        ]
+      },
+      "passed": true
+    }
+  ],
+  "mutations": [
+    {
+      "mutationId": "M1_DROP_QUORUM_BOUND",
+      "killed": true,
+      "evaluationsCount": 2,
+      "witnessState": {
+        "n": 7,
+        "f": 1,
+        "pqAlgo": "FIPS-204-ML-DSA",
+        "ledgerEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [
+          "A1",
+          "A2"
+        ],
+        "edges": [
+          [
+            "HSM_VENDOR",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS",
+            "A3"
+          ],
+          [
+            "CLOUD_KMS",
+            "B1"
+          ],
+          [
+            "FIRMWARE_BUILD",
+            "HSM_VENDOR"
+          ],
+          [
+            "ADMIN_CA",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B2"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B3"
+          ]
+        ],
+        "revocations": {
+          "CRED-PQ-001": {
+            "revokedAtEpoch": 1,
+            "immutable": true
+          }
+        }
+      },
+      "witnessTx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "CRED-PQ-004",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 7,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "baselineResult": {
+        "txAccepted": false,
+        "custody": "QUORUM_BROKEN",
+        "clawbackTimingSafe": true,
+        "failingPredicates": [
+          "QUORUM_INFEASIBLE"
+        ]
+      },
+      "mutatedResult": {
+        "txAccepted": true,
+        "custody": "CONTAINED",
+        "clawbackTimingSafe": true,
+        "failingPredicates": []
+      }
+    },
+    {
+      "mutationId": "M2_DROP_DEPENDENCY_CLOSURE",
+      "killed": true,
+      "evaluationsCount": 2,
+      "witnessState": {
+        "n": 7,
+        "f": 1,
+        "pqAlgo": "FIPS-204-ML-DSA",
+        "ledgerEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [
+          "HSM_VENDOR"
+        ],
+        "edges": [
+          [
+            "HSM_VENDOR",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS",
+            "A3"
+          ],
+          [
+            "CLOUD_KMS",
+            "B1"
+          ],
+          [
+            "FIRMWARE_BUILD",
+            "HSM_VENDOR"
+          ],
+          [
+            "ADMIN_CA",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B2"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B3"
+          ]
+        ],
+        "revocations": {
+          "CRED-PQ-001": {
+            "revokedAtEpoch": 1,
+            "immutable": true
+          }
+        }
+      },
+      "witnessTx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "CRED-PQ-004",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "baselineResult": {
+        "txAccepted": false,
+        "custody": "DEPENDENCY_COLLAPSE",
+        "clawbackTimingSafe": true,
+        "failingPredicates": [
+          "QUORUM_INFEASIBLE"
+        ]
+      },
+      "mutatedResult": {
+        "txAccepted": true,
+        "custody": "CONTAINED",
+        "clawbackTimingSafe": true,
+        "failingPredicates": []
+      }
+    },
+    {
+      "mutationId": "M3_DROP_EPOCH_WATERMARK_GUARD",
+      "killed": true,
+      "evaluationsCount": 2,
+      "witnessState": {
+        "n": 7,
+        "f": 1,
+        "pqAlgo": "FIPS-204-ML-DSA",
+        "ledgerEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS",
+            "A3"
+          ],
+          [
+            "CLOUD_KMS",
+            "B1"
+          ],
+          [
+            "FIRMWARE_BUILD",
+            "HSM_VENDOR"
+          ],
+          [
+            "ADMIN_CA",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B2"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B3"
+          ]
+        ],
+        "revocations": {
+          "CRED-PQ-001": {
+            "revokedAtEpoch": 1,
+            "immutable": true
+          }
+        }
+      },
+      "witnessTx": {
+        "txEpoch": 4,
+        "txWatermark": 7,
+        "credentialId": "CRED-PQ-004",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "baselineResult": {
+        "txAccepted": false,
+        "custody": "CONTAINED",
+        "clawbackTimingSafe": true,
+        "failingPredicates": [
+          "WATERMARK_NOT_STRICTLY_ADVANCING"
+        ]
+      },
+      "mutatedResult": {
+        "txAccepted": true,
+        "custody": "CONTAINED",
+        "clawbackTimingSafe": true,
+        "failingPredicates": []
+      }
+    },
+    {
+      "mutationId": "M4_DROP_REVOCATION_GUARD",
+      "killed": true,
+      "evaluationsCount": 4,
+      "witnessState": {
+        "n": 7,
+        "f": 1,
+        "pqAlgo": "FIPS-204-ML-DSA",
+        "ledgerEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS",
+            "A3"
+          ],
+          [
+            "CLOUD_KMS",
+            "B1"
+          ],
+          [
+            "FIRMWARE_BUILD",
+            "HSM_VENDOR"
+          ],
+          [
+            "ADMIN_CA",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B2"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B3"
+          ]
+        ],
+        "revocations": {
+          "CRED-PQ-001": {
+            "revokedAtEpoch": 1,
+            "immutable": true
+          }
+        }
+      },
+      "witnessTx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "CRED-PQ-001",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "baselineResult": {
+        "txAccepted": false,
+        "custody": "CONTAINED",
+        "clawbackTimingSafe": true,
+        "failingPredicates": [
+          "CREDENTIAL_REVOKED"
+        ]
+      },
+      "mutatedResult": {
+        "txAccepted": true,
+        "custody": "CONTAINED",
+        "clawbackTimingSafe": true,
+        "failingPredicates": []
+      }
+    },
+    {
+      "mutationId": "M5_DROP_GATEWAY_AND_STRAND_B",
+      "killed": true,
+      "evaluationsCount": 2,
+      "witnessState": {
+        "n": 7,
+        "f": 1,
+        "pqAlgo": "FIPS-204-ML-DSA",
+        "ledgerEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 18,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [
+          "SIGNING_GATEWAY"
+        ],
+        "edges": [
+          [
+            "HSM_VENDOR",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS",
+            "A3"
+          ],
+          [
+            "CLOUD_KMS",
+            "B1"
+          ],
+          [
+            "FIRMWARE_BUILD",
+            "HSM_VENDOR"
+          ],
+          [
+            "ADMIN_CA",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B2"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B3"
+          ]
+        ],
+        "revocations": {
+          "CRED-PQ-001": {
+            "revokedAtEpoch": 1,
+            "immutable": true
+          }
+        }
+      },
+      "witnessTx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "CRED-PQ-004",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "baselineResult": {
+        "txAccepted": false,
+        "custody": "CUSTODY_ENFORCEMENT_FAILURE",
+        "clawbackTimingSafe": true,
+        "failingPredicates": [
+          "GATEWAY_COMPROMISED_ENFORCEMENT_FAILURE"
+        ]
+      },
+      "mutatedResult": {
+        "txAccepted": true,
+        "custody": "CONTAINED",
+        "clawbackTimingSafe": true,
+        "failingPredicates": []
+      }
+    },
+    {
+      "mutationId": "M6_DROP_CLAWBACK_TIMING_BOUND",
+      "killed": true,
+      "evaluationsCount": 6,
+      "witnessState": {
+        "n": 7,
+        "f": 1,
+        "pqAlgo": "FIPS-204-ML-DSA",
+        "ledgerEpoch": 4,
+        "lastAcceptedEpoch": 4,
+        "lastAcceptedWatermark": 7,
+        "deltaCsv": 144,
+        "tauDetect": 8,
+        "tauSign": 14,
+        "tauMempool": 130,
+        "keyExposed": false,
+        "crqcActive": false,
+        "directCompromised": [],
+        "edges": [
+          [
+            "HSM_VENDOR",
+            "A1"
+          ],
+          [
+            "HSM_VENDOR",
+            "A2"
+          ],
+          [
+            "CLOUD_KMS",
+            "A3"
+          ],
+          [
+            "CLOUD_KMS",
+            "B1"
+          ],
+          [
+            "FIRMWARE_BUILD",
+            "HSM_VENDOR"
+          ],
+          [
+            "ADMIN_CA",
+            "SIGNING_GATEWAY"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B2"
+          ],
+          [
+            "RECOVERY_OPS",
+            "B3"
+          ]
+        ],
+        "revocations": {
+          "CRED-PQ-001": {
+            "revokedAtEpoch": 1,
+            "immutable": true
+          }
+        }
+      },
+      "witnessTx": {
+        "txEpoch": 4,
+        "txWatermark": 8,
+        "credentialId": "CRED-PQ-004",
+        "strandAPqAttestationValid": true,
+        "strandAApprovals": 6,
+        "contextBound": true,
+        "strandBSigValid": true,
+        "strandBPolicyPreserved": true,
+        "amountSats": 12500000
+      },
+      "baselineResult": {
+        "txAccepted": true,
+        "custody": "RECOVERY_TIMING_UNSAFE",
+        "clawbackTimingSafe": false,
+        "failingPredicates": [
+          "CLAWBACK_TIMING_UNSAFE"
+        ]
+      },
+      "mutatedResult": {
+        "txAccepted": true,
+        "custody": "CONTAINED",
+        "clawbackTimingSafe": true,
+        "failingPredicates": []
+      }
+    }
+  ],
+  "mc": [
+    {
+      "valid": true,
+      "config": {
+        "seed": 17071,
+        "trials": 50000,
+        "deltaCsv": 72,
+        "pCongestion": 0.2,
+        "pPinning": 0.1,
+        "pGatewayDegraded": 0.05,
+        "detectBase": 8,
+        "signBase": 14,
+        "mempoolBase": 12,
+        "congestionSpike": 36,
+        "pinningDelay": 60,
+        "gatewayDelay": 48
+      },
+      "failures": 13977,
+      "trials": 50000,
+      "failureRate": 0.27954,
+      "wilson95": [
+        0.275623,
+        0.28349
+      ],
+      "p50": 41.243,
+      "p95": 101.557,
+      "p99": 136.843
+    },
+    {
+      "valid": true,
+      "config": {
+        "seed": 17071,
+        "trials": 50000,
+        "deltaCsv": 96,
+        "pCongestion": 0.2,
+        "pPinning": 0.1,
+        "pGatewayDegraded": 0.05,
+        "detectBase": 8,
+        "signBase": 14,
+        "mempoolBase": 12,
+        "congestionSpike": 36,
+        "pinningDelay": 60,
+        "gatewayDelay": 48
+      },
+      "failures": 4632,
+      "trials": 50000,
+      "failureRate": 0.09264,
+      "wilson95": [
+        0.09013,
+        0.095213
+      ],
+      "p50": 41.243,
+      "p95": 101.557,
+      "p99": 136.843
+    },
+    {
+      "valid": true,
+      "config": {
+        "seed": 17071,
+        "trials": 50000,
+        "deltaCsv": 120,
+        "pCongestion": 0.2,
+        "pPinning": 0.1,
+        "pGatewayDegraded": 0.05,
+        "detectBase": 8,
+        "signBase": 14,
+        "mempoolBase": 12,
+        "congestionSpike": 36,
+        "pinningDelay": 60,
+        "gatewayDelay": 48
+      },
+      "failures": 1500,
+      "trials": 50000,
+      "failureRate": 0.03,
+      "wilson95": [
+        0.02854,
+        0.031532
+      ],
+      "p50": 41.243,
+      "p95": 101.557,
+      "p99": 136.843
+    },
+    {
+      "valid": true,
+      "config": {
+        "seed": 17071,
+        "trials": 50000,
+        "deltaCsv": 144,
+        "pCongestion": 0.2,
+        "pPinning": 0.1,
+        "pGatewayDegraded": 0.05,
+        "detectBase": 8,
+        "signBase": 14,
+        "mempoolBase": 12,
+        "congestionSpike": 36,
+        "pinningDelay": 60,
+        "gatewayDelay": 48
+      },
+      "failures": 195,
+      "trials": 50000,
+      "failureRate": 0.0039,
+      "wilson95": [
+        0.00339,
+        0.004486
+      ],
+      "p50": 41.243,
+      "p95": 101.557,
+      "p99": 136.843
+    },
+    {
+      "valid": true,
+      "config": {
+        "seed": 17071,
+        "trials": 50000,
+        "deltaCsv": 168,
+        "pCongestion": 0.2,
+        "pPinning": 0.1,
+        "pGatewayDegraded": 0.05,
+        "detectBase": 8,
+        "signBase": 14,
+        "mempoolBase": 12,
+        "congestionSpike": 36,
+        "pinningDelay": 60,
+        "gatewayDelay": 48
+      },
+      "failures": 41,
+      "trials": 50000,
+      "failureRate": 0.00082,
+      "wilson95": [
+        0.000605,
+        0.001112
+      ],
+      "p50": 41.243,
+      "p95": 101.557,
+      "p99": 136.843
+    },
+    {
+      "valid": true,
+      "config": {
+        "seed": 17071,
+        "trials": 50000,
+        "deltaCsv": 192,
+        "pCongestion": 0.2,
+        "pPinning": 0.1,
+        "pGatewayDegraded": 0.05,
+        "detectBase": 8,
+        "signBase": 14,
+        "mempoolBase": 12,
+        "congestionSpike": 36,
+        "pinningDelay": 60,
+        "gatewayDelay": 48
+      },
+      "failures": 0,
+      "trials": 50000,
+      "failureRate": 0,
+      "wilson95": [
+        0,
+        7.7e-05
+      ],
+      "p50": 41.243,
+      "p95": 101.557,
+      "p99": 136.843
+    },
+    {
+      "valid": true,
+      "config": {
+        "seed": 17071,
+        "trials": 50000,
+        "deltaCsv": 144,
+        "pCongestion": 0.6,
+        "pPinning": 0.4,
+        "pGatewayDegraded": 0.2,
+        "detectBase": 8,
+        "signBase": 14,
+        "mempoolBase": 12,
+        "congestionSpike": 36,
+        "pinningDelay": 60,
+        "gatewayDelay": 48
+      },
+      "failures": 3710,
+      "trials": 50000,
+      "failureRate": 0.0742,
+      "wilson95": [
+        0.071935,
+        0.07653
+      ],
+      "p50": 86.44,
+      "p95": 151.548,
+      "p99": 185.877
+    }
+  ],
+  "checks": {
+    "recovery_compromised": {
+      "domainsValid": true,
+      "effectiveCompromised": [
+        "B2",
+        "B3",
+        "RECOVERY_OPS"
+      ],
+      "cDirectA": 0,
+      "cEffA": 0,
+      "qStar": 6,
+      "gatewayEffectiveCompromised": false,
+      "predicates": {
+        "quorumFeasible": true,
+        "strandAPqAttestationValid": true,
+        "approvalsSufficient": true,
+        "contextBound": true,
+        "epochMatches": true,
+        "watermarkAdvances": true,
+        "credentialActive": true,
+        "strandAAuth": true,
+        "strandBSigValid": true,
+        "strandBPolicyPreserved": true,
+        "amountValid": true,
+        "gatewayEnforcementIntact": true,
+        "clawbackTimingSafe": true,
+        "strandBAuth": true
+      },
+      "failingPredicates": [],
+      "verdicts": {
+        "custody": "CONTAINED",
+        "txAccepted": true,
+        "layer1": {
+          "code": "L1_UNEXPOSED_CLASSICAL_BASELINE",
+          "exposed": false,
+          "bypassPossible": false,
+          "severity": "ok",
+          "label": "Unexposed On-Chain (Hash-Committed / P2MR) — CRQC Inactive"
+        }
+      },
+      "minCuts": {
+        "normal": {
+          "cardinality": 0,
+          "subset": [],
+          "alreadyBroken": true
+        },
+        "recovery": {
+          "cardinality": 0,
+          "subset": [],
+          "alreadyBroken": true
+        },
+        "combined": {
+          "cardinality": 0,
+          "subset": [],
+          "alreadyBroken": true
+        }
+      }
+    },
+    "B2_B3_compromised": {
+      "domainsValid": true,
+      "effectiveCompromised": [
+        "B2",
+        "B3"
+      ],
+      "cDirectA": 0,
+      "cEffA": 0,
+      "qStar": 6,
+      "gatewayEffectiveCompromised": false,
+      "predicates": {
+        "quorumFeasible": true,
+        "strandAPqAttestationValid": true,
+        "approvalsSufficient": true,
+        "contextBound": true,
+        "epochMatches": true,
+        "watermarkAdvances": true,
+        "credentialActive": true,
+        "strandAAuth": true,
+        "strandBSigValid": true,
+        "strandBPolicyPreserved": true,
+        "amountValid": true,
+        "gatewayEnforcementIntact": true,
+        "clawbackTimingSafe": true,
+        "strandBAuth": true
+      },
+      "failingPredicates": [],
+      "verdicts": {
+        "custody": "CONTAINED",
+        "txAccepted": true,
+        "layer1": {
+          "code": "L1_UNEXPOSED_CLASSICAL_BASELINE",
+          "exposed": false,
+          "bypassPossible": false,
+          "severity": "ok",
+          "label": "Unexposed On-Chain (Hash-Committed / P2MR) — CRQC Inactive"
+        }
+      },
+      "minCuts": {
+        "normal": {
+          "cardinality": 0,
+          "subset": [],
+          "alreadyBroken": true
+        },
+        "recovery": {
+          "cardinality": 1,
+          "subset": [
+            "RECOVERY_OPS"
+          ],
+          "alreadyBroken": false
+        },
+        "combined": {
+          "cardinality": 1,
+          "subset": [
+            "RECOVERY_OPS"
+          ],
+          "alreadyBroken": false
+        }
+      }
+    },
+    "unknown_credential": {
+      "domainsValid": true,
+      "effectiveCompromised": [],
+      "cDirectA": 0,
+      "cEffA": 0,
+      "qStar": 6,
+      "gatewayEffectiveCompromised": false,
+      "predicates": {
+        "quorumFeasible": true,
+        "strandAPqAttestationValid": true,
+        "approvalsSufficient": true,
+        "contextBound": true,
+        "epochMatches": true,
+        "watermarkAdvances": true,
+        "credentialActive": true,
+        "strandAAuth": true,
+        "strandBSigValid": true,
+        "strandBPolicyPreserved": true,
+        "amountValid": true,
+        "gatewayEnforcementIntact": true,
+        "clawbackTimingSafe": true,
+        "strandBAuth": true
+      },
+      "failingPredicates": [],
+      "verdicts": {
+        "custody": "CONTAINED",
+        "txAccepted": true,
+        "layer1": {
+          "code": "L1_UNEXPOSED_CLASSICAL_BASELINE",
+          "exposed": false,
+          "bypassPossible": false,
+          "severity": "ok",
+          "label": "Unexposed On-Chain (Hash-Committed / P2MR) — CRQC Inactive"
+        }
+      },
+      "minCuts": {
+        "normal": {
+          "cardinality": 1,
+          "subset": [
+            "HSM_VENDOR"
+          ],
+          "alreadyBroken": false
+        },
+        "recovery": {
+          "cardinality": 1,
+          "subset": [
+            "RECOVERY_OPS"
+          ],
+          "alreadyBroken": false
+        },
+        "combined": {
+          "cardinality": 1,
+          "subset": [
+            "RECOVERY_OPS"
+          ],
+          "alreadyBroken": false
+        }
+      }
+    },
+    "missing_credential": {
+      "domainsValid": true,
+      "effectiveCompromised": [],
+      "cDirectA": 0,
+      "cEffA": 0,
+      "qStar": 6,
+      "gatewayEffectiveCompromised": false,
+      "predicates": {
+        "quorumFeasible": true,
+        "strandAPqAttestationValid": true,
+        "approvalsSufficient": true,
+        "contextBound": true,
+        "epochMatches": true,
+        "watermarkAdvances": true,
+        "credentialActive": true,
+        "strandAAuth": true,
+        "strandBSigValid": true,
+        "strandBPolicyPreserved": true,
+        "amountValid": true,
+        "gatewayEnforcementIntact": true,
+        "clawbackTimingSafe": true,
+        "strandBAuth": true
+      },
+      "failingPredicates": [],
+      "verdicts": {
+        "custody": "CONTAINED",
+        "txAccepted": true,
+        "layer1": {
+          "code": "L1_UNEXPOSED_CLASSICAL_BASELINE",
+          "exposed": false,
+          "bypassPossible": false,
+          "severity": "ok",
+          "label": "Unexposed On-Chain (Hash-Committed / P2MR) — CRQC Inactive"
+        }
+      },
+      "minCuts": {
+        "normal": {
+          "cardinality": 1,
+          "subset": [
+            "HSM_VENDOR"
+          ],
+          "alreadyBroken": false
+        },
+        "recovery": {
+          "cardinality": 1,
+          "subset": [
+            "RECOVERY_OPS"
+          ],
+          "alreadyBroken": false
+        },
+        "combined": {
+          "cardinality": 1,
+          "subset": [
+            "RECOVERY_OPS"
+          ],
+          "alreadyBroken": false
+        }
+      }
+    },
+    "blank_credential": {
+      "domainsValid": true,
+      "effectiveCompromised": [],
+      "cDirectA": 0,
+      "cEffA": 0,
+      "qStar": 6,
+      "gatewayEffectiveCompromised": false,
+      "predicates": {
+        "quorumFeasible": true,
+        "strandAPqAttestationValid": true,
+        "approvalsSufficient": true,
+        "contextBound": true,
+        "epochMatches": true,
+        "watermarkAdvances": true,
+        "credentialActive": true,
+        "strandAAuth": true,
+        "strandBSigValid": true,
+        "strandBPolicyPreserved": true,
+        "amountValid": true,
+        "gatewayEnforcementIntact": true,
+        "clawbackTimingSafe": true,
+        "strandBAuth": true
+      },
+      "failingPredicates": [],
+      "verdicts": {
+        "custody": "CONTAINED",
+        "txAccepted": true,
+        "layer1": {
+          "code": "L1_UNEXPOSED_CLASSICAL_BASELINE",
+          "exposed": false,
+          "bypassPossible": false,
+          "severity": "ok",
+          "label": "Unexposed On-Chain (Hash-Committed / P2MR) — CRQC Inactive"
+        }
+      },
+      "minCuts": {
+        "normal": {
+          "cardinality": 1,
+          "subset": [
+            "HSM_VENDOR"
+          ],
+          "alreadyBroken": false
+        },
+        "recovery": {
+          "cardinality": 1,
+          "subset": [
+            "RECOVERY_OPS"
+          ],
+          "alreadyBroken": false
+        },
+        "combined": {
+          "cardinality": 1,
+          "subset": [
+            "RECOVERY_OPS"
+          ],
+          "alreadyBroken": false
+        }
+      }
+    },
+    "timing_deadline": {
+      "domainsValid": true,
+      "effectiveCompromised": [],
+      "cDirectA": 0,
+      "cEffA": 0,
+      "qStar": 6,
+      "gatewayEffectiveCompromised": false,
+      "predicates": {
+        "quorumFeasible": true,
+        "strandAPqAttestationValid": true,
+        "approvalsSufficient": true,
+        "contextBound": true,
+        "epochMatches": true,
+        "watermarkAdvances": true,
+        "credentialActive": true,
+        "strandAAuth": true,
+        "strandBSigValid": true,
+        "strandBPolicyPreserved": true,
+        "amountValid": true,
+        "gatewayEnforcementIntact": true,
+        "clawbackTimingSafe": false,
+        "strandBAuth": true
+      },
+      "failingPredicates": [
+        "CLAWBACK_TIMING_UNSAFE"
+      ],
+      "verdicts": {
+        "custody": "RECOVERY_TIMING_UNSAFE",
+        "txAccepted": true,
+        "layer1": {
+          "code": "L1_UNEXPOSED_CLASSICAL_BASELINE",
+          "exposed": false,
+          "bypassPossible": false,
+          "severity": "ok",
+          "label": "Unexposed On-Chain (Hash-Committed / P2MR) — CRQC Inactive"
+        }
+      },
+      "minCuts": {
+        "normal": {
+          "cardinality": 1,
+          "subset": [
+            "HSM_VENDOR"
+          ],
+          "alreadyBroken": false
+        },
+        "recovery": {
+          "cardinality": 0,
+          "subset": [],
+          "alreadyBroken": true
+        },
+        "combined": {
+          "cardinality": 1,
+          "subset": [
+            "HSM_VENDOR"
+          ],
+          "alreadyBroken": false
+        }
+      }
+    },
+    "invalid_amount": {
+      "domainsValid": false,
+      "effectiveCompromised": [],
+      "cDirectA": 0,
+      "cEffA": 0,
+      "qStar": 6,
+      "gatewayEffectiveCompromised": false,
+      "predicates": {
+        "quorumFeasible": true,
+        "strandAPqAttestationValid": true,
+        "approvalsSufficient": true,
+        "contextBound": true,
+        "epochMatches": true,
+        "watermarkAdvances": false,
+        "credentialActive": true,
+        "strandAAuth": false,
+        "strandBSigValid": true,
+        "strandBPolicyPreserved": true,
+        "amountValid": false,
+        "gatewayEnforcementIntact": true,
+        "clawbackTimingSafe": true,
+        "strandBAuth": false
+      },
+      "failingPredicates": [
+        "INVALID_AMOUNT_SATS",
+        "WATERMARK_NOT_STRICTLY_ADVANCING"
+      ],
+      "verdicts": {
+        "custody": "CONTAINED",
+        "txAccepted": false,
+        "layer1": {
+          "code": "L1_UNEXPOSED_CLASSICAL_BASELINE",
+          "exposed": false,
+          "bypassPossible": false,
+          "severity": "ok",
+          "label": "Unexposed On-Chain (Hash-Committed / P2MR) — CRQC Inactive"
+        }
+      },
+      "minCuts": {
+        "normal": {
+          "cardinality": 1,
+          "subset": [
+            "HSM_VENDOR"
+          ],
+          "alreadyBroken": false
+        },
+        "recovery": {
+          "cardinality": 1,
+          "subset": [
+            "RECOVERY_OPS"
+          ],
+          "alreadyBroken": false
+        },
+        "combined": {
+          "cardinality": 1,
+          "subset": [
+            "RECOVERY_OPS"
+          ],
+          "alreadyBroken": false
+        }
+      }
+    },
+    "topology_n13": {
+      "domainsValid": true,
+      "effectiveCompromised": [],
+      "cDirectA": 0,
+      "cEffA": 0,
+      "qStar": 12,
+      "gatewayEffectiveCompromised": false,
+      "predicates": {
+        "quorumFeasible": true,
+        "strandAPqAttestationValid": true,
+        "approvalsSufficient": false,
+        "contextBound": true,
+        "epochMatches": true,
+        "watermarkAdvances": true,
+        "credentialActive": true,
+        "strandAAuth": false,
+        "strandBSigValid": true,
+        "strandBPolicyPreserved": true,
+        "amountValid": true,
+        "gatewayEnforcementIntact": true,
+        "clawbackTimingSafe": true,
+        "strandBAuth": true
+      },
+      "failingPredicates": [
+        "STRAND_A_APPROVALS_INSUFFICIENT"
+      ],
+      "verdicts": {
+        "custody": "CONTAINED",
+        "txAccepted": false,
+        "layer1": {
+          "code": "L1_UNEXPOSED_CLASSICAL_BASELINE",
+          "exposed": false,
+          "bypassPossible": false,
+          "severity": "ok",
+          "label": "Unexposed On-Chain (Hash-Committed / P2MR) — CRQC Inactive"
+        }
+      },
+      "minCuts": {
+        "normal": {
+          "cardinality": 1,
+          "subset": [
+            "ADMIN_CA"
+          ],
+          "alreadyBroken": false
+        },
+        "recovery": {
+          "cardinality": 1,
+          "subset": [
+            "RECOVERY_OPS"
+          ],
+          "alreadyBroken": false
+        },
+        "combined": {
+          "cardinality": 1,
+          "subset": [
+            "RECOVERY_OPS"
+          ],
+          "alreadyBroken": false
+        }
+      }
+    },
+    "invalid_last_epoch": {
+      "domainsValid": true,
+      "effectiveCompromised": [],
+      "cDirectA": 0,
+      "cEffA": 0,
+      "qStar": 6,
+      "gatewayEffectiveCompromised": false,
+      "predicates": {
+        "quorumFeasible": true,
+        "strandAPqAttestationValid": true,
+        "approvalsSufficient": true,
+        "contextBound": true,
+        "epochMatches": true,
+        "watermarkAdvances": false,
+        "credentialActive": true,
+        "strandAAuth": false,
+        "strandBSigValid": true,
+        "strandBPolicyPreserved": true,
+        "amountValid": true,
+        "gatewayEnforcementIntact": true,
+        "clawbackTimingSafe": true,
+        "strandBAuth": true
+      },
+      "failingPredicates": [
+        "WATERMARK_NOT_STRICTLY_ADVANCING"
+      ],
+      "verdicts": {
+        "custody": "CONTAINED",
+        "txAccepted": false,
+        "layer1": {
+          "code": "L1_UNEXPOSED_CLASSICAL_BASELINE",
+          "exposed": false,
+          "bypassPossible": false,
+          "severity": "ok",
+          "label": "Unexposed On-Chain (Hash-Committed / P2MR) — CRQC Inactive"
+        }
+      },
+      "minCuts": {
+        "normal": {
+          "cardinality": 1,
+          "subset": [
+            "HSM_VENDOR"
+          ],
+          "alreadyBroken": false
+        },
+        "recovery": {
+          "cardinality": 1,
+          "subset": [
+            "RECOVERY_OPS"
+          ],
+          "alreadyBroken": false
+        },
+        "combined": {
+          "cardinality": 1,
+          "subset": [
+            "RECOVERY_OPS"
+          ],
+          "alreadyBroken": false
+        }
+      }
+    }
+  },
+  "rev": {
+    "ok": true,
+    "status": "ALREADY_REVOKED_PRESERVED",
+    "credentialId": "CRED-PQ-001",
+    "originalEpoch": 1,
+    "attemptedEpoch": 4,
+    "nextState": {
+      "n": 7,
+      "f": 1,
+      "pqAlgo": "FIPS-204-ML-DSA",
+      "ledgerEpoch": 4,
+      "lastAcceptedEpoch": 4,
+      "lastAcceptedWatermark": 7,
+      "deltaCsv": 144,
+      "tauDetect": 8,
+      "tauSign": 14,
+      "tauMempool": 18,
+      "keyExposed": false,
+      "crqcActive": false,
+      "directCompromised": [],
+      "edges": [
+        [
+          "HSM_VENDOR",
+          "A1"
+        ],
+        [
+          "HSM_VENDOR",
+          "A2"
+        ],
+        [
+          "CLOUD_KMS",
+          "A3"
+        ],
+        [
+          "CLOUD_KMS",
+          "B1"
+        ],
+        [
+          "FIRMWARE_BUILD",
+          "HSM_VENDOR"
+        ],
+        [
+          "ADMIN_CA",
+          "SIGNING_GATEWAY"
+        ],
+        [
+          "RECOVERY_OPS",
+          "B2"
+        ],
+        [
+          "RECOVERY_OPS",
+          "B3"
+        ]
+      ],
+      "revocations": {
+        "CRED-PQ-001": {
+          "revokedAtEpoch": 1,
+          "immutable": true
+        }
+      }
+    }
+  },
+  "advance": {
+    "ok": true,
+    "nextState": {
+      "n": 7,
+      "f": 4,
+      "pqAlgo": "FIPS-204-ML-DSA",
+      "ledgerEpoch": 5,
+      "lastAcceptedEpoch": 4,
+      "lastAcceptedWatermark": 7,
+      "deltaCsv": 144,
+      "tauDetect": 8,
+      "tauSign": 14,
+      "tauMempool": 18,
+      "keyExposed": false,
+      "crqcActive": false,
+      "directCompromised": [
+        "SIGNING_GATEWAY"
+      ],
+      "edges": [
+        [
+          "HSM_VENDOR",
+          "A1"
+        ],
+        [
+          "HSM_VENDOR",
+          "A2"
+        ],
+        [
+          "CLOUD_KMS",
+          "A3"
+        ],
+        [
+          "CLOUD_KMS",
+          "B1"
+        ],
+        [
+          "FIRMWARE_BUILD",
+          "HSM_VENDOR"
+        ],
+        [
+          "ADMIN_CA",
+          "SIGNING_GATEWAY"
+        ],
+        [
+          "RECOVERY_OPS",
+          "B2"
+        ],
+        [
+          "RECOVERY_OPS",
+          "B3"
+        ]
+      ],
+      "revocations": {
+        "CRED-PQ-001": {
+          "revokedAtEpoch": 1,
+          "immutable": true
+        }
+      }
+    }
+  },
+  "badMC": [
+    {
+      "patch": {
+        "seed": -1
+      },
+      "result": {
+        "valid": false,
+        "errors": [
+          "INVALID_MC_SEED"
+        ]
+      }
+    },
+    {
+      "patch": {
+        "trials": 9
+      },
+      "result": {
+        "valid": false,
+        "errors": [
+          "INVALID_MC_TRIALS"
+        ]
+      }
+    },
+    {
+      "patch": {
+        "pPinning": 1.1
+      },
+      "result": {
+        "valid": false,
+        "errors": [
+          "INVALID_MC_PROB_PPINNING"
+        ]
+      }
+    },
+    {
+      "patch": {
+        "deltaCsv": -1
+      },
+      "result": {
+        "valid": false,
+        "errors": [
+          "INVALID_MC_DELTA_CSV"
+        ]
+      }
+    },
+    {
+      "patch": {
+        "detectBase": -1
+      },
+      "result": {
+        "valid": false,
+        "errors": [
+          "INVALID_MC_DELAY_DETECTBASE"
+        ]
+      }
+    },
+    {
+      "patch": {
+        "detectBase": 1e+308,
+        "signBase": 1e+308
+      },
+      "result": {
+        "valid": true,
+        "config": {
+          "seed": 17071,
+          "trials": 10,
+          "deltaCsv": 144,
+          "pCongestion": 0.2,
+          "pPinning": 0.1,
+          "pGatewayDegraded": 0.05,
+          "detectBase": 1e+308,
+          "signBase": 1e+308,
+          "mempoolBase": 12,
+          "congestionSpike": 36,
+          "pinningDelay": 60,
+          "gatewayDelay": 48
+        },
+        "failures": 10,
+        "trials": 10,
+        "failureRate": 1,
+        "wilson95": [
+          0.722468,
+          1
+        ],
+        "p50": null,
+        "p95": null,
+        "p99": null
+      }
+    }
+  ],
+  "hashes": [
+    [
+      "",
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    [
+      "abc",
+      "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    ],
+    [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "9f4390f8d30c2dd92ec9f095b65e2b9ae9b0a925a5258e241c9f1e910f734318"
+    ],
+    [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "b35439a4ac6f0948b6d6f9e3c6af0f5f590ce20f1bde7090ef7970686ec6738a"
+    ],
+    [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ffe054fe7ae0cb6dc65c3af9b61d5209f439851db43d0ba5997337df154668eb"
+    ],
+    [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "41edece42d63e8d9bf515a9ba6932e1c20cbc9f5a5d134645adb5db1b9737ea3"
+    ],
+    [
+      "量子🔒",
+      "f2a47ad8de40edcf7b549bdb2bc3c2b0d923dc2a49c4ee4100e42cfc9f809478"
+    ]
+  ],
+  "source_sha256": "a0608cd3a587105ff9ac63ae650628fefd408dbfc589825eadb10e0b53ce40c5",
+  "tamper_checks": [
+    {
+      "name": "missing_tests",
+      "accepted": true
+    },
+    {
+      "name": "false_statistics",
+      "accepted": true
+    },
+    {
+      "name": "false_provenance",
+      "accepted": true
+    },
+    {
+      "name": "invalid_witness",
+      "accepted": false
+    },
+    {
+      "name": "wrong_failure_count",
+      "accepted": false
+    }
+  ],
+  "topology": {
+    "cases": 64,
+    "cut_checks": 192,
+    "contradictions": [
+      [
+        "RECOVERY_OPS"
+      ],
+      [
+        "CLOUD_KMS",
+        "RECOVERY_OPS"
+      ]
+    ]
+  },
+  "exact_continuous_probabilities": [
+    0.28180000000000005,
+    0.09380000000000001,
+    0.031200000000000006,
+    0.0042000000000000015,
+    0.0010000000000000002,
+    0.0,
+    0.07360000000000001
+  ],
+  "quorum_parameter_tuples": 5455,
+  "quorum_disagreements": 0
+}
