@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "19A",
+  "classification": "Proposed / Modeled",
+  "scope": "Supplementary Phase 19A computational qualification outside frozen Phase 17C/18 baselines and outside V3 manuscript stdlib Table 19 checks.",
+  "milp_campaign": {
+    "objective": "maximize_migrated_claim_count",
+    "base_slot_capacity": 5,
+    "horizon": 6,
+    "num_claims": 10,
+    "runs_per_capacity": 100,
+    "nominal_runs_per_capacity": 50,
+    "congested_runs_per_capacity": 50,
+    "total_runs": 600,
+    "nominal_retention_target": 0.6,
+    "weight_range": [1, 4],
+    "release_range": [1, 4],
+    "levels": [
+      {
+        "label": "kappa_5",
+        "kappa": 5,
+        "congestion_kappa": 3,
+        "actual_headroom_ratio": 1.0,
+        "actual_congestion_retention_ratio": 0.6
+      },
+      {
+        "label": "kappa_8",
+        "kappa": 8,
+        "congestion_kappa": 5,
+        "actual_headroom_ratio": 1.6,
+        "actual_congestion_retention_ratio": 0.625
+      },
+      {
+        "label": "kappa_9",
+        "kappa": 9,
+        "congestion_kappa": 5,
+        "actual_headroom_ratio": 1.8,
+        "actual_congestion_retention_ratio": 0.5555555556
+      },
+      {
+        "label": "kappa_10",
+        "kappa": 10,
+        "congestion_kappa": 6,
+        "actual_headroom_ratio": 2.0,
+        "actual_congestion_retention_ratio": 0.6
+      },
+      {
+        "label": "kappa_11",
+        "kappa": 11,
+        "congestion_kappa": 7,
+        "actual_headroom_ratio": 2.2,
+        "actual_congestion_retention_ratio": 0.6363636364
+      },
+      {
+        "label": "kappa_12",
+        "kappa": 12,
+        "congestion_kappa": 7,
+        "actual_headroom_ratio": 2.4,
+        "actual_congestion_retention_ratio": 0.5833333333
+      }
+    ]
+  },
+  "ablation_campaign": {
+    "total_runs": 2200,
+    "runs_per_configuration": 200,
+    "obligations": [
+      "O1_window_and_capacity",
+      "O2_containment_persistence",
+      "O3_state_correspondence",
+      "O4_ownership_disambiguation",
+      "O5_timely_preemption"
+    ],
+    "configurations": [
+      {"name": "baseline_nominal", "fail_probs": [0.02, 0.01, 0.02, 0.01, 0.02]},
+      {"name": "high_congestion", "fail_probs": [0.18, 0.02, 0.03, 0.02, 0.14]},
+      {"name": "shared_root_containment_stress", "fail_probs": [0.03, 0.15, 0.04, 0.03, 0.04]},
+      {"name": "state_correspondence_drift", "fail_probs": [0.02, 0.02, 0.22, 0.03, 0.03]},
+      {"name": "ownership_ambiguity_stress", "fail_probs": [0.02, 0.03, 0.04, 0.19, 0.03]},
+      {"name": "preemption_delay_stress", "fail_probs": [0.04, 0.02, 0.03, 0.02, 0.24]},
+      {"name": "coupled_window_preemption", "fail_probs": [0.14, 0.02, 0.05, 0.02, 0.18]},
+      {"name": "coupled_containment_state", "fail_probs": [0.03, 0.12, 0.16, 0.04, 0.04]},
+      {"name": "coupled_state_ownership", "fail_probs": [0.02, 0.03, 0.18, 0.15, 0.03]},
+      {"name": "adversarial_multi_strand", "fail_probs": [0.12, 0.10, 0.15, 0.11, 0.14]},
+      {"name": "hardened_headroom", "fail_probs": [0.005, 0.005, 0.01, 0.005, 0.005]}
+    ]
+  },
+  "stochastic_campaign": {
+    "total_runs": 1500,
+    "clusters_per_regime": 30,
+    "runs_per_cluster": 10,
+    "cvar_alpha": 0.95,
+    "bootstrap_resamples": 10000,
+    "permutation_resamples": 10000,
+    "regimes": [
+      {
+        "name": "baseline",
+        "delta_preempt": 120.0,
+        "base_delay": 34.0,
+        "jitter_max": 24.0,
+        "spike_prob": 0.12,
+        "spike_delay": 72.0,
+        "shared_root_prob": 0.03,
+        "shared_root_loss": 0.5
+      },
+      {
+        "name": "moderate_congestion",
+        "delta_preempt": 120.0,
+        "base_delay": 42.0,
+        "jitter_max": 30.0,
+        "spike_prob": 0.18,
+        "spike_delay": 76.0,
+        "shared_root_prob": 0.05,
+        "shared_root_loss": 0.5
+      },
+      {
+        "name": "severe_congestion",
+        "delta_preempt": 120.0,
+        "base_delay": 52.0,
+        "jitter_max": 36.0,
+        "spike_prob": 0.35,
+        "spike_delay": 84.0,
+        "shared_root_prob": 0.10,
+        "shared_root_loss": 0.6
+      },
+      {
+        "name": "shared_root_tail",
+        "delta_preempt": 120.0,
+        "base_delay": 36.0,
+        "jitter_max": 24.0,
+        "spike_prob": 0.15,
+        "spike_delay": 72.0,
+        "shared_root_prob": 0.12,
+        "shared_root_loss": 0.75
+      },
+      {
+        "name": "hardened_headroom",
+        "delta_preempt": 144.0,
+        "base_delay": 30.0,
+        "jitter_max": 20.0,
+        "spike_prob": 0.06,
+        "spike_delay": 60.0,
+        "shared_root_prob": 0.01,
+        "shared_root_loss": 0.25
+      }
+    ]
+  }
+}
